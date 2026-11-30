@@ -2354,3 +2354,16 @@ html body :is(.breadcrumb__link, .modal__back, .pd__back):hover svg {
 body:has(main.pd) { background: #ffffff; }
 body:has(main.pd) .nav,
 body:has(main.pd) .nav.scrolled { background: rgba(255, 255, 255, 0.96); }
+
+/* ── OCULTAR YOSSICO PRIVÉ EN TODA LA TIENDA WEB PÚBLICA ── */
+.nav__links a[href="prive.html"],
+.nav__links li:has(> a[href="prive.html"]),
+.nav__dropdown-menu a[href*="linea-prive"],
+.nav__mobile-menu a[href="prive.html"],
+.footer__links a[href="prive.html"],
+.filter-btn--prive,
+#linea-prive,
+.prive-card,
+#modal-prive-overlay {
+  display: none !important;
+}

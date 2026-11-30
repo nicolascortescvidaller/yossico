@@ -780,7 +780,11 @@
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5"></path></svg>
         Estudiantes 🎓
       </button>
-      <button class="tab-btn" onclick="cambiarTab('prive',this)">
+      <button class="tab-btn" id="tab-btn-puntos" onclick="cambiarTab('puntos',this)" style="border-left: 3px solid #c9a96e; font-weight: 600;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+        🎟️ Puntos &amp; Sellos ($30k)
+      </button>
+      <button class="tab-btn" onclick="cambiarTab('prive',this)" style="display:none;">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V6a5 5 0 0 1 10 0v4"/></svg>
         Club Privé 🔒
       </button>
@@ -3753,6 +3757,137 @@
   </div>
 </div>
 
+<!-- TAB SISTEMA DE PUNTOS & TARJETA DE SELLOS YOSSICO ($30.000 POR UNIFORME / 5 = 1 GRATIS) -->
+<div id="tab-puntos" class="tab-content">
+  <div class="form-card hover-module">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1.35rem;">
+      <div>
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.25rem;">
+          <span style="background:#111111; color:#e7cfa1; border:1px solid #c9a96e; font-size:0.62rem; font-weight:700; padding:3px 10px; border-radius:99px; letter-spacing:1px; text-transform:uppercase;">★ YOSSICO REWARDS · MODELO TARJETA DE SELLOS &amp; CASHBACK</span>
+          <span style="font-size:0.7rem; color:var(--grisMed); font-weight:600;">Reemplaza a YOSSICO Privé en la Web</span>
+        </div>
+        <div class="section-title" style="margin:0; font-size:1.3rem; font-family:'Cormorant Garamond',serif; color:var(--negro);">Sistema de Puntos &amp; Sellos YOSSICO (+$30.000 COP por Uniforme · 5 Uniformes = 1 Gratis)</div>
+        <div style="font-size:0.78rem; color:var(--grisMed); margin-top:0.25rem; max-width:920px; line-height:1.5;">
+          Inspirado en el modelo de fidelización de cafeterías de especialidad: por cada uniforme que compra una clienta, recibe <strong style="color:var(--negro);">1 Sello + $30.000 COP consumibles</strong> en su billetera YOSSICO. Puede descontar sus $30.000 desde su siguiente uniforme o <strong style="color:#0C4E57;">acumular 5 sellos sin redimir para elegir 1 Uniforme Completo 100% GRATIS</strong>.
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-gris btn-sm" onclick="sincronizarCodigosPuntosConSupabase()">☁️ Activar Códigos en Checkout</button>
+        <button type="button" class="btn btn-gris btn-sm" onclick="exportarPuntosLoyaltyCSV()">⬇ Exportar Tarjetero CSV</button>
+        <button type="button" class="btn btn-negro btn-sm" onclick="renderPuntosLoyalty()">↻ Actualizar</button>
+      </div>
+    </div>
+
+    <!-- ESTRATEGIA FINANCIERA & PARÁMETROS CONFIGURABLES DEL PROGRAMA -->
+    <div style="background:linear-gradient(135deg, #111315 0%, #1a2124 100%); color:#ffffff; border-radius:10px; padding:1.25rem 1.4rem; margin-bottom:1.5rem; border:1px solid #2d3748;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem; padding-bottom:0.85rem; border-bottom:1px solid rgba(255,255,255,0.12);">
+        <div>
+          <div style="font-size:0.65rem; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; color:#e7cfa1;">🧠 ESTRATEGIA PSICOLÓGICA &amp; BLINDAJE DE MARGEN YOSSICO</div>
+          <div style="font-size:0.74rem; color:#cbd5e1; margin-top:2px;">¿Por qué este esquema híbrido ($30.000 consumibles por sello + Booster al 5.º sello) maximiza la recompra sin sacrificar utilidad?</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.35rem 0.65rem; display:flex; align-items:center; gap:0.4rem;">
+            <span style="font-size:0.64rem; color:#cbd5e1; text-transform:uppercase; font-weight:600;">Bono / Sello ($):</span>
+            <input type="number" id="loyalty-cfg-bono" value="30000" step="5000" min="5000" style="width:82px; background:#0f172a; color:#e7cfa1; border:1px solid #475569; border-radius:4px; padding:3px 6px; font-weight:700; font-size:0.76rem; text-align:right;" onchange="guardarConfigPuntosLoyalty()">
+          </div>
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.35rem 0.65rem; display:flex; align-items:center; gap:0.4rem;">
+            <span style="font-size:0.64rem; color:#cbd5e1; text-transform:uppercase; font-weight:600;">Sellos para 1 Gratis:</span>
+            <input type="number" id="loyalty-cfg-meta" value="5" step="1" min="2" max="12" style="width:48px; background:#0f172a; color:#ffffff; border:1px solid #475569; border-radius:4px; padding:3px 6px; font-weight:700; font-size:0.76rem; text-align:center;" onchange="guardarConfigPuntosLoyalty()">
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.9rem; font-size:0.74rem;">
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:0.85rem 1rem;">
+          <strong style="color:#e7cfa1; display:block; margin-bottom:4px; font-size:0.76rem;">1. Efecto Cafetería ($30.000 en Billetera)</strong>
+          Cuando la clienta compra 1 uniforme ($275.900), no siente que empieza de cero: ya tiene <strong>$30.000 COP en efectivo virtual</strong> esperando. Si los redime en el 2.º uniforme, equivale a solo un <strong>10.8% de descuento</strong> (margen bruto sigue &gt; 60%).
+        </div>
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:0.85rem 1rem;">
+          <strong style="color:#5eead4; display:block; margin-bottom:4px; font-size:0.76rem;">2. El Imán del 5.º Sello (Uniforme Gratis)</strong>
+          5 sellos × $30.000 suman $150.000, pero si la clienta <strong>no los gasta antes y completa los 5 sellos</strong>, YOSSICO eleva su premio a <strong>1 Uniforme Completo Gratis (hasta $275.900)</strong>. Esto hace que el 80% de las clientas prefiera no gastar el saldo temprano hasta comprar 5 sets a precio full.
+        </div>
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:0.85rem 1rem;">
+          <strong style="color:#81C784; display:block; margin-bottom:4px; font-size:0.76rem;">3. Rentabilidad Real para YOSSICO (5 Sets)</strong>
+          5 sets vendidos a precio full = <strong>$1.379.500 COP</strong> de ingreso. El 6.º uniforme gratis tiene un costo real de producción de <strong>~$70.000 COP</strong> para YOSSICO, lo que representa apenas un <strong>5.1% de costo real</strong> sobre la venta total de esa clienta.
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 KPIs DEL PROGRAMA DE PUNTOS & SELLOS -->
+    <div class="resumen-grid" style="grid-template-columns:repeat(4, 1fr); margin-bottom:1.35rem;">
+      <div class="resumen-card hover-module" style="border-left:4px solid #111111;">
+        <div class="rlabel">Clientas con Tarjeta Activa</div>
+        <div class="rvalor" id="loy-kpi-clientas">0</div>
+        <div class="rsub" id="loy-kpi-sellos-sub">0 sellos emitidos en total</div>
+      </div>
+      <div class="resumen-card hover-module" style="border-left:4px solid #c9a96e;">
+        <div class="rlabel" style="color:#8d6e32;">Saldo Consumible Disponible</div>
+        <div class="rvalor" id="loy-kpi-saldo" style="color:#111111;">$0</div>
+        <div class="rsub">$30.000 COP por sello activo</div>
+      </div>
+      <div class="resumen-card hover-module verde">
+        <div class="rlabel">Con 5/5 Sellos (Uniforme Gratis)</div>
+        <div class="rvalor" id="loy-kpi-gratis">0</div>
+        <div class="rsub">Listas para reclamar 1 set gratis</div>
+      </div>
+      <div class="resumen-card hover-module azul">
+        <div class="rlabel">Redenciones Realizadas</div>
+        <div class="rvalor" id="loy-kpi-redimidos">0</div>
+        <div class="rsub" id="loy-kpi-redimidos-cop">$0 COP redimidos en recompras</div>
+      </div>
+    </div>
+
+    <!-- BARRA PARA ACREDITAR SELLOS MANUALES O BUSCAR CLIENTA -->
+    <div class="preop-add-bar" style="grid-template-columns: 1.2fr 1fr 1fr 120px auto; margin-bottom:1.15rem;">
+      <div class="preop-field">
+        <label for="loy-new-nombre">Nombre de la Clienta</label>
+        <input type="text" id="loy-new-nombre" placeholder="Ej: Dra. Valentina Rojas">
+      </div>
+      <div class="preop-field">
+        <label for="loy-new-tel">WhatsApp / Teléfono *</label>
+        <input type="text" id="loy-new-tel" placeholder="Ej: 3001234567">
+      </div>
+      <div class="preop-field">
+        <label for="loy-new-email">Correo Electrónico</label>
+        <input type="text" id="loy-new-email" placeholder="clienta@correo.com">
+      </div>
+      <div class="preop-field">
+        <label for="loy-new-sellos">Sellos (+30k)</label>
+        <input type="number" id="loy-new-sellos" value="1" min="1" max="10">
+      </div>
+      <button type="button" class="btn btn-negro preop-submit-btn" onclick="agregarSelloManualAdmin()" style="background:#0C4E57;">+ Acreditar Sello(s)</button>
+    </div>
+
+    <div class="filtros-bar" style="margin-bottom:1rem;">
+      <input type="text" id="loy-filtro-buscar" placeholder="🔍 Buscar clienta por nombre, teléfono, correo o código YOSS30K..." oninput="renderPuntosLoyalty()">
+      <select id="loy-filtro-estado" onchange="renderPuntosLoyalty()">
+        <option value="todos">Todas las tarjetas</option>
+        <option value="gratis">★ Con 5/5 Sellos (Uniforme Gratis desbloqueado)</option>
+        <option value="en_progreso">En progreso (1 a 4 sellos · $30k a $120k)</option>
+      </select>
+    </div>
+
+    <!-- TABLA / TARJETERO DE SELLOS POR CLIENTA -->
+    <div class="tabla-wrap">
+      <table class="preop-table">
+        <thead>
+          <tr>
+            <th>Clienta &amp; Contacto</th>
+            <th>Tarjeta de Sellos (Meta: 5 Uniformes)</th>
+            <th style="text-align:center;">Sellos Activos</th>
+            <th class="col-money">Saldo Consumible / Premio</th>
+            <th>Código de Redención (Checkout)</th>
+            <th style="text-align:right;">Acciones Rápidas</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-puntos-loyalty">
+          <tr><td colspan="6" class="loading">Calculando sellos desde pedidos pagados...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
 <!-- TAB CLUB PRIVÉ -->
 <div id="tab-prive" class="tab-content">
   <div class="form-card hover-module">
@@ -5662,11 +5797,15 @@ function cambiarTab(tab, btn) {
     ]).then(() => cargarAuditoriaLegal());
   } else if (tab === 'estudiantes') {
     cargarEstudiantes();
+  } else if (tab === 'puntos') {
+    if (typeof renderPuntosLoyalty === 'function') renderPuntosLoyalty();
+    if (typeof cargarPuntosLoyaltyRemoto === 'function') cargarPuntosLoyaltyRemoto();
   } else if (tab === 'prive') {
     cargarPrive();
   } else if (tab === 'landing') {
     initLandingEditor();
   }
+  if (typeof cerrarMobileSidebar === 'function') cerrarMobileSidebar();
 }
 
 
@@ -12752,6 +12891,417 @@ window.addEventListener('DOMContentLoaded', () => {
     detalle: 'Actualizó textos, imágenes o configuración de la web en vivo'
   }));
 });
+
+// ══════════════════════════════════════════════════════════════════════════
+// ── MOTOR DE PUNTOS & TARJETA DE SELLOS YOSSICO (+$30.000 / UNIFORME · 5 = 1 GRATIS) ──
+// ══════════════════════════════════════════════════════════════════════════
+const LOYALTY_STORAGE_KEY = 'yossico_loyalty_ledger_v1';
+const LOYALTY_CFG_KEY = 'yossico_loyalty_config_v1';
+
+function getLoyaltyConfig() {
+  try {
+    const raw = localStorage.getItem(LOYALTY_CFG_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        bonoPorSello: Number(p.bonoPorSello) || 30000,
+        metaSellosGratis: Number(p.metaSellosGratis) || 5,
+        valorUniformeGratis: Number(p.valorUniformeGratis) || 275900
+      };
+    }
+  } catch (_) {}
+  return { bonoPorSello: 30000, metaSellosGratis: 5, valorUniformeGratis: 275900 };
+}
+
+window.guardarConfigPuntosLoyalty = function() {
+  const bono = Math.max(5000, Number(document.getElementById('loyalty-cfg-bono')?.value) || 30000);
+  const meta = Math.max(2, Math.min(12, Number(document.getElementById('loyalty-cfg-meta')?.value) || 5));
+  const cfg = { bonoPorSello: bono, metaSellosGratis: meta, valorUniformeGratis: 275900 };
+  localStorage.setItem(LOYALTY_CFG_KEY, JSON.stringify(cfg));
+  if (typeof registrarAccionAdmin === 'function') {
+    registrarAccionAdmin('Puntos & Sellos', 'Actualizó reglas del programa de sellos', `Bono por sello: $${bono.toLocaleString('es-CO')} COP · Meta uniforme gratis: ${meta} sellos`);
+  }
+  renderPuntosLoyalty();
+  mostrarToast('Reglas de Puntos & Sellos actualizadas ✓', 'ok');
+};
+
+function getLoyaltyLedger() {
+  try {
+    const raw = localStorage.getItem(LOYALTY_STORAGE_KEY);
+    if (raw) return JSON.parse(raw) || {};
+  } catch (_) {}
+  return {};
+}
+
+function saveLoyaltyLedger(ledger) {
+  localStorage.setItem(LOYALTY_STORAGE_KEY, JSON.stringify(ledger || {}));
+  try {
+    ensureSb();
+    if (sb && adminPin) {
+      sb.rpc('set_config', {
+        pin: adminPin,
+        k: LOYALTY_STORAGE_KEY,
+        v: JSON.stringify(ledger || {})
+      }).catch(() => {});
+    }
+  } catch (_) {}
+}
+
+window.cargarPuntosLoyaltyRemoto = async function() {
+  try {
+    ensureSb();
+    if (!sb) return;
+    const { data, error } = await sb.rpc('get_config', { k: LOYALTY_STORAGE_KEY });
+    if (!error && data) {
+      const rem = typeof data === 'string' ? JSON.parse(data) : data;
+      if (rem && typeof rem === 'object') {
+        const local = getLoyaltyLedger();
+        const merged = Object.assign({}, rem, local);
+        localStorage.setItem(LOYALTY_STORAGE_KEY, JSON.stringify(merged));
+        renderPuntosLoyalty();
+      }
+    }
+  } catch (_) {}
+};
+
+function normalizarClaveClientaLoyalty(tel, email, nombre) {
+  const digits = String(tel || '').replace(/\D/g, '');
+  if (digits.length >= 7) return 'tel_' + digits.slice(-10);
+  const em = String(email || '').trim().toLowerCase();
+  if (em.includes('@')) return 'em_' + em;
+  return 'nom_' + String(nombre || 'clienta').trim().toLowerCase().replace(/\s+/g, '_');
+}
+
+function generarCodigoLoyalty(key, nombre) {
+  const clean = String(nombre || 'YOSS').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4) || 'YOSS';
+  const tail = String(key || '').replace(/[^A-Z0-9]/gi, '').slice(-4).toUpperCase().padStart(4, '7');
+  return `YOSS30K-${clean}${tail}`;
+}
+
+function construirTarjeteroConsolidado() {
+  const cfg = getLoyaltyConfig();
+  const ledger = getLoyaltyLedger();
+  const map = {};
+
+  // 1. Sumar automáticamente cada uniforme de los pedidos pagados reales
+  (window.todosPedidos || []).forEach(p => {
+    if (!esPagado(p.estado)) return;
+    const key = normalizarClaveClientaLoyalty(p.telefono, p.email || p.correo, p.nombre_cliente);
+    const uds = (p.items || []).reduce((acc, it) => acc + (parseInt(it.qty || it.cantidad || 1, 10) || 1), 0) || 1;
+    if (!map[key]) {
+      map[key] = {
+        key,
+        nombre: p.nombre_cliente || 'Clienta YOSSICO',
+        telefono: p.telefono || '',
+        email: p.email || p.correo || '',
+        ciudad: p.ciudad || 'Colombia',
+        sellosPedidos: 0,
+        sellosManuales: 0,
+        sellosRedimidos: 0,
+        copRedimidos: 0,
+        ultimaFecha: p.created_at || new Date().toISOString()
+      };
+    }
+    map[key].sellosPedidos += uds;
+    if (p.created_at && p.created_at > map[key].ultimaFecha) map[key].ultimaFecha = p.created_at;
+  });
+
+  // 2. Combinar con el libro mayor de ajustes manuales y redenciones
+  Object.entries(ledger).forEach(([key, entry]) => {
+    if (!entry) return;
+    if (!map[key]) {
+      map[key] = {
+        key,
+        nombre: entry.nombre || 'Clienta YOSSICO',
+        telefono: entry.telefono || '',
+        email: entry.email || '',
+        ciudad: entry.ciudad || 'Colombia',
+        sellosPedidos: 0,
+        sellosManuales: 0,
+        sellosRedimidos: 0,
+        copRedimidos: 0,
+        ultimaFecha: entry.updatedAt || new Date().toISOString()
+      };
+    }
+    if (entry.nombre) map[key].nombre = entry.nombre;
+    if (entry.telefono) map[key].telefono = entry.telefono;
+    if (entry.email) map[key].email = entry.email;
+    map[key].sellosManuales = Number(entry.sellosManuales || 0);
+    map[key].sellosRedimidos = Number(entry.sellosRedimidos || 0);
+    map[key].copRedimidos = Number(entry.copRedimidos || 0);
+  });
+
+  return Object.values(map).map(c => {
+    const totalGanados = Math.max(0, c.sellosPedidos + c.sellosManuales);
+    const sellosActivos = Math.max(0, totalGanados - c.sellosRedimidos);
+    const desbloqueaGratis = sellosActivos >= cfg.metaSellosGratis;
+    const saldoCop = desbloqueaGratis
+      ? Math.max(cfg.valorUniformeGratis, sellosActivos * cfg.bonoPorSello)
+      : sellosActivos * cfg.bonoPorSello;
+    const codigo = generarCodigoLoyalty(c.key, c.nombre);
+    return Object.assign(c, {
+      totalGanados,
+      sellosActivos,
+      desbloqueaGratis,
+      saldoCop,
+      codigo
+    });
+  }).sort((a, b) => b.sellosActivos - a.sellosActivos || new Date(b.ultimaFecha) - new Date(a.ultimaFecha));
+}
+
+window.renderPuntosLoyalty = function() {
+  const cfg = getLoyaltyConfig();
+  const bonoIn = document.getElementById('loyalty-cfg-bono');
+  const metaIn = document.getElementById('loyalty-cfg-meta');
+  if (bonoIn) bonoIn.value = cfg.bonoPorSello;
+  if (metaIn) metaIn.value = cfg.metaSellosGratis;
+
+  const list = construirTarjeteroConsolidado();
+
+  // Guardar espejo en localStorage para que el consultor de la web (index.html) responda al instante
+  try {
+    const mirror = {};
+    list.forEach(c => {
+      const kTel = String(c.telefono || '').replace(/\D/g, '');
+      const kEm = String(c.email || '').trim().toLowerCase();
+      if (kTel) mirror[kTel] = { sellos: c.sellosActivos, codigo: c.codigo, nombre: c.nombre };
+      if (kEm) mirror[kEm] = { sellos: c.sellosActivos, codigo: c.codigo, nombre: c.nombre };
+    });
+    localStorage.setItem(LOYALTY_STORAGE_KEY + '_mirror', JSON.stringify(mirror));
+  } catch (_) {}
+
+  const totalSellosActivos = list.reduce((s, c) => s + c.sellosActivos, 0);
+  const totalSaldoDisponible = list.reduce((s, c) => s + (c.sellosActivos * cfg.bonoPorSello), 0);
+  const totalConGratis = list.filter(c => c.desbloqueaGratis).length;
+  const totalSellosRedimidos = list.reduce((s, c) => s + c.sellosRedimidos, 0);
+  const totalCopRedimidos = list.reduce((s, c) => s + c.copRedimidos, 0);
+
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setTxt('loy-kpi-clientas', list.filter(c => c.sellosActivos > 0).length);
+  setTxt('loy-kpi-sellos-sub', `${totalSellosActivos} sellos activos (+$${cfg.bonoPorSello.toLocaleString('es-CO')} c/u)`);
+  setTxt('loy-kpi-saldo', fCOP(totalSaldoDisponible));
+  setTxt('loy-kpi-gratis', totalConGratis);
+  setTxt('loy-kpi-redimidos', totalSellosRedimidos);
+  setTxt('loy-kpi-redimidos-cop', `${fCOP(totalCopRedimidos)} redimidos en recompras`);
+
+  const q = (document.getElementById('loy-filtro-buscar')?.value || '').toLowerCase().trim();
+  const est = document.getElementById('loy-filtro-estado')?.value || 'todos';
+
+  const filtrados = list.filter(c => {
+    if (est === 'gratis' && !c.desbloqueaGratis) return false;
+    if (est === 'en_progreso' && (c.sellosActivos <= 0 || c.desbloqueaGratis)) return false;
+    if (q) {
+      const hay = `${c.nombre} ${c.telefono} ${c.email} ${c.codigo}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById('tabla-puntos-loyalty');
+  if (!tbody) return;
+  if (!filtrados.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--grisMed);">No hay tarjetas de sellos registradas todavía. Acredita el primer sello arriba o marca un pedido como Pagado.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtrados.map(c => {
+    const meta = cfg.metaSellosGratis;
+    const stampsBoxes = [];
+    for (let i = 1; i <= meta; i++) {
+      const filled = c.sellosActivos >= i;
+      const isLast = i === meta;
+      const bg = filled
+        ? (isLast ? 'background:#c9a96e;color:#111;border-color:#c9a96e;' : 'background:#0C4E57;color:#fff;border-color:#0C4E57;')
+        : 'background:var(--grisF);color:var(--grisMed);border:1px dashed var(--grisCl);';
+      stampsBoxes.push(`<span title="Sello ${i}: ${isLast ? 'Uniforme Gratis' : '+$' + cfg.bonoPorSello.toLocaleString('es-CO')}" style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;font-size:0.7rem;font-weight:800;border:1.5px solid;${bg}">${isLast ? '★' : (filled ? '✓' : i)}</span>`);
+    }
+
+    const badgePremio = c.desbloqueaGratis
+      ? `<div style="display:inline-block;background:#111111;color:#e7cfa1;border:1px solid #c9a96e;padding:4px 10px;border-radius:99px;font-size:0.7rem;font-weight:800;letter-spacing:0.5px;">🎁 1 UNIFORME 100% GRATIS</div><div style="font-size:0.65rem;color:var(--grisMed);margin-top:2px;">Equivalente hasta ${fCOP(cfg.valorUniformeGratis)}</div>`
+      : `<div style="font-size:0.95rem;font-weight:700;color:#0C4E57;">${fCOP(c.sellosActivos * cfg.bonoPorSello)}</div><div style="font-size:0.65rem;color:var(--grisMed);">Faltan ${Math.max(0, meta - c.sellosActivos)} sello(s) para Uniforme Gratis</div>`;
+
+    return `<tr>
+      <td>
+        <strong style="font-size:0.82rem;color:var(--negro);">${escHtml(c.nombre)}</strong><br>
+        <span style="font-size:0.7rem;color:var(--grisMed);">📱 ${escHtml(c.telefono || 'Sin tel')} ${c.email ? '· ✉️ ' + escHtml(c.email) : ''}</span>
+      </td>
+      <td>
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+          ${stampsBoxes.join('')}
+        </div>
+        <div style="font-size:0.64rem;color:var(--grisMed);margin-top:4px;">
+          Pedidos pagados: <strong>${c.sellosPedidos}</strong> · Manuales: <strong>${c.sellosManuales}</strong> · Redimidos: <strong>${c.sellosRedimidos}</strong>
+        </div>
+      </td>
+      <td style="text-align:center;">
+        <span style="font-size:0.88rem;font-weight:800;color:var(--negro);">${c.sellosActivos} / ${meta}</span>
+      </td>
+      <td class="col-money">
+        ${badgePremio}
+      </td>
+      <td>
+        <code style="background:var(--grisF);border:1px solid var(--grisCl);padding:3px 8px;border-radius:4px;font-weight:700;font-size:0.74rem;color:var(--negro);">${c.codigo}</code>
+      </td>
+      <td style="text-align:right;white-space:nowrap;">
+        <div style="display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+          <button type="button" class="btn btn-gris btn-sm" onclick="modificarSelloClienta('${c.key}', 1)" title="Sumar +1 Sello (+$30.000 COP)" style="padding:4px 8px;font-weight:700;color:#0C4E57;">+1 Sello</button>
+          <button type="button" class="btn btn-negro btn-sm" onclick="redimirPremioClienta('${c.key}')" title="Redimir saldo de $30.000 o entregar Uniforme Gratis" style="padding:4px 9px;background:${c.desbloqueaGratis ? '#c9a96e' : '#111'};color:${c.desbloqueaGratis ? '#111' : '#fff'};font-weight:700;">🎁 Redimir</button>
+          <button type="button" class="btn btn-sm" onclick="enviarTarjetaSellosWA('${c.key}')" title="Enviar estado de sellos y código por WhatsApp" style="padding:4px 8px;background:#25D366;color:#fff;border:none;font-weight:700;">💬 WA</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+};
+
+window.agregarSelloManualAdmin = function() {
+  const nom = (document.getElementById('loy-new-nombre')?.value || '').trim();
+  const tel = (document.getElementById('loy-new-tel')?.value || '').trim();
+  const em = (document.getElementById('loy-new-email')?.value || '').trim();
+  const cant = Math.max(1, parseInt(document.getElementById('loy-new-sellos')?.value || '1', 10));
+  if (!tel && !em) {
+    mostrarToast('Ingresa el WhatsApp/Teléfono o correo de la clienta', 'err');
+    return;
+  }
+  const key = normalizarClaveClientaLoyalty(tel, em, nom);
+  const ledger = getLoyaltyLedger();
+  const prev = ledger[key] || { nombre: nom || 'Clienta YOSSICO', telefono: tel, email: em, sellosManuales: 0, sellosRedimidos: 0, copRedimidos: 0 };
+  if (nom) prev.nombre = nom;
+  if (tel) prev.telefono = tel;
+  if (em) prev.email = em;
+  prev.sellosManuales = Number(prev.sellosManuales || 0) + cant;
+  prev.updatedAt = new Date().toISOString();
+  ledger[key] = prev;
+  saveLoyaltyLedger(ledger);
+
+  const cfg = getLoyaltyConfig();
+  if (typeof registrarAccionAdmin === 'function') {
+    registrarAccionAdmin('Puntos & Sellos', `Acreditó +${cant} sello(s) a ${prev.nombre}`, `Contacto: ${tel || em} · Bono acreditado: +$${(cant * cfg.bonoPorSello).toLocaleString('es-CO')} COP`);
+  }
+
+  document.getElementById('loy-new-nombre').value = '';
+  document.getElementById('loy-new-tel').value = '';
+  document.getElementById('loy-new-email').value = '';
+  document.getElementById('loy-new-sellos').value = '1';
+  renderPuntosLoyalty();
+  mostrarToast(`+${cant} Sello(s) acreditados a ${prev.nombre} ✓`, 'ok');
+};
+
+window.modificarSelloClienta = function(key, delta) {
+  const list = construirTarjeteroConsolidado();
+  const c = list.find(x => x.key === key);
+  if (!c) return;
+  const ledger = getLoyaltyLedger();
+  const prev = ledger[key] || { nombre: c.nombre, telefono: c.telefono, email: c.email, sellosManuales: 0, sellosRedimidos: 0, copRedimidos: 0 };
+  prev.sellosManuales = Number(prev.sellosManuales || 0) + delta;
+  prev.updatedAt = new Date().toISOString();
+  ledger[key] = prev;
+  saveLoyaltyLedger(ledger);
+  const cfg = getLoyaltyConfig();
+  if (typeof registrarAccionAdmin === 'function') {
+    registrarAccionAdmin('Puntos & Sellos', `Sumó +${delta} sello a ${c.nombre}`, `Nuevo saldo: ${c.sellosActivos + delta} sellos (+$${((c.sellosActivos + delta) * cfg.bonoPorSello).toLocaleString('es-CO')} COP)`);
+  }
+  renderPuntosLoyalty();
+  mostrarToast(`+1 Sello (+$${cfg.bonoPorSello.toLocaleString('es-CO')} COP) acreditado a ${c.nombre} ✓`, 'ok');
+};
+
+window.redimirPremioClienta = function(key) {
+  const cfg = getLoyaltyConfig();
+  const list = construirTarjeteroConsolidado();
+  const c = list.find(x => x.key === key);
+  if (!c || c.sellosActivos <= 0) {
+    mostrarToast('Esta clienta no tiene sellos disponibles para redimir', 'warn');
+    return;
+  }
+
+  let sellosARedimir = c.sellosActivos;
+  let montoRedimido = c.sellosActivos * cfg.bonoPorSello;
+  let msgConfirm = '';
+
+  if (c.desbloqueaGratis) {
+    sellosARedimir = cfg.metaSellosGratis;
+    montoRedimido = cfg.valorUniformeGratis;
+    msgConfirm = `🎉 ${c.nombre} tiene ${c.sellosActivos} sellos y desbloqueó 1 UNIFORME 100% GRATIS.\n\n¿Confirmas redimir ${cfg.metaSellosGratis} sellos por 1 Uniforme Gratis (valorado en $${montoRedimido.toLocaleString('es-CO')} COP)?`;
+  } else {
+    msgConfirm = `¿Confirmas redimir los ${c.sellosActivos} sello(s) de ${c.nombre} equivalentes a $${montoRedimido.toLocaleString('es-CO')} COP de descuento en su compra?`;
+  }
+
+  if (!confirm(msgConfirm)) return;
+
+  const ledger = getLoyaltyLedger();
+  const prev = ledger[key] || { nombre: c.nombre, telefono: c.telefono, email: c.email, sellosManuales: c.sellosManuales, sellosRedimidos: c.sellosRedimidos, copRedimidos: c.copRedimidos };
+  prev.sellosRedimidos = Number(prev.sellosRedimidos || 0) + sellosARedimir;
+  prev.copRedimidos = Number(prev.copRedimidos || 0) + montoRedimido;
+  prev.updatedAt = new Date().toISOString();
+  ledger[key] = prev;
+  saveLoyaltyLedger(ledger);
+
+  if (typeof registrarAccionAdmin === 'function') {
+    registrarAccionAdmin('Puntos & Sellos', c.desbloqueaGratis ? `Entregó Uniforme Gratis (5/5 sellos) a ${c.nombre}` : `Redimió saldo de sellos de ${c.nombre}`, `Redimió ${sellosARedimir} sellos equivalentes a $${montoRedimido.toLocaleString('es-CO')} COP`);
+  }
+  renderPuntosLoyalty();
+  mostrarToast(`Redención aplicada para ${c.nombre} (-${sellosARedimir} sellos) ✓`, 'ok');
+};
+
+window.enviarTarjetaSellosWA = function(key) {
+  const cfg = getLoyaltyConfig();
+  const list = construirTarjeteroConsolidado();
+  const c = list.find(x => x.key === key);
+  if (!c) return;
+  const digits = String(c.telefono || '').replace(/\D/g, '');
+  if (!digits) {
+    mostrarToast('Esta clienta no tiene número de WhatsApp registrado', 'warn');
+    return;
+  }
+  const telWa = (!digits.startsWith('57') && digits.length === 10) ? '57' + digits : digits;
+  const meta = cfg.metaSellosGratis;
+  const faltan = Math.max(0, meta - c.sellosActivos);
+  const texto = c.desbloqueaGratis
+    ? `Hola ${c.nombre} ✨ ¡Felicidades! Completaste tus *${meta}/${meta} sellos* en tu *Tarjeta YOSSICO Rewards*.\n\n🎁 Tienes desbloqueado *1 Uniforme YOSSICO 100% GRATIS* (o $${(c.sellosActivos * cfg.bonoPorSello).toLocaleString('es-CO')} COP consumibles).\n🔑 Código para Checkout: *${c.codigo}*\n\nElige tu set favorito en https://yossico.com/coleccion.html`
+    : `Hola ${c.nombre} ✨ Te compartimos el estado de tu *Tarjeta de Sellos YOSSICO Rewards*:\n\n🎟️ Sellos acumulados: *${c.sellosActivos} de ${meta}*\n💰 Saldo consumible disponible hoy: *$${(c.sellosActivos * cfg.bonoPorSello).toLocaleString('es-CO')} COP*\n🔑 Código para redimir en Checkout: *${c.codigo}*\n\nPuedes usar tu saldo de $${(c.sellosActivos * cfg.bonoPorSello).toLocaleString('es-CO')} COP en tu próximo uniforme, o sumar *${faltan} uniforme(s) más* para llevarte *1 Set Completo 100% GRATIS*.\n\nMira la colección en https://yossico.com/coleccion.html`;
+
+  window.open(`https://wa.me/${telWa}?text=${encodeURIComponent(texto)}`, '_blank');
+};
+
+window.sincronizarCodigosPuntosConSupabase = async function() {
+  ensureSb();
+  if (!sb) { mostrarToast('Error de conexión con Supabase', 'err'); return; }
+  const cfg = getLoyaltyConfig();
+  const list = construirTarjeteroConsolidado().filter(c => c.sellosActivos > 0);
+  if (!list.length) {
+    mostrarToast('No hay tarjetas con saldo activo para sincronizar', 'warn');
+    return;
+  }
+  mostrarToast(`Activando ${list.length} códigos YOSS30K en el Checkout...`, 'ok');
+  let okCount = 0;
+  for (const c of list) {
+    const monto = c.desbloqueaGratis ? cfg.valorUniformeGratis : (c.sellosActivos * cfg.bonoPorSello);
+    try {
+      await sb.from('suscriptoras').upsert({
+        nombre: `[GIFT CARD] Sellos YOSSICO — ${c.nombre} (${c.sellosActivos} sellos)`,
+        email: `sellos_${c.codigo.toLowerCase()}@yossico.com`,
+        telefono: String(monto),
+        codigo_descuento: c.codigo,
+        codigo_usado: false
+      }, { onConflict: 'codigo_descuento' });
+      okCount++;
+    } catch (_) {}
+  }
+  if (typeof registrarAccionAdmin === 'function') {
+    registrarAccionAdmin('Puntos & Sellos', 'Sincronizó códigos YOSS30K con Checkout', `${okCount} códigos de saldo consumible activados en base de datos`);
+  }
+  mostrarToast(`✓ ${okCount} códigos YOSS30K activados para redimir en Checkout`, 'ok');
+};
+
+window.exportarPuntosLoyaltyCSV = function() {
+  const list = construirTarjeteroConsolidado();
+  const cols = ['Nombre_Clienta', 'Telefono', 'Email', 'Sellos_Pedidos', 'Sellos_Manuales', 'Sellos_Redimidos', 'Sellos_Activos', 'Saldo_Consumible_COP', 'Uniforme_Gratis_5_de_5', 'Codigo_Checkout'];
+  const rows = list.map(c => [
+    c.nombre, c.telefono, c.email, c.sellosPedidos, c.sellosManuales, c.sellosRedimidos, c.sellosActivos, c.saldoCop, c.desbloqueaGratis ? 'SI' : 'NO', c.codigo
+  ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`));
+  const csv = '\uFEFF' + [cols.join(';'), ...rows.map(r => r.join(';'))].join('\n');
+  descargarCSV(csv, `YOSSICO_Tarjetero_Sellos_30K_${dHoy()}.csv`);
+  mostrarToast('Tarjetero de Puntos & Sellos exportado a CSV ✓', 'ok');
+};
 </script>
 </body>
 

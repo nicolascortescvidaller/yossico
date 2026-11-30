@@ -184,7 +184,6 @@ animId = requestAnimationFrame(animateCursor);
   mobileMenu.className = 'nav__mobile-menu';
   mobileMenu.innerHTML = `
     <a href="coleccion.html">Colección</a>
-    <a href="prive.html">Privé</a>
     <a href="estudiantes.html">Campus</a>
     <a href="acronimo.html">El Acrónimo</a>
     <a href="historia.html">Historia</a>
@@ -193,6 +192,12 @@ animId = requestAnimationFrame(animateCursor);
     <a href="coleccion.html" class="nav__mobile-cta">Ver Colección</a>
   `;
   document.body.appendChild(mobileMenu);
+
+  /* Ocultar cualquier enlace residual a YOSSICO Privé en nav y footer */
+  document.querySelectorAll('a[href="prive.html"], a[href*="linea-prive"], .filter-btn--prive, #linea-prive').forEach(el => {
+    if (el.parentElement && el.parentElement.tagName === 'LI') el.parentElement.style.display = 'none';
+    else el.style.display = 'none';
+  });
 
   /* Toggle */
   burger.addEventListener('click', () => {
