@@ -999,11 +999,11 @@
                 <a href="coleccion.html?linea=signature">Signature</a>
                 <a href="coleccion.html?linea=core">Core</a>
                 <div class="nav__dropdown-divider"></div>
-                <a href="coleccion.html#linea-prive">Privé — Solo Miembros</a>
+                <a href="rewards.html">YOSSICO Rewards</a>
                 <a href="coleccion.html#linea-capas">Capas — Hoodies</a>
             </div>
         </li>
-        <li><a href="prive.html">Privé</a></li>
+        <li><a href="rewards.html">Rewards</a></li>
         <li><a href="estudiantes.html">Campus</a></li>
         <li><a href="acronimo.html">El Acrónimo</a></li>
         <li><a href="historia.html">Historia</a></li>
@@ -1329,456 +1329,586 @@
 
   </section>
 
-  <!-- ── YOSSICO Loyalty & Tarjeta de Sellos ($30.000 Consumibles por Uniforme / 5 = 1 Gratis) ── -->
+  <!-- ── YOSSICO Rewards — Editorial Slide Deck (Alineado a la Identidad YOSSICO) ── -->
   <style>
     .yossico-loyalty {
-      background: #0f0f0f;
-      color: #fff;
-      padding: 120px 60px;
-      position: relative;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: var(--white);
+      color: var(--black);
+      padding: 110px 60px 120px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
-    .yossico-loyalty__grid {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.02fr 0.98fr;
-      gap: 72px;
-      align-items: center;
-    }
-    .yl-card {
-      background: linear-gradient(145deg, #17191c 0%, #0b0c0e 100%);
-      border: 1px solid rgba(255,255,255,0.16);
-      padding: 34px 30px;
-      position: relative;
-      box-shadow: 0 28px 60px rgba(0,0,0,0.45);
-    }
-    .yl-card__top {
+    .yl-head {
+      max-width: 1160px;
+      margin: 0 auto 48px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      margin-bottom: 24px;
+      align-items: flex-end;
+      gap: 24px;
       flex-wrap: wrap;
     }
-    .yl-card__brand {
-      font-family: var(--font-display);
-      font-size: 24px;
-      letter-spacing: 4px;
-      font-weight: 400;
-      color: #ffffff;
+    .yl-deck {
+      max-width: 1160px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      background: var(--white);
     }
-    .yl-card__sub {
+    .yl-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: var(--off-white);
+    }
+    .yl-tab {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      padding: 18px 24px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-family: var(--font-body);
+      transition: background 0.25s, color 0.25s;
+    }
+    .yl-tab:last-child {
+      border-right: none;
+    }
+    .yl-tab__num {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-style: italic;
+      color: var(--gray-light);
+    }
+    .yl-tab__lbl {
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .yl-tab.is-active {
+      background: var(--black);
+    }
+    .yl-tab.is-active .yl-tab__num,
+    .yl-tab.is-active .yl-tab__lbl {
+      color: var(--white);
+    }
+    .yl-slide {
+      display: none;
+      padding: 52px 56px 44px;
+      animation: ylSlideFade 0.35s var(--ease-out);
+    }
+    .yl-slide.is-active {
+      display: block;
+    }
+    @keyframes ylSlideFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .yl-slide__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      padding-bottom: 24px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .yl-slide__eyebrow {
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gray);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .yl-slide__title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(28px, 3.2vw, 42px);
+      line-height: 1.05;
+      color: var(--black);
+    }
+    .yl-slide__title em {
+      font-style: italic;
+      color: var(--gray);
+    }
+    .yl-slide__figure {
+      text-align: right;
+    }
+    .yl-slide__figure-val {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--black);
+    }
+    .yl-slide__figure-sub {
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 6px;
+      display: block;
+    }
+    /* Slide 1: 3 Minimal Steps */
+    .yl-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .yl-step-card {
+      background: var(--white);
+      padding: 34px 28px;
+    }
+    .yl-step-card__num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--gray-light);
+      line-height: 1;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .yl-step-card__title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+    .yl-step-card__text {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.85;
+    }
+    /* Slide 2: 5 Stamps + 3 Lines */
+    .yl-stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .yl-stamp {
+      border: 1px solid var(--border);
+      background: var(--off-white);
+      padding: 20px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+      user-select: none;
+    }
+    .yl-stamp:hover {
+      border-color: var(--black);
+    }
+    .yl-stamp.is-filled {
+      background: var(--black);
+      border-color: var(--black);
+      color: var(--white);
+    }
+    .yl-stamp__lbl {
+      font-size: 8.5px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gray);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .yl-stamp.is-filled .yl-stamp__lbl {
+      color: rgba(255,255,255,0.6);
+    }
+    .yl-stamp__num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .yl-stamp__amt {
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+    .yl-lines-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .yl-line-box {
+      border: 1px solid var(--border);
+      padding: 22px;
+      background: var(--white);
+    }
+    .yl-line-box.is-free {
+      background: var(--off-white);
+      border-color: var(--black);
+    }
+    .yl-line-box__tag {
+      font-size: 8.5px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 4px;
+    }
+    .yl-line-box__name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--black);
+      margin-bottom: 14px;
+    }
+    .yl-line-box__row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--gray);
+      padding: 5px 0;
+      border-top: 1px solid var(--border);
+    }
+    .yl-line-box__total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 10px;
+      margin-top: 4px;
+      border-top: 1px solid var(--black);
+      font-size: 9.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+    .yl-line-box__total strong {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    /* Slide 3: Lookup */
+    .yl-lookup-box {
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .yl-lookup-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .yl-lookup-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--off-white);
+      padding: 16px 18px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      color: var(--black);
+      outline: none;
+    }
+    .yl-lookup-input:focus {
+      border-color: var(--black);
+      background: var(--white);
+    }
+    /* Footer Controls */
+    .yl-footer {
+      border-top: 1px solid var(--border);
+      background: var(--off-white);
+      padding: 18px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .yl-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .yl-dot {
+      width: 28px;
+      height: 2px;
+      background: var(--border);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .yl-dot.is-active {
+      background: var(--black);
+      width: 44px;
+    }
+    .yl-arrows {
+      display: flex;
+      gap: 8px;
+    }
+    .yl-arrow {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--black);
+      padding: 10px 18px;
       font-family: var(--font-body);
       font-size: 9px;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.55);
-      margin-top: 4px;
-    }
-    .yl-card__pill {
-      background: rgba(201, 169, 110, 0.16);
-      border: 1px solid rgba(201, 169, 110, 0.55);
-      color: #e7cfa1;
-      font-family: var(--font-body);
-      font-size: 9.5px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 6px 12px;
-    }
-    .yl-stamps-label {
-      font-size: 10px;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.65);
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .yl-stamps-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-    .yl-stamp {
-      aspect-ratio: 1 / 1.12;
-      border: 1px dashed rgba(255,255,255,0.25);
-      background: rgba(255,255,255,0.03);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 4px;
-      text-align: center;
       cursor: pointer;
-      transition: all 0.25s ease;
-      position: relative;
-      user-select: none;
+      transition: all 0.2s;
     }
-    .yl-stamp:hover {
-      border-color: rgba(255,255,255,0.65);
-      transform: translateY(-2px);
-    }
-    .yl-stamp.is-filled {
-      border-style: solid;
-      border-color: #ffffff;
-      background: rgba(255,255,255,0.1);
-    }
-    .yl-stamp--free {
-      border-color: rgba(201, 169, 110, 0.6);
-      background: rgba(201, 169, 110, 0.08);
-    }
-    .yl-stamp--free.is-filled {
-      border-style: solid;
-      border-color: #e7cfa1;
-      background: linear-gradient(135deg, rgba(201, 169, 110, 0.28) 0%, rgba(201, 169, 110, 0.12) 100%);
-      box-shadow: 0 0 20px rgba(201, 169, 110, 0.25);
-    }
-    .yl-stamp__num {
-      font-size: 8.5px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
-      margin-bottom: 6px;
-    }
-    .yl-stamp__icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      margin-bottom: 6px;
-      color: #fff;
-      transition: all 0.22s;
-    }
-    .yl-stamp.is-filled .yl-stamp__icon {
-      background: #ffffff;
-      color: #111111;
-      border-color: #ffffff;
-      font-weight: 700;
-    }
-    .yl-stamp--free.is-filled .yl-stamp__icon {
-      background: #e7cfa1;
-      color: #111111;
-      border-color: #e7cfa1;
-    }
-    .yl-stamp__amt {
-      font-size: 9.5px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      color: #ffffff;
-      line-height: 1.2;
-    }
-    .yl-stamp--free .yl-stamp__amt {
-      color: #e7cfa1;
-      font-weight: 600;
-      font-size: 8.5px;
-      letter-spacing: 0.8px;
-    }
-    .yl-sim-box {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.12);
-      padding: 16px 18px;
-      margin-bottom: 22px;
-    }
-    .yl-sim-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .yl-sim-title {
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.6);
-    }
-    .yl-sim-balance {
-      font-family: var(--font-display);
-      font-size: 28px;
-      font-weight: 400;
-      color: #e7cfa1;
-    }
-    .yl-sim-desc {
-      font-size: 12px;
-      font-weight: 300;
-      color: rgba(255,255,255,0.78);
-      line-height: 1.65;
-    }
-    .yl-lookup {
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 18px;
-    }
-    .yl-lookup__title {
-      font-size: 9.5px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.7);
-      margin-bottom: 10px;
-      display: block;
-    }
-    .yl-lookup__row {
-      display: flex;
-      gap: 8px;
-    }
-    .yl-lookup__input {
-      flex: 1;
-      min-width: 0;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fff;
-      padding: 12px 14px;
-      font-family: var(--font-body);
-      font-size: 12px;
-      outline: none;
-    }
-    .yl-lookup__input::placeholder {
-      color: rgba(255,255,255,0.38);
-    }
-    .yl-lookup__input:focus {
-      border-color: #e7cfa1;
-    }
-    .yl-lookup__btn {
-      background: #ffffff;
-      color: #111111;
-      border: none;
-      padding: 0 18px;
-      font-family: var(--font-body);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s;
-    }
-    .yl-lookup__btn:hover {
-      background: #e7cfa1;
-    }
-    .yl-benefits {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 26px 32px;
-      margin-bottom: 40px;
-      padding-top: 28px;
-      border-top: 1px solid rgba(255,255,255,0.12);
-    }
-    .yl-actions {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      flex-wrap: wrap;
+    .yl-arrow:hover {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
     }
     @media (max-width: 960px) {
       .yossico-loyalty {
-        padding: 80px 24px;
+        padding: 72px 24px 80px;
       }
-      .yossico-loyalty__grid {
-        grid-template-columns: 1fr;
-        gap: 48px;
+      .yl-slide {
+        padding: 36px 24px 28px;
       }
-      .yl-benefits {
+      .yl-steps-grid,
+      .yl-lines-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+      }
+      .yl-footer {
+        padding: 16px 24px;
       }
     }
     @media (max-width: 600px) {
       .yossico-loyalty {
-        padding: 64px 18px;
+        padding: 56px 20px 64px;
       }
-      .yl-card {
-        padding: 24px 16px;
+      .yl-tabs {
+        grid-template-columns: 1fr;
+      }
+      .yl-tab {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 14px 18px;
       }
       .yl-stamps-grid {
         gap: 6px;
       }
+      .yl-stamp {
+        padding: 14px 4px;
+      }
+      .yl-stamp__num {
+        font-size: 20px;
+      }
       .yl-stamp__amt {
         font-size: 8.5px;
       }
-      .yl-lookup__row {
+      .yl-lookup-row {
         flex-direction: column;
-      }
-      .yl-lookup__btn {
-        padding: 14px 18px;
-        width: 100%;
-      }
-      .yl-actions {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 16px;
-        text-align: center;
-      }
-      .yl-actions .btn {
-        width: 100%;
-        justify-content: center;
-        box-sizing: border-box;
       }
     }
   </style>
 
   <section class="yossico-loyalty" id="yossico-loyalty">
-    <div class="yossico-loyalty__grid">
-      <!-- Left: Interactive Coffee-Shop Style Digital Stamp Card -->
-      <div class="reveal" style="width: 100%; max-width: 520px; margin: 0 auto;">
-        <div class="yl-card">
-          <div class="yl-card__top">
-            <div>
-              <div class="yl-card__brand">YOSSICO</div>
-              <div class="yl-card__sub">TARJETA DE SELLOS &amp; SALDO CONSUMIBLE</div>
-            </div>
-            <span class="yl-card__pill">+$46.000 COP / UNIFORME</span>
-          </div>
+    <div class="yl-head">
+      <div>
+        <div class="label reveal" style="margin-bottom: 16px; display: block;">YOSSICO Rewards</div>
+        <h2 class="section__title reveal" data-delay="2">Cada uniforme suma.<br>El quinto <em>es tuyo.</em></h2>
+      </div>
+      <a href="rewards.html" class="btn-link reveal" data-delay="3" style="font-size: 11px;">Abrir YOSSICO Rewards →</a>
+    </div>
 
-          <div class="yl-stamps-label">
-            <span>Toca cada sello para simular tu saldo acumulado:</span>
-            <strong id="yl-sim-count-txt" style="color:#e7cfa1;">5 / 5 SELLOS ($230.000)</strong>
-          </div>
+    <div class="yl-deck reveal" data-delay="2">
+      <!-- Tabs de los 3 Slides -->
+      <div class="yl-tabs">
+        <button type="button" class="yl-tab is-active" onclick="irSlideHomeRewards(0)">
+          <span class="yl-tab__num">01</span>
+          <span class="yl-tab__lbl">El Ritual</span>
+        </button>
+        <button type="button" class="yl-tab" onclick="irSlideHomeRewards(1)">
+          <span class="yl-tab__num">02</span>
+          <span class="yl-tab__lbl">Tarjeta de 5 Sellos</span>
+        </button>
+        <button type="button" class="yl-tab" onclick="irSlideHomeRewards(2)">
+          <span class="yl-tab__num">03</span>
+          <span class="yl-tab__lbl">Consultar Saldo</span>
+        </button>
+      </div>
 
-          <div class="yl-stamps-grid" id="yl-stamps-grid">
-            <div class="yl-stamp is-filled" data-step="1" onclick="simularSelloYossico(1)">
-              <span class="yl-stamp__num">Sello 01</span>
-              <div class="yl-stamp__icon">✓</div>
-              <span class="yl-stamp__amt">+$46.000</span>
-            </div>
-            <div class="yl-stamp is-filled" data-step="2" onclick="simularSelloYossico(2)">
-              <span class="yl-stamp__num">Sello 02</span>
-              <div class="yl-stamp__icon">✓</div>
-              <span class="yl-stamp__amt">+$92.000</span>
-            </div>
-            <div class="yl-stamp is-filled" data-step="3" onclick="simularSelloYossico(3)">
-              <span class="yl-stamp__num">Sello 03</span>
-              <div class="yl-stamp__icon">✓</div>
-              <span class="yl-stamp__amt">+$138.000</span>
-            </div>
-            <div class="yl-stamp is-filled" data-step="4" onclick="simularSelloYossico(4)">
-              <span class="yl-stamp__num">Sello 04</span>
-              <div class="yl-stamp__icon">✓</div>
-              <span class="yl-stamp__amt">+$184.000</span>
-            </div>
-            <div class="yl-stamp yl-stamp--free is-filled" data-step="5" onclick="simularSelloYossico(5)">
-              <span class="yl-stamp__num" style="color:#e7cfa1;">Sello 05</span>
-              <div class="yl-stamp__icon">★</div>
-              <span class="yl-stamp__amt">$230.000<br>1 GRATIS</span>
-            </div>
+      <!-- SLIDE 01: EL RITUAL -->
+      <div class="yl-slide is-active" id="yl-home-slide-0">
+        <div class="yl-slide__top">
+          <div>
+            <span class="yl-slide__eyebrow">01 / 03 · FUNCIONAMIENTO</span>
+            <h3 class="yl-slide__title">Simple como una <em>tarjeta de sellos.</em></h3>
           </div>
-
-          <div class="yl-sim-box">
-            <div class="yl-sim-row">
-              <span class="yl-sim-title" id="yl-sim-label">5 SELLOS ACUMULADOS · SALDO TOTAL</span>
-              <span class="yl-sim-balance" id="yl-sim-value">$230.000 COP</span>
-            </div>
-            <div class="yl-sim-desc" id="yl-sim-desc">
-              Con <strong>$230.000 COP</strong> acumulados (5 uniformes × $46.000) puedes:<br>
-              • Llevar <strong>1 Set Línea Core ($229.900) 100% GRATIS ($0 a pagar)</strong>.<br>
-              • Elegir <strong>Línea Essentials ($275.900)</strong> poniendo solo el excedente de <strong>$45.900 COP</strong>.<br>
-              • Elegir <strong>Línea Signature ($339.900)</strong> poniendo solo el excedente de <strong>$109.900 COP</strong>.
-            </div>
+          <div class="yl-slide__figure">
+            <span class="yl-slide__figure-val">+$46.000</span>
+            <span class="yl-slide__figure-sub">COP por uniforme</span>
           </div>
-
-          <!-- Consultor de Sellos por Celular o Correo -->
-          <div class="yl-lookup">
-            <label class="yl-lookup__title" for="yl-lookup-input">🔍 Consulta tus sellos y saldo acumulado con tu WhatsApp o Correo</label>
-            <div class="yl-lookup__row">
-              <input type="text" id="yl-lookup-input" class="yl-lookup__input" placeholder="Ej: 300 123 4567 o tu correo..." onkeydown="if(event.key==='Enter')consultarSaldoYossicoWeb()">
-              <button type="button" class="yl-lookup__btn" onclick="consultarSaldoYossicoWeb()">Consultar →</button>
-            </div>
-            <div id="yl-lookup-result" style="display:none; margin-top:12px; padding:12px 14px; background:rgba(255,255,255,0.07); border-left:2px solid #e7cfa1; font-size:12px; line-height:1.6; color:#f3f4f6;"></div>
+        </div>
+        <div class="yl-steps-grid">
+          <div class="yl-step-card">
+            <span class="yl-step-card__num">01</span>
+            <h4 class="yl-step-card__title">Suma en cada compra</h4>
+            <p class="yl-step-card__text">Cada uniforme comprado acredita 1 sello ($46.000 COP) automáticamente con tu número de celular.</p>
+          </div>
+          <div class="yl-step-card">
+            <span class="yl-step-card__num">02</span>
+            <h4 class="yl-step-card__title">5 sellos = $230.000 COP</h4>
+            <p class="yl-step-card__text">Al completar 5 uniformes acumulas $230.000 COP, cubriendo el 100% de un Set Línea Core ($229.900).</p>
+          </div>
+          <div class="yl-step-card">
+            <span class="yl-step-card__num">03</span>
+            <h4 class="yl-step-card__title">Canje flexible</h4>
+            <p class="yl-step-card__text">Lleva tu Set Core sin costo ($0), o canjéalo en Essentials o Signature pagando solo la diferencia.</p>
           </div>
         </div>
       </div>
 
-      <!-- Right: Editorial Explanation -->
-      <div class="reveal" data-delay="2">
-        <span style="font-family: var(--font-body); font-size: 10px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: #e7cfa1; display: block; margin-bottom: 18px;">
-          YOSSICO REWARDS · +$46.000 COP CONSUMIBLES POR UNIFORME
-        </span>
-        <h2 style="font-family: var(--font-display); font-size: clamp(36px, 4.2vw, 54px); font-weight: 300; line-height: 1.06; letter-spacing: -0.5px; color: #fff; margin-bottom: 22px;">
-          Cada uniforme suma $46.000.<br>Al quinto llevas uno<br><em style="color: rgba(255,255,255,0.68);">totalmente gratis.</em>
-        </h2>
-        <p style="font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.76); line-height: 1.9; margin-bottom: 28px;">
-          Una matemática transparente, exacta a nuestros precios publicados: por cada uniforme YOSSICO que compras recibes <strong>1 Sello = $46.000 COP consumibles</strong>. Al completar 5 uniformes acumulas <strong>$230.000 COP</strong>, lo que cubre el <strong>100% de un Set Línea Core ($229.900 COP) totalmente gratis</strong> — o si prefieres canjearlo por un uniforme de línea superior (Essentials o Signature), solo pagas el saldo restante.
-        </p>
-
-        <div class="yl-benefits">
+      <!-- SLIDE 02: TARJETA DE 5 SELLOS -->
+      <div class="yl-slide" id="yl-home-slide-1">
+        <div class="yl-slide__top">
           <div>
-            <div style="font-size: 10.5px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 7px;">01 · +$46.000 COP por Uniforme</div>
-            <div style="font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.68); line-height: 1.75;">Cada set comprado suma $46.000 COP reales a tu tarjeta digital YOSSICO. Puedes redimirlos cuando quieras o acumularlos.</div>
+            <span class="yl-slide__eyebrow">02 / 03 · SIMULADOR INTERACTIVO</span>
+            <h3 class="yl-slide__title">Toca un sello para ver <em>tu saldo.</em></h3>
           </div>
-          <div>
-            <div style="font-size: 10.5px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: #e7cfa1; margin-bottom: 7px;">02 · 5 Sellos ($230.000) = Set Core Gratis</div>
-            <div style="font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.68); line-height: 1.75;">5 uniformes × $46.000 = $230.000 COP. Cubre el 100% de un Set Bogotá o Manta ($229.900 COP) sin pagar un solo peso.</div>
-          </div>
-          <div>
-            <div style="font-size: 10.5px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 7px;">03 · Upgrade a Essentials o Signature</div>
-            <div style="font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.68); line-height: 1.75;">¿Quieres un Set Oslo/Lima ($275.900) o Milan/Kyoto ($339.900)? Aplicas tus $230.000 y solo pones el excedente ($45.900 o $109.900).</div>
-          </div>
-          <div>
-            <div style="font-size: 10.5px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 7px;">04 · Automático con tu Celular</div>
-            <div style="font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.68); line-height: 1.75;">Sin mensualidades ni registros complejos. Tus sellos se acumulan automáticamente con tu WhatsApp y correo en cada compra.</div>
+          <div class="yl-slide__figure">
+            <span class="yl-slide__figure-val" id="yl-sim-value">$230.000 COP</span>
+            <span class="yl-slide__figure-sub" id="yl-sim-count-txt">5 de 5 sellos</span>
           </div>
         </div>
 
-        <div class="yl-actions">
-          <a href="coleccion.html" class="btn btn--white" style="padding: 18px 36px; font-size: 11px; font-weight: 500; letter-spacing: 3px;">
-            ELEGIR MI UNIFORME &amp; SUMAR +$46.000 →
-          </a>
-          <a href="estudiantes.html" style="font-size: 11px; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.75); text-decoration: underline; text-underline-offset: 5px;">
-            Programa Estudiantil Campus →
-          </a>
+        <div class="yl-stamps-grid" id="yl-stamps-grid">
+          <div class="yl-stamp is-filled" data-step="1" onclick="simularSelloYossico(1)">
+            <span class="yl-stamp__lbl">Sello</span>
+            <span class="yl-stamp__num">01</span>
+            <span class="yl-stamp__amt">$46.000</span>
+          </div>
+          <div class="yl-stamp is-filled" data-step="2" onclick="simularSelloYossico(2)">
+            <span class="yl-stamp__lbl">Sello</span>
+            <span class="yl-stamp__num">02</span>
+            <span class="yl-stamp__amt">$92.000</span>
+          </div>
+          <div class="yl-stamp is-filled" data-step="3" onclick="simularSelloYossico(3)">
+            <span class="yl-stamp__lbl">Sello</span>
+            <span class="yl-stamp__num">03</span>
+            <span class="yl-stamp__amt">$138.000</span>
+          </div>
+          <div class="yl-stamp is-filled" data-step="4" onclick="simularSelloYossico(4)">
+            <span class="yl-stamp__lbl">Sello</span>
+            <span class="yl-stamp__num">04</span>
+            <span class="yl-stamp__amt">$184.000</span>
+          </div>
+          <div class="yl-stamp is-filled" data-step="5" onclick="simularSelloYossico(5)">
+            <span class="yl-stamp__lbl">Sello</span>
+            <span class="yl-stamp__num">05</span>
+            <span class="yl-stamp__amt">$230.000</span>
+          </div>
+        </div>
+
+        <div class="yl-lines-grid">
+          <div class="yl-line-box is-free" id="yl-card-core">
+            <div class="yl-line-box__tag">Línea Core</div>
+            <div class="yl-line-box__name">Bogotá · Manta</div>
+            <div class="yl-line-box__row"><span>Precio web</span><span>$229.900</span></div>
+            <div class="yl-line-box__row"><span>Tu saldo</span><span id="yl-abono-core">−$230.000</span></div>
+            <div class="yl-line-box__total"><span>A pagar</span><strong id="yl-rest-core">$0 (Gratis)</strong></div>
+          </div>
+          <div class="yl-line-box">
+            <div class="yl-line-box__tag">Línea Essentials</div>
+            <div class="yl-line-box__name">Oslo · Lima</div>
+            <div class="yl-line-box__row"><span>Precio web</span><span>$275.900</span></div>
+            <div class="yl-line-box__row"><span>Tu saldo</span><span id="yl-abono-ess">−$230.000</span></div>
+            <div class="yl-line-box__total"><span>A pagar</span><strong id="yl-rest-ess">$45.900</strong></div>
+          </div>
+          <div class="yl-line-box">
+            <div class="yl-line-box__tag">Línea Signature</div>
+            <div class="yl-line-box__name">Milan · Kyoto</div>
+            <div class="yl-line-box__row"><span>Precio web</span><span>$339.900</span></div>
+            <div class="yl-line-box__row"><span>Tu saldo</span><span id="yl-abono-sig">−$230.000</span></div>
+            <div class="yl-line-box__total"><span>A pagar</span><strong id="yl-rest-sig">$109.900</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 03: CONSULTAR SALDO -->
+      <div class="yl-slide" id="yl-home-slide-2">
+        <div class="yl-slide__top">
+          <div>
+            <span class="yl-slide__eyebrow">03 / 03 · CONSULTA EN VIVO</span>
+            <h3 class="yl-slide__title">Consulta tus sellos <em>con tu celular.</em></h3>
+          </div>
+          <div class="yl-slide__figure">
+            <a href="coleccion.html" class="btn btn--primary" style="padding: 16px 28px; font-size: 10px; letter-spacing: 3px;">VER COLECCIÓN →</a>
+          </div>
+        </div>
+
+        <div class="yl-lookup-box">
+          <p style="font-size:13px; font-weight:300; color:var(--gray); line-height:1.8;">
+            Ingresa el número de WhatsApp o correo con el que hiciste tus compras para ver tus sellos acumulados y tu código de Checkout.
+          </p>
+          <div class="yl-lookup-row">
+            <input type="text" id="yl-lookup-input" class="yl-lookup-input" placeholder="WhatsApp (ej. 300 123 4567) o correo..." onkeydown="if(event.key==='Enter')consultarSaldoYossicoWeb()">
+            <button type="button" class="btn btn--primary" style="padding: 16px 32px; font-size: 10px; letter-spacing: 3px; white-space:nowrap;" onclick="consultarSaldoYossicoWeb()">CONSULTAR →</button>
+          </div>
+          <div id="yl-lookup-result" style="display:none; margin-top:18px; padding:20px 24px; background:var(--off-white); border:1px solid var(--border); font-size:12.5px; line-height:1.8; color:var(--black);"></div>
+        </div>
+      </div>
+
+      <!-- Footer de Navegación de Slides -->
+      <div class="yl-footer">
+        <div class="yl-dots">
+          <button type="button" class="yl-dot is-active" onclick="irSlideHomeRewards(0)" aria-label="Slide 1"></button>
+          <button type="button" class="yl-dot" onclick="irSlideHomeRewards(1)" aria-label="Slide 2"></button>
+          <button type="button" class="yl-dot" onclick="irSlideHomeRewards(2)" aria-label="Slide 3"></button>
+          <span id="yl-home-counter" style="font-size:10px; letter-spacing:2.5px; color:var(--gray); margin-left:8px;">01 / 03</span>
+        </div>
+        <div class="yl-arrows">
+          <button type="button" class="yl-arrow" onclick="moverSlideHomeRewards(-1)">← Anterior</button>
+          <button type="button" class="yl-arrow" onclick="moverSlideHomeRewards(1)">Siguiente →</button>
         </div>
       </div>
     </div>
   </section>
   <script>
+    let _ylHomeSlide = 0;
+    window.irSlideHomeRewards = function(idx) {
+      _ylHomeSlide = (idx + 3) % 3;
+      document.querySelectorAll('#yossico-loyalty .yl-slide').forEach((s, i) => s.classList.toggle('is-active', i === _ylHomeSlide));
+      document.querySelectorAll('#yossico-loyalty .yl-tab').forEach((t, i) => t.classList.toggle('is-active', i === _ylHomeSlide));
+      document.querySelectorAll('#yossico-loyalty .yl-dot').forEach((d, i) => d.classList.toggle('is-active', i === _ylHomeSlide));
+      const c = document.getElementById('yl-home-counter');
+      if (c) c.textContent = '0' + (_ylHomeSlide + 1) + ' / 03';
+    };
+    window.moverSlideHomeRewards = function(d) {
+      irSlideHomeRewards(_ylHomeSlide + d);
+    };
+
     window.simularSelloYossico = function(step) {
       const BONO_SELLO = 46000;
-      const PRECIO_CORE = 229900;
-      const PRECIO_ESSENTIALS = 275900;
-      const PRECIO_SIGNATURE = 339900;
-      const stamps = document.querySelectorAll('#yl-stamps-grid .yl-stamp');
-      stamps.forEach(el => {
+      const acumulado = step * BONO_SELLO;
+      const fmt = (v) => '$' + Math.max(0, v).toLocaleString('es-CO');
+      document.querySelectorAll('#yl-stamps-grid .yl-stamp').forEach(el => {
         const s = parseInt(el.getAttribute('data-step'), 10);
         el.classList.toggle('is-filled', s <= step);
       });
       const countEl = document.getElementById('yl-sim-count-txt');
-      const lblEl = document.getElementById('yl-sim-label');
       const valEl = document.getElementById('yl-sim-value');
-      const descEl = document.getElementById('yl-sim-desc');
-      const acumulado = step * BONO_SELLO;
-      const copFmt = acumulado.toLocaleString('es-CO');
-      if (countEl) countEl.textContent = step + ' / 5 SELLOS ($' + copFmt + ')';
-      if (step < 5) {
-        const faltan = 5 - step;
-        const difCore = Math.max(0, PRECIO_CORE - acumulado).toLocaleString('es-CO');
-        const difEss = Math.max(0, PRECIO_ESSENTIALS - acumulado).toLocaleString('es-CO');
-        if (lblEl) lblEl.textContent = 'SALDO CONSUMIBLE ACUMULADO (' + step + (step === 1 ? ' UNIFORME' : ' UNIFORMES') + ')';
-        if (valEl) valEl.textContent = '$' + copFmt + ' COP';
-        if (descEl) descEl.innerHTML =
-          'Tienes <strong>$' + copFmt + ' COP</strong> disponibles hoy:<br>' +
-          '• Si los canjeas ya por un Set Core ($229.900), solo pones el excedente de <strong>$' + difCore + ' COP</strong> (o <strong>$' + difEss + ' COP</strong> para Essentials).<br>' +
-          '• O suma <strong>' + faltan + (faltan === 1 ? ' uniforme más' : ' uniformes más') + '</strong> para acumular <strong>$230.000 COP</strong> y llevarte <strong>1 Set Core 100% GRATIS</strong>.';
-      } else {
-        if (lblEl) lblEl.textContent = '★ 5 SELLOS COMPLETOS · SALDO TOTAL ACUMULADO';
-        if (valEl) valEl.textContent = '$230.000 COP';
-        if (descEl) descEl.innerHTML =
-          'Con <strong>$230.000 COP</strong> acumulados (5 uniformes × $46.000) puedes:<br>' +
-          '• Llevar <strong>1 Set Línea Core ($229.900) 100% GRATIS ($0 a pagar)</strong>.<br>' +
-          '• Elegir <strong>Línea Essentials ($275.900)</strong> poniendo solo el excedente de <strong>$45.900 COP</strong>.<br>' +
-          '• Elegir <strong>Línea Signature ($339.900)</strong> poniendo solo el excedente de <strong>$109.900 COP</strong>.';
-      }
+      if (countEl) countEl.textContent = step + ' de 5 sellos';
+      if (valEl) valEl.textContent = fmt(acumulado) + ' COP';
+
+      const abonoStr = '−' + fmt(acumulado);
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('yl-abono-core', abonoStr);
+      setTxt('yl-abono-ess', abonoStr);
+      setTxt('yl-abono-sig', abonoStr);
+
+      const rCore = Math.max(0, 229900 - acumulado);
+      const rEss = Math.max(0, 275900 - acumulado);
+      const rSig = Math.max(0, 339900 - acumulado);
+      setTxt('yl-rest-core', rCore === 0 ? '$0 (Gratis)' : fmt(rCore));
+      setTxt('yl-rest-ess', fmt(rEss));
+      setTxt('yl-rest-sig', fmt(rSig));
+      document.getElementById('yl-card-core')?.classList.toggle('is-free', rCore === 0);
     };
 
     window.consultarSaldoYossicoWeb = async function() {
@@ -1789,11 +1919,10 @@
       const q = (input.value || '').trim().toLowerCase();
       if (q.length < 5) {
         box.style.display = 'block';
-        box.innerHTML = 'Ingresa tu número de WhatsApp (10 dígitos) o correo electrónico con el que hiciste tus compras.';
+        box.innerHTML = 'Ingresa tu número de WhatsApp (10 dígitos) o correo electrónico.';
         return;
       }
       box.style.display = 'block';
-      box.innerHTML = 'Consultando tus sellos y saldo en YOSSICO...';
       try {
         const digits = q.replace(/\D/g, '');
         let localLoyalty = {};
@@ -1806,17 +1935,11 @@
           codigo = localLoyalty[keyMatch].codigo || '';
         }
         if (sellos > 0) {
-          const stepVis = Math.min(5, Math.max(1, sellos));
-          simularSelloYossico(stepVis);
           const acum = sellos * BONO_SELLO;
-          const saldoTxt = sellos >= 5
-            ? '$' + acum.toLocaleString('es-CO') + ' COP (Cubre 1 Set Core de $229.900 100% GRATIS, o abono directo para Essentials/Signature)'
-            : '$' + acum.toLocaleString('es-CO') + ' COP consumibles';
-          box.innerHTML = '✓ <strong>¡Encontramos tu Tarjeta YOSSICO!</strong><br>Llevas <strong>' + sellos + ' sello(s)</strong> acumulados · Saldo disponible: <strong style="color:#e7cfa1;">' + saldoTxt + '</strong>.' +
-            (codigo ? '<br>Tu código para redimir en Checkout: <code style="background:#000;padding:2px 7px;color:#e7cfa1;font-weight:700;">' + codigo + '</code>' : '');
+          box.innerHTML = '<strong>TARJETA ACTIVA · ' + sellos + ' / 5 SELLOS</strong><br>Saldo disponible: <strong>$' + acum.toLocaleString('es-CO') + ' COP</strong>.' +
+            (codigo ? '<br>Código para Checkout: <strong style="letter-spacing:1.5px;border-bottom:1px solid #111;">' + codigo + '</strong>' : '');
         } else {
-          simularSelloYossico(1);
-          box.innerHTML = 'Aún no registramos sellos previos con <strong>' + q.replace(/[<>&"]/g, '') + '</strong>, o tu pedido está en validación.<br>✨ <strong>Con tu primer uniforme hoy</strong> activas automáticamente tu Tarjeta con <strong>1 Sello = +$46.000 COP consumibles</strong>.';
+          box.innerHTML = 'Aún no registramos sellos previos con <strong>' + q.replace(/[<>&"]/g, '') + '</strong>.<br>Con tu primer uniforme activas automáticamente tu primer sello por <strong>+$46.000 COP consumibles</strong>.';
         }
       } catch (_) {
         box.innerHTML = 'Con tu primera compra se activa automáticamente tu tarjeta con <strong>+$46.000 COP consumibles por uniforme</strong>.';
@@ -1932,7 +2055,7 @@
                 </div>
                 <div class="footer__links">
                     <a href="coleccion.html">Colección Completa</a>
-                    <a href="prive.html">YOSSICO Privé</a>
+                    <a href="rewards.html">YOSSICO Rewards</a>
                     <a href="estudiantes.html">YOSSICO Campus</a>
                     <a href="institucional.html">YOSSICO Institucional</a>
                     <a href="embajadoras.html">Embajadoras YOSSICO</a>

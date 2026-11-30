@@ -3759,137 +3759,167 @@
 
 <!-- TAB SISTEMA DE PUNTOS & TARJETA DE SELLOS YOSSICO ($46.000 POR UNIFORME · 5 = $230.000 = 1 SET CORE GRATIS) -->
 <div id="tab-puntos" class="tab-content">
-  <div class="form-card hover-module">
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1.35rem;">
+  <div class="form-card hover-module" style="border-radius:0; border:1px solid var(--grisCl);">
+    <!-- CABECERA EDITORIAL YOSSICO REWARDS -->
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; padding-bottom:1.15rem; margin-bottom:1.25rem; border-bottom:1px solid var(--grisCl);">
       <div>
-        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.25rem;">
-          <span style="background:#111111; color:#e7cfa1; border:1px solid #c9a96e; font-size:0.62rem; font-weight:700; padding:3px 10px; border-radius:99px; letter-spacing:1px; text-transform:uppercase;">★ YOSSICO REWARDS · $46.000 POR UNIFORME · 5 SELLOS = $230.000 COP</span>
-          <span style="font-size:0.7rem; color:var(--grisMed); font-weight:600;">Alineado al Catálogo Real ($229.900 Core · $275.900 Essentials · $339.900 Signature)</span>
+        <div style="font-size:0.58rem; font-weight:600; letter-spacing:3.5px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.35rem;">
+          YOSSICO REWARDS · PROGRAMA DE FIDELIDAD
         </div>
-        <div class="section-title" style="margin:0; font-size:1.3rem; font-family:'Cormorant Garamond',serif; color:var(--negro);">Sistema de Puntos &amp; Sellos YOSSICO (+$46.000 COP por Uniforme · 5 Compras = $230.000 = 1 Set Core Gratis)</div>
-        <div style="font-size:0.78rem; color:var(--grisMed); margin-top:0.25rem; max-width:940px; line-height:1.5;">
-          Cálculo exacto sobre los precios publicados en <strong>yossico.com</strong>: el uniforme de entrada (<strong>Línea Core: Bogotá / Manta</strong>) cuesta <strong style="color:var(--negro);">$229.900 COP</strong> ($229.900 ÷ 5 = $45.980 → <strong style="color:#0C4E57;">$46.000 COP por sello</strong>). Al completar <strong>5 uniformes</strong> la clienta acumula <strong style="color:var(--negro);">$230.000 COP</strong>, lo que le alcanza para llevarse <strong>1 Set Core ($229.900) 100% GRATIS ($0 a pagar)</strong>, o canjear sus $230.000 en un uniforme más caro poniendo únicamente el saldo restante.
+        <div class="section-title" style="margin:0; font-size:1.55rem; font-family:'Cormorant Garamond',serif; font-weight:300; color:var(--negro); letter-spacing:0.5px;">
+          Tarjeta de <em style="font-style:italic;">5 Sellos</em> &amp; Saldo Consumible
         </div>
       </div>
-      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-        <button type="button" class="btn btn-gris btn-sm" onclick="sincronizarCodigosPuntosConSupabase()">☁️ Activar Códigos en Checkout</button>
-        <button type="button" class="btn btn-gris btn-sm" onclick="exportarPuntosLoyaltyCSV()">⬇ Exportar Tarjetero CSV</button>
-        <button type="button" class="btn btn-negro btn-sm" onclick="renderPuntosLoyalty()">↻ Actualizar</button>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+        <a href="rewards.html" target="_blank" class="btn btn-gris btn-sm" style="border-radius:0; text-decoration:none; letter-spacing:1.5px; font-size:0.62rem; text-transform:uppercase;">↗ Ver Pestaña Web</a>
+        <button type="button" class="btn btn-gris btn-sm" style="border-radius:0; letter-spacing:1.5px; font-size:0.62rem; text-transform:uppercase;" onclick="sincronizarCodigosPuntosConSupabase()">Sincronizar Checkout</button>
+        <button type="button" class="btn btn-gris btn-sm" style="border-radius:0; letter-spacing:1.5px; font-size:0.62rem; text-transform:uppercase;" onclick="exportarPuntosLoyaltyCSV()">Exportar CSV</button>
+        <button type="button" class="btn btn-negro btn-sm" style="border-radius:0; letter-spacing:1.5px; font-size:0.62rem; text-transform:uppercase;" onclick="renderPuntosLoyalty()">Actualizar</button>
       </div>
     </div>
 
-    <!-- ESTRATEGIA FINANCIERA & TABLA DE EXCEDENTES POR LÍNEA -->
-    <div style="background:linear-gradient(135deg, #111315 0%, #1a2124 100%); color:#ffffff; border-radius:10px; padding:1.25rem 1.4rem; margin-bottom:1.5rem; border:1px solid #2d3748;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem; padding-bottom:0.85rem; border-bottom:1px solid rgba(255,255,255,0.12);">
+    <!-- 4 KPIs MINIMALISTAS MONOCROMÁTICOS -->
+    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--grisCl); border:1px solid var(--grisCl); margin-bottom:1.35rem;">
+      <div style="background:var(--blanco); padding:1rem 1.15rem;">
+        <div style="font-size:0.56rem; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.35rem;">01 · Tarjetas Activas</div>
+        <div id="loy-kpi-clientas" style="font-family:'Cormorant Garamond',serif; font-size:1.85rem; font-weight:400; color:var(--negro); line-height:1.1;">0</div>
+        <div id="loy-kpi-sellos-sub" style="font-size:0.68rem; color:var(--grisMed); margin-top:0.25rem;">0 sellos activos</div>
+      </div>
+      <div style="background:var(--blanco); padding:1rem 1.15rem;">
+        <div style="font-size:0.56rem; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.35rem;">02 · Saldo Acumulado</div>
+        <div id="loy-kpi-saldo" style="font-family:'Cormorant Garamond',serif; font-size:1.85rem; font-weight:400; color:var(--negro); line-height:1.1;">$0</div>
+        <div style="font-size:0.68rem; color:var(--grisMed); margin-top:0.25rem;">$46.000 COP por uniforme</div>
+      </div>
+      <div style="background:var(--blanco); padding:1rem 1.15rem;">
+        <div style="font-size:0.56rem; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.35rem;">03 · Con 5/5 Sellos</div>
+        <div id="loy-kpi-gratis" style="font-family:'Cormorant Garamond',serif; font-size:1.85rem; font-weight:400; color:var(--negro); line-height:1.1;">0</div>
+        <div style="font-size:0.68rem; color:var(--grisMed); margin-top:0.25rem;">Set Core ($229.900) Gratis</div>
+      </div>
+      <div style="background:var(--blanco); padding:1rem 1.15rem;">
+        <div style="font-size:0.56rem; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.35rem;">04 · Redenciones</div>
+        <div id="loy-kpi-redimidos" style="font-family:'Cormorant Garamond',serif; font-size:1.85rem; font-weight:400; color:var(--negro); line-height:1.1;">0</div>
+        <div id="loy-kpi-redimidos-cop" style="font-size:0.68rem; color:var(--grisMed); margin-top:0.25rem;">$0 COP redimidos</div>
+      </div>
+    </div>
+
+    <!-- NAVEGACIÓN POR SLIDES (01 TARJETERO · 02 ESCALA & REGLAS) -->
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--grisCl); margin-bottom:1.25rem; flex-wrap:wrap; gap:0.5rem;">
+      <div style="display:flex;">
+        <button type="button" id="adm-rew-tab-0" onclick="cambiarSlideAdminRewards(0)" style="background:none; border:none; border-bottom:2px solid var(--negro); padding:0.75rem 1.25rem; font-family:'Montserrat',sans-serif; font-size:0.64rem; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--negro); cursor:pointer;">
+          01 · Tarjetero de Clientas
+        </button>
+        <button type="button" id="adm-rew-tab-1" onclick="cambiarSlideAdminRewards(1)" style="background:none; border:none; border-bottom:2px solid transparent; padding:0.75rem 1.25rem; font-family:'Montserrat',sans-serif; font-size:0.64rem; font-weight:500; letter-spacing:2.5px; text-transform:uppercase; color:var(--grisMed); cursor:pointer;">
+          02 · Escala por Línea &amp; Reglas ($46.000)
+        </button>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.4rem; padding-bottom:0.4rem;">
+        <span id="adm-rew-counter" style="font-size:0.62rem; letter-spacing:2px; color:var(--grisMed); margin-right:0.35rem;">01 / 02</span>
+        <button type="button" class="btn btn-gris btn-sm" style="border-radius:0; padding:4px 10px;" onclick="cambiarSlideAdminRewards(0)">←</button>
+        <button type="button" class="btn btn-gris btn-sm" style="border-radius:0; padding:4px 10px;" onclick="cambiarSlideAdminRewards(1)">→</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 01: TARJETERO & GESTIÓN DE CLIENTAS -->
+    <div id="adm-rew-slide-0">
+      <!-- BARRA PARA ACREDITAR SELLOS MANUALES -->
+      <div class="preop-add-bar" style="grid-template-columns: 1.2fr 1fr 1fr 110px auto; margin-bottom:1rem; border-radius:0; background:var(--grisF); border:1px solid var(--grisCl);">
+        <div class="preop-field">
+          <label for="loy-new-nombre" style="letter-spacing:1.5px; font-size:0.58rem;">Nombre de la Clienta</label>
+          <input type="text" id="loy-new-nombre" placeholder="Dra. Valentina Rojas" style="border-radius:0;">
+        </div>
+        <div class="preop-field">
+          <label for="loy-new-tel" style="letter-spacing:1.5px; font-size:0.58rem;">WhatsApp / Teléfono *</label>
+          <input type="text" id="loy-new-tel" placeholder="3001234567" style="border-radius:0;">
+        </div>
+        <div class="preop-field">
+          <label for="loy-new-email" style="letter-spacing:1.5px; font-size:0.58rem;">Correo Electrónico</label>
+          <input type="text" id="loy-new-email" placeholder="clienta@correo.com" style="border-radius:0;">
+        </div>
+        <div class="preop-field">
+          <label for="loy-new-sellos" style="letter-spacing:1.5px; font-size:0.58rem;">Sellos (+$46k)</label>
+          <input type="number" id="loy-new-sellos" value="1" min="1" max="10" style="border-radius:0;">
+        </div>
+        <button type="button" class="btn btn-negro preop-submit-btn" onclick="agregarSelloManualAdmin()" style="border-radius:0; background:var(--negro); color:var(--blanco); letter-spacing:2px; font-size:0.62rem; text-transform:uppercase;">+ Acreditar Sello</button>
+      </div>
+
+      <div class="filtros-bar" style="margin-bottom:1rem;">
+        <input type="text" id="loy-filtro-buscar" placeholder="Buscar clienta por nombre, teléfono, correo o código YOSS..." oninput="renderPuntosLoyalty()" style="border-radius:0;">
+        <select id="loy-filtro-estado" onchange="renderPuntosLoyalty()" style="border-radius:0;">
+          <option value="todos">Todas las tarjetas</option>
+          <option value="gratis">Con 5/5 Sellos ($230.000 · Set Core Gratis)</option>
+          <option value="en_progreso">En progreso (1 a 4 sellos · $46k a $184k)</option>
+        </select>
+      </div>
+
+      <!-- TABLA / TARJETERO DE SELLOS POR CLIENTA -->
+      <div class="tabla-wrap" style="border-radius:0; border:1px solid var(--grisCl);">
+        <table class="preop-table">
+          <thead>
+            <tr>
+              <th>Clienta &amp; Contacto</th>
+              <th>Tarjeta de 5 Sellos ($230.000)</th>
+              <th style="text-align:center;">Progreso</th>
+              <th class="col-money">Saldo &amp; Diferencia por Línea</th>
+              <th>Código Checkout</th>
+              <th style="text-align:right;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-puntos-loyalty">
+            <tr><td colspan="6" class="loading">Calculando sellos desde pedidos pagados...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SLIDE 02: ESCALA POR LÍNEA & CONFIGURACIÓN ($46.000 POR SELLO) -->
+    <div id="adm-rew-slide-1" style="display:none;">
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--grisCl); border:1px solid var(--grisCl); margin-bottom:1.25rem;">
+        <div style="background:var(--blanco); padding:1.5rem;">
+          <div style="font-size:0.56rem; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.4rem;">LÍNEA 01 · CORE</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.45rem; color:var(--negro); margin-bottom:0.2rem;">Bogotá &amp; Manta</div>
+          <div style="font-size:0.75rem; color:var(--grisMed); margin-bottom:1rem;">Precio público: $229.900 COP</div>
+          <div style="border-top:1px solid var(--grisCl); padding-top:0.85rem; font-size:0.74rem; line-height:1.8; color:var(--grisOsc);">
+            <div>5 Sellos acumulados: <strong style="color:var(--negro);">-$230.000 COP</strong></div>
+            <div>Saldo a pagar: <strong style="color:var(--negro); background:var(--grisF); padding:2px 8px; border:1px solid var(--grisCl);">$0 COP · 100% GRATIS</strong></div>
+          </div>
+        </div>
+        <div style="background:var(--blanco); padding:1.5rem;">
+          <div style="font-size:0.56rem; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.4rem;">LÍNEA 02 · ESSENTIALS</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.45rem; color:var(--negro); margin-bottom:0.2rem;">Oslo &amp; Lima</div>
+          <div style="font-size:0.75rem; color:var(--grisMed); margin-bottom:1rem;">Precio público: $275.900 COP</div>
+          <div style="border-top:1px solid var(--grisCl); padding-top:0.85rem; font-size:0.74rem; line-height:1.8; color:var(--grisOsc);">
+            <div>5 Sellos acumulados: <strong style="color:var(--negro);">-$230.000 COP</strong></div>
+            <div>Excedente a pagar: <strong style="color:var(--negro);">$45.900 COP</strong></div>
+          </div>
+        </div>
+        <div style="background:var(--blanco); padding:1.5rem;">
+          <div style="font-size:0.56rem; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.4rem;">LÍNEA 03 · SIGNATURE</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.45rem; color:var(--negro); margin-bottom:0.2rem;">Milan &amp; Kyoto</div>
+          <div style="font-size:0.75rem; color:var(--grisMed); margin-bottom:1rem;">Precio público: $339.900 COP</div>
+          <div style="border-top:1px solid var(--grisCl); padding-top:0.85rem; font-size:0.74rem; line-height:1.8; color:var(--grisOsc);">
+            <div>5 Sellos acumulados: <strong style="color:var(--negro);">-$230.000 COP</strong></div>
+            <div>Excedente a pagar: <strong style="color:var(--negro);">$109.900 COP</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARÁMETROS DEL PROGRAMA -->
+      <div style="background:var(--grisF); border:1px solid var(--grisCl); padding:1.15rem 1.35rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
         <div>
-          <div style="font-size:0.65rem; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; color:#e7cfa1;">📐 MATEMÁTICA EXACTA POR LÍNEA (5 SELLOS × $46.000 = $230.000 COP ACUMULADOS)</div>
-          <div style="font-size:0.74rem; color:#cbd5e1; margin-top:2px;">Así funciona el canje de los $230.000 COP cuando la clienta completa sus 5 sellos (o si redime antes pagando la diferencia):</div>
+          <div style="font-size:0.58rem; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--grisMed);">PARÁMETROS DE CÁLCULO</div>
+          <div style="font-size:0.76rem; color:var(--negro); margin-top:0.2rem;">$229.900 COP (Set Core) ÷ 5 compras = <strong>$46.000 COP</strong> por sello.</div>
         </div>
-        <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.35rem 0.65rem; display:flex; align-items:center; gap:0.4rem;">
-            <span style="font-size:0.64rem; color:#cbd5e1; text-transform:uppercase; font-weight:600;">Bono / Sello ($):</span>
-            <input type="number" id="loyalty-cfg-bono" value="46000" step="1000" min="5000" style="width:82px; background:#0f172a; color:#e7cfa1; border:1px solid #475569; border-radius:4px; padding:3px 6px; font-weight:700; font-size:0.76rem; text-align:right;" onchange="guardarConfigPuntosLoyalty()">
+        <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:0.45rem; background:var(--blanco); border:1px solid var(--grisCl); padding:0.4rem 0.75rem;">
+            <span style="font-size:0.6rem; color:var(--grisMed); text-transform:uppercase; letter-spacing:1.5px; font-weight:600;">Bono / Sello ($):</span>
+            <input type="number" id="loyalty-cfg-bono" value="46000" step="1000" min="5000" style="width:86px; background:var(--blanco); color:var(--negro); border:1px solid var(--grisCl); border-radius:0; padding:3px 6px; font-weight:600; font-size:0.76rem; text-align:right;" onchange="guardarConfigPuntosLoyalty()">
           </div>
-          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.35rem 0.65rem; display:flex; align-items:center; gap:0.4rem;">
-            <span style="font-size:0.64rem; color:#cbd5e1; text-transform:uppercase; font-weight:600;">Meta Sellos:</span>
-            <input type="number" id="loyalty-cfg-meta" value="5" step="1" min="2" max="12" style="width:48px; background:#0f172a; color:#ffffff; border:1px solid #475569; border-radius:4px; padding:3px 6px; font-weight:700; font-size:0.76rem; text-align:center;" onchange="guardarConfigPuntosLoyalty()">
+          <div style="display:flex; align-items:center; gap:0.45rem; background:var(--blanco); border:1px solid var(--grisCl); padding:0.4rem 0.75rem;">
+            <span style="font-size:0.6rem; color:var(--grisMed); text-transform:uppercase; letter-spacing:1.5px; font-weight:600;">Meta Sellos:</span>
+            <input type="number" id="loyalty-cfg-meta" value="5" step="1" min="2" max="12" style="width:52px; background:var(--blanco); color:var(--negro); border:1px solid var(--grisCl); border-radius:0; padding:3px 6px; font-weight:600; font-size:0.76rem; text-align:center;" onchange="guardarConfigPuntosLoyalty()">
           </div>
         </div>
       </div>
-
-      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.9rem; font-size:0.74rem;">
-        <div style="background:rgba(255,255,255,0.06); border:1.5px solid #81C784; border-radius:8px; padding:0.85rem 1rem;">
-          <strong style="color:#81C784; display:block; margin-bottom:4px; font-size:0.78rem;">1. Línea Core — Bogotá / Manta ($229.900)</strong>
-          • Saldo de 5 sellos: <strong>$230.000 COP</strong><br>
-          • Precio del uniforme: <strong>$229.900 COP</strong><br>
-          • <strong style="color:#ffffff;">Saldo restante a pagar: $0 COP (100% GRATIS)</strong>
-        </div>
-        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:0.85rem 1rem;">
-          <strong style="color:#e7cfa1; display:block; margin-bottom:4px; font-size:0.78rem;">2. Línea Essentials — Oslo / Lima ($275.900)</strong>
-          • Saldo de 5 sellos: <strong>-$230.000 COP</strong><br>
-          • Precio del uniforme: <strong>$275.900 COP</strong><br>
-          • <strong style="color:#e7cfa1;">Excedente que pone la clienta: $45.900 COP</strong>
-        </div>
-        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:0.85rem 1rem;">
-          <strong style="color:#5eead4; display:block; margin-bottom:4px; font-size:0.78rem;">3. Línea Signature — Milan / Kyoto ($339.900)</strong>
-          • Saldo de 5 sellos: <strong>-$230.000 COP</strong><br>
-          • Precio del uniforme: <strong>$339.900 COP</strong><br>
-          • <strong style="color:#5eead4;">Excedente que pone la clienta: $109.900 COP</strong>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4 KPIs DEL PROGRAMA DE PUNTOS & SELLOS -->
-    <div class="resumen-grid" style="grid-template-columns:repeat(4, 1fr); margin-bottom:1.35rem;">
-      <div class="resumen-card hover-module" style="border-left:4px solid #111111;">
-        <div class="rlabel">Clientas con Tarjeta Activa</div>
-        <div class="rvalor" id="loy-kpi-clientas">0</div>
-        <div class="rsub" id="loy-kpi-sellos-sub">0 sellos emitidos en total</div>
-      </div>
-      <div class="resumen-card hover-module" style="border-left:4px solid #c9a96e;">
-        <div class="rlabel" style="color:#8d6e32;">Saldo Consumible Acumulado</div>
-        <div class="rvalor" id="loy-kpi-saldo" style="color:#111111;">$0</div>
-        <div class="rsub">$46.000 COP por sello activo</div>
-      </div>
-      <div class="resumen-card hover-module verde">
-        <div class="rlabel">Con 5/5 Sellos ($230.000 · Core Gratis)</div>
-        <div class="rvalor" id="loy-kpi-gratis">0</div>
-        <div class="rsub">Cubre 100% Set Core ($229.900)</div>
-      </div>
-      <div class="resumen-card hover-module azul">
-        <div class="rlabel">Redenciones Realizadas</div>
-        <div class="rvalor" id="loy-kpi-redimidos">0</div>
-        <div class="rsub" id="loy-kpi-redimidos-cop">$0 COP redimidos en recompras</div>
-      </div>
-    </div>
-
-    <!-- BARRA PARA ACREDITAR SELLOS MANUALES O BUSCAR CLIENTA -->
-    <div class="preop-add-bar" style="grid-template-columns: 1.2fr 1fr 1fr 120px auto; margin-bottom:1.15rem;">
-      <div class="preop-field">
-        <label for="loy-new-nombre">Nombre de la Clienta</label>
-        <input type="text" id="loy-new-nombre" placeholder="Ej: Dra. Valentina Rojas">
-      </div>
-      <div class="preop-field">
-        <label for="loy-new-tel">WhatsApp / Teléfono *</label>
-        <input type="text" id="loy-new-tel" placeholder="Ej: 3001234567">
-      </div>
-      <div class="preop-field">
-        <label for="loy-new-email">Correo Electrónico</label>
-        <input type="text" id="loy-new-email" placeholder="clienta@correo.com">
-      </div>
-      <div class="preop-field">
-        <label for="loy-new-sellos">Sellos (+$46k)</label>
-        <input type="number" id="loy-new-sellos" value="1" min="1" max="10">
-      </div>
-      <button type="button" class="btn btn-negro preop-submit-btn" onclick="agregarSelloManualAdmin()" style="background:#0C4E57;">+ Acreditar Sello(s)</button>
-    </div>
-
-    <div class="filtros-bar" style="margin-bottom:1rem;">
-      <input type="text" id="loy-filtro-buscar" placeholder="🔍 Buscar clienta por nombre, teléfono, correo o código YOSS..." oninput="renderPuntosLoyalty()">
-      <select id="loy-filtro-estado" onchange="renderPuntosLoyalty()">
-        <option value="todos">Todas las tarjetas</option>
-        <option value="gratis">★ Con 5/5 Sellos ($230.000 · Set Core Gratis)</option>
-        <option value="en_progreso">En progreso (1 a 4 sellos · $46k a $184k)</option>
-      </select>
-    </div>
-
-    <!-- TABLA / TARJETERO DE SELLOS POR CLIENTA -->
-    <div class="tabla-wrap">
-      <table class="preop-table">
-        <thead>
-          <tr>
-            <th>Clienta &amp; Contacto</th>
-            <th>Tarjeta de Sellos (Meta: 5 Uniformes = $230.000)</th>
-            <th style="text-align:center;">Sellos Activos</th>
-            <th class="col-money">Saldo Acumulado &amp; Excedente por Línea</th>
-            <th>Código de Redención (Checkout)</th>
-            <th style="text-align:right;">Acciones Rápidas</th>
-          </tr>
-        </thead>
-        <tbody id="tabla-puntos-loyalty">
-          <tr><td colspan="6" class="loading">Calculando sellos desde pedidos pagados...</td></tr>
-        </tbody>
-      </table>
     </div>
   </div>
 </div>
@@ -13120,9 +13150,9 @@ window.renderPuntosLoyalty = function() {
       const filled = c.sellosActivos >= i;
       const isLast = i === meta;
       const bg = filled
-        ? (isLast ? 'background:#c9a96e;color:#111;border-color:#c9a96e;' : 'background:#0C4E57;color:#fff;border-color:#0C4E57;')
-        : 'background:var(--grisF);color:var(--grisMed);border:1px dashed var(--grisCl);';
-      stampsBoxes.push(`<span title="Sello ${i}: $${(i * cfg.bonoPorSello).toLocaleString('es-CO')} COP" style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;font-size:0.7rem;font-weight:800;border:1.5px solid;${bg}">${isLast ? '★' : (filled ? '✓' : i)}</span>`);
+        ? 'background:var(--negro);color:var(--blanco);border-color:var(--negro);'
+        : 'background:var(--grisF);color:var(--grisMed);border:1px solid var(--grisCl);';
+      stampsBoxes.push(`<span title="Sello 0${i}: $${(i * cfg.bonoPorSello).toLocaleString('es-CO')} COP" style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:0;font-size:0.65rem;font-weight:600;letter-spacing:0.5px;border:1px solid;${bg}">${filled ? '0' + i : '0' + i}</span>`);
     }
 
     const difCore = Math.max(0, PRECIO_LINEA_CORE - c.saldoCop);
@@ -13130,44 +13160,65 @@ window.renderPuntosLoyalty = function() {
     const difSig = Math.max(0, PRECIO_LINEA_SIGNATURE - c.saldoCop);
 
     const badgePremio = c.desbloqueaGratis
-      ? `<div style="font-size:0.95rem;font-weight:800;color:#111111;">${fCOP(c.saldoCop)}</div>
-         <div style="display:inline-block;background:#111111;color:#e7cfa1;border:1px solid #c9a96e;padding:2px 8px;border-radius:99px;font-size:0.64rem;font-weight:800;margin-top:2px;">🎁 SET CORE ($229.900) 100% GRATIS</div>
-         <div style="font-size:0.63rem;color:var(--grisMed);margin-top:3px;">Excedente Essentials: <strong>${fCOP(difEss)}</strong> · Signature: <strong>${fCOP(difSig)}</strong></div>`
-      : `<div style="font-size:0.95rem;font-weight:700;color:#0C4E57;">${fCOP(c.saldoCop)}</div>
-         <div style="font-size:0.64rem;color:var(--grisMed);margin-top:2px;">Faltan <strong>${Math.max(0, meta - c.sellosActivos)} sello(s)</strong> para Set Core Gratis</div>
-         <div style="font-size:0.62rem;color:var(--grisMed);">Si canjea hoy → Excedente Core: <strong>${fCOP(difCore)}</strong> · Essentials: <strong>${fCOP(difEss)}</strong></div>`;
+      ? `<div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--negro);">${fCOP(c.saldoCop)}</div>
+         <div style="display:inline-block;background:var(--negro);color:var(--blanco);padding:2px 8px;border-radius:0;font-size:0.58rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;">SET CORE ($229.900) · GRATIS</div>
+         <div style="font-size:0.62rem;color:var(--grisMed);margin-top:3px;">Essentials: <strong>${fCOP(difEss)}</strong> · Signature: <strong>${fCOP(difSig)}</strong></div>`
+      : `<div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--negro);">${fCOP(c.saldoCop)}</div>
+         <div style="font-size:0.62rem;color:var(--grisMed);margin-top:2px;">Faltan <strong>${Math.max(0, meta - c.sellosActivos)} sello(s)</strong> para Set Core Gratis</div>
+         <div style="font-size:0.6rem;color:var(--grisMed);">Diferencia Core: <strong>${fCOP(difCore)}</strong> · Essentials: <strong>${fCOP(difEss)}</strong></div>`;
 
     return `<tr>
       <td>
-        <strong style="font-size:0.82rem;color:var(--negro);">${escHtml(c.nombre)}</strong><br>
-        <span style="font-size:0.7rem;color:var(--grisMed);">📱 ${escHtml(c.telefono || 'Sin tel')} ${c.email ? '· ✉️ ' + escHtml(c.email) : ''}</span>
+        <strong style="font-size:0.8rem;color:var(--negro);font-weight:600;">${escHtml(c.nombre)}</strong><br>
+        <span style="font-size:0.68rem;color:var(--grisMed);">${escHtml(c.telefono || 'Sin tel')} ${c.email ? '· ' + escHtml(c.email) : ''}</span>
       </td>
       <td>
-        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
           ${stampsBoxes.join('')}
         </div>
-        <div style="font-size:0.64rem;color:var(--grisMed);margin-top:4px;">
-          Pedidos pagados: <strong>${c.sellosPedidos}</strong> · Manuales: <strong>${c.sellosManuales}</strong> · Redimidos: <strong>${c.sellosRedimidos}</strong>
+        <div style="font-size:0.62rem;color:var(--grisMed);margin-top:4px;">
+          Pedidos: <strong>${c.sellosPedidos}</strong> · Manuales: <strong>${c.sellosManuales}</strong> · Redimidos: <strong>${c.sellosRedimidos}</strong>
         </div>
       </td>
       <td style="text-align:center;">
-        <span style="font-size:0.88rem;font-weight:800;color:var(--negro);">${c.sellosActivos} / ${meta}</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--negro);">${c.sellosActivos} / ${meta}</span>
       </td>
       <td class="col-money">
         ${badgePremio}
       </td>
       <td>
-        <code style="background:var(--grisF);border:1px solid var(--grisCl);padding:3px 8px;border-radius:4px;font-weight:700;font-size:0.74rem;color:var(--negro);">${c.codigo}</code>
+        <code style="background:var(--grisF);border:1px solid var(--grisCl);padding:4px 8px;border-radius:0;font-weight:600;font-size:0.7rem;letter-spacing:1px;color:var(--negro);">${c.codigo}</code>
       </td>
       <td style="text-align:right;white-space:nowrap;">
         <div style="display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
-          <button type="button" class="btn btn-gris btn-sm" onclick="modificarSelloClienta('${c.key}', 1)" title="Sumar +1 Sello (+$${cfg.bonoPorSello.toLocaleString('es-CO')} COP)" style="padding:4px 8px;font-weight:700;color:#0C4E57;">+1 Sello</button>
-          <button type="button" class="btn btn-negro btn-sm" onclick="redimirPremioClienta('${c.key}')" title="Redimir saldo acumulado o canjear por uniforme" style="padding:4px 9px;background:${c.desbloqueaGratis ? '#c9a96e' : '#111'};color:${c.desbloqueaGratis ? '#111' : '#fff'};font-weight:700;">🎁 Canjear</button>
-          <button type="button" class="btn btn-sm" onclick="enviarTarjetaSellosWA('${c.key}')" title="Enviar estado de sellos y código por WhatsApp" style="padding:4px 8px;background:#25D366;color:#fff;border:none;font-weight:700;">💬 WA</button>
+          <button type="button" class="btn btn-gris btn-sm" onclick="modificarSelloClienta('${c.key}', 1)" title="Sumar +1 Sello (+$${cfg.bonoPorSello.toLocaleString('es-CO')} COP)" style="padding:4px 9px;border-radius:0;font-size:0.6rem;letter-spacing:1px;text-transform:uppercase;font-weight:600;color:var(--negro);">+1 Sello</button>
+          <button type="button" class="btn btn-negro btn-sm" onclick="redimirPremioClienta('${c.key}')" title="Redimir saldo acumulado o canjear por uniforme" style="padding:4px 10px;border-radius:0;background:var(--negro);color:var(--blanco);font-size:0.6rem;letter-spacing:1px;text-transform:uppercase;font-weight:600;">Canjear</button>
+          <button type="button" class="btn btn-gris btn-sm" onclick="enviarTarjetaSellosWA('${c.key}')" title="Enviar estado de sellos y código por WhatsApp" style="padding:4px 9px;border-radius:0;font-size:0.6rem;letter-spacing:1px;text-transform:uppercase;font-weight:600;">WhatsApp</button>
         </div>
       </td>
     </tr>`;
   }).join('');
+};
+
+window.cambiarSlideAdminRewards = function(idx) {
+  const s0 = document.getElementById('adm-rew-slide-0');
+  const s1 = document.getElementById('adm-rew-slide-1');
+  const t0 = document.getElementById('adm-rew-tab-0');
+  const t1 = document.getElementById('adm-rew-tab-1');
+  const ctr = document.getElementById('adm-rew-counter');
+  if (s0) s0.style.display = idx === 0 ? 'block' : 'none';
+  if (s1) s1.style.display = idx === 1 ? 'block' : 'none';
+  if (t0) {
+    t0.style.borderBottom = idx === 0 ? '2px solid var(--negro)' : '2px solid transparent';
+    t0.style.color = idx === 0 ? 'var(--negro)' : 'var(--grisMed)';
+    t0.style.fontWeight = idx === 0 ? '600' : '500';
+  }
+  if (t1) {
+    t1.style.borderBottom = idx === 1 ? '2px solid var(--negro)' : '2px solid transparent';
+    t1.style.color = idx === 1 ? 'var(--negro)' : 'var(--grisMed)';
+    t1.style.fontWeight = idx === 1 ? '600' : '500';
+  }
+  if (ctr) ctr.textContent = idx === 0 ? '01 / 02' : '02 / 02';
 };
 
 window.agregarSelloManualAdmin = function() {

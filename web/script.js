@@ -184,6 +184,7 @@ animId = requestAnimationFrame(animateCursor);
   mobileMenu.className = 'nav__mobile-menu';
   mobileMenu.innerHTML = `
     <a href="coleccion.html">Colección</a>
+    <a href="rewards.html">Rewards</a>
     <a href="estudiantes.html">Campus</a>
     <a href="acronimo.html">El Acrónimo</a>
     <a href="historia.html">Historia</a>
@@ -193,10 +194,9 @@ animId = requestAnimationFrame(animateCursor);
   `;
   document.body.appendChild(mobileMenu);
 
-  /* Ocultar cualquier enlace residual a YOSSICO Privé en nav y footer */
-  document.querySelectorAll('a[href="prive.html"], a[href*="linea-prive"], .filter-btn--prive, #linea-prive').forEach(el => {
-    if (el.parentElement && el.parentElement.tagName === 'LI') el.parentElement.style.display = 'none';
-    else el.style.display = 'none';
+  /* Ocultar cualquier bloque residual de YOSSICO Privé en catálogo */
+  document.querySelectorAll('.filter-btn--prive, #linea-prive, .prive-card').forEach(el => {
+    el.style.display = 'none';
   });
 
   /* Toggle */
