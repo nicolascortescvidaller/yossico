@@ -292,12 +292,13 @@
         top: 0;
         left: 0;
         bottom: 0;
-        width: 270px;
+        width: 275px;
+        max-width: 84vw;
         z-index: 150;
         transform: translateX(-100%);
         transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
         overflow-y: auto;
-        padding-top: max(1.5rem, env(safe-area-inset-top));
+        padding-top: max(1.25rem, env(safe-area-inset-top));
         padding-bottom: max(2rem, env(safe-area-inset-bottom));
         box-shadow: 12px 0 36px rgba(0,0,0,0.25);
       }
@@ -308,7 +309,274 @@
         display: block;
       }
       .main {
-        padding: 1.1rem 1rem max(2rem, env(safe-area-inset-bottom));
+        padding: 1rem 0.85rem max(2rem, env(safe-area-inset-bottom));
+        overflow-x: hidden;
+      }
+    }
+
+    /* ── OPTIMIZACIÓN INTEGRAL MÓVIL (CERO TEXTOS CRUZADOS NI SOBREPUESTOS) ── */
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+    .tabla-wrap, .table-container, .tbl-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .subtab-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .resumen-card {
+      min-width: 0;
+      overflow: hidden;
+    }
+    .resumen-card .rvalor {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .b2b-table-head {
+      display: grid;
+      grid-template-columns: 1.35fr 1.65fr 115px 155px 130px 68px;
+      gap: 0.55rem;
+      padding: 0.5rem 0.6rem;
+      background: #111;
+      color: #fff;
+      border-radius: 6px 6px 0 0;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      align-items: center;
+    }
+    .b2b-item-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1.65fr 115px 155px 130px 68px;
+      gap: 0.55rem;
+      align-items: center;
+      background: var(--blanco);
+      padding: 0.55rem 0.6rem;
+      border: 1px solid var(--grisCl);
+      border-radius: 6px;
+    }
+
+    @media (max-width: 1024px) {
+      .resumen-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.85rem !important;
+        margin-bottom: 1.35rem !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .b2b-table-head {
+        display: none !important;
+      }
+      .b2b-item-row {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.65rem !important;
+        padding: 0.85rem !important;
+      }
+      .b2b-item-row > div:nth-child(1),
+      .b2b-item-row > div:nth-child(2) {
+        grid-column: 1 / -1 !important;
+      }
+      .b2b-item-row > div:nth-child(3) {
+        justify-content: flex-start !important;
+      }
+      .b2b-item-row > div:nth-child(5) {
+        text-align: left !important;
+        align-self: center;
+      }
+      .b2b-item-row > div:nth-child(6) {
+        justify-content: flex-end !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Header compacto sin colisiones */
+      .header {
+        padding: max(0.65rem, env(safe-area-inset-top)) 0.75rem 0.65rem !important;
+        gap: 0.35rem;
+      }
+      .header > div:first-child {
+        min-width: auto !important;
+      }
+      .header-logo {
+        font-size: 1.18rem !important;
+        letter-spacing: 2px !important;
+      }
+      .header-right {
+        min-width: auto !important;
+        gap: 0.32rem !important;
+      }
+      .hide-xs-txt {
+        display: none !important;
+      }
+      .btn-install-app {
+        padding: 0.34rem 0.5rem !important;
+        font-size: 0.68rem !important;
+      }
+      #header-profile-btn {
+        padding: 0.2rem 0.45rem 0.2rem 0.22rem !important;
+        gap: 0.35rem !important;
+      }
+      #header-profile-avatar {
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 0.6rem !important;
+      }
+      #usuario-info {
+        font-size: 0.64rem !important;
+        max-width: 64px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #header-profile-role {
+        font-size: 0.5rem !important;
+      }
+      #btn-logout {
+        padding: 0.3rem 0.5rem !important;
+        font-size: 0.56rem !important;
+        letter-spacing: 1px !important;
+      }
+      .notif-panel {
+        position: fixed !important;
+        top: 60px !important;
+        left: 10px !important;
+        right: 10px !important;
+        width: auto !important;
+        max-width: calc(100vw - 20px) !important;
+      }
+
+      /* Tarjetas, formularios y contenedores con padding móvil limpio */
+      .form-card, .stock-section {
+        padding: 1.05rem 0.95rem !important;
+        margin-bottom: 1.15rem !important;
+      }
+      .resumen-card {
+        padding: 1rem 1.05rem !important;
+      }
+      .resumen-card .rlabel {
+        font-size: 0.6rem !important;
+        letter-spacing: 1.5px !important;
+        margin-bottom: 0.4rem !important;
+        line-height: 1.35 !important;
+      }
+      .resumen-card .rvalor {
+        font-size: clamp(1.4rem, 5.5vw, 1.85rem) !important;
+        line-height: 1.1 !important;
+      }
+      .resumen-card .rsub {
+        font-size: 0.68rem !important;
+        line-height: 1.35 !important;
+      }
+
+      /* Colapsar todas las grillas inline multicolumna a 1 columna en móvil */
+      .main [style*="grid-template-columns"]:not(.keep-2col-mobile):not(.vis-kpi-strip):not(.le-img-grid),
+      .modal-overlay [style*="grid-template-columns"]:not(.keep-2col-mobile),
+      #modal-instalar-app [style*="grid-template-columns"]:not(.keep-2col-mobile),
+      #modal-mi-perfil [style*="grid-template-columns"]:not(.keep-2col-mobile),
+      #modal-acta-sic [style*="grid-template-columns"]:not(.keep-2col-mobile) {
+        grid-template-columns: 1fr !important;
+      }
+      .main [style*="grid-column"],
+      .modal-overlay [style*="grid-column"] {
+        grid-column: 1 / -1 !important;
+      }
+
+      /* Flex rows que deben envolver en móvil para no cruzar textos */
+      .flex-between {
+        flex-wrap: wrap !important;
+        gap: 0.6rem !important;
+      }
+      .dist-step {
+        flex-wrap: wrap !important;
+        gap: 0.5rem !important;
+        padding: 0.95rem !important;
+      }
+      .dist-step .step-number {
+        margin-right: 0.65rem !important;
+      }
+      .dist-step .step-info {
+        min-width: calc(100% - 45px);
+      }
+      .dist-step .step-value {
+        width: 100%;
+        text-align: right;
+        padding-top: 0.35rem;
+        border-top: 1px dashed var(--grisCl);
+        font-size: 1.05rem !important;
+      }
+      .stats-bar-row {
+        flex-wrap: wrap !important;
+        gap: 0.35rem !important;
+      }
+      .stats-bar-label {
+        min-width: 100% !important;
+      }
+
+      /* Tablas compactas y legibles */
+      thead th {
+        padding: 0.7rem 0.75rem !important;
+        font-size: 0.6rem !important;
+        white-space: nowrap;
+      }
+      tbody td {
+        padding: 0.75rem 0.75rem !important;
+        font-size: 0.76rem !important;
+      }
+      .preop-table thead th,
+      .preop-table tbody td,
+      .preop-table tfoot td {
+        padding: 0.65rem 0.7rem !important;
+        font-size: 0.74rem !important;
+      }
+
+      /* Vista previa Cotizador B2B y Acta SIC adaptables en pantalla móvil */
+      #b2b-print-view {
+        width: 100% !important;
+        min-height: auto !important;
+        padding: 1rem !important;
+        overflow-x: auto !important;
+      }
+      #acta-sic-printable-card {
+        padding: 1.05rem 0.95rem !important;
+      }
+      .modal {
+        padding: 1.25rem 1.1rem !important;
+        margin: 0.65rem !important;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .resumen-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.68rem !important;
+      }
+      .stock-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .vis-kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      .vis-subtab-btn {
+        min-width: 100% !important;
+      }
+      .login-card {
+        padding: 1.35rem 1rem !important;
+        margin: 1.25rem auto !important;
+      }
+      #login-card-nicolas,
+      #login-card-felipe {
+        padding: 1.55rem 0.55rem 0.75rem !important;
+      }
+      #header-profile-role {
+        display: none !important;
       }
     }
 </style>
@@ -375,19 +643,19 @@
     <p style="margin-bottom:1.25rem; font-size:0.78rem;">Cada cambio queda registrado en la bitácora con tu perfil.</p>
 
     <!-- Selector Visual de Perfiles: Nicolás vs Felipe -->
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1.35rem;">
-      <div id="login-card-nicolas" onclick="seleccionarPerfilLogin('nicolas')" style="border:2px solid #0C4E57; background:#f0fdfa; border-radius:10px; padding:0.9rem 0.75rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
-        <span style="position:absolute; top:6px; right:6px; background:#0C4E57; color:#fff; font-size:0.52rem; font-weight:800; padding:2px 6px; border-radius:99px; letter-spacing:0.6px;">👑 MAESTRO</span>
-        <div id="login-avatar-nicolas" style="width:54px; height:54px; border-radius:50%; background:#111111; color:#ffffff; font-size:1rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0.25rem auto 0.5rem; overflow:hidden; border:2px solid #0C4E57; box-shadow:0 4px 12px rgba(0,0,0,0.12);">NC</div>
+    <div class="keep-2col-mobile" style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1.35rem;">
+      <div id="login-card-nicolas" onclick="seleccionarPerfilLogin('nicolas')" style="border:2px solid #0C4E57; background:#f0fdfa; border-radius:10px; padding:0.8rem 0.65rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
+        <div style="margin-bottom:0.35rem;"><span style="display:inline-block; background:#0C4E57; color:#fff; font-size:0.52rem; font-weight:800; padding:2px 7px; border-radius:99px; letter-spacing:0.6px;">👑 MAESTRO</span></div>
+        <div id="login-avatar-nicolas" style="width:52px; height:52px; border-radius:50%; background:#111111; color:#ffffff; font-size:1rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.45rem; overflow:hidden; border:2px solid #0C4E57; box-shadow:0 4px 12px rgba(0,0,0,0.12);">NC</div>
         <div style="font-size:0.85rem; font-weight:700; color:#0f172a;" id="login-name-nicolas">Nicolás</div>
-        <div style="font-size:0.64rem; color:#0C4E57; font-weight:600; margin-top:2px;">Socio Fundador · Acceso Total</div>
+        <div style="font-size:0.63rem; color:#0C4E57; font-weight:600; margin-top:2px; line-height:1.25;">Socio Fundador · Acceso Total</div>
       </div>
 
-      <div id="login-card-felipe" onclick="seleccionarPerfilLogin('felipe')" style="border:1.5px solid var(--grisCl); background:var(--blanco); border-radius:10px; padding:0.9rem 0.75rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
-        <span style="position:absolute; top:6px; right:6px; background:#334155; color:#fff; font-size:0.52rem; font-weight:800; padding:2px 6px; border-radius:99px; letter-spacing:0.6px;">🤝 SOCIO</span>
-        <div id="login-avatar-felipe" style="width:54px; height:54px; border-radius:50%; background:#334155; color:#ffffff; font-size:1rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0.25rem auto 0.5rem; overflow:hidden; border:2px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.08);">FE</div>
+      <div id="login-card-felipe" onclick="seleccionarPerfilLogin('felipe')" style="border:1.5px solid var(--grisCl); background:var(--blanco); border-radius:10px; padding:0.8rem 0.65rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
+        <div style="margin-bottom:0.35rem;"><span style="display:inline-block; background:#334155; color:#fff; font-size:0.52rem; font-weight:800; padding:2px 7px; border-radius:99px; letter-spacing:0.6px;">🤝 SOCIO</span></div>
+        <div id="login-avatar-felipe" style="width:52px; height:52px; border-radius:50%; background:#334155; color:#ffffff; font-size:1rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.45rem; overflow:hidden; border:2px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.08);">FE</div>
         <div style="font-size:0.85rem; font-weight:700; color:#0f172a;" id="login-name-felipe">Felipe</div>
-        <div style="font-size:0.64rem; color:#64748b; font-weight:600; margin-top:2px;">Socio Co-Admin · 30%</div>
+        <div style="font-size:0.63rem; color:#64748b; font-weight:600; margin-top:2px; line-height:1.25;">Socio Co-Admin · 30%</div>
       </div>
     </div>
 
@@ -422,7 +690,7 @@
             <div style="font-size:0.63rem; color:var(--grisMed); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sidebar-profile-sub">Acceso Total · 70%</div>
           </div>
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.35rem; margin-top:0.65rem; padding-top:0.55rem; border-top:1px solid var(--grisCl);">
+        <div class="keep-2col-mobile" style="display:grid; grid-template-columns:1fr 1fr; gap:0.35rem; margin-top:0.65rem; padding-top:0.55rem; border-top:1px solid var(--grisCl);">
           <button type="button" onclick="abrirModalMiPerfil()" style="background:var(--blanco); color:var(--negro); border:1px solid var(--grisCl); border-radius:5px; padding:0.32rem 0.4rem; font-family:inherit; font-size:0.62rem; font-weight:700; cursor:pointer;">📷 Mi Perfil / Foto</button>
           <button type="button" onclick="cambiarTab('auditoria-equipo', document.getElementById('tab-btn-auditoria-equipo'))" style="background:#0C4E57; color:#ffffff; border:1px solid #0C4E57; border-radius:5px; padding:0.32rem 0.4rem; font-family:inherit; font-size:0.62rem; font-weight:700; cursor:pointer;">🕵️ Ver Cambios</button>
         </div>
@@ -566,10 +834,10 @@
     <!-- TAB ENVÍOS / LOGÍSTICA -->
     <div id="tab-envios" class="tab-content">
       <div class="form-card hover-module">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem">
           <div class="section-title" style="margin:0;font-size:1.1rem">Logística y Despachos</div>
           
-          <div class="filtros-bar" style="margin:0; gap:0.5rem; display:flex;">
+          <div class="filtros-bar" style="margin:0; gap:0.5rem; display:flex; flex-wrap:wrap;">
             <button class="btn btn-negro" onclick="imprimirRotulosLote()" style="font-size:0.75rem; padding:0.4rem 0.8rem">Imprimir Seleccionados</button>
 
             <select id="filtro-envios-estado" onchange="renderEnvios()">
@@ -579,21 +847,23 @@
             </select>
           </div>
         </div>
-        <table class="tabla-admin">
-          <thead>
-            <tr>
-              <th>ID Pedido</th>
-              <th>Cliente / Ciudad</th>
-              <th>Empresa</th>
-              <th>Número de Guía</th>
-              <th>Estado Logístico</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="tabla-envios">
-            <tr><td colspan="6" class="loading">Cargando...</td></tr>
-          </tbody>
-        </table>
+        <div class="tabla-wrap">
+          <table class="tabla-admin">
+            <thead>
+              <tr>
+                <th>ID Pedido</th>
+                <th>Cliente / Ciudad</th>
+                <th>Empresa</th>
+                <th>Número de Guía</th>
+                <th>Estado Logístico</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-envios">
+              <tr><td colspan="6" class="loading">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -615,10 +885,12 @@
           <div class="section-title" style="margin-bottom:0">Órdenes a Fábrica</div>
           <button class="btn btn-gris btn-sm" onclick="nuevaOrdenProduccion()">+ Nueva Orden</button>
         </div>
-        <table style="margin-top:1rem; width:100%">
-          <thead><tr><th>Modelo</th><th>Color</th><th>Talla</th><th>Cantidad</th><th>F. Esperada</th><th>Estado</th><th>Acción</th></tr></thead>
-          <tbody id="tabla-produccion"><tr><td colspan="7" class="loading">Cargando órdenes...</td></tr></tbody>
-        </table>
+        <div class="tabla-wrap" style="margin-top:1rem;">
+          <table style="width:100%">
+            <thead><tr><th>Modelo</th><th>Color</th><th>Talla</th><th>Cantidad</th><th>F. Esperada</th><th>Estado</th><th>Acción</th></tr></thead>
+            <tbody id="tabla-produccion"><tr><td colspan="7" class="loading">Cargando órdenes...</td></tr></tbody>
+          </table>
+        </div>
       </div>
 
 <div id="stock-grid" class="stock-grid"><div class="loading">Cargando inventario...</div></div>
@@ -631,8 +903,8 @@
         <div style="font-size:0.8rem; color:var(--grisMed); margin-bottom:1.5rem;">
           Basado en el histórico de ventas reales. Úsalo para planear exactamente cuántas prendas hacer de cada talla en tu próximo lote (Drop).
         </div>
-        <div style="display:flex; gap:2rem; align-items:center;">
-          <div style="flex:1;">
+        <div style="display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap;">
+          <div style="flex:1; min-width:220px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-size:0.85rem; font-weight:600;">
               <span>Talla S</span><span id="prod-pct-s">0%</span>
             </div>
@@ -999,17 +1271,19 @@
         </div>
 
         <div class="section-title" style="margin-bottom:1rem; font-size:1rem;">Historial de Inversiones</div>
-        <table style="width:100%">
-          <thead><tr><th>Fecha</th><th>Plataforma</th><th>Campaña & Estrategia</th><th>Objetivo</th><th style="text-align:right">Inversión</th></tr></thead>
-          <tbody id="tabla-pauta"><tr><td colspan="5" class="loading">Cargando...</td></tr></tbody>
-        </table>
+        <div class="tabla-wrap">
+          <table style="width:100%">
+            <thead><tr><th>Fecha</th><th>Plataforma</th><th>Campaña & Estrategia</th><th>Objetivo</th><th style="text-align:right">Inversión</th></tr></thead>
+            <tbody id="tabla-pauta"><tr><td colspan="5" class="loading">Cargando...</td></tr></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
     <!-- TAB FINANZAS / RENTABILIDAD -->
     <div id="tab-finanzas" class="tab-content">
       <div class="form-card hover-module" style="padding-top:1rem;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem">
           <div class="section-title" style="margin:0;font-size:1.3rem;font-family:'Cormorant Garamond',serif">Dashboard Financiero</div>
           <button class="btn btn-negro btn-sm" onclick="exportarFinanzasCSV()">⬇ Descargar Reporte</button>
         </div>
@@ -1024,8 +1298,8 @@
 <div id="sub-resumen" class="fin-subtab-content active">
 
         <!-- META MENSUAL Y PACING -->
-        <div style="background:#fff; border:1px solid var(--grisCl); border-radius:8px; padding:1.5rem; margin-bottom:1.5rem;">
-          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1rem;">
+        <div style="background:#fff; border:1px solid var(--grisCl); border-radius:8px; padding:1.25rem; margin-bottom:1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
             <div>
               <div class="section-title" style="margin-bottom:0.2rem; font-size:1.1rem;">🎯 Meta de Ventas del Mes</div>
               <div id="meta-pacing-text" style="font-size:0.8rem; color:var(--grisMed);">Cargando proyección...</div>
@@ -1169,8 +1443,8 @@
         </div>
 
         <!-- MARGEN NETO REAL (con deducciones) -->
-        <div id="fin-margen-neto-real" style="background:var(--negro); color:var(--blanco); border-radius:8px; padding:1.5rem; margin-bottom:2rem; display:none;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <div id="fin-margen-neto-real" style="background:var(--negro); color:var(--blanco); border-radius:8px; padding:1.25rem; margin-bottom:2rem; display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
             <div>
               <div style="font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; color:#aaa; margin-bottom:0.3rem;">Utilidad Neta Real (post-deducciones)</div>
               <div style="font-size:2rem; font-weight:700; font-family:'Cormorant Garamond', serif;" id="fin-utilidad-real">$0</div>
@@ -1200,12 +1474,12 @@
         </div>
 
         <!-- Módulo de Punto de Equilibrio -->
-        <div id="fin-breakeven-container" style="display:none; margin-bottom: 2rem; padding: 1.5rem; background: #fff4f4; border: 1px solid #fbdada; border-radius: 8px;">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-            <div>
+        <div id="fin-breakeven-container" style="display:none; margin-bottom: 2rem; padding: 1.25rem; background: #fff4f4; border: 1px solid #fbdada; border-radius: 8px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
+            <div style="flex:1; min-width:220px;">
               <div style="font-size:0.75rem; color:var(--rojo); font-weight:bold; letter-spacing:1px; text-transform:uppercase; margin-bottom:0.5rem">📉 Operando en Pérdida (Recuperación de Inversión)</div>
               <div style="font-size:1.1rem; color:var(--negro); font-weight:300;">Falta recuperar <strong id="fin-breakeven-monto" style="font-weight:600; color:var(--rojo)">...</strong> para llegar al Punto de Equilibrio.</div>
-              <div style="font-size:0.85rem; color:var(--grisMed); margin-top:0.5rem; max-width:80%;">
+              <div style="font-size:0.85rem; color:var(--grisMed); margin-top:0.5rem;">
                 Con tu margen bruto promedio actual del <strong id="fin-breakeven-margen">...%</strong>, necesitas generar aproximadamente <strong id="fin-breakeven-ventas">...</strong> en ventas brutas para cubrir esta inversión inicial.
               </div>
             </div>
@@ -1230,26 +1504,28 @@
            <div style="font-size:1.1rem; color:var(--negro); font-weight:300;">¡Has superado el punto de equilibrio! Tu operación es 100% rentable.</div>
         </div>
 
-        <table class="tabla-admin">
-          <thead>
-            <tr>
-              <th>Top Prendas Rentables (Histórico de Ventas)</th>
-              <th style="text-align:center">Cant. Vendida</th>
-              <th style="text-align:right">Ingresos Brutos</th>
-              <th style="text-align:right">Costo Producción</th>
-              <th style="text-align:right">Margen Bruto</th>
-              <th style="text-align:right">Utilidad Bruta</th>
-            </tr>
-          </thead>
-          <tbody id="tabla-finanzas-prendas">
-            <tr><td colspan="6" class="loading">Cargando...</td></tr>
-          </tbody>
-        </table>
+        <div class="tabla-wrap" style="margin-bottom:2rem;">
+          <table class="tabla-admin">
+            <thead>
+              <tr>
+                <th>Top Prendas Rentables (Histórico de Ventas)</th>
+                <th style="text-align:center">Cant. Vendida</th>
+                <th style="text-align:right">Ingresos Brutos</th>
+                <th style="text-align:right">Costo Producción</th>
+                <th style="text-align:right">Margen Bruto</th>
+                <th style="text-align:right">Utilidad Bruta</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-finanzas-prendas">
+              <tr><td colspan="6" class="loading">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
 
 
         <!-- CASHFLOW CHART -->
-        <div style="background:#fff; border:1px solid var(--grisCl); border-radius:8px; padding:1.5rem; margin-bottom:2rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <div style="background:#fff; border:1px solid var(--grisCl); border-radius:8px; padding:1.25rem; margin-bottom:2rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
             <div class="section-title" style="margin-bottom:0; font-size:1.1rem;">💸 Flujo de Caja (Últimos 30 Días)</div>
             <div style="font-size:0.8rem; color:var(--grisMed);">Ingresos (Ventas cobradas) vs Salidas (Gastos Operativos)</div>
           </div>
@@ -1682,22 +1958,24 @@
         <div style="font-size:0.8rem;color:var(--grisMed);margin-bottom:1rem;line-height:1.5">
           Proyección de rentabilidad por unidad basada en los precios de venta al público y los costos de producción configurados en el inventario. <strong>Haz clic en cualquier prenda</strong> (Bogotá, Lima, Oslo, Kyoto, etc.) para abrir el desglose financiero interactivo y ver a qué se debe exactamente cada margen bruto y neto.
         </div>
-        <table class="tabla-admin" style="margin-bottom:2rem;">
-          <thead>
-            <tr>
-              <th>Modelo (Prenda)</th>
-              <th style="text-align:right">Precio Venta</th>
-              <th style="text-align:right">Costo Producción</th>
-              <th style="text-align:right">Ganancia Bruta</th>
-              <th style="text-align:right">Margen Bruto (%)</th>
-              <th style="text-align:right">Ganancia Neta</th>
-              <th style="text-align:right">Margen Neto (%)</th>
-            </tr>
-          </thead>
-          <tbody id="tabla-finanzas-catalogo">
-            <tr><td colspan="5" class="loading">Cargando...</td></tr>
-          </tbody>
-        </table>
+        <div class="tabla-wrap" style="margin-bottom:2rem;">
+          <table class="tabla-admin">
+            <thead>
+              <tr>
+                <th>Modelo (Prenda)</th>
+                <th style="text-align:right">Precio Venta</th>
+                <th style="text-align:right">Costo Producción</th>
+                <th style="text-align:right">Ganancia Bruta</th>
+                <th style="text-align:right">Margen Bruto (%)</th>
+                <th style="text-align:right">Ganancia Neta</th>
+                <th style="text-align:right">Margen Neto (%)</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-finanzas-catalogo">
+              <tr><td colspan="7" class="loading">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
 
 
         </div>
@@ -1728,32 +2006,34 @@
             <button type="button" class="btn btn-negro preop-submit-btn" onclick="agregarGastoFijo()">+ Registrar Gasto</button>
           </div>
 
-          <table class="preop-table">
-            <thead>
-              <tr>
-                <th>Fecha</th>
-                <th>Categoría</th>
-                <th>Descripción</th>
-                <th class="col-money">Monto (COP)</th>
-              </tr>
-            </thead>
-            <tbody id="tabla-gastos-operativos">
-              <tr><td colspan="4" class="loading">Cargando...</td></tr>
-            </tbody>
-          </table>
+          <div class="tabla-wrap">
+            <table class="preop-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Categoría</th>
+                  <th>Descripción</th>
+                  <th class="col-money">Monto (COP)</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-gastos-operativos">
+                <tr><td colspan="4" class="loading">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         
 </div>
 <div id="sub-simulador" class="fin-subtab-content">
 <!-- SIMULADOR HIPOTÉTICOS -->
-        <div class="form-card hover-module" id="simulador-card" style="margin-top:2.5rem; background:var(--blanco); border:1px solid var(--grisCl); box-shadow:0 4px 12px rgba(0,0,0,0.05)">
+        <div class="form-card hover-module" id="simulador-card" style="margin-top:1.5rem; background:var(--blanco); border:1px solid var(--grisCl); box-shadow:0 4px 12px rgba(0,0,0,0.05)">
           <div class="section-title">Simulador de Escenarios (Venta de Inventario)</div>
           <div style="font-size:0.85rem; color:var(--grisMed); margin-bottom:1.5rem;">Descubre cuánto dinero ingresaría a tu cuenta si vendes el stock actual de fábrica.</div>
           
-          <div style="display:flex; align-items:center; gap:1rem; margin-bottom:2rem; background:var(--grisF); padding:1rem; border-radius:8px">
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:2rem; background:var(--grisF); padding:1rem; border-radius:8px">
             <span style="font-weight:600; white-space:nowrap;">Si logramos vender el: </span>
-            <input type="range" id="sim-slider" min="0" max="100" value="100" step="1" style="flex:1; cursor:pointer;" oninput="actualizarSimulador(this.value)">
+            <input type="range" id="sim-slider" min="0" max="100" value="100" step="1" style="flex:1; min-width:160px; cursor:pointer;" oninput="actualizarSimulador(this.value)">
             <span id="sim-slider-val" style="font-weight:bold; font-size:1.5rem; color:var(--negro); min-width:60px; text-align:right">100%</span>
             <span style="font-weight:600">del stock actual.</span>
           </div>
@@ -1901,22 +2181,22 @@
 
                     <!-- Cruce del Retorno del 30% Pre-Operacional del Socio ($6.046.830) con Alto Contraste -->
                     <div style="margin-top:0.85rem; padding:0.85rem 0.95rem; background:#ffffff; border:1.5px solid #0C4E57; border-radius:6px; font-size:0.73rem; color:#0f172a;">
-                      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">
                         <label style="display:flex; align-items:center; gap:0.4rem; font-weight:700; color:#0C4E57; cursor:pointer; margin:0;">
                           <input type="checkbox" id="chk-cruce-preop-sim" checked onchange="actualizarSimulador(document.getElementById('sim-slider')?.value || 100)" style="accent-color:#0C4E57;">
                           Descontar al Socio Retorno Pre-Operacional (30%)
                         </label>
                         <span id="dist-preop-deuda-badge" style="font-weight:700; color:#ffffff; background:#0C4E57; padding:2px 8px; border-radius:99px; font-size:0.66rem; font-variant-numeric:tabular-nums;">$6.046.830</span>
                       </div>
-                      <div style="display:flex; justify-content:space-between; color:#334155; padding:3px 0; font-variant-numeric:tabular-nums;">
+                      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.35rem; color:#334155; padding:3px 0; font-variant-numeric:tabular-nums;">
                         <span>(+) Transferencia del Socio → Nico (Retorno Pre-Op):</span>
                         <strong id="dist-preop-cruce-val" style="color:#0C4E57;">$0</strong>
                       </div>
-                      <div style="display:flex; justify-content:space-between; color:#0f172a; padding:5px 0 3px; margin-top:4px; border-top:1px dashed #cbd5e1; font-weight:700; font-variant-numeric:tabular-nums;">
+                      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.35rem; color:#0f172a; padding:5px 0 3px; margin-top:4px; border-top:1px dashed #cbd5e1; font-weight:700; font-variant-numeric:tabular-nums;">
                         <span>= Total Efectivo a Recibir por Nicolás:</span>
                         <span id="dist-rep-nico-final" style="color:#15803d;">$0</span>
                       </div>
-                      <div style="display:flex; justify-content:space-between; color:#334155; padding:2px 0; font-weight:700; font-variant-numeric:tabular-nums;">
+                      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.35rem; color:#334155; padding:2px 0; font-weight:700; font-variant-numeric:tabular-nums;">
                         <span>= Neto Libre para el Socio (Post-Retorno a Nico):</span>
                         <span id="dist-rep-socio-final">$0</span>
                       </div>
@@ -1941,13 +2221,13 @@
     <!-- TAB CÓDIGOS DE DESCUENTO (Lista) -->
     <div id="tab-descuentos" class="tab-content">
       <div class="form-card hover-module">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem">
           <div class="section-title" style="margin:0;font-size:1.1rem">Códigos Activos & Usados</div>
           
-          <div class="filtros-bar" style="margin:0; gap:0.5rem; display:flex;">
+          <div class="filtros-bar" style="margin:0; gap:0.5rem; display:flex; flex-wrap:wrap;">
             <button class="btn btn-negro" onclick="imprimirRotulosLote()" style="font-size:0.75rem; padding:0.4rem 0.8rem">Imprimir Seleccionados</button>
 
-            <select id="filtro-desc-estado" onchange="renderDescuentosLista()" style="min-width:200px">
+            <select id="filtro-desc-estado" onchange="renderDescuentosLista()" style="min-width:160px">
               <option value="todos">Todos los códigos</option>
               <option value="disponibles">Solo Disponibles</option>
               <option value="usados">Solo Usados</option>
@@ -2094,7 +2374,7 @@
             </div>
 
             <!-- Cabecera de Columnas Clara (sin "SKU") -->
-            <div style="display:grid; grid-template-columns: 1.35fr 1.65fr 115px 155px 130px 68px; gap:0.55rem; padding:0.5rem 0.6rem; background:#111; color:#fff; border-radius:6px 6px 0 0; font-size:0.68rem; font-weight:600; letter-spacing:0.8px; text-transform:uppercase; align-items:center;">
+            <div class="b2b-table-head">
               <div>Uniforme / Prenda</div>
               <div>Color, Tallas y Descripción de la Prenda</div>
               <div style="text-align:center;">Unidades</div>
@@ -2196,10 +2476,12 @@
           <!-- HISTORIAL DE COTIZACIONES ABAJO -->
           <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--grisCl);">
             <div class="section-title" style="margin-bottom:0.75rem; font-size:1rem;">📋 Historial de Cotizaciones Guardadas</div>
-            <table style="width:100%">
-              <thead><tr><th>#</th><th>Cliente / Institución</th><th>Unidades / Ítems</th><th>Total</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
-              <tbody id="tabla-cotizaciones"><tr><td colspan="7" class="loading">Cargando...</td></tr></tbody>
-            </table>
+            <div class="tabla-wrap">
+              <table style="width:100%">
+                <thead><tr><th>#</th><th>Cliente / Institución</th><th>Unidades / Ítems</th><th>Total</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+                <tbody id="tabla-cotizaciones"><tr><td colspan="7" class="loading">Cargando...</td></tr></tbody>
+              </table>
+            </div>
           </div>
         </div>
 
@@ -2295,16 +2577,16 @@
 
     <!-- TAB CLIENTES -->
     <div id="tab-clientes" class="tab-content">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1.5rem">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem">
         <div>
           <div class="section-title" style="margin-bottom:0">Base de Clientes (CRM)</div>
           <div style="font-size:.7rem;color:var(--grisMed);margin-top:.4rem" id="clientes-resumen">Cargando...</div>
         </div>
         
-          <div class="filtros-bar" style="margin:0; gap:0.5rem; display:flex;">
+          <div class="filtros-bar" style="margin:0; gap:0.5rem; display:flex; flex-wrap:wrap;">
             <button class="btn btn-negro" onclick="imprimirRotulosLote()" style="font-size:0.75rem; padding:0.4rem 0.8rem">Imprimir Seleccionados</button>
 
-          <input type="text" id="filtro-cliente-buscar" placeholder="🔍 Buscar nombre/tel..." oninput="filtrarClientes()" style="width:200px">
+          <input type="text" id="filtro-cliente-buscar" placeholder="🔍 Buscar nombre/tel..." oninput="filtrarClientes()" style="width:200px; max-width:100%;">
           <button class="btn btn-gris btn-sm" onclick="cargarClientes()">↻ Actualizar</button>
         </div>
       </div>
@@ -2312,7 +2594,7 @@
       
       <!-- ALERTAS CRM -->
       <div id="crm-recompra-container" style="display:none; background:#fff3e0; border:1px solid #ffcc80; border-radius:8px; padding:1rem; margin-bottom:1.5rem;">
-        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.8rem;">
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem;">
           <span style="font-size:1.2rem;">🔔</span>
           <strong style="color:#e65100;">Oportunidades de Recompra Activas</strong>
           <span style="font-size:0.75rem; color:var(--grisMed); margin-left:auto;">Clientes que compraron hace 3 - 5 meses</span>
@@ -2331,7 +2613,7 @@
               <th>Ciudad</th>
               <th>Pedidos</th>
               <th>Última Compra</th>
-              <th style="min-width:200px">Total Gastado (COP)</th>
+              <th style="min-width:160px">Total Gastado (COP)</th>
             </tr>
           </thead>
           <tbody id="tabla-clientes">
@@ -2344,7 +2626,7 @@
     <!-- TAB EMBAJADORAS -->
     <div id="tab-embajadoras" class="tab-content">
       <div class="form-card hover-module">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem">
           <div class="section-title" style="margin:0;font-size:1.1rem">Programa de Embajadoras (Referidos)</div>
           <button class="btn btn-negro btn-sm" onclick="crearEmbajadora()">+ Nueva Embajadora</button>
         </div>
@@ -2372,7 +2654,7 @@
     <!-- TAB GIFTCARDS -->
     <div id="tab-giftcards" class="tab-content">
       <div class="form-card hover-module">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem">
           <div class="section-title" style="margin:0;font-size:1.1rem">Gift Cards / Saldo a Favor (Wallet)</div>
           <button class="btn btn-negro btn-sm" onclick="crearGiftcard()">+ Emitir Gift Card</button>
         </div>
@@ -3547,12 +3829,12 @@
     </div>
 
     <!-- Tarjetas de los 2 Perfiles del Equipo (Nicolás & Felipe) -->
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.15rem; margin-bottom:1.5rem;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.15rem; margin-bottom:1.5rem;">
       <!-- Tarjeta Perfil 1: Nicolás (Maestro) -->
-      <div style="background:var(--blanco); border:2px solid #0C4E57; border-radius:10px; padding:1.15rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;">
-        <div style="display:flex; align-items:center; gap:0.9rem;">
-          <div id="eq-card-avatar-nicolas" style="width:58px; height:58px; border-radius:50%; background:#111111; color:#ffffff; font-size:1.15rem; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden; border:2.5px solid #0C4E57; flex-shrink:0;">NC</div>
-          <div>
+      <div style="background:var(--blanco); border:2px solid #0C4E57; border-radius:10px; padding:1.15rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+        <div style="display:flex; align-items:center; gap:0.9rem; min-width:0; flex:1;">
+          <div id="eq-card-avatar-nicolas" style="width:54px; height:54px; border-radius:50%; background:#111111; color:#ffffff; font-size:1.1rem; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden; border:2.5px solid #0C4E57; flex-shrink:0;">NC</div>
+          <div style="min-width:0; flex:1;">
             <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
               <strong style="font-size:0.95rem; color:var(--negro);" id="eq-card-name-nicolas">Nicolás Cortés</strong>
               <span style="background:#0C4E57; color:#ffffff; font-size:0.58rem; font-weight:800; padding:2px 8px; border-radius:99px; letter-spacing:0.6px;">👑 PERFIL MAESTRO · 70%</span>
@@ -3565,10 +3847,10 @@
       </div>
 
       <!-- Tarjeta Perfil 2: Felipe (Socio) -->
-      <div style="background:var(--blanco); border:1.5px solid var(--grisCl); border-radius:10px; padding:1.15rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;">
-        <div style="display:flex; align-items:center; gap:0.9rem;">
-          <div id="eq-card-avatar-felipe" style="width:58px; height:58px; border-radius:50%; background:#334155; color:#ffffff; font-size:1.15rem; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden; border:2.5px solid #64748b; flex-shrink:0;">FE</div>
-          <div>
+      <div style="background:var(--blanco); border:1.5px solid var(--grisCl); border-radius:10px; padding:1.15rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+        <div style="display:flex; align-items:center; gap:0.9rem; min-width:0; flex:1;">
+          <div id="eq-card-avatar-felipe" style="width:54px; height:54px; border-radius:50%; background:#334155; color:#ffffff; font-size:1.1rem; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden; border:2.5px solid #64748b; flex-shrink:0;">FE</div>
+          <div style="min-width:0; flex:1;">
             <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
               <strong style="font-size:0.95rem; color:var(--negro);" id="eq-card-name-felipe">Felipe</strong>
               <span style="background:#334155; color:#ffffff; font-size:0.58rem; font-weight:800; padding:2px 8px; border-radius:99px; letter-spacing:0.6px;">🤝 PERFIL SOCIO · 30%</span>
@@ -9123,7 +9405,6 @@ function b2bAgregarItem(presetKey = 'OSLO', customData = null) {
 
   const row = document.createElement('div');
   row.className = 'b2b-item-row';
-  row.style.cssText = 'display:grid; grid-template-columns: 1.35fr 1.65fr 115px 155px 130px 68px; gap:0.55rem; align-items:center; background:var(--blanco); padding:0.55rem 0.6rem; border:1px solid var(--grisCl); border-radius:6px;';
 
   const optionsHtml = Object.entries(B2B_CATALOGO_YOSSICO).map(([k, v]) =>
     `<option value="${k}" ${k === presetKey ? 'selected' : ''}>${k === 'CUSTOM' ? '✍️ ' + v.nombre : '👗 ' + v.nombre}</option>`

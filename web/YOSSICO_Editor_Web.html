@@ -418,6 +418,53 @@
       background: #fff;
     }
 
+    @media (max-width: 900px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+      .studio-topbar {
+        height: auto;
+        min-height: 54px;
+        padding: 0.55rem 0.75rem;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+      .studio-topbar__left,
+      .studio-topbar__center,
+      .studio-topbar__right {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+      .studio-page-tabs {
+        overflow-x: auto;
+        max-width: 100%;
+      }
+      .studio-body {
+        flex-direction: column;
+        overflow: visible;
+      }
+      .studio-sidebar {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-height: 58vh;
+        border-right: none;
+        border-bottom: 2px solid var(--border);
+      }
+      .studio-sidebar.collapsed {
+        margin-left: 0;
+        display: none;
+      }
+      .studio-canvas {
+        width: 100%;
+        height: 68vh;
+        min-height: 460px;
+        padding: 0.4rem;
+      }
+    }
+
     /* Toast */
     .studio-toast {
       position: fixed;

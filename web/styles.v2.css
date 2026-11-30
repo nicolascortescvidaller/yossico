@@ -913,13 +913,50 @@ body.cursor-hover .cursor-ring {
   border-bottom: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .nav {
-    padding: 0 24px;
+    padding: 0 28px;
+  }
+  .nav__links {
+    gap: 20px;
+  }
+  .nav__links a {
+    font-size: 11px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 960px) {
+  .nav {
+    padding: 0 20px;
+    background: rgba(245, 244, 241, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   }
 
   .nav__links {
-    gap: 20px;
+    display: none;
+  }
+
+  .nav__actions {
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .nav__hamburger {
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-left: 4px;
+  }
+
+  .nav__mobile-menu {
+    display: flex;
+    top: 101px;
   }
 
   .section {
@@ -929,8 +966,6 @@ body.cursor-hover .cursor-ring {
   .section--sm {
     padding: 60px 24px;
   }
-
-
 
   .breadcrumb {
     padding: 72px 24px 0;
@@ -972,11 +1007,15 @@ body.cursor-hover .cursor-ring {
 
   #barra-envio-gratis {
     font-size: 10px !important;
-    padding: 8px 10px !important;
+    height: 34px !important;
+    padding: 0 10px !important;
     letter-spacing: 0.03em !important;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
 
   /* Custom cursor off on touch */
@@ -1007,26 +1046,34 @@ body.cursor-hover .cursor-ring {
     height: auto;
   }
 
-  /* Nav: show hamburger, hide desktop links */
+  /* Nav: show hamburger, hide desktop links, solid backdrop to prevent text overlap */
   .nav {
     top: 34px;
     height: 52px;
-    padding: 0 16px;
+    padding: 0 14px;
+    background: rgba(245, 244, 241, 0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .nav__logo {
+    font-size: 18px !important;
+    letter-spacing: 3px !important;
   }
   .nav__links {
     display: none;
   }
   .nav__actions {
     margin-left: auto;
-    gap: 8px;
+    gap: 6px;
   }
   .nav__hamburger {
     display: inline-flex;
     align-items: flex-end;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    margin-left: 4px;
+    width: 38px;
+    height: 38px;
+    margin-left: 2px;
   }
   .nav__mobile-menu {
     display: flex;

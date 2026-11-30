@@ -421,6 +421,16 @@
       .countdown__num { font-size: clamp(18px, 5vw, 24px); }
       .countdown__sep { font-size: 16px; padding-bottom: 4px; margin: 0 2px; }
     }
+    @media (max-width: 600px) {
+      :root {
+        --barra-h: 34px;
+        --nav-h: 52px;
+        --fixed-top: 86px; /* 34px barra + 52px nav = 86px exactos */
+      }
+      body {
+        padding-top: 0 !important;
+      }
+    }
     @media (max-width: 380px) {
       .countdown__unit { padding: 0 3px; }
       .countdown__num { font-size: 18px; }
