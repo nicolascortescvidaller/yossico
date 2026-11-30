@@ -22,6 +22,15 @@
   <meta name="twitter:image" content="https://yossico.com/img/og-yossico.jpg">
 
 <title>YOSSICO · Panel Admin</title>
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="YOSSICO Admin">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="YOSSICO Admin">
+<link rel="manifest" href="admin-manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="admin-icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="admin-icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
@@ -220,21 +229,110 @@
     .subtab-btn.active { color:var(--negro); border-bottom:2px solid var(--negro); }
     .fin-subtab-content { display:none; }
     .fin-subtab-content.active { display:block; animation: fadeIn 0.3s; }
+
+    /* SOPORTE NATIVO APP MAC & iOS (STANDALONE PWA / MOBILE DRAWER) */
+    .header {
+      padding-top: max(1rem, env(safe-area-inset-top));
+      padding-left: max(1.5rem, env(safe-area-inset-left));
+      padding-right: max(1.5rem, env(safe-area-inset-right));
+    }
+    .btn-install-app {
+      background: #0C4E57;
+      color: #ffffff;
+      border: 1px solid #14b8a6;
+      padding: 0.38rem 0.78rem;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .btn-install-app:hover {
+      background: #0f626e;
+      transform: translateY(-1px);
+    }
+    .btn-mobile-menu {
+      display: none;
+      background: none;
+      border: 1px solid var(--grisCl);
+      color: var(--negro);
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-right: 0.65rem;
+      flex-shrink: 0;
+    }
+    .mobile-sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.48);
+      z-index: 140;
+      backdrop-filter: blur(2px);
+    }
+    @media (max-width: 960px) {
+      .btn-mobile-menu {
+        display: inline-flex;
+      }
+      .header-sub-desk {
+        display: none;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 270px;
+        z-index: 150;
+        transform: translateX(-100%);
+        transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+        overflow-y: auto;
+        padding-top: max(1.5rem, env(safe-area-inset-top));
+        padding-bottom: max(2rem, env(safe-area-inset-bottom));
+        box-shadow: 12px 0 36px rgba(0,0,0,0.25);
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .mobile-sidebar-backdrop.open {
+        display: block;
+      }
+      .main {
+        padding: 1.1rem 1rem max(2rem, env(safe-area-inset-bottom));
+      }
+    }
 </style>
 </head>
 <body>
 
 <!-- HEADER -->
 <div class="header" id="header-login">
-  <div style="width:240px;display:flex;align-items:center">
-    <div class="header-sub" style="color:var(--grisMed);font-size:.65rem;letter-spacing:4px;text-transform:uppercase;margin:0">Panel de Administración</div>
+  <div style="min-width:160px;display:flex;align-items:center">
+    <button type="button" class="btn-mobile-menu" id="btn-mobile-sidebar" onclick="toggleMobileSidebar()" aria-label="Menú">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <div class="header-sub header-sub-desk" style="color:var(--grisMed);font-size:.65rem;letter-spacing:4px;text-transform:uppercase;margin:0">Panel de Administración</div>
   </div>
   <div style="text-align:center;flex:1">
     <div class="header-logo" style="font-size: 1.6rem; font-weight: 300; letter-spacing: -1px; color: var(--negro); font-family: 'Montserrat', sans-serif;">YOSSICO</div>
   </div>
-  <div class="header-right" style="width:240px;justify-content:flex-end">
+  <div class="header-right" style="min-width:160px;justify-content:flex-end;gap:0.55rem">
+    <!-- BOTÓN INSTALAR APP MAC / iOS SIN TIENDA -->
+    <button type="button" class="btn-install-app" id="btn-header-install-app" onclick="abrirModalInstalarApp()" title="Descargar e instalar YOSSICO Admin en Mac o iPhone/iPad sin pasar por la tienda">
+      📲 <span class="hide-xs-txt">App Mac / iOS</span>
+    </button>
     <!-- MODO OSCURO -->
-    <button class="bell-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Cambiar tema" style="margin-right: 0.5rem">
+    <button class="bell-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Cambiar tema">
       <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
       </svg>
@@ -257,7 +355,7 @@
         <div id="notif-lista"><div class="notif-empty">Sin notificaciones nuevas</div></div>
       </div>
     </div>
-    <span id="usuario-info" class="header-sub" style="color:#555;margin:0 1rem"></span>
+    <span id="usuario-info" class="header-sub header-sub-desk" style="color:#555;margin:0 0.4rem"></span>
     <button class="btn btn-negro btn-sm" id="btn-logout" onclick="cerrarSesion()" style="display:none">Salir</button>
   </div>
 </div>
@@ -272,13 +370,19 @@
       <input type="password" id="input-pass" placeholder="••••••••">
     </div>
     <button class="btn btn-negro btn-full" onclick="login()">Entrar →</button>
+    <div style="margin-top:1.25rem; padding-top:1.1rem; border-top:1px solid var(--grisCl);">
+      <button type="button" onclick="abrirModalInstalarApp()" style="width:100%; background:var(--grisF); color:var(--negro); border:1px solid var(--grisCl); border-radius:6px; padding:0.6rem 0.8rem; font-family:inherit; font-size:0.7rem; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0.4rem;">
+        📲 Descargar App para Mac o iPhone (Sin App Store)
+      </button>
+    </div>
   </div>
 </div>
 
 <!-- PANEL PRINCIPAL -->
 <div id="panel" class="hidden">
+  <div class="mobile-sidebar-backdrop" id="mobile-sidebar-backdrop" onclick="cerrarMobileSidebar()"></div>
   <div class="admin-wrapper">
-    <div class="sidebar">
+    <div class="sidebar" id="admin-sidebar">
       <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:1rem">
       <button class="tab-btn active" onclick="cambiarTab('pedidos',this)">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
@@ -11199,7 +11303,192 @@ window.restaurarLandingOriginal = async function() {
   mostrarToast('Landing restaurada al diseño original ✓', 'ok');
 };
 
+// ── CENTRO DE INSTALACIÓN DIRECTA APP MAC & iOS (ESTILO SPOTIFY · SIN APP STORE) ──
+window._deferredPwaPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  window._deferredPwaPrompt = e;
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('admin-sw.js').catch(() => {});
+  });
+}
+
+window.toggleMobileSidebar = function() {
+  const sbEl = document.getElementById('admin-sidebar');
+  const bdEl = document.getElementById('mobile-sidebar-backdrop');
+  if (sbEl) sbEl.classList.toggle('mobile-open');
+  if (bdEl) bdEl.classList.toggle('open');
+};
+
+window.cerrarMobileSidebar = function() {
+  const sbEl = document.getElementById('admin-sidebar');
+  const bdEl = document.getElementById('mobile-sidebar-backdrop');
+  if (sbEl) sbEl.classList.remove('mobile-open');
+  if (bdEl) bdEl.classList.remove('open');
+};
+
+// Cerrar automáticamente el menú móvil al cambiar de pestaña en iPhone / iPad
+if (typeof cambiarTab === 'function') {
+  const _origCambiarTabMobile = cambiarTab;
+  window.cambiarTab = function(tab, btn) {
+    cerrarMobileSidebar();
+    return _origCambiarTabMobile.apply(this, arguments);
+  };
+}
+
+window.abrirModalInstalarApp = function() {
+  const modal = document.getElementById('modal-instalar-app');
+  if (!modal) return;
+  modal.style.display = 'flex';
+  const qrImg = document.getElementById('app-install-qr-img');
+  if (qrImg && !qrImg.getAttribute('src')) {
+    const targetUrl = encodeURIComponent('https://yossico.com/YOSSICO_Panel_Admin.html?install=1');
+    qrImg.setAttribute('src', `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=6&color=111111&bgcolor=FFFFFF&data=${targetUrl}`);
+  }
+};
+
+window.cerrarModalInstalarApp = function() {
+  const modal = document.getElementById('modal-instalar-app');
+  if (modal) modal.style.display = 'none';
+};
+
+window.instalarPwaUnClic = async function() {
+  if (window._deferredPwaPrompt) {
+    window._deferredPwaPrompt.prompt();
+    const { outcome } = await window._deferredPwaPrompt.userChoice;
+    if (outcome === 'accepted') {
+      window._deferredPwaPrompt = null;
+      mostrarToast('¡YOSSICO Admin instalada en tu computador! ✓', 'ok');
+      cerrarModalInstalarApp();
+    }
+    return;
+  }
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isSafari = /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua);
+  if (isIOS) {
+    window.location.href = 'YOSSICO_Admin_iOS.mobileconfig';
+    mostrarToast('Descargando perfil de instalación directa para iPhone / iPad...', 'ok');
+  } else if (isSafari) {
+    alert('En Safari para Mac:\n\n1. En la barra superior de tu Mac abre el menú "Archivo" → "Agregar al Dock..." (Add to Dock).\n2. O haz clic en el botón "Descargar YOSSICO Admin para Mac (.app)" de arriba para bajar el ejecutable directo estilo Spotify.');
+  } else {
+    alert('En tu navegador:\n\nHaz clic en el icono de instalación (computador con flecha) al lado derecho de la barra de direcciones URL, o descarga directamente la App nativa para Mac (.app) con el botón de arriba.');
+  }
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('install') === '1') {
+      setTimeout(abrirModalInstalarApp, 300);
+    }
+    // Si ya corre dentro de la App nativa de Mac o PWA standalone, ocultar el botón del header para máxima limpieza
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || params.get('app') === 'mac';
+    if (isStandalone) {
+      const btnHdr = document.getElementById('btn-header-install-app');
+      if (btnHdr) btnHdr.style.display = 'none';
+    }
+  } catch (_) {}
+});
+
 </script>
+
+<!-- MODAL DE DESCARGA E INSTALACIÓN DIRECTA MAC & iOS (ESTILO SPOTIFY · SIN TIENDA) -->
+<div id="modal-instalar-app" style="display:none; position:fixed; inset:0; background:rgba(10,12,16,0.75); backdrop-filter:blur(5px); z-index:9999; align-items:center; justify-content:center; padding:1rem; overflow-y:auto;">
+  <div style="background:#ffffff; color:#111111; width:100%; max-width:860px; border-radius:14px; border:1px solid #cbd5e1; box-shadow:0 25px 70px rgba(0,0,0,0.45); overflow:hidden; font-family:'Montserrat',sans-serif;">
+    
+    <!-- Cabecera Estilo Spotify Desktop -->
+    <div style="background:linear-gradient(135deg, #111111 0%, #162a2e 100%); color:#ffffff; padding:1.35rem 1.75rem; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <img src="admin-icon-192.png" alt="YOSSICO Admin" style="width:54px; height:54px; border-radius:12px; border:1.5px solid rgba(255,255,255,0.22); box-shadow:0 6px 18px rgba(0,0,0,0.4);">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <span style="background:#14b8a6; color:#042f2e; font-size:0.58rem; font-weight:800; padding:2px 8px; border-radius:99px; letter-spacing:1px; text-transform:uppercase;">INSTALADOR DIRECTO · SIN APP STORE</span>
+            <span style="font-size:0.65rem; color:#99f6e4; font-weight:600;">v2.0 Desktop &amp; Mobile</span>
+          </div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:600; letter-spacing:1px; margin-top:2px;">YOSSICO Admin — App para Mac &amp; iOS</div>
+          <div style="font-size:0.73rem; color:#cbd5e1;">Instala el panel administrativo como una aplicación independiente en tu Dock de Mac o en la pantalla de inicio de tu iPhone / iPad.</div>
+        </div>
+      </div>
+      <button type="button" onclick="cerrarModalInstalarApp()" style="background:rgba(255,255,255,0.12); color:#ffffff; border:none; width:34px; height:34px; border-radius:50%; font-size:1rem; cursor:pointer; flex-shrink:0;">✕</button>
+    </div>
+
+    <!-- Cuerpo en 2 Columnas: Mac (macOS) vs iPhone/iPad (iOS) -->
+    <div style="padding:1.5rem 1.75rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(330px, 1fr)); gap:1.25rem; background:#f8fafc;">
+      
+      <!-- TARJETA 1: MAC (macOS) -->
+      <div style="background:#ffffff; border:1.5px solid #0C4E57; border-radius:10px; padding:1.25rem; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+            <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#0C4E57;">🖥️ 1. Para Mac (macOS)</span>
+            <span style="background:#f0fdfa; color:#0C4E57; border:1px solid #99f6e4; font-size:0.6rem; font-weight:700; padding:2px 8px; border-radius:99px;">Apple Silicon &amp; Intel</span>
+          </div>
+          <div style="font-size:0.88rem; font-weight:700; color:#0f172a; margin-bottom:0.35rem;">Aplicación Nativa de Escritorio (.app)</div>
+          <div style="font-size:0.73rem; color:#475569; line-height:1.55; margin-bottom:1rem;">
+            Igual que Spotify: descarga el paquete oficial <strong>YOSSICO Admin.app</strong>, ábrelo y arrástralo a tu carpeta <strong>Aplicaciones</strong> o directamente a tu <strong>Dock de Mac</strong>. Abre en su propia ventana sin barras de navegador.
+          </div>
+
+          <a href="YOSSICO_Admin_Mac.zip" download="YOSSICO_Admin_Mac.zip" style="display:flex; align-items:center; justify-content:center; gap:0.5rem; width:100%; background:#111111; color:#ffffff; text-decoration:none; padding:0.78rem 1rem; border-radius:8px; font-size:0.75rem; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; box-shadow:0 6px 16px rgba(0,0,0,0.18); margin-bottom:0.65rem;">
+            ⬇️ Descargar YOSSICO Admin para Mac (.app)
+          </a>
+
+          <button type="button" onclick="instalarPwaUnClic()" style="width:100%; background:#0C4E57; color:#ffffff; border:none; padding:0.68rem 1rem; border-radius:8px; font-family:inherit; font-size:0.72rem; font-weight:700; letter-spacing:0.6px; cursor:pointer; margin-bottom:0.9rem;">
+            ⚡ O Instalar Directo en el Dock desde este Navegador
+          </button>
+        </div>
+
+        <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:0.7rem 0.85rem; font-size:0.68rem; color:#334155; line-height:1.5;">
+          <strong>💡 Cómo abrirla en Mac por primera vez:</strong><br>
+          1. Haz doble clic en <code>YOSSICO_Admin_Mac.zip</code> para extraer <strong>YOSSICO Admin.app</strong>.<br>
+          2. Como se instala directo sin pasar por la Mac App Store, la primera vez haz <strong>Clic Derecho (Control + Clic) → Abrir</strong> sobre <strong>YOSSICO Admin</strong> y pulsa <strong>Abrir</strong>.
+        </div>
+      </div>
+
+      <!-- TARJETA 2: iPHONE & iPAD (iOS / iPadOS) -->
+      <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:1.25rem; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+            <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#0f172a;">📱 2. Para iPhone &amp; iPad (iOS)</span>
+            <span style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; font-size:0.6rem; font-weight:700; padding:2px 8px; border-radius:99px;">Full-Screen App</span>
+          </div>
+          <div style="font-size:0.88rem; font-weight:700; color:#0f172a; margin-bottom:0.35rem;">Instalación Directa en Pantalla de Inicio</div>
+          <div style="font-size:0.73rem; color:#475569; line-height:1.55; margin-bottom:0.9rem;">
+            Instala el icono negro de <strong>YOSSICO Admin</strong> en tu iPhone o iPad a pantalla completa (sin barra de Safari y con menú lateral táctil) sin pasar por la App Store:
+          </div>
+
+          <a href="YOSSICO_Admin_iOS.mobileconfig" style="display:flex; align-items:center; justify-content:center; gap:0.5rem; width:100%; background:#0C4E57; color:#ffffff; text-decoration:none; padding:0.75rem 1rem; border-radius:8px; font-size:0.73rem; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:0.85rem;">
+            📲 Instalar Perfil Directo en iPhone / iPad
+          </a>
+
+          <!-- QR + Guía Rápida Safari iOS -->
+          <div style="display:grid; grid-template-columns:108px 1fr; gap:0.75rem; align-items:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.65rem;">
+            <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:4px; text-align:center;">
+              <img id="app-install-qr-img" alt="QR Instalación iPhone" style="width:96px; height:96px; display:block; margin:0 auto;">
+              <div style="font-size:0.55rem; font-weight:700; color:#475569; margin-top:2px;">ESCANEAR CON IPHONE</div>
+            </div>
+            <div style="font-size:0.68rem; color:#334155; line-height:1.5;">
+              <strong>Opción rápida desde Safari en iPhone:</strong><br>
+              1. Escanea el código QR con la cámara de tu iPhone.<br>
+              2. En Safari toca el botón <strong>Compartir [↑]</strong> abajo y elige <strong>«Agregar a pantalla de inicio»</strong>.<br>
+              3. O toca el botón verde de arriba y actívalo en <em>Ajustes → Perfil descargado → Instalar</em>.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pie del Modal -->
+    <div style="padding:0.85rem 1.75rem; background:#ffffff; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; font-size:0.7rem; color:#64748b;">
+      <span>✓ Se actualiza automáticamente en tiempo real con cada cambio de <strong>yossico.com</strong>.</span>
+      <button type="button" class="btn btn-gris btn-sm" onclick="cerrarModalInstalarApp()">Cerrar</button>
+    </div>
+  </div>
+</div>
 </body>
 
 </html>

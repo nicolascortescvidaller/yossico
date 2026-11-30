@@ -1,0 +1,60 @@
+{
+  "id": "/YOSSICO_Panel_Admin.html",
+  "name": "YOSSICO — Panel Administrativo",
+  "short_name": "YOSSICO Admin",
+  "description": "Aplicación oficial de administración, pedidos, inventario, rentabilidad, auditoría SIC y analítica de YOSSICO.",
+  "start_url": "/YOSSICO_Panel_Admin.html?app=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "/admin-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/admin-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/admin-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pedidos & Envíos",
+      "short_name": "Pedidos",
+      "url": "/YOSSICO_Panel_Admin.html?tab=pedidos",
+      "icons": [{ "src": "/admin-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Rentabilidad & Pre-Operacionales",
+      "short_name": "Finanzas",
+      "url": "/YOSSICO_Panel_Admin.html?tab=finanzas",
+      "icons": [{ "src": "/admin-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Monitor Web & Mapa de Calor",
+      "short_name": "Monitor Web",
+      "url": "/YOSSICO_Panel_Admin.html?tab=visitas",
+      "icons": [{ "src": "/admin-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Cotizador B2B Clínicas",
+      "short_name": "Cotizador B2B",
+      "url": "/YOSSICO_Panel_Admin.html?tab=b2b",
+      "icons": [{ "src": "/admin-icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
