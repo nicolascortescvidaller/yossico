@@ -355,21 +355,47 @@
         <div id="notif-lista"><div class="notif-empty">Sin notificaciones nuevas</div></div>
       </div>
     </div>
-    <span id="usuario-info" class="header-sub header-sub-desk" style="color:#555;margin:0 0.4rem"></span>
+    <!-- PÍLDORA DE PERFIL ACTIVO EN HEADER (FOTO + NOMBRE + ROL) -->
+    <button type="button" id="header-profile-btn" onclick="abrirModalMiPerfil()" style="display:none; align-items:center; gap:0.55rem; background:var(--grisF); border:1px solid var(--grisCl); padding:0.28rem 0.65rem 0.28rem 0.32rem; border-radius:99px; cursor:pointer; font-family:inherit; color:var(--negro); transition:all 0.15s;" title="Ver mi perfil, cambiar foto o ver auditoría de cambios">
+      <div id="header-profile-avatar" style="width:28px; height:28px; border-radius:50%; background:#0C4E57; color:#fff; font-size:0.68rem; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; border:1.5px solid #14b8a6;">NC</div>
+      <div style="text-align:left; line-height:1.15;">
+        <div id="usuario-info" style="font-size:0.7rem; font-weight:700; color:var(--negro);">Nicolás</div>
+        <div id="header-profile-role" style="font-size:0.56rem; font-weight:600; color:#0C4E57; letter-spacing:0.5px;">👑 MAESTRO</div>
+      </div>
+    </button>
     <button class="btn btn-negro btn-sm" id="btn-logout" onclick="cerrarSesion()" style="display:none">Salir</button>
   </div>
 </div>
 
-<!-- LOGIN -->
+<!-- LOGIN CON SELECCIÓN DE PERFIL (NICOLÁS MAESTRO vs. FELIPE SOCIO) -->
 <div id="login-screen" class="main">
-  <div class="login-card">
-    <h2>Acceso</h2>
-    <p>Ingresa la contraseña del panel</p>
-    <div class="form-group" style="margin-bottom:1rem">
-      <label>Contraseña</label>
-      <input type="password" id="input-pass" placeholder="••••••••">
+  <div class="login-card" style="max-width:460px; padding:2.25rem;">
+    <div style="font-size:0.62rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#0C4E57; margin-bottom:0.35rem;">CONTROL DE ACCESO &amp; AUDITORÍA</div>
+    <h2 style="margin-bottom:0.3rem;">Selecciona tu Perfil</h2>
+    <p style="margin-bottom:1.25rem; font-size:0.78rem;">Cada cambio queda registrado en la bitácora con tu perfil.</p>
+
+    <!-- Selector Visual de Perfiles: Nicolás vs Felipe -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1.35rem;">
+      <div id="login-card-nicolas" onclick="seleccionarPerfilLogin('nicolas')" style="border:2px solid #0C4E57; background:#f0fdfa; border-radius:10px; padding:0.9rem 0.75rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
+        <span style="position:absolute; top:6px; right:6px; background:#0C4E57; color:#fff; font-size:0.52rem; font-weight:800; padding:2px 6px; border-radius:99px; letter-spacing:0.6px;">👑 MAESTRO</span>
+        <div id="login-avatar-nicolas" style="width:54px; height:54px; border-radius:50%; background:#111111; color:#ffffff; font-size:1rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0.25rem auto 0.5rem; overflow:hidden; border:2px solid #0C4E57; box-shadow:0 4px 12px rgba(0,0,0,0.12);">NC</div>
+        <div style="font-size:0.85rem; font-weight:700; color:#0f172a;" id="login-name-nicolas">Nicolás</div>
+        <div style="font-size:0.64rem; color:#0C4E57; font-weight:600; margin-top:2px;">Socio Fundador · Acceso Total</div>
+      </div>
+
+      <div id="login-card-felipe" onclick="seleccionarPerfilLogin('felipe')" style="border:1.5px solid var(--grisCl); background:var(--blanco); border-radius:10px; padding:0.9rem 0.75rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
+        <span style="position:absolute; top:6px; right:6px; background:#334155; color:#fff; font-size:0.52rem; font-weight:800; padding:2px 6px; border-radius:99px; letter-spacing:0.6px;">🤝 SOCIO</span>
+        <div id="login-avatar-felipe" style="width:54px; height:54px; border-radius:50%; background:#334155; color:#ffffff; font-size:1rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0.25rem auto 0.5rem; overflow:hidden; border:2px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.08);">FE</div>
+        <div style="font-size:0.85rem; font-weight:700; color:#0f172a;" id="login-name-felipe">Felipe</div>
+        <div style="font-size:0.64rem; color:#64748b; font-weight:600; margin-top:2px;">Socio Co-Admin · 30%</div>
+      </div>
     </div>
-    <button class="btn btn-negro btn-full" onclick="login()">Entrar →</button>
+
+    <div class="form-group" style="margin-bottom:1rem; text-align:left;">
+      <label id="login-pass-label" style="font-weight:700; color:var(--negro);">Contraseña de Nicolás (Perfil Maestro)</label>
+      <input type="password" id="input-pass" placeholder="Ingresa tu contraseña personal">
+    </div>
+    <button class="btn btn-negro btn-full" id="btn-login-submit" onclick="login()">Entrar como Nicolás →</button>
     <div style="margin-top:1.25rem; padding-top:1.1rem; border-top:1px solid var(--grisCl);">
       <button type="button" onclick="abrirModalInstalarApp()" style="width:100%; background:var(--grisF); color:var(--negro); border:1px solid var(--grisCl); border-radius:6px; padding:0.6rem 0.8rem; font-family:inherit; font-size:0.7rem; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0.4rem;">
         📲 Descargar App para Mac o iPhone (Sin App Store)
@@ -383,7 +409,26 @@
   <div class="mobile-sidebar-backdrop" id="mobile-sidebar-backdrop" onclick="cerrarMobileSidebar()"></div>
   <div class="admin-wrapper">
     <div class="sidebar" id="admin-sidebar">
-      <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:1rem">
+      <!-- TARJETA DE PERFIL ACTIVO EN EL MENÚ LATERAL (CON SUBIDA DE FOTO) -->
+      <div id="sidebar-profile-card" style="background:var(--grisF); border:1px solid var(--grisCl); border-radius:10px; padding:0.85rem; margin-bottom:0.85rem;">
+        <div style="display:flex; align-items:center; gap:0.7rem;">
+          <div style="position:relative; width:46px; height:46px; flex-shrink:0; cursor:pointer;" onclick="abrirModalMiPerfil()" title="Haz clic para subir o cambiar tu foto de perfil">
+            <div id="sidebar-profile-avatar" style="width:46px; height:46px; border-radius:50%; background:#111111; color:#ffffff; font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden; border:2px solid #0C4E57;">NC</div>
+            <span style="position:absolute; bottom:-2px; right:-2px; background:#0C4E57; color:#fff; width:18px; height:18px; border-radius:50%; font-size:0.55rem; display:flex; align-items:center; justify-content:center; border:1.5px solid #fff;">📷</span>
+          </div>
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:0.56rem; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; color:#0C4E57;" id="sidebar-profile-badge">👑 PERFIL MAESTRO</div>
+            <div style="font-size:0.84rem; font-weight:700; color:var(--negro); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sidebar-profile-name">Nicolás Cortés</div>
+            <div style="font-size:0.63rem; color:var(--grisMed); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sidebar-profile-sub">Acceso Total · 70%</div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.35rem; margin-top:0.65rem; padding-top:0.55rem; border-top:1px solid var(--grisCl);">
+          <button type="button" onclick="abrirModalMiPerfil()" style="background:var(--blanco); color:var(--negro); border:1px solid var(--grisCl); border-radius:5px; padding:0.32rem 0.4rem; font-family:inherit; font-size:0.62rem; font-weight:700; cursor:pointer;">📷 Mi Perfil / Foto</button>
+          <button type="button" onclick="cambiarTab('auditoria-equipo', document.getElementById('tab-btn-auditoria-equipo'))" style="background:#0C4E57; color:#ffffff; border:1px solid #0C4E57; border-radius:5px; padding:0.32rem 0.4rem; font-family:inherit; font-size:0.62rem; font-weight:700; cursor:pointer;">🕵️ Ver Cambios</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:0.5rem;">
       <button class="tab-btn active" onclick="cambiarTab('pedidos',this)">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
         Pedidos
@@ -454,6 +499,10 @@
       <button class="tab-btn" onclick="cambiarTab('b2b',this)">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
         Cotizador B2B
+      </button>
+      <button class="tab-btn" id="tab-btn-auditoria-equipo" onclick="cambiarTab('auditoria-equipo',this)" style="border-left: 3px solid #0C4E57; font-weight: 600;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        🕵️ Actividad Equipo
       </button>
       <button class="tab-btn" onclick="cambiarTab('legal',this)">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>
@@ -3476,6 +3525,142 @@
   </div>
 </div>
 
+<!-- TAB AUDITORÍA DE EQUIPO (NICOLÁS MAESTRO & FELIPE SOCIO) -->
+<div id="tab-auditoria-equipo" class="tab-content">
+  <div class="form-card hover-module">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1.35rem;">
+      <div>
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.25rem;">
+          <span style="background:#0C4E57; color:#ffffff; font-size:0.62rem; font-weight:700; padding:3px 10px; border-radius:99px; letter-spacing:1px; text-transform:uppercase;">CONTROL INTERNO &amp; TRAZABILIDAD DE CAMBIOS</span>
+          <span id="audit-eq-sync-status" style="font-size:0.7rem; color:var(--grisMed); font-weight:600;">Sincronizado en tiempo real</span>
+        </div>
+        <div class="section-title" style="margin:0; font-size:1.25rem; font-family:'Cormorant Garamond',serif; color:var(--negro);">Bitácora de Actividad &amp; Cambios de Equipo (Nicolás &amp; Felipe)</div>
+        <div style="font-size:0.78rem; color:var(--grisMed); margin-top:0.25rem; max-width:880px; line-height:1.5;">
+          Registro cronológico automático de inicios de sesión y cambios realizados en pedidos, inventario, guías, finanzas, códigos de descuento, cotizaciones B2B y editor web por <strong style="color:var(--negro);">Nicolás (👑 Perfil Maestro)</strong> y <strong style="color:var(--negro);">Felipe (🤝 Socio)</strong>.
+        </div>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-negro btn-sm" onclick="abrirModalMiPerfil()" style="background:#0C4E57;">📷 Mi Perfil / Foto &amp; Claves</button>
+        <button type="button" class="btn btn-gris btn-sm" onclick="exportarAuditoriaEquipoCSV()">⬇ Exportar Auditoría CSV</button>
+        <button type="button" class="btn btn-gris btn-sm" onclick="cargarAuditoriaEquipoRemota(true)">↻ Sincronizar</button>
+      </div>
+    </div>
+
+    <!-- Tarjetas de los 2 Perfiles del Equipo (Nicolás & Felipe) -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.15rem; margin-bottom:1.5rem;">
+      <!-- Tarjeta Perfil 1: Nicolás (Maestro) -->
+      <div style="background:var(--blanco); border:2px solid #0C4E57; border-radius:10px; padding:1.15rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+        <div style="display:flex; align-items:center; gap:0.9rem;">
+          <div id="eq-card-avatar-nicolas" style="width:58px; height:58px; border-radius:50%; background:#111111; color:#ffffff; font-size:1.15rem; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden; border:2.5px solid #0C4E57; flex-shrink:0;">NC</div>
+          <div>
+            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+              <strong style="font-size:0.95rem; color:var(--negro);" id="eq-card-name-nicolas">Nicolás Cortés</strong>
+              <span style="background:#0C4E57; color:#ffffff; font-size:0.58rem; font-weight:800; padding:2px 8px; border-radius:99px; letter-spacing:0.6px;">👑 PERFIL MAESTRO · 70%</span>
+            </div>
+            <div style="font-size:0.72rem; color:var(--grisMed); margin-top:3px;" id="eq-card-cargo-nicolas">Socio Fundador · Acceso Total a Finanzas y Sistema</div>
+            <div style="font-size:0.68rem; color:#0C4E57; font-weight:700; margin-top:4px;" id="eq-card-stats-nicolas">0 cambios registrados</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-gris btn-sm" onclick="filtrarPorAutorRapido('nicolas')" style="white-space:nowrap;">Ver actividad</button>
+      </div>
+
+      <!-- Tarjeta Perfil 2: Felipe (Socio) -->
+      <div style="background:var(--blanco); border:1.5px solid var(--grisCl); border-radius:10px; padding:1.15rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+        <div style="display:flex; align-items:center; gap:0.9rem;">
+          <div id="eq-card-avatar-felipe" style="width:58px; height:58px; border-radius:50%; background:#334155; color:#ffffff; font-size:1.15rem; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden; border:2.5px solid #64748b; flex-shrink:0;">FE</div>
+          <div>
+            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+              <strong style="font-size:0.95rem; color:var(--negro);" id="eq-card-name-felipe">Felipe</strong>
+              <span style="background:#334155; color:#ffffff; font-size:0.58rem; font-weight:800; padding:2px 8px; border-radius:99px; letter-spacing:0.6px;">🤝 PERFIL SOCIO · 30%</span>
+            </div>
+            <div style="font-size:0.72rem; color:var(--grisMed); margin-top:3px;" id="eq-card-cargo-felipe">Socio Co-Administrador · Gestión Operativa y Comercial</div>
+            <div style="font-size:0.68rem; color:var(--negro); font-weight:700; margin-top:4px;" id="eq-card-stats-felipe">0 cambios registrados</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-gris btn-sm" onclick="filtrarPorAutorRapido('felipe')" style="white-space:nowrap;">Ver actividad</button>
+      </div>
+    </div>
+
+    <!-- 4 KPIs de Auditoría -->
+    <div class="resumen-grid" style="grid-template-columns:repeat(4, 1fr); margin-bottom:1.35rem;">
+      <div class="resumen-card hover-module" style="background:var(--blanco); border-left:4px solid var(--negro);">
+        <div class="rlabel">Total Acciones Auditadas</div>
+        <div class="rvalor" id="aeq-kpi-total">0</div>
+        <div class="rsub">Historial acumulado del panel</div>
+      </div>
+      <div class="resumen-card hover-module" style="background:var(--blanco); border-left:4px solid #0C4E57;">
+        <div class="rlabel" style="color:#0C4E57;">Acciones de Nicolás (👑)</div>
+        <div class="rvalor" id="aeq-kpi-nicolas" style="color:#0C4E57;">0</div>
+        <div class="rsub" id="aeq-kpi-nicolas-last">Sin actividad reciente</div>
+      </div>
+      <div class="resumen-card hover-module" style="background:var(--blanco); border-left:4px solid #334155;">
+        <div class="rlabel">Acciones de Felipe (🤝)</div>
+        <div class="rvalor" id="aeq-kpi-felipe">0</div>
+        <div class="rsub" id="aeq-kpi-felipe-last">Sin actividad reciente</div>
+      </div>
+      <div class="resumen-card hover-module" style="background:var(--blanco); border-left:4px solid var(--verde);">
+        <div class="rlabel">Perfil en Sesión Actual</div>
+        <div class="rvalor" id="aeq-kpi-activo" style="font-size:1.55rem;">Nicolás</div>
+        <div class="rsub" id="aeq-kpi-activo-rol">👑 Perfil Maestro</div>
+      </div>
+    </div>
+
+    <!-- Barra de Filtros y Registro Manual de Bitácora -->
+    <div class="preop-add-bar" style="grid-template-columns: 180px 200px 1fr auto; margin-bottom:1.15rem;">
+      <div class="preop-field">
+        <label for="aeq-filtro-autor">Filtrar por Perfil</label>
+        <select id="aeq-filtro-autor" onchange="renderTablaAuditoriaEquipo()">
+          <option value="">Todos (Nicolás &amp; Felipe)</option>
+          <option value="nicolas">👑 Solo Nicolás (Maestro)</option>
+          <option value="felipe">🤝 Solo Felipe (Socio)</option>
+        </select>
+      </div>
+      <div class="preop-field">
+        <label for="aeq-filtro-modulo">Módulo</label>
+        <select id="aeq-filtro-modulo" onchange="renderTablaAuditoriaEquipo()">
+          <option value="">Todos los módulos</option>
+          <option value="Sesión">Sesión / Acceso</option>
+          <option value="Pedidos">Pedidos</option>
+          <option value="Envíos / Guías">Envíos / Guías</option>
+          <option value="Inventario">Inventario / Stock</option>
+          <option value="Venta Manual">Venta Manual (POS)</option>
+          <option value="Finanzas">Finanzas / Pre-Operacionales</option>
+          <option value="Pauta & Mkt">Pauta &amp; Marketing</option>
+          <option value="Descuentos">Códigos de Descuento</option>
+          <option value="Drop">Drop / Lanzamiento</option>
+          <option value="Cotizador B2B">Cotizador B2B</option>
+          <option value="Editor Web">Editor Web</option>
+          <option value="Perfiles">Perfiles &amp; Foto</option>
+        </select>
+      </div>
+      <div class="preop-field">
+        <label for="aeq-filtro-buscar">Buscar en el detalle del cambio</label>
+        <input type="text" id="aeq-filtro-buscar" placeholder="🔍 Buscar pedido, prenda, monto, acción..." oninput="renderTablaAuditoriaEquipo()">
+      </div>
+      <button type="button" class="btn btn-negro preop-submit-btn" onclick="registrarNotaManualAuditoria()">+ Registrar Nota en Bitácora</button>
+    </div>
+
+    <!-- Tabla de Auditoría de Cambios -->
+    <div style="overflow-x:auto;">
+      <table class="preop-table">
+        <thead>
+          <tr>
+            <th style="width:16%;">Fecha y Hora (CO)</th>
+            <th style="width:18%;">Perfil Responsable</th>
+            <th style="width:15%;">Módulo</th>
+            <th style="width:17%;">Acción Realizada</th>
+            <th style="width:24%;">Detalle del Cambio</th>
+            <th style="width:10%; text-align:center;">Dispositivo</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-auditoria-equipo">
+          <tr><td colspan="6" class="loading">Cargando bitácora de actividad...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
   </div><!-- /main -->
   </div><!-- /admin-wrapper -->
 </div>
@@ -5124,11 +5309,18 @@ function cambiarTab(tab, btn) {
     window.open('YOSSICO_Editor_Web.html', '_blank');
     return;
   }
+  // Si el perfil activo es Nicolás (Perfil Maestro), tiene acceso total directo a Finanzas sin bloqueo
+  if (window._activeAdminUserId === 'nicolas') {
+    sessionStorage.setItem('rent_auth', 'true');
+  }
   if (tab === 'finanzas' && sessionStorage.getItem('rent_auth') !== 'true') {
-    const pass = prompt("Acceso Restringido. Ingresa la contraseña maestra para ver Finanzas:");
+    const pass = prompt("Acceso Restringido (Solo Perfil Maestro). Ingresa la contraseña maestra para ver Rentabilidad:");
     if (!pass) return;
     if (pass.trim() === "Nc1018499182*") {
       sessionStorage.setItem('rent_auth', 'true');
+      if (typeof registrarAccionAdmin === 'function') {
+        registrarAccionAdmin('Finanzas', 'Acceso autorizado a Rentabilidad', 'Desbloqueó el módulo financiero con clave maestra');
+      }
       cambiarTab(tab, btn);
       return;
     }
@@ -5147,8 +5339,9 @@ function cambiarTab(tab, btn) {
 
   document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById("tab-" + tab).classList.add("active");
-  btn.classList.add("active");
+  const targetTabEl = document.getElementById("tab-" + tab);
+  if (targetTabEl) targetTabEl.classList.add("active");
+  if (btn) btn.classList.add("active");
   
   if (tab === "suscriptoras") {
     if (todasSubs.length === 0) cargarSuscriptoras();
@@ -5177,6 +5370,9 @@ function cambiarTab(tab, btn) {
     renderDropStatus();
   } else if (tab === 'visitas') {
     cargarVisitas();
+  } else if (tab === 'auditoria-equipo') {
+    if (typeof renderTablaAuditoriaEquipo === 'function') renderTablaAuditoriaEquipo();
+    if (typeof cargarAuditoriaEquipoRemota === 'function') cargarAuditoriaEquipoRemota();
   } else if (tab === 'legal') {
     Promise.all([
       (!window.todasSubs || window.todasSubs.length === 0) ? cargarSuscriptoras() : Promise.resolve(),
@@ -5624,33 +5820,70 @@ function _mergePedidosMeta(pedidos) {
   }
 }
 
-// ── LOGIN
+// ── LOGIN CON PERFILES (NICOLÁS MAESTRO & FELIPE SOCIO)
 async function login() {
   const inp = document.getElementById("input-pass");
-  await verificarPin(inp ? inp.value : "");
+  await verificarPin(inp ? inp.value : "", true);
 }
 document.getElementById("input-pass")?.addEventListener("keydown", e => { if (e.key === "Enter") login(); });
 
-async function verificarPin(rawPin) {
-  const pin = String(rawPin || "").trim();
-  if (!pin) { mostrarToast("Ingresa la contraseña", "err"); return; }
+async function verificarPin(rawPin, isExplicitLogin) {
+  const inputPass = String(rawPin || "").trim();
+  if (!inputPass) { mostrarToast("Ingresa tu contraseña", "err"); return; }
 
   ensureSb();
 
-  // La contraseña se valida únicamente en Supabase (nunca en este archivo)
+  // Resolver perfil (Nicolás o Felipe) y el PIN RPC subyacente de Supabase ('yossico2025')
+  const profiles = typeof getAdminProfiles === 'function' ? getAdminProfiles() : {
+    nicolas: { id: 'nicolas', nombre: 'Nicolás Cortés', pass: 'Nc1018499182*' },
+    felipe: { id: 'felipe', nombre: 'Felipe', pass: 'Felipe2026*' }
+  };
+  let selectedId = window._selectedLoginProfile || localStorage.getItem('yossico_active_profile_id') || 'nicolas';
+  let matchedProfileId = null;
+
+  if (inputPass === profiles.nicolas.pass || inputPass === 'Nc1018499182*') {
+    matchedProfileId = 'nicolas';
+  } else if (inputPass === profiles.felipe.pass || inputPass === 'Felipe2026*') {
+    matchedProfileId = 'felipe';
+  } else if (inputPass === 'yossico2025') {
+    matchedProfileId = selectedId;
+  }
+
+  const rpcPin = matchedProfileId ? 'yossico2025' : inputPass;
+
   try {
     if (!sb) throw new Error("Contraseña incorrecta");
-    const { data, error } = await sb.rpc("admin_get_pedidos", { pin });
+    const { data, error } = await sb.rpc("admin_get_pedidos", { pin: rpcPin });
     if (error) throw error;
-    adminPin = pin;
+
+    const finalProfileId = matchedProfileId || selectedId || 'nicolas';
+    window._activeAdminUserId = finalProfileId;
+    adminPin = rpcPin;
     try {
       sessionStorage.setItem("admin_pin", adminPin);
       localStorage.setItem("yossico_admin_pin", adminPin);
+      localStorage.setItem("yossico_active_profile_id", finalProfileId);
+      if (finalProfileId === 'nicolas') {
+        sessionStorage.setItem("rent_auth", "true");
+      } else if (isExplicitLogin) {
+        sessionStorage.removeItem("rent_auth");
+      }
     } catch (_) {}
+
     document.getElementById("login-screen")?.classList.add("hidden");
     document.getElementById("panel")?.classList.remove("hidden");
-    document.getElementById("usuario-info").textContent = "Admin";
     document.getElementById("btn-logout").style.display = "block";
+    const hdrProfBtn = document.getElementById("header-profile-btn");
+    if (hdrProfBtn) hdrProfBtn.style.display = "inline-flex";
+
+    if (typeof actualizarUIPerfilActivo === 'function') {
+      actualizarUIPerfilActivo();
+    }
+    if (isExplicitLogin && typeof registrarAccionAdmin === 'function') {
+      const pObj = profiles[finalProfileId] || profiles.nicolas;
+      registrarAccionAdmin('Sesión', 'Inicio de sesión en el Panel', `Ingresó al panel con el perfil de ${pObj.nombre} (${finalProfileId === 'nicolas' ? '👑 Perfil Maestro' : '🤝 Perfil Socio'})`);
+    }
+
     todosPedidos = _mergePedidosMeta(data || []);
     actualizarResumen();
     aplicarFiltros();
@@ -5660,6 +5893,9 @@ async function verificarPin(rawPin) {
     cargarPauta();
     cargarGastos();
     iniciarCampana();
+    if (typeof cargarPerfilesYAuditoriaRemota === 'function') {
+      cargarPerfilesYAuditoriaRemota();
+    }
   } catch (err) {
     mostrarToast("Contraseña incorrecta", "err");
     console.error(err);
@@ -5673,10 +5909,14 @@ async function verificarPin(rawPin) {
 
 function cerrarSesion() {
   try {
+    if (typeof registrarAccionAdmin === 'function') {
+      registrarAccionAdmin('Sesión', 'Cierre de sesión', 'Salió del Panel Administrativo');
+    }
     sessionStorage.removeItem("admin_pin");
+    sessionStorage.removeItem("rent_auth");
     localStorage.removeItem("yossico_admin_pin");
   } catch (_) {}
-  location.reload();
+  setTimeout(() => location.reload(), 120);
 }
 
 // ── RESUMEN
@@ -11489,6 +11729,749 @@ window.addEventListener('DOMContentLoaded', () => {
     </div>
   </div>
 </div>
+
+<!-- MODAL DE MI PERFIL, FOTO Y GESTIÓN DE EQUIPO (NICOLÁS MAESTRO & FELIPE SOCIO) -->
+<div id="modal-mi-perfil" style="display:none; position:fixed; inset:0; background:rgba(10,12,16,0.75); backdrop-filter:blur(5px); z-index:9999; align-items:center; justify-content:center; padding:1rem; overflow-y:auto;">
+  <div style="background:#ffffff; color:#111111; width:100%; max-width:680px; border-radius:14px; border:1px solid #cbd5e1; box-shadow:0 25px 70px rgba(0,0,0,0.45); overflow:hidden; font-family:'Montserrat',sans-serif;">
+    <!-- Cabecera -->
+    <div style="background:linear-gradient(135deg, #111111 0%, #0C4E57 100%); color:#ffffff; padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+      <div>
+        <div style="font-size:0.6rem; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#99f6e4;" id="mp-header-badge">👑 PERFIL MAESTRO EN SESIÓN</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:600; margin-top:2px;" id="mp-header-title">Mi Perfil — Nicolás Cortés</div>
+      </div>
+      <button type="button" onclick="cerrarModalMiPerfil()" style="background:rgba(255,255,255,0.14); color:#ffffff; border:none; width:34px; height:34px; border-radius:50%; font-size:1rem; cursor:pointer;">✕</button>
+    </div>
+
+    <div style="padding:1.4rem 1.5rem; background:#f8fafc;">
+      <!-- Foto de Perfil + Selector Rápido de Perfil Activo -->
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:1rem 1.15rem; margin-bottom:1.15rem;">
+        <div style="display:flex; align-items:center; gap:1rem;">
+          <div style="position:relative; width:74px; height:74px; flex-shrink:0;">
+            <div id="mp-avatar-preview" style="width:74px; height:74px; border-radius:50%; background:#111111; color:#ffffff; font-size:1.4rem; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden; border:3px solid #0C4E57; box-shadow:0 6px 16px rgba(0,0,0,0.15);">NC</div>
+          </div>
+          <div>
+            <div style="font-size:0.88rem; font-weight:700; color:#0f172a;" id="mp-display-name">Nicolás Cortés</div>
+            <div style="font-size:0.72rem; color:#0C4E57; font-weight:600; margin-top:2px;" id="mp-display-role">👑 Perfil Maestro · Socio Fundador (70%)</div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.55rem;">
+              <label style="background:#0C4E57; color:#ffffff; padding:0.35rem 0.75rem; border-radius:6px; font-size:0.66rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.3rem;">
+                📷 Subir / Cambiar Foto
+                <input type="file" id="mp-file-input" accept="image/*" style="display:none;" onchange="subirFotoPerfilAdmin(this)">
+              </label>
+              <button type="button" onclick="quitarFotoPerfilAdmin()" style="background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; padding:0.35rem 0.65rem; border-radius:6px; font-family:inherit; font-size:0.65rem; font-weight:600; cursor:pointer;">Quitar foto</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cambiar de Perfil Rápidamente -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.65rem 0.8rem; text-align:right;">
+          <div style="font-size:0.6rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.8px; margin-bottom:0.35rem;">Cambiar de Perfil</div>
+          <div style="display:flex; gap:0.35rem;">
+            <button type="button" id="mp-switch-nicolas" onclick="cambiarPerfilActivoConClave('nicolas')" style="padding:0.32rem 0.65rem; border-radius:5px; font-family:inherit; font-size:0.66rem; font-weight:700; cursor:pointer; border:1px solid #0C4E57; background:#0C4E57; color:#fff;">👑 Nicolás</button>
+            <button type="button" id="mp-switch-felipe" onclick="cambiarPerfilActivoConClave('felipe')" style="padding:0.32rem 0.65rem; border-radius:5px; font-family:inherit; font-size:0.66rem; font-weight:700; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">🤝 Felipe</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario de Datos del Perfil Actual -->
+      <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:1.15rem; margin-bottom:1.15rem;">
+        <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#0f172a; margin-bottom:0.85rem;">Datos de tu Perfil</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.85rem;">
+          <div class="preop-field">
+            <label for="mp-input-nombre">Nombre Visible en el Panel</label>
+            <input type="text" id="mp-input-nombre" placeholder="Ej: Nicolás Cortés">
+          </div>
+          <div class="preop-field">
+            <label for="mp-input-cargo">Cargo / Título</label>
+            <input type="text" id="mp-input-cargo" placeholder="Ej: Socio Fundador · Dirección General">
+          </div>
+          <div class="preop-field">
+            <label for="mp-input-contacto">Correo / WhatsApp</label>
+            <input type="text" id="mp-input-contacto" placeholder="Ej: +57 312 730 0661">
+          </div>
+          <div class="preop-field">
+            <label for="mp-input-pass">Tu Contraseña de Acceso</label>
+            <input type="text" id="mp-input-pass" placeholder="Contraseña personal">
+          </div>
+        </div>
+        <div style="margin-top:0.9rem; display:flex; justify-content:flex-end;">
+          <button type="button" class="btn btn-negro btn-sm" onclick="guardarCambiosMiPerfil()" style="background:#0C4E57; padding:0.5rem 1.1rem; font-size:0.7rem;">💾 Guardar Mi Perfil</button>
+        </div>
+      </div>
+
+      <!-- PANEL MAESTRO EXCLUSIVO DE NICOLÁS (VER Y ADMINISTRAR CONTRASEÑAS DE AMBOS PERFILES) -->
+      <div id="mp-master-box" style="background:#0f172a; color:#ffffff; border-radius:10px; padding:1.15rem; border:1px solid #1e293b;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+          <span style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#5eead4;">👑 Panel Maestro de Credenciales (Exclusivo Nicolás)</span>
+          <span style="background:rgba(20,184,166,0.2); color:#5eead4; font-size:0.58rem; font-weight:700; padding:2px 8px; border-radius:99px;">ACCESO TOTAL</span>
+        </div>
+        <div style="font-size:0.72rem; color:#cbd5e1; margin-bottom:0.85rem; line-height:1.45;">
+          Como Perfil Maestro puedes consultar y actualizar en cualquier momento las contraseñas de acceso al panel y de Rentabilidad:
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.65rem; font-size:0.72rem;">
+          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:6px; padding:0.65rem;">
+            <div style="font-size:0.6rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">👑 Nicolás (Maestro + Finanzas)</div>
+            <div style="font-family:monospace; font-size:0.85rem; font-weight:700; color:#5eead4; margin-top:4px;" id="mp-cred-nicolas">Nc1018499182*</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:6px; padding:0.65rem;">
+            <div style="font-size:0.6rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">🤝 Felipe (Socio 30%)</div>
+            <div style="font-family:monospace; font-size:0.85rem; font-weight:700; color:#ffffff; margin-top:4px;" id="mp-cred-felipe">Felipe2026*</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:6px; padding:0.65rem;">
+            <div style="font-size:0.6rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">🔑 PIN General RPC</div>
+            <div style="font-family:monospace; font-size:0.85rem; font-weight:700; color:#cbd5e1; margin-top:4px;">yossico2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:0.8rem 1.5rem; background:#ffffff; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+      <button type="button" class="btn btn-gris btn-sm" onclick="cerrarModalMiPerfil(); cambiarTab('auditoria-equipo', document.getElementById('tab-btn-auditoria-equipo'));">🕵️ Ir a Bitácora de Cambios</button>
+      <button type="button" class="btn btn-gris btn-sm" onclick="cerrarModalMiPerfil()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── MOTOR DE PERFILES (NICOLÁS MAESTRO & FELIPE SOCIO), FOTO Y AUDITORÍA DE CAMBIOS ──
+const ADMIN_PROFILES_DEFAULT = {
+  nicolas: {
+    id: 'nicolas',
+    nombre: 'Nicolás Cortés',
+    iniciales: 'NC',
+    rol: '👑 Perfil Maestro · Socio Fundador (70%)',
+    rolCorto: '👑 MAESTRO',
+    subtitulo: 'Acceso Total · 70%',
+    contacto: 'customerserviceyossico@gmail.com',
+    pass: 'Nc1018499182*',
+    foto: '',
+    esMaestro: true
+  },
+  felipe: {
+    id: 'felipe',
+    nombre: 'Felipe',
+    iniciales: 'FE',
+    rol: '🤝 Perfil Socio · Co-Administrador (30%)',
+    rolCorto: '🤝 SOCIO',
+    subtitulo: 'Socio Co-Admin · 30%',
+    contacto: '',
+    pass: 'Felipe2026*',
+    foto: '',
+    esMaestro: false
+  }
+};
+
+window._selectedLoginProfile = localStorage.getItem('yossico_active_profile_id') || 'nicolas';
+window._activeAdminUserId = localStorage.getItem('yossico_active_profile_id') || 'nicolas';
+
+function getAdminProfiles() {
+  try {
+    const raw = localStorage.getItem('yossico_admin_profiles_v1');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.nicolas && parsed.felipe) {
+        return {
+          nicolas: { ...ADMIN_PROFILES_DEFAULT.nicolas, ...parsed.nicolas, id: 'nicolas', esMaestro: true },
+          felipe: { ...ADMIN_PROFILES_DEFAULT.felipe, ...parsed.felipe, id: 'felipe', esMaestro: false }
+        };
+      }
+    }
+  } catch (_) {}
+  return JSON.parse(JSON.stringify(ADMIN_PROFILES_DEFAULT));
+}
+
+async function saveAdminProfiles(profiles) {
+  try {
+    localStorage.setItem('yossico_admin_profiles_v1', JSON.stringify(profiles));
+  } catch (_) {}
+  try {
+    if (sb && adminPin) {
+      await sb.rpc('set_config', {
+        p_clave: 'admin_profiles_v1',
+        p_valor: profiles,
+        pin: adminPin
+      });
+    }
+  } catch (_) {}
+}
+
+function renderAvatarElement(el, profile, fontSize) {
+  if (!el || !profile) return;
+  if (profile.foto) {
+    el.innerHTML = `<img src="${profile.foto}" alt="${profile.nombre}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+  } else {
+    el.textContent = profile.iniciales || (profile.id === 'nicolas' ? 'NC' : 'FE');
+    if (fontSize) el.style.fontSize = fontSize;
+  }
+}
+
+window.seleccionarPerfilLogin = function(profileId) {
+  window._selectedLoginProfile = profileId === 'felipe' ? 'felipe' : 'nicolas';
+  const profiles = getAdminProfiles();
+  const p = profiles[window._selectedLoginProfile];
+
+  const cardN = document.getElementById('login-card-nicolas');
+  const cardF = document.getElementById('login-card-felipe');
+  if (cardN && cardF) {
+    if (window._selectedLoginProfile === 'nicolas') {
+      cardN.style.border = '2px solid #0C4E57';
+      cardN.style.background = '#f0fdfa';
+      cardF.style.border = '1.5px solid var(--grisCl)';
+      cardF.style.background = 'var(--blanco)';
+    } else {
+      cardF.style.border = '2px solid #0C4E57';
+      cardF.style.background = '#f0fdfa';
+      cardN.style.border = '1.5px solid var(--grisCl)';
+      cardN.style.background = 'var(--blanco)';
+    }
+  }
+  const lbl = document.getElementById('login-pass-label');
+  if (lbl) {
+    lbl.textContent = window._selectedLoginProfile === 'nicolas'
+      ? `Contraseña de ${p.nombre} (👑 Perfil Maestro)`
+      : `Contraseña de ${p.nombre} (🤝 Perfil Socio)`;
+  }
+  const btn = document.getElementById('btn-login-submit');
+  if (btn) {
+    btn.textContent = `Entrar como ${p.nombre} →`;
+  }
+  renderAvatarElement(document.getElementById('login-avatar-nicolas'), profiles.nicolas);
+  renderAvatarElement(document.getElementById('login-avatar-felipe'), profiles.felipe);
+  const lnN = document.getElementById('login-name-nicolas');
+  if (lnN) lnN.textContent = profiles.nicolas.nombre;
+  const lnF = document.getElementById('login-name-felipe');
+  if (lnF) lnF.textContent = profiles.felipe.nombre;
+};
+
+function actualizarUIPerfilActivo() {
+  const profiles = getAdminProfiles();
+  const activeId = window._activeAdminUserId || localStorage.getItem('yossico_active_profile_id') || 'nicolas';
+  const p = profiles[activeId] || profiles.nicolas;
+
+  // Header Pill
+  const hdrBtn = document.getElementById('header-profile-btn');
+  if (hdrBtn && adminPin) hdrBtn.style.display = 'inline-flex';
+  renderAvatarElement(document.getElementById('header-profile-avatar'), p);
+  const uInfo = document.getElementById('usuario-info');
+  if (uInfo) uInfo.textContent = p.nombre;
+  const hRole = document.getElementById('header-profile-role');
+  if (hRole) {
+    hRole.textContent = p.rolCorto;
+    hRole.style.color = activeId === 'nicolas' ? '#0C4E57' : '#475569';
+  }
+
+  // Sidebar Card
+  renderAvatarElement(document.getElementById('sidebar-profile-avatar'), p);
+  const sBadge = document.getElementById('sidebar-profile-badge');
+  if (sBadge) {
+    sBadge.textContent = activeId === 'nicolas' ? '👑 PERFIL MAESTRO' : '🤝 PERFIL SOCIO';
+    sBadge.style.color = activeId === 'nicolas' ? '#0C4E57' : '#475569';
+  }
+  const sName = document.getElementById('sidebar-profile-name');
+  if (sName) sName.textContent = p.nombre;
+  const sSub = document.getElementById('sidebar-profile-sub');
+  if (sSub) sSub.textContent = p.subtitulo || (activeId === 'nicolas' ? 'Acceso Total · 70%' : 'Socio Co-Admin · 30%');
+
+  // Login screen cards
+  renderAvatarElement(document.getElementById('login-avatar-nicolas'), profiles.nicolas);
+  renderAvatarElement(document.getElementById('login-avatar-felipe'), profiles.felipe);
+
+  // Team Audit Tab Cards
+  renderAvatarElement(document.getElementById('eq-card-avatar-nicolas'), profiles.nicolas);
+  renderAvatarElement(document.getElementById('eq-card-avatar-felipe'), profiles.felipe);
+  const eqNameN = document.getElementById('eq-card-name-nicolas');
+  if (eqNameN) eqNameN.textContent = profiles.nicolas.nombre;
+  const eqNameF = document.getElementById('eq-card-name-felipe');
+  if (eqNameF) eqNameF.textContent = profiles.felipe.nombre;
+  const eqCargoN = document.getElementById('eq-card-cargo-nicolas');
+  if (eqCargoN) eqCargoN.textContent = profiles.nicolas.rol;
+  const eqCargoF = document.getElementById('eq-card-cargo-felipe');
+  if (eqCargoF) eqCargoF.textContent = profiles.felipe.rol;
+
+  const kpiAct = document.getElementById('aeq-kpi-activo');
+  if (kpiAct) kpiAct.textContent = p.nombre;
+  const kpiRol = document.getElementById('aeq-kpi-activo-rol');
+  if (kpiRol) kpiRol.textContent = p.rol;
+}
+
+window.abrirModalMiPerfil = function() {
+  const modal = document.getElementById('modal-mi-perfil');
+  if (!modal) return;
+  const profiles = getAdminProfiles();
+  const activeId = window._activeAdminUserId || 'nicolas';
+  const p = profiles[activeId] || profiles.nicolas;
+
+  document.getElementById('mp-header-badge').textContent = activeId === 'nicolas'
+    ? '👑 PERFIL MAESTRO EN SESIÓN (ACCESO TOTAL)'
+    : '🤝 PERFIL SOCIO EN SESIÓN';
+  document.getElementById('mp-header-title').textContent = 'Mi Perfil — ' + p.nombre;
+  document.getElementById('mp-display-name').textContent = p.nombre;
+  document.getElementById('mp-display-role').textContent = p.rol;
+  renderAvatarElement(document.getElementById('mp-avatar-preview'), p);
+
+  document.getElementById('mp-input-nombre').value = p.nombre || '';
+  document.getElementById('mp-input-cargo').value = p.rol || '';
+  document.getElementById('mp-input-contacto').value = p.contacto || '';
+  document.getElementById('mp-input-pass').value = p.pass || '';
+
+  // Switch buttons
+  const swN = document.getElementById('mp-switch-nicolas');
+  const swF = document.getElementById('mp-switch-felipe');
+  if (swN && swF) {
+    swN.style.background = activeId === 'nicolas' ? '#0C4E57' : '#ffffff';
+    swN.style.color = activeId === 'nicolas' ? '#ffffff' : '#334155';
+    swF.style.background = activeId === 'felipe' ? '#0C4E57' : '#ffffff';
+    swF.style.color = activeId === 'felipe' ? '#ffffff' : '#334155';
+  }
+
+  // Mostrar Panel Maestro de Credenciales solo a Nicolás
+  const masterBox = document.getElementById('mp-master-box');
+  if (masterBox) {
+    masterBox.style.display = activeId === 'nicolas' ? 'block' : 'none';
+    const credN = document.getElementById('mp-cred-nicolas');
+    const credF = document.getElementById('mp-cred-felipe');
+    if (credN) credN.textContent = profiles.nicolas.pass;
+    if (credF) credF.textContent = profiles.felipe.pass;
+  }
+
+  modal.style.display = 'flex';
+};
+
+window.cerrarModalMiPerfil = function() {
+  const modal = document.getElementById('modal-mi-perfil');
+  if (modal) modal.style.display = 'none';
+};
+
+window.subirFotoPerfilAdmin = function(fileInput) {
+  const file = fileInput?.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    const img = new Image();
+    img.onload = async function() {
+      const size = 240;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      // Recorte cuadrado centrado
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      const dataUrl = canvas.toDataURL('image/webp', 0.85);
+
+      const profiles = getAdminProfiles();
+      const activeId = window._activeAdminUserId || 'nicolas';
+      profiles[activeId].foto = dataUrl;
+      await saveAdminProfiles(profiles);
+      actualizarUIPerfilActivo();
+      renderAvatarElement(document.getElementById('mp-avatar-preview'), profiles[activeId]);
+      registrarAccionAdmin('Perfiles', 'Actualizó su foto de perfil', `${profiles[activeId].nombre} subió una nueva foto de perfil`);
+      renderTablaAuditoriaEquipo();
+      mostrarToast('Foto de perfil actualizada y sincronizada ✓', 'ok');
+    };
+    img.src = evt.target.result;
+  };
+  reader.readAsDataURL(file);
+};
+
+window.quitarFotoPerfilAdmin = async function() {
+  const profiles = getAdminProfiles();
+  const activeId = window._activeAdminUserId || 'nicolas';
+  profiles[activeId].foto = '';
+  await saveAdminProfiles(profiles);
+  actualizarUIPerfilActivo();
+  renderAvatarElement(document.getElementById('mp-avatar-preview'), profiles[activeId]);
+  registrarAccionAdmin('Perfiles', 'Restauró avatar con iniciales', `${profiles[activeId].nombre} quitó su foto de perfil`);
+  mostrarToast('Foto removida ✓', 'ok');
+};
+
+window.guardarCambiosMiPerfil = async function() {
+  const profiles = getAdminProfiles();
+  const activeId = window._activeAdminUserId || 'nicolas';
+  const p = profiles[activeId];
+
+  const nuevoNombre = (document.getElementById('mp-input-nombre')?.value || p.nombre).trim();
+  const nuevoCargo = (document.getElementById('mp-input-cargo')?.value || p.rol).trim();
+  const nuevoContacto = (document.getElementById('mp-input-contacto')?.value || '').trim();
+  const nuevaPass = (document.getElementById('mp-input-pass')?.value || p.pass).trim();
+
+  p.nombre = nuevoNombre || p.nombre;
+  p.rol = nuevoCargo || p.rol;
+  p.contacto = nuevoContacto;
+  if (nuevaPass.length >= 4) p.pass = nuevaPass;
+
+  await saveAdminProfiles(profiles);
+  actualizarUIPerfilActivo();
+  abrirModalMiPerfil();
+  registrarAccionAdmin('Perfiles', 'Actualizó datos de su perfil', `${p.nombre} actualizó la configuración de su perfil`);
+  mostrarToast('Perfil guardado y sincronizado ✓', 'ok');
+};
+
+window.cambiarPerfilActivoConClave = function(targetId) {
+  if (targetId === window._activeAdminUserId) return;
+  const profiles = getAdminProfiles();
+  const target = profiles[targetId];
+  if (!target) return;
+
+  // Si Nicolás (Maestro) está activo, puede cambiar al perfil de Felipe directamente; para pasar a Nicolás pide contraseña maestra
+  if (targetId === 'nicolas' && window._activeAdminUserId !== 'nicolas') {
+    const pass = prompt(`Ingresa la contraseña maestra de ${target.nombre}:`);
+    if (!pass) return;
+    if (pass.trim() !== target.pass && pass.trim() !== 'Nc1018499182*') {
+      mostrarToast('Contraseña maestra incorrecta', 'err');
+      return;
+    }
+  }
+  window._activeAdminUserId = targetId;
+  localStorage.setItem('yossico_active_profile_id', targetId);
+  if (targetId === 'nicolas') {
+    sessionStorage.setItem('rent_auth', 'true');
+  } else {
+    sessionStorage.removeItem('rent_auth');
+  }
+  actualizarUIPerfilActivo();
+  abrirModalMiPerfil();
+  registrarAccionAdmin('Sesión', 'Cambio de perfil activo', `Cambió la sesión activa al perfil de ${target.nombre}`);
+  mostrarToast(`Ahora estás en el perfil de ${target.nombre} ✓`, 'ok');
+};
+
+// ── MOTOR DE BITÁCORA Y AUDITORÍA DE CAMBIOS (NICOLÁS & FELIPE) ──
+function getDispositivoActualLabel() {
+  const ua = navigator.userAgent || '';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('app') === 'mac') return '🖥️ App Mac';
+  if (/iPhone|iPad|iPod/.test(ua)) return '📱 iPhone / iOS';
+  if (/Mac/.test(ua)) return '💻 Mac Web';
+  return '🖥️ Web';
+}
+
+function getAuditoriaEquipoList() {
+  try {
+    const raw = localStorage.getItem('yossico_admin_audit_log_v1');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (_) {}
+  // Semilla inicial de apertura de perfiles
+  return [
+    {
+      id: 'aud-init-1',
+      ts: new Date().toISOString(),
+      autorId: 'nicolas',
+      autorNombre: 'Nicolás Cortés',
+      autorRol: '👑 Maestro',
+      modulo: 'Perfiles',
+      accion: 'Activación de Perfiles & Auditoría',
+      detalle: 'Perfiles de Nicolás (👑 Maestro · 70%) y Felipe (🤝 Socio · 30%) configurados con bitácora de auditoría activa.',
+      dispositivo: '🖥️ App Mac'
+    }
+  ];
+}
+
+async function registrarAccionAdmin(modulo, accion, detalle) {
+  try {
+    const profiles = getAdminProfiles();
+    const activeId = window._activeAdminUserId || localStorage.getItem('yossico_active_profile_id') || 'nicolas';
+    const p = profiles[activeId] || profiles.nicolas;
+
+    const nuevoRegistro = {
+      id: 'aud-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      ts: new Date().toISOString(),
+      autorId: activeId,
+      autorNombre: p.nombre,
+      autorRol: activeId === 'nicolas' ? '👑 Maestro' : '🤝 Socio',
+      modulo: modulo || 'General',
+      accion: accion || 'Modificación',
+      detalle: detalle || '',
+      dispositivo: getDispositivoActualLabel()
+    };
+
+    const list = getAuditoriaEquipoList();
+    list.unshift(nuevoRegistro);
+    const trimmed = list.slice(0, 250);
+    localStorage.setItem('yossico_admin_audit_log_v1', JSON.stringify(trimmed));
+
+    if (document.getElementById('tab-auditoria-equipo')?.classList.contains('active')) {
+      renderTablaAuditoriaEquipo();
+    }
+
+    if (sb && adminPin) {
+      await sb.rpc('set_config', {
+        p_clave: 'admin_audit_log_v1',
+        p_valor: trimmed.slice(0, 120),
+        pin: adminPin
+      });
+    }
+  } catch (e) {
+    console.warn('Error registrando auditoría:', e);
+  }
+}
+
+window.cargarAuditoriaEquipoRemota = async function(showToast) {
+  try {
+    if (!sb) return;
+    const { data, error } = await sb.rpc('get_config', { p_clave: 'admin_audit_log_v1' });
+    if (!error && Array.isArray(data) && data.length > 0) {
+      const localList = getAuditoriaEquipoList();
+      const mapById = new Map();
+      [...data, ...localList].forEach(item => {
+        if (item && item.id) mapById.set(item.id, item);
+      });
+      const merged = Array.from(mapById.values()).sort((a, b) => new Date(b.ts) - new Date(a.ts)).slice(0, 250);
+      localStorage.setItem('yossico_admin_audit_log_v1', JSON.stringify(merged));
+    }
+  } catch (_) {}
+  renderTablaAuditoriaEquipo();
+  if (showToast) mostrarToast('Bitácora de actividad sincronizada ✓', 'ok');
+};
+
+async function cargarPerfilesYAuditoriaRemota() {
+  try {
+    if (!sb) return;
+    const { data: profData } = await sb.rpc('get_config', { p_clave: 'admin_profiles_v1' });
+    if (profData && profData.nicolas && profData.felipe) {
+      localStorage.setItem('yossico_admin_profiles_v1', JSON.stringify(profData));
+      actualizarUIPerfilActivo();
+    }
+  } catch (_) {}
+  await cargarAuditoriaEquipoRemota(false);
+}
+
+window.filtrarPorAutorRapido = function(autorId) {
+  const sel = document.getElementById('aeq-filtro-autor');
+  if (sel) {
+    sel.value = sel.value === autorId ? '' : autorId;
+    renderTablaAuditoriaEquipo();
+  }
+};
+
+window.registrarNotaManualAuditoria = function() {
+  const nota = prompt('Escribe la nota o constancia de cambio que deseas dejar registrada en la bitácora con tu perfil:');
+  if (!nota || !nota.trim()) return;
+  registrarAccionAdmin('Bitácora Manual', 'Constancia registrada por usuario', nota.trim());
+  renderTablaAuditoriaEquipo();
+  mostrarToast('Constancia agregada a la bitácora ✓', 'ok');
+};
+
+function renderTablaAuditoriaEquipo() {
+  const list = getAuditoriaEquipoList();
+  const profiles = getAdminProfiles();
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+  const listNico = list.filter(r => r.autorId === 'nicolas');
+  const listFelipe = list.filter(r => r.autorId === 'felipe');
+
+  setTxt('aeq-kpi-total', list.length);
+  setTxt('aeq-kpi-nicolas', listNico.length);
+  setTxt('aeq-kpi-felipe', listFelipe.length);
+  setTxt('eq-card-stats-nicolas', `${listNico.length} acciones registradas en bitácora`);
+  setTxt('eq-card-stats-felipe', `${listFelipe.length} acciones registradas en bitácora`);
+
+  const fmtFecha = (iso) => {
+    try {
+      return new Date(iso).toLocaleString('es-CO', {
+        timeZone: 'America/Bogota',
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    } catch (_) { return iso || '—'; }
+  };
+
+  setTxt('aeq-kpi-nicolas-last', listNico[0] ? 'Último: ' + fmtFecha(listNico[0].ts) : 'Sin acciones aún');
+  setTxt('aeq-kpi-felipe-last', listFelipe[0] ? 'Último: ' + fmtFecha(listFelipe[0].ts) : 'Sin acciones aún');
+  actualizarUIPerfilActivo();
+
+  const fAutor = document.getElementById('aeq-filtro-autor')?.value || '';
+  const fMod = document.getElementById('aeq-filtro-modulo')?.value || '';
+  const fBusq = (document.getElementById('aeq-filtro-buscar')?.value || '').toLowerCase().trim();
+
+  const filtrados = list.filter(r => {
+    if (fAutor && r.autorId !== fAutor) return false;
+    if (fMod && !(r.modulo || '').toLowerCase().includes(fMod.toLowerCase())) return false;
+    if (fBusq) {
+      const hay = `${r.autorNombre} ${r.modulo} ${r.accion} ${r.detalle}`.toLowerCase();
+      if (!hay.includes(fBusq)) return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById('tabla-auditoria-equipo');
+  if (!tbody) return;
+  if (!filtrados.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--grisMed);">No hay registros que coincidan con el filtro seleccionado.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtrados.map(r => {
+    const pObj = profiles[r.autorId] || (r.autorId === 'felipe' ? profiles.felipe : profiles.nicolas);
+    const isNico = r.autorId === 'nicolas';
+    const avatarHtml = pObj.foto
+      ? `<img src="${pObj.foto}" alt="${pObj.nombre}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid ${isNico ? '#0C4E57' : '#64748b'};flex-shrink:0;">`
+      : `<span style="width:28px;height:28px;border-radius:50%;background:${isNico ? '#0C4E57' : '#334155'};color:#fff;font-size:0.65rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${pObj.iniciales}</span>`;
+
+    const badgeRole = isNico
+      ? '<span style="background:#f0fdfa;color:#0C4E57;border:1px solid #99f6e4;font-size:0.58rem;font-weight:700;padding:1px 6px;border-radius:99px;margin-left:4px;">👑 Maestro</span>'
+      : '<span style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-size:0.58rem;font-weight:700;padding:1px 6px;border-radius:99px;margin-left:4px;">🤝 Socio</span>';
+
+    return `<tr>
+      <td style="font-size:0.73rem; color:var(--grisMed); white-space:nowrap; font-variant-numeric:tabular-nums;">${fmtFecha(r.ts)}</td>
+      <td>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          ${avatarHtml}
+          <div>
+            <strong style="font-size:0.78rem; color:var(--negro);">${pObj.nombre}</strong>
+            ${badgeRole}
+          </div>
+        </div>
+      </td>
+      <td><span style="background:var(--grisF); color:var(--negro); border:1px solid var(--grisCl); font-size:0.66rem; font-weight:700; padding:3px 8px; border-radius:4px; white-space:nowrap;">${r.modulo}</span></td>
+      <td style="font-weight:700; color:var(--negro); font-size:0.78rem;">${r.accion}</td>
+      <td style="font-size:0.75rem; color:var(--grisMed); line-height:1.45;">${r.detalle}</td>
+      <td style="text-align:center; font-size:0.68rem; color:var(--grisMed); white-space:nowrap;">${r.dispositivo || '🖥️ Web'}</td>
+    </tr>`;
+  }).join('');
+}
+
+window.exportarAuditoriaEquipoCSV = function() {
+  const list = getAuditoriaEquipoList();
+  const cols = ['Fecha_Hora_UTC', 'Perfil_ID', 'Nombre_Responsable', 'Rol', 'Modulo', 'Accion', 'Detalle_Cambio', 'Dispositivo'];
+  const rows = list.map(r => [
+    r.ts, r.autorId, r.autorNombre, r.autorRol, r.modulo, r.accion, r.detalle, r.dispositivo
+  ].map(v => `"${String(v || '').replace(/"/g, '""')}"`));
+  const csv = '\uFEFF' + [cols.join(';'), ...rows.map(r => r.join(';'))].join('\n');
+  descargarCSV(csv, `YOSSICO_Auditoria_Cambios_Equipo_${dHoy()}.csv`);
+  mostrarToast('Bitácora de auditoría exportada a CSV ✓', 'ok');
+};
+
+// ── HOOKS AUTOMÁTICOS DE AUDITORÍA SOBRE TODAS LAS ACCIONES DEL PANEL ──
+window.addEventListener('DOMContentLoaded', () => {
+  seleccionarPerfilLogin(window._selectedLoginProfile || 'nicolas');
+  actualizarUIPerfilActivo();
+
+  const wrapAudit = (fnName, modulo, buildMsg) => {
+    const orig = window[fnName];
+    if (typeof orig !== 'function' || orig._auditWrapped) return;
+    const wrapped = function(...args) {
+      let info = null;
+      try { info = buildMsg(...args); } catch (_) {}
+      const res = orig.apply(this, args);
+      if (info && info.accion) {
+        Promise.resolve(res).then(() => {
+          registrarAccionAdmin(modulo, info.accion, info.detalle || '');
+        }).catch(() => {});
+      }
+      return res;
+    };
+    wrapped._auditWrapped = true;
+    window[fnName] = wrapped;
+  };
+
+  wrapAudit('cambiarEstado', 'Pedidos', (id, nuevoEstado) => ({
+    accion: 'Cambió estado de pedido',
+    detalle: `Pedido #${String(id).slice(0, 8)} actualizado a estado "${nuevoEstado}"`
+  }));
+
+  wrapAudit('guardarGuia', 'Envíos / Guías', (id) => {
+    const guia = document.getElementById('guia-' + id)?.value || '';
+    const emp = document.getElementById('emp-' + id)?.value || '';
+    return {
+      accion: 'Registró guía de despacho',
+      detalle: `Pedido #${String(id).slice(0, 8)} · Transportadora: ${emp || 'N/A'} · Guía: ${guia || 'Sin número'}`
+    };
+  });
+
+  wrapAudit('marcarEntregado', 'Envíos / Guías', (id) => ({
+    accion: 'Marcó pedido como Entregado',
+    detalle: `Confirmó entrega final del pedido #${String(id).slice(0, 8)}`
+  }));
+
+  wrapAudit('guardarStock', 'Inventario', () => {
+    const t = window.stockEditTarget || {};
+    const s = document.getElementById('modal-s')?.value;
+    const m = document.getElementById('modal-m')?.value;
+    const l = document.getElementById('modal-l')?.value;
+    const c = document.getElementById('modal-costo')?.value;
+    return {
+      accion: `Actualizó stock de ${t.nombre || 'Prenda'} (${t.color || ''})`,
+      detalle: `Tallas S:${s} · M:${m} · L:${l} · Costo Prod: $${Number(c || 0).toLocaleString('es-CO')}`
+    };
+  });
+
+  wrapAudit('agregarGastoFijo', 'Finanzas', () => {
+    const cat = document.getElementById('opex-categoria')?.value || '';
+    const desc = document.getElementById('opex-desc')?.value || '';
+    const mon = document.getElementById('opex-monto')?.value || 0;
+    return mon ? {
+      accion: 'Registró gasto operativo (OPEX)',
+      detalle: `${cat}: ${desc || 'Sin descripción'} por $${Number(mon).toLocaleString('es-CO')} COP`
+    } : null;
+  });
+
+  wrapAudit('agregarRubroPreoperacional', 'Finanzas', () => {
+    const cat = document.getElementById('preop-new-cat')?.value || '';
+    const desc = document.getElementById('preop-new-desc')?.value || '';
+    const mon = document.getElementById('preop-new-monto')?.value || 0;
+    return desc ? {
+      accion: 'Agregó ítem Pre-Operacional',
+      detalle: `${cat} — ${desc} por $${Number(mon).toLocaleString('es-CO')} COP (Retorno 30% socio: $${Math.round(Number(mon) * 0.3).toLocaleString('es-CO')})`
+    } : null;
+  });
+
+  wrapAudit('guardarEdicionInlinePreop', 'Finanzas', (idx) => {
+    const desc = document.getElementById('preop-edit-desc-' + idx)?.value || '';
+    const mon = document.getElementById('preop-edit-monto-' + idx)?.value || 0;
+    return {
+      accion: 'Editó ítem Pre-Operacional',
+      detalle: `Actualizó "${desc}" a $${Number(mon).toLocaleString('es-CO')} COP`
+    };
+  });
+
+  wrapAudit('marcarRetornoSocioPagadoTotal', 'Finanzas', () => ({
+    accion: 'Marcó retorno 30% del socio como 100% pagado',
+    detalle: 'Liquidación del 30% de gastos pre-operacionales marcada como pagada a Nicolás'
+  }));
+
+  wrapAudit('guardarPauta', 'Pauta & Mkt', () => {
+    const plat = document.getElementById('pt-plataforma')?.value || '';
+    const camp = document.getElementById('pt-campana')?.value || '';
+    const mon = document.getElementById('pt-monto')?.value || 0;
+    return (mon && camp) ? {
+      accion: 'Registró inversión publicitaria',
+      detalle: `${plat} · Campaña "${camp}" por $${Number(mon).toLocaleString('es-CO')} COP`
+    } : null;
+  });
+
+  wrapAudit('crearDescuentoManual', 'Descuentos', () => {
+    const cod = document.getElementById('new-codigo')?.value || '';
+    const pct = document.getElementById('new-pct')?.value || '';
+    return cod ? {
+      accion: 'Creó código de descuento',
+      detalle: `Código ${cod.toUpperCase()} (${pct}% OFF)`
+    } : null;
+  });
+
+  wrapAudit('activarDrop', 'Drop', () => {
+    const nom = document.getElementById('drop-nombre')?.value || '';
+    const fec = document.getElementById('drop-fecha')?.value || '';
+    return nom ? {
+      accion: 'Activó cuenta regresiva de Drop',
+      detalle: `Drop "${nom}" programado para ${fec}`
+    } : null;
+  });
+
+  wrapAudit('desactivarDrop', 'Drop', () => ({
+    accion: 'Desactivó contador de Drop',
+    detalle: 'Ocultó la barra de cuenta regresiva en la tienda'
+  }));
+
+  wrapAudit('guardarLandingEnVivo', 'Editor Web', () => ({
+    accion: 'Publicó cambios en la Landing Page',
+    detalle: 'Actualizó textos, imágenes o configuración de la web en vivo'
+  }));
+});
+</script>
 </body>
 
 </html>
