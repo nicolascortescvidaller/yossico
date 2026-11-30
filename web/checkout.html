@@ -260,10 +260,10 @@
           </div>
           <p class="ck-cop-note" id="ck-cop-note" data-moneda="cop" hidden></p>
 
-          <!-- YOSSICO REWARDS: TARJETA DE SELLOS (+$30.000 COP POR UNIFORME) -->
+          <!-- YOSSICO REWARDS: TARJETA DE SELLOS (+$46.000 COP POR UNIFORME · 5 = $230.000 = 1 CORE GRATIS) -->
           ${(() => {
             const totalSets = items.reduce((s, i) => s + (parseInt(i.qty, 10) || 1), 0);
-            const bonoGanado = totalSets * 30000;
+            const bonoGanado = totalSets * 46000;
             return `
             <div style="margin-top:24px; padding:16px 18px; background:#111111; color:#ffffff; border:1px solid #2b2b2b;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
@@ -271,10 +271,10 @@
                 <span style="font-size:10px; font-weight:600; color:#111111 !important; background:#e7cfa1; padding:2px 8px;">+${totalSets} ${totalSets === 1 ? 'SELLO' : 'SELLOS'}</span>
               </div>
               <div style="font-size:12px; color:#ffffff !important; font-weight:400; line-height:1.5;">
-                Con esta compra ganas <strong style="color:#e7cfa1 !important;">+$${bonoGanado.toLocaleString('es-CO')} COP consumibles</strong> para tu próximo uniforme.
+                Con esta compra ganas <strong style="color:#e7cfa1 !important;">+$${bonoGanado.toLocaleString('es-CO')} COP consumibles</strong> ($46.000 por uniforme).
               </div>
               <div style="font-size:10px; color:#b3b3b3 !important; margin-top:4px; line-height:1.45;">
-                Úsalos desde tu siguiente pedido o acumula 5 sellos para elegir 1 Uniforme YOSSICO 100% Gratis.
+                Con 5 sellos acumulas <strong>$230.000 COP</strong>: llevas 1 Set Core ($229.900) <strong>100% GRATIS</strong>, o eliges Essentials ($275.900) / Signature ($339.900) pagando solo el saldo restante.
               </div>
             </div>`;
           })()}
