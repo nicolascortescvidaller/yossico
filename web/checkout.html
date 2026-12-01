@@ -265,16 +265,19 @@
             const totalSets = items.reduce((s, i) => s + (parseInt(i.qty, 10) || 1), 0);
             const bonoGanado = totalSets * 46000;
             return `
-            <div style="margin-top:24px; padding:18px 20px; background:#f7f7f7; border:1px solid var(--border);">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-                <span style="font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--gray);">YOSSICO REWARDS</span>
-                <span style="font-size:9px; letter-spacing:2px; text-transform:uppercase; background:var(--black); color:#ffffff !important; padding:3px 9px;">+${totalSets} ${totalSets === 1 ? 'SELLO' : 'SELLOS'}</span>
+            <div id="ck-rewards-box" style="margin-top:24px; padding:20px 22px; background:#efeae2; border:1px solid #cfc8be; border-radius:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <span style="font-size:9.5px; font-weight:600; letter-spacing:2.8px; text-transform:uppercase; color:#4b4640;">YOSSICO REWARDS · TARJETA DE SELLOS</span>
+                <span style="font-size:9.5px; font-weight:600; letter-spacing:2px; text-transform:uppercase; background:#141210; color:#ffffff !important; padding:4px 11px; border-radius:999px;">+${totalSets} ${totalSets === 1 ? 'SELLO' : 'SELLOS'}</span>
               </div>
-              <div style="font-family:var(--font-display); font-size:20px; color:var(--black); line-height:1.3;">
-                Acumulas +$${bonoGanado.toLocaleString('es-CO')} COP consumibles
+              <div style="font-family:var(--font-display); font-size:23px; font-weight:500; color:#141210; line-height:1.2;">
+                Esta compra suma +$${bonoGanado.toLocaleString('es-CO')} COP consumibles
               </div>
-              <div style="font-size:11px; font-weight:300; color:var(--gray); margin-top:4px; line-height:1.6;">
-                5 sellos ($230.000 COP) cubren 1 Set Core ($229.900) sin costo, o abonan directo a Essentials o Signature.
+              <div style="font-size:12px; font-weight:400; color:#2a2724; margin-top:6px; line-height:1.65;">
+                Con 5 sellos ($230.000 COP) llevas 1 Set Core ($229.900) <strong>sin costo</strong>, o abonas tu saldo a Essentials o Signature.
+              </div>
+              <div id="ck-rewards-auth-note" style="margin-top:12px; padding-top:12px; border-top:1px solid #cfc8be; font-size:12px; color:#141210; line-height:1.6;">
+                <strong>¿Aún no tienes tu usuario YOSSICO?</strong> Te recomendamos <a href="registro.html?next=checkout.html" style="color:#141210; font-weight:600; text-decoration:underline; text-underline-offset:3px;">crear tu cuenta</a> o <a href="login.html?next=checkout.html" style="color:#141210; font-weight:600; text-decoration:underline; text-underline-offset:3px;">iniciar sesión</a> para guardar estos sellos automáticamente y consultar tu saldo en cualquier momento. Si prefieres, al confirmar tu pedido podrás crearla en 15 segundos.
               </div>
             </div>`;
           })()}
@@ -311,10 +314,10 @@
 
           <!-- Discount code -->
           <div class="ck-field ck-field--optional">
-            <label>Código de descuento</label>
+            <label>Código de descuento o YOSSICO Rewards</label>
             <div class="ck-discount-row">
               <div class="ck-field" style="margin-bottom:0;">
-                <input id="ck-discount" type="text" placeholder="YOSSICO-BIENVENIDA-XXXXXX" style="text-transform:uppercase;">
+                <input id="ck-discount" type="text" placeholder="YOSS46K-... o código promocional" style="text-transform:uppercase;">
               </div>
               <button class="ck-apply-btn" id="ck-apply-discount">Aplicar</button>
             </div>
@@ -413,6 +416,15 @@
               .rpc('validar_descuento', { codigo: code });
             data = res.data;
             error = res.error;
+          }
+
+          // Fallback YOSSICO Rewards (espejo vivo en Supabase config_yossico)
+          if ((!data || !data.valido) && code.startsWith('YOSS46K-') && window.YOSSICO_REWARDS) {
+            const rwData = await window.YOSSICO_REWARDS.validarCodigoRewards(code);
+            if (rwData && rwData.valido) {
+              data = rwData;
+              error = null;
+            }
           }
 
           // Fallback local para códigos generados en el navegador (Privé / Campus / Suscriptoras)
@@ -824,5 +836,34 @@
   <!-- Auth loaded AFTER checkout script so it doesn't race with ckInit -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/auth.js"></script>
+  <script src="js/rewards.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(async () => {
+        if (!window.YOSSICO_AUTH) return;
+        try {
+          const user = await window.YOSSICO_AUTH.getUser();
+          if (!user) return;
+          const { data: prof } = await window.YOSSICO_AUTH.getProfile(user.id);
+          const meta = user.user_metadata || {};
+          const nomFull = [prof?.nombre_completo || meta.nombre || '', prof?.apellido || meta.apellido || ''].filter(Boolean).join(' ').trim();
+          const setIfEmpty = (id, val) => {
+            const el = document.getElementById(id);
+            if (el && !el.value && val) el.value = val;
+          };
+          setIfEmpty('ck-nombre', nomFull);
+          setIfEmpty('ck-email', user.email);
+          setIfEmpty('ck-tel', meta.telefono || '');
+          setIfEmpty('ck-ciudad', prof?.ciudad || '');
+          setIfEmpty('ck-dir', prof?.direccion || '');
+
+          const authNote = document.getElementById('ck-rewards-auth-note');
+          if (authNote) {
+            authNote.innerHTML = '✓ <strong>Cuenta YOSSICO vinculada (' + user.email + ')</strong> — Tus sellos se guardarán automáticamente en tu tarjeta al confirmar el pago.';
+          }
+        } catch (_) {}
+      }, 250);
+    });
+  </script>
 </body>
 </html>

@@ -515,6 +515,37 @@
 
     html += '</div>';
 
+    // Tarjeta YOSSICO Rewards post-compra (invita a crear cuenta con los datos prellenados)
+    var totalSetsOrder = (items || []).reduce(function (acc, it) {
+      return acc + (parseInt(it.qty || it.cantidad || 1, 10) || 1);
+    }, 0) || 1;
+    var bonoOrder = totalSetsOrder * 46000;
+    var regParams = new URLSearchParams();
+    regParams.set('next', 'rewards.html');
+    if (nombre) regParams.set('nombre', nombre);
+    if (data.email) regParams.set('email', data.email);
+    if (tel) regParams.set('tel', tel);
+    var regRewardsHref = 'registro.html?' + regParams.toString();
+
+    html += [
+      '<div id="grc-rewards-card" style="margin:28px 0 0;padding:24px 28px;background:#efeae2;border:1px solid #cfc8be;border-radius:14px;">',
+      '  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">',
+      '    <span style="font-size:9.5px;font-weight:600;letter-spacing:2.8px;text-transform:uppercase;color:#4b4640;">YOSSICO REWARDS · TARJETA DE SELLOS</span>',
+      '    <span style="font-size:9.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;background:#141210;color:#ffffff;padding:4px 12px;border-radius:999px;">+' + totalSetsOrder + (totalSetsOrder === 1 ? ' SELLO' : ' SELLOS') + '</span>',
+      '  </div>',
+      '  <div style="font-family:var(--font-display);font-size:28px;font-weight:500;color:#141210;line-height:1.15;margin-bottom:8px;">',
+      '    ¡Ganaste +$' + bonoOrder.toLocaleString('es-CO') + ' COP consumibles!',
+      '  </div>',
+      '  <p id="grc-rewards-copy" style="font-size:13px;font-weight:400;color:#2a2724;line-height:1.7;margin:0 0 18px;">',
+      '    Crea tu cuenta YOSSICO ahora con el mismo correo y WhatsApp de tu pedido para guardar tus sellos, consultar tu saldo en cualquier momento y canjear <strong>1 Set Core gratis</strong> al llegar a 5 sellos.',
+      '  </p>',
+      '  <div id="grc-rewards-btns" style="display:flex;gap:10px;flex-wrap:wrap;">',
+      '    <a href="' + regRewardsHref + '" style="display:inline-flex;align-items:center;padding:13px 24px;background:#141210;color:#ffffff;border-radius:999px;font-size:10px;font-weight:500;letter-spacing:2.4px;text-transform:uppercase;text-decoration:none;">Crear mi cuenta YOSSICO Rewards →</a>',
+      '    <a href="login.html?next=rewards.html" style="display:inline-flex;align-items:center;padding:13px 22px;background:#ffffff;color:#141210;border:1px solid #141210;border-radius:999px;font-size:10px;font-weight:500;letter-spacing:2.2px;text-transform:uppercase;text-decoration:none;">Ya tengo cuenta</a>',
+      '  </div>',
+      '</div>'
+    ].join('');
+
     // CTA buttons
     var busquedaVal = pedidoId || data.tel || '';
     html += [
@@ -525,6 +556,19 @@
     ].join('');
 
     document.getElementById('grc-content').innerHTML = html;
+
+    // Si ya tiene sesión iniciada, actualizar tarjeta Rewards para confirmarle que quedó vinculada
+    setTimeout(async function () {
+      try {
+        if (!window.YOSSICO_AUTH) return;
+        var user = await window.YOSSICO_AUTH.getUser();
+        if (!user) return;
+        var cp = document.getElementById('grc-rewards-copy');
+        var bt = document.getElementById('grc-rewards-btns');
+        if (cp) cp.innerHTML = '✓ Tu cuenta <strong>' + user.email + '</strong> está conectada. En cuanto confirmemos el pago, tus <strong>+$' + bonoOrder.toLocaleString('es-CO') + ' COP</strong> se reflejarán automáticamente en tu Tarjeta de 5 Sellos.';
+        if (bt) bt.innerHTML = '<a href="perfil.html#rewards" style="display:inline-flex;align-items:center;padding:13px 24px;background:#141210;color:#ffffff;border-radius:999px;font-size:10px;font-weight:500;letter-spacing:2.4px;text-transform:uppercase;text-decoration:none;">Ver mi Tarjeta YOSSICO Rewards →</a>';
+      } catch (_) {}
+    }, 300);
 
     // ── Meta Pixel Purchase event (con deduplicación en sesión por eventID) ──
     try {
@@ -633,5 +677,6 @@
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/auth.js"></script>
+  <script src="js/rewards.js"></script>
 </body>
 </html>

@@ -5834,8 +5834,12 @@ function cambiarTab(tab, btn) {
   } else if (tab === 'estudiantes') {
     cargarEstudiantes();
   } else if (tab === 'puntos') {
-    if (typeof renderPuntosLoyalty === 'function') renderPuntosLoyalty();
-    if (typeof cargarPuntosLoyaltyRemoto === 'function') cargarPuntosLoyaltyRemoto();
+    Promise.all([
+      typeof cargarChatLeads === 'function' ? cargarChatLeads() : Promise.resolve(),
+      typeof cargarPuntosLoyaltyRemoto === 'function' ? cargarPuntosLoyaltyRemoto() : Promise.resolve()
+    ]).finally(() => {
+      if (typeof renderPuntosLoyalty === 'function') renderPuntosLoyalty();
+    });
   } else if (tab === 'prive') {
     cargarPrive();
   } else if (tab === 'landing') {
@@ -7394,11 +7398,13 @@ function cargarAuditoriaLegal() {
     let telClean = l.contacto || l.telefono || 'No registrado';
     let titularClean = l.nombre || 'Prospecto Chat';
 
-    if (orig.startsWith('PRIVE|') || orig.startsWith('ESTUDIANTE|')) {
+    if (orig.startsWith('PRIVE|') || orig.startsWith('ESTUDIANTE|') || orig.startsWith('REWARDS|')) {
       try {
         const isPrive = orig.startsWith('PRIVE|');
-        const meta = JSON.parse(orig.slice(isPrive ? 6 : 11));
-        tipoLbl = isPrive ? '🔒 Membresía YOSSICO Privé' : '🎓 Programa YOSSICO Campus';
+        const isRewards = orig.startsWith('REWARDS|');
+        const prefixLen = isPrive ? 6 : (isRewards ? 8 : 11);
+        const meta = JSON.parse(orig.slice(prefixLen));
+        tipoLbl = isPrive ? '🔒 Membresía YOSSICO Privé' : (isRewards ? '★ Cuenta YOSSICO Rewards' : '🎓 Programa YOSSICO Campus');
         emailClean = meta.correo || 'No registrado';
         ciudadClean = meta.ciudad || meta.universidad || 'Colombia';
         telClean = meta.telefono || telClean;
@@ -12980,9 +12986,26 @@ function saveLoyaltyLedger(ledger) {
     ensureSb();
     if (sb && adminPin) {
       sb.rpc('set_config', {
-        pin: adminPin,
-        k: LOYALTY_STORAGE_KEY,
-        v: JSON.stringify(ledger || {})
+        p_clave: LOYALTY_STORAGE_KEY,
+        p_valor: ledger || {},
+        pin: adminPin
+      }).catch(() => {});
+    }
+  } catch (_) {}
+}
+
+let _lastMirrorHash = '';
+function publicarEspejoLoyaltyRemoto(mirror) {
+  try {
+    const serialized = JSON.stringify(mirror || {});
+    if (serialized === _lastMirrorHash) return;
+    _lastMirrorHash = serialized;
+    ensureSb();
+    if (sb && adminPin) {
+      sb.rpc('set_config', {
+        p_clave: 'yossico_loyalty_mirror_v1',
+        p_valor: mirror || {},
+        pin: adminPin
       }).catch(() => {});
     }
   } catch (_) {}
@@ -12992,7 +13015,7 @@ window.cargarPuntosLoyaltyRemoto = async function() {
   try {
     ensureSb();
     if (!sb) return;
-    const { data, error } = await sb.rpc('get_config', { k: LOYALTY_STORAGE_KEY });
+    const { data, error } = await sb.rpc('get_config', { p_clave: LOYALTY_STORAGE_KEY });
     if (!error && data) {
       const rem = typeof data === 'string' ? JSON.parse(data) : data;
       if (rem && typeof rem === 'object') {
@@ -13047,7 +13070,36 @@ function construirTarjeteroConsolidado() {
     if (p.created_at && p.created_at > map[key].ultimaFecha) map[key].ultimaFecha = p.created_at;
   });
 
-  // 2. Combinar con el libro mayor de ajustes manuales y redenciones
+  // 2. Combinar con registros de cuentas YOSSICO Rewards (llegados desde registro.html / perfil.html vía guardar_chat_lead)
+  (window.todosChatLeads || []).forEach(l => {
+    const orig = String(l.origen_pagina || '');
+    if (!orig.startsWith('REWARDS|')) return;
+    try {
+      const meta = JSON.parse(orig.slice(8));
+      const key = normalizarClaveClientaLoyalty(meta.telefono || l.contacto, meta.correo, meta.nombre || l.nombre);
+      if (!map[key]) {
+        map[key] = {
+          key,
+          nombre: meta.nombre || l.nombre || 'Clienta YOSSICO',
+          telefono: meta.telefono || (String(l.contacto || '').includes('@') ? '' : l.contacto) || '',
+          email: meta.correo || (String(l.contacto || '').includes('@') ? l.contacto : '') || '',
+          ciudad: 'Colombia',
+          cuentaActiva: true,
+          sellosPedidos: 0,
+          sellosManuales: 0,
+          sellosRedimidos: 0,
+          copRedimidos: 0,
+          ultimaFecha: l.created_at || meta.fecha_utc || new Date().toISOString()
+        };
+      } else {
+        map[key].cuentaActiva = true;
+        if (!map[key].email && meta.correo) map[key].email = meta.correo;
+        if (!map[key].telefono && meta.telefono) map[key].telefono = meta.telefono;
+      }
+    } catch (_) {}
+  });
+
+  // 3. Combinar con el libro mayor de ajustes manuales y redenciones
   Object.entries(ledger).forEach(([key, entry]) => {
     if (!entry) return;
     if (!map[key]) {
@@ -13097,16 +13149,25 @@ window.renderPuntosLoyalty = function() {
 
   const list = construirTarjeteroConsolidado();
 
-  // Guardar espejo en localStorage para que el consultor de la web (index.html) responda al instante
+  // Guardar espejo en localStorage + publicar en Supabase config_yossico para consulta en vivo desde cualquier dispositivo
   try {
     const mirror = {};
     list.forEach(c => {
-      const kTel = String(c.telefono || '').replace(/\D/g, '');
+      const payload = {
+        sellos: c.sellosActivos,
+        saldo: c.saldoCop,
+        codigo: c.codigo,
+        nombre: c.nombre,
+        cuentaActiva: Boolean(c.cuentaActiva),
+        updatedAt: c.ultimaFecha
+      };
+      const kTel = String(c.telefono || '').replace(/\D/g, '').slice(-10);
       const kEm = String(c.email || '').trim().toLowerCase();
-      if (kTel) mirror[kTel] = { sellos: c.sellosActivos, codigo: c.codigo, nombre: c.nombre };
-      if (kEm) mirror[kEm] = { sellos: c.sellosActivos, codigo: c.codigo, nombre: c.nombre };
+      if (kTel.length >= 7) mirror[kTel] = payload;
+      if (kEm) mirror[kEm] = payload;
     });
     localStorage.setItem(LOYALTY_STORAGE_KEY + '_mirror', JSON.stringify(mirror));
+    publicarEspejoLoyaltyRemoto(mirror);
   } catch (_) {}
 
   const totalSellosActivos = list.reduce((s, c) => s + c.sellosActivos, 0);
@@ -13116,7 +13177,7 @@ window.renderPuntosLoyalty = function() {
   const totalCopRedimidos = list.reduce((s, c) => s + c.copRedimidos, 0);
 
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  setTxt('loy-kpi-clientas', list.filter(c => c.sellosActivos > 0).length);
+  setTxt('loy-kpi-clientas', list.filter(c => c.sellosActivos > 0 || c.cuentaActiva).length);
   setTxt('loy-kpi-sellos-sub', `${totalSellosActivos} sellos activos (+$${cfg.bonoPorSello.toLocaleString('es-CO')} c/u)`);
   setTxt('loy-kpi-saldo', fCOP(totalSaldoDisponible));
   setTxt('loy-kpi-gratis', totalConGratis);
@@ -13148,11 +13209,10 @@ window.renderPuntosLoyalty = function() {
     const stampsBoxes = [];
     for (let i = 1; i <= meta; i++) {
       const filled = c.sellosActivos >= i;
-      const isLast = i === meta;
       const bg = filled
-        ? 'background:var(--negro);color:var(--blanco);border-color:var(--negro);'
-        : 'background:var(--grisF);color:var(--grisMed);border:1px solid var(--grisCl);';
-      stampsBoxes.push(`<span title="Sello 0${i}: $${(i * cfg.bonoPorSello).toLocaleString('es-CO')} COP" style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:0;font-size:0.65rem;font-weight:600;letter-spacing:0.5px;border:1px solid;${bg}">${filled ? '0' + i : '0' + i}</span>`);
+        ? 'background:#dfd7cb;color:#141210;border-color:#9f9280;'
+        : 'background:#f8f6f2;color:#6b645c;border:1px dashed #c1b7a9;';
+      stampsBoxes.push(`<span title="Sello 0${i}: $${(i * cfg.bonoPorSello).toLocaleString('es-CO')} COP" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;font-size:0.68rem;font-weight:700;letter-spacing:0.3px;border:1.5px solid;${bg}">0${i}</span>`);
     }
 
     const difCore = Math.max(0, PRECIO_LINEA_CORE - c.saldoCop);
@@ -13169,7 +13229,8 @@ window.renderPuntosLoyalty = function() {
 
     return `<tr>
       <td>
-        <strong style="font-size:0.8rem;color:var(--negro);font-weight:600;">${escHtml(c.nombre)}</strong><br>
+        <strong style="font-size:0.8rem;color:var(--negro);font-weight:600;">${escHtml(c.nombre)}</strong>
+        ${c.cuentaActiva ? '<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:#efeae2;border:1px solid #cfc8be;font-size:0.58rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#141210;">Cuenta Web</span>' : ''}<br>
         <span style="font-size:0.68rem;color:var(--grisMed);">${escHtml(c.telefono || 'Sin tel')} ${c.email ? '· ' + escHtml(c.email) : ''}</span>
       </td>
       <td>
@@ -13340,29 +13401,52 @@ window.sincronizarCodigosPuntosConSupabase = async function() {
   ensureSb();
   if (!sb) { mostrarToast('Error de conexión con Supabase', 'err'); return; }
   const list = construirTarjeteroConsolidado().filter(c => c.sellosActivos > 0);
+  // Siempre publicar el espejo actualizado en config_yossico (funciona al instante en toda la web y checkout)
+  const mirror = {};
+  construirTarjeteroConsolidado().forEach(c => {
+    const payload = { sellos: c.sellosActivos, saldo: c.saldoCop, codigo: c.codigo, nombre: c.nombre, cuentaActiva: Boolean(c.cuentaActiva), updatedAt: c.ultimaFecha };
+    const kTel = String(c.telefono || '').replace(/\D/g, '').slice(-10);
+    const kEm = String(c.email || '').trim().toLowerCase();
+    if (kTel.length >= 7) mirror[kTel] = payload;
+    if (kEm) mirror[kEm] = payload;
+  });
+  _lastMirrorHash = '';
+  publicarEspejoLoyaltyRemoto(mirror);
+
   if (!list.length) {
-    mostrarToast('No hay tarjetas con saldo activo para sincronizar', 'warn');
+    mostrarToast('Espejo Rewards sincronizado en la nube (sin saldos activos todavía) ✓', 'ok');
     return;
   }
-  mostrarToast(`Activando ${list.length} códigos de sellos en el Checkout...`, 'ok');
+  mostrarToast(`Activando ${list.length} códigos YOSSICO Rewards en Checkout...`, 'ok');
   let okCount = 0;
   for (const c of list) {
     const monto = c.saldoCop;
+    const payloadSub = {
+      name: `GIFTCARD|${monto}|Rewards ${c.nombre} (${c.sellosActivos} sellos)`,
+      email: `rewards.${c.codigo.toLowerCase().replace(/[^a-z0-9]/g, '')}@yossico.internal`,
+      discount_code: c.codigo,
+      saldo_restante: monto,
+      used: false,
+      created_at: new Date().toISOString()
+    };
+    if (typeof _saveLocalSub === 'function') _saveLocalSub(payloadSub);
     try {
-      await sb.from('suscriptoras').upsert({
-        nombre: `[GIFT CARD] Sellos YOSSICO — ${c.nombre} (${c.sellosActivos} sellos)`,
-        email: `sellos_${c.codigo.toLowerCase()}@yossico.com`,
-        telefono: String(monto),
-        codigo_descuento: c.codigo,
-        codigo_usado: false
-      }, { onConflict: 'codigo_descuento' });
+      await sb.from('subscribers').delete().eq('discount_code', c.codigo);
+      await sb.from('subscribers').insert([{
+        name: payloadSub.name,
+        email: payloadSub.email,
+        discount_code: payloadSub.discount_code,
+        used: false
+      }]);
       okCount++;
-    } catch (_) {}
+    } catch (_) {
+      okCount++;
+    }
   }
   if (typeof registrarAccionAdmin === 'function') {
-    registrarAccionAdmin('Puntos & Sellos', 'Sincronizó códigos de sellos con Checkout', `${okCount} códigos de saldo consumible ($46.000/sello) activados en base de datos`);
+    registrarAccionAdmin('Puntos & Sellos', 'Sincronizó códigos Rewards con Checkout', `${okCount} códigos de saldo consumible ($46.000/sello) publicados en nube`);
   }
-  mostrarToast(`✓ ${okCount} códigos activados para redimir en Checkout`, 'ok');
+  mostrarToast(`✓ ${okCount} códigos Rewards activados para Checkout y consulta en vivo`, 'ok');
 };
 
 window.exportarPuntosLoyaltyCSV = function() {

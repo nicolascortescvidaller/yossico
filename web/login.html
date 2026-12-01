@@ -125,7 +125,7 @@
 
                 <div class="auth-switch-box">
                     <p>¿Aún no tienes cuenta?</p>
-                    <a href="registro.html" class="auth-switch-btn">Crea tu cuenta</a>
+                    <a href="registro.html" id="auth-to-register" class="auth-switch-btn">Crea tu cuenta</a>
                 </div>
             </div>
         </div>
@@ -139,6 +139,16 @@
         document.addEventListener('DOMContentLoaded', async () => {
             // Redirect if already logged in
             await YOSSICO_AUTH.requireGuest();
+
+            const urlP = new URLSearchParams(window.location.search);
+            const nextUrl = YOSSICO_AUTH.getSafeNextUrl('perfil.html');
+            const toReg = document.getElementById('auth-to-register');
+            if (toReg && urlP.get('next')) {
+                toReg.href = 'registro.html?next=' + encodeURIComponent(urlP.get('next'));
+            }
+            if (urlP.get('email')) {
+                document.getElementById('login-email').value = urlP.get('email').trim();
+            }
 
             const form = document.getElementById('login-form');
             const btn = document.getElementById('login-btn');
@@ -232,8 +242,8 @@
                     return;
                 }
 
-                // Success → perfil
-                window.location.href = 'perfil.html';
+                // Success → next or perfil
+                window.location.href = nextUrl;
             });
         });
     </script>

@@ -81,9 +81,9 @@
         <div class="auth-panel">
             <img src="img/hd/lima_teal_front.webp" class="auth-panel__img" alt="Profesional de la salud con el set LIMA de YOSSICO">
             <div class="auth-panel__body">
-                <p class="auth-panel__tag">Únete a la comunidad</p>
+                <p class="auth-panel__tag">YOSSICO Rewards · Tarjeta de Sellos</p>
                 <h2 class="auth-panel__headline">Empieza con el <em>uniforme</em> adecuado.</h2>
-                <p class="auth-panel__sub">Crea tu cuenta, accede a descuentos exclusivos y sé la primera en conocer cada nuevo drop de YOSSICO.</p>
+                <p class="auth-panel__sub">Crea tu cuenta para activar tu Tarjeta de 5 Sellos (+$46.000 COP por uniforme), seguir tus pedidos y canjear tu Set Core gratis.</p>
             </div>
         </div>
 
@@ -91,7 +91,7 @@
         <div class="auth-form-panel">
             <div class="auth-form">
                 <h1 class="auth-form__title">Crea tu cuenta YOSSICO</h1>
-                <p class="auth-form__sub">Hazlo oficial con tu propia cuenta: tus pedidos, tus datos y tus descuentos en un solo lugar.</p>
+                <p class="auth-form__sub">Activa tu Tarjeta YOSSICO Rewards: tus sellos (+$46.000 COP por uniforme), tus pedidos y tus códigos en un solo lugar.</p>
 
                 <div class="auth-alert" id="auth-alert"></div>
 
@@ -107,6 +107,12 @@
                             <input class="auth-field__input" id="reg-apellido" type="text" placeholder="Tu apellido" autocomplete="family-name" required>
                             <span class="auth-field__error" id="err-apellido"></span>
                         </div>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="auth-field__label" for="reg-tel">WhatsApp / Celular <small>(para vincular tus sellos YOSSICO Rewards)</small></label>
+                        <input class="auth-field__input" id="reg-tel" type="tel" placeholder="Ej: 300 123 4567" autocomplete="tel" required>
+                        <span class="auth-field__error" id="err-tel"></span>
                     </div>
 
                     <div class="auth-field">
@@ -155,7 +161,7 @@
 
                 <div class="auth-switch-box">
                     <p>¿Ya tienes cuenta?</p>
-                    <a href="login.html" class="auth-switch-btn">Inicia sesión aquí</a>
+                    <a href="login.html" id="auth-to-login" class="auth-switch-btn">Inicia sesión aquí</a>
                 </div>
             </div>
         </div>
@@ -164,10 +170,26 @@
     <script src="script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/rewards.js"></script>
     <script>
         /* ── Register Page Logic ─────────────────────────────── */
         document.addEventListener('DOMContentLoaded', async () => {
             await YOSSICO_AUTH.requireGuest();
+
+            // Pre-llenar datos si viene desde Rewards, Checkout o Gracias
+            const urlP = new URLSearchParams(window.location.search);
+            const nextUrl = YOSSICO_AUTH.getSafeNextUrl('perfil.html');
+            const toLogin = document.getElementById('auth-to-login');
+            if (toLogin && urlP.get('next')) {
+                toLogin.href = 'login.html?next=' + encodeURIComponent(urlP.get('next'));
+            }
+            if (urlP.get('nombre')) {
+                const parts = urlP.get('nombre').trim().split(/\s+/);
+                document.getElementById('reg-nombre').value = parts[0] || '';
+                if (parts.length > 1) document.getElementById('reg-apellido').value = parts.slice(1).join(' ');
+            }
+            if (urlP.get('email')) document.getElementById('reg-email').value = urlP.get('email').trim();
+            if (urlP.get('tel')) document.getElementById('reg-tel').value = urlP.get('tel').trim();
 
             const form = document.getElementById('register-form');
             const btn = document.getElementById('reg-btn');
@@ -182,17 +204,17 @@
             }
 
             function clearErrors() {
-                ['err-nombre', 'err-apellido', 'err-email', 'err-password', 'err-confirm'].forEach(id => {
+                ['err-nombre', 'err-apellido', 'err-tel', 'err-email', 'err-password', 'err-confirm'].forEach(id => {
                     document.getElementById(id).textContent = '';
                 });
-                ['reg-nombre', 'reg-apellido', 'reg-email', 'reg-password', 'reg-confirm'].forEach(id => {
+                ['reg-nombre', 'reg-apellido', 'reg-tel', 'reg-email', 'reg-password', 'reg-confirm'].forEach(id => {
                     document.getElementById(id).classList.remove('is-error');
                 });
                 alert.className = 'auth-alert';
             }
 
             // Al escribir, se quita el aviso de error de ese campo
-            ['nombre', 'apellido', 'email', 'password', 'confirm'].forEach(k => {
+            ['nombre', 'apellido', 'tel', 'email', 'password', 'confirm'].forEach(k => {
                 document.getElementById('reg-' + k).addEventListener('input', () => {
                     document.getElementById('reg-' + k).classList.remove('is-error');
                     document.getElementById('err-' + k).textContent = '';
@@ -235,6 +257,7 @@
 
                 const nombre = document.getElementById('reg-nombre').value.trim();
                 const apellido = document.getElementById('reg-apellido').value.trim();
+                const telefono = document.getElementById('reg-tel').value.trim();
                 const email = document.getElementById('reg-email').value.trim();
                 const password = document.getElementById('reg-password').value;
                 const confirm = document.getElementById('reg-confirm').value;
@@ -247,6 +270,7 @@
                 };
                 if (nombre.length < 2) marcar('nombre', 'Escribe tu nombre.');
                 if (apellido.length < 2) marcar('apellido', 'Escribe tu apellido.');
+                if (telefono.replace(/\D/g, '').length < 7) marcar('tel', 'Ingresa tu número de WhatsApp / celular.');
                 if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
                     document.getElementById('err-email').textContent = 'Ingresa un correo válido.';
                     document.getElementById('reg-email').classList.add('is-error');
@@ -289,7 +313,7 @@
                 btn.textContent = 'Creando cuenta...';
 
                 const { data, error } = await YOSSICO_AUTH.signUp(email, password, turnstileToken, {
-                    nombre, apellido, full_name: `${nombre} ${apellido}`
+                    nombre, apellido, telefono, full_name: `${nombre} ${apellido}`
                 });
 
                 if (error) {
@@ -312,12 +336,23 @@
                     });
                 }
 
+                // Registrar miembro YOSSICO Rewards en Supabase para que llegue de inmediato al Panel Admin
+                if (window.YOSSICO_REWARDS) {
+                    await window.YOSSICO_REWARDS.registrarMiembroRewards({
+                        nombre: `${nombre} ${apellido}`,
+                        email,
+                        telefono,
+                        origen: 'registro_cuenta',
+                        userId: data?.user?.id || ''
+                    });
+                }
+
                 // If session available (email confirmation OFF) → redirect
                 if (data?.session) {
-                    window.location.href = 'perfil.html';
+                    window.location.href = nextUrl;
                 } else {
                     // Email confirmation ON
-                    showAlert('Casi listo. Revisa tu correo para confirmar tu cuenta antes de iniciar sesión.', 'success');
+                    showAlert('¡Cuenta creada y registrada en YOSSICO Rewards! Revisa tu correo para confirmar tu cuenta antes de iniciar sesión.', 'success');
                     btn.disabled = false;
                     btn.textContent = 'Crear mi cuenta';
                 }

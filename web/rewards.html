@@ -24,7 +24,7 @@
   <title>YOSSICO Rewards — Tarjeta de Sellos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.v2.css?v=111">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -34,16 +34,28 @@
   <script src="/chat-widget.js" defer></script>
 
   <style>
+    :root {
+      --rw-ink: #141210;
+      --rw-body: #2a2724;
+      --rw-muted: #4b4640;
+      --rw-beige-bg: #efeae2;
+      --rw-beige-card: #ddd4c7;
+      --rw-beige-card-deep: #cec2b0;
+      --rw-beige-border: #9f9280;
+      --rw-ivory: #f8f6f2;
+      --rw-hairline: #cfc8be;
+    }
+
     body {
       background: #ffffff;
-      color: var(--black, #111111);
+      color: var(--rw-ink);
       font-family: var(--font-body, 'Montserrat', sans-serif);
       -webkit-font-smoothing: antialiased;
     }
 
     .rw-hero {
-      padding: 140px 24px 56px;
-      max-width: 820px;
+      padding: 136px 24px 44px;
+      max-width: 840px;
       margin: 0 auto;
       text-align: center;
     }
@@ -51,41 +63,144 @@
     .rw-eyebrow {
       display: inline-block;
       font-family: var(--font-body);
-      font-size: 9px;
-      font-weight: 400;
+      font-size: 10px;
+      font-weight: 500;
       letter-spacing: 4px;
       text-transform: uppercase;
-      color: var(--gray);
-      margin-bottom: 24px;
+      color: var(--rw-muted);
+      margin-bottom: 20px;
     }
 
     .rw-title {
       font-family: var(--font-display, 'Cormorant Garamond', serif);
       font-weight: 400;
       font-size: clamp(42px, 5.6vw, 68px);
-      line-height: 1.02;
-      letter-spacing: -0.8px;
-      color: var(--black);
+      line-height: 1.03;
+      letter-spacing: -0.6px;
+      color: var(--rw-ink);
       margin-bottom: 20px;
     }
 
     .rw-title em {
       font-style: italic;
-      color: var(--gray);
+      color: #463f37;
     }
 
     .rw-sub {
-      font-size: 14px;
-      font-weight: 300;
-      color: var(--gray);
-      line-height: 1.9;
-      max-width: 520px;
+      font-size: 14.5px;
+      font-weight: 400;
+      color: var(--rw-body);
+      line-height: 1.85;
+      max-width: 560px;
       margin: 0 auto;
+    }
+
+    /* ── BARRA DE ESTADO DE CUENTA YOSSICO REWARDS ── */
+    .rw-account-banner {
+      max-width: 1140px;
+      margin: 0 auto 28px;
+      padding: 0 24px;
+    }
+
+    .rw-account-card {
+      background: var(--rw-beige-bg);
+      border: 1px solid var(--rw-hairline);
+      border-radius: 14px;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .rw-account-card__eyebrow {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rw-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .rw-account-card__title {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 500;
+      color: var(--rw-ink);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .rw-account-card__text {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--rw-body);
+      line-height: 1.6;
+      max-width: 620px;
+    }
+
+    .rw-account-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rw-btn-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      background: var(--rw-ink);
+      color: #ffffff !important;
+      border: 1px solid var(--rw-ink);
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .rw-btn-solid:hover {
+      background: #2b2723;
+      transform: translateY(-1px);
+    }
+
+    .rw-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      background: #ffffff;
+      color: var(--rw-ink) !important;
+      border: 1px solid var(--rw-ink);
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .rw-btn-outline:hover {
+      background: var(--rw-ink);
+      color: #ffffff !important;
     }
 
     /* ── SLIDE DECK EDITORIAL ── */
     .rw-deck {
-      max-width: 1080px;
+      max-width: 1140px;
       margin: 0 auto 120px;
       padding: 0 24px;
     }
@@ -93,21 +208,21 @@
     .rw-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--border);
+      border: 1px solid var(--rw-hairline);
       border-bottom: none;
-      background: #f7f7f7;
+      background: var(--rw-ivory);
     }
 
     .rw-tab {
       background: transparent;
       border: none;
-      border-right: 1px solid var(--border);
-      padding: 20px 24px;
+      border-right: 1px solid var(--rw-hairline);
+      padding: 20px 26px;
       text-align: left;
       cursor: pointer;
       transition: background 0.25s, color 0.25s;
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 14px;
       font-family: var(--font-body);
     }
@@ -118,33 +233,37 @@
 
     .rw-tab__num {
       font-family: var(--font-display);
-      font-size: 20px;
+      font-size: 22px;
       font-style: italic;
-      color: var(--gray-light);
+      font-weight: 500;
+      color: var(--rw-muted);
+      line-height: 1;
+      min-width: 26px;
+      text-align: center;
     }
 
     .rw-tab__label {
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 3px;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 2.8px;
       text-transform: uppercase;
-      color: var(--gray);
+      color: var(--rw-ink);
     }
 
     .rw-tab.is-active {
-      background: var(--black);
+      background: var(--rw-ink);
     }
 
     .rw-tab.is-active .rw-tab__num,
     .rw-tab.is-active .rw-tab__label {
-      color: var(--white);
+      color: #ffffff;
     }
 
     .rw-viewport {
-      border: 1px solid var(--border);
+      border: 1px solid var(--rw-hairline);
       background: #ffffff;
       position: relative;
-      min-height: 440px;
+      min-height: 460px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -152,7 +271,7 @@
 
     .rw-slide {
       display: none;
-      padding: 64px 60px 48px;
+      padding: 58px 56px 48px;
       animation: rwFade 0.35s var(--ease-out);
     }
 
@@ -170,17 +289,18 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 24px;
-      margin-bottom: 44px;
+      margin-bottom: 42px;
       padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--rw-hairline);
       flex-wrap: wrap;
     }
 
     .rw-slide__step {
-      font-size: 9px;
-      letter-spacing: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
       text-transform: uppercase;
-      color: var(--gray);
+      color: var(--rw-muted);
       display: block;
       margin-bottom: 10px;
     }
@@ -189,13 +309,13 @@
       font-family: var(--font-display);
       font-weight: 400;
       font-size: clamp(30px, 3.4vw, 44px);
-      line-height: 1.05;
-      color: var(--black);
+      line-height: 1.06;
+      color: var(--rw-ink);
     }
 
     .rw-slide__title em {
       font-style: italic;
-      color: var(--gray);
+      color: #463f37;
     }
 
     .rw-slide__metric {
@@ -204,28 +324,29 @@
 
     .rw-slide__metric-val {
       font-family: var(--font-display);
-      font-size: 38px;
-      font-weight: 300;
+      font-size: 40px;
+      font-weight: 400;
       line-height: 1;
-      color: var(--black);
+      color: var(--rw-ink);
     }
 
     .rw-slide__metric-lbl {
-      font-size: 9px;
-      letter-spacing: 2.5px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
-      color: var(--gray);
+      color: var(--rw-muted);
       margin-top: 6px;
       display: block;
     }
 
-    /* Slide 1: 3 Minimal Pillars */
+    /* Slide 1: 3 Minimal Pillars (números 01, 02, 03 alineados limpio + alto contraste) */
     .rw-pillars {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
+      background: var(--rw-hairline);
+      border: 1px solid var(--rw-hairline);
     }
 
     .rw-pillar {
@@ -235,9 +356,9 @@
 
     .rw-pillar__num {
       font-family: var(--font-display);
-      font-size: 36px;
-      font-weight: 300;
-      color: var(--gray-light);
+      font-size: 38px;
+      font-weight: 400;
+      color: #5c5347;
       line-height: 1;
       margin-bottom: 18px;
       display: block;
@@ -245,84 +366,123 @@
 
     .rw-pillar__title {
       font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 400;
-      color: var(--black);
+      font-size: 25px;
+      font-weight: 500;
+      color: var(--rw-ink);
       margin-bottom: 10px;
     }
 
     .rw-pillar__text {
-      font-size: 12.5px;
-      font-weight: 300;
-      color: var(--gray);
-      line-height: 1.85;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--rw-body);
+      line-height: 1.8;
     }
 
-    /* Slide 2: Interactive 5-Stamp Card + 3 Line Cards */
+    /* Slide 2: Interactive 5-Stamp Card (BEIGE SUAVE + CURVA + MÁS GRANDE EN ESCRITORIO) */
     .rw-stamps-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin-bottom: 36px;
+      gap: 18px;
+      margin-bottom: 40px;
     }
 
     .rw-stamp-box {
-      border: 1px solid var(--border);
-      background: #f7f7f7;
-      padding: 24px 12px;
+      border: 1.5px dashed #c1b7a9;
+      background: var(--rw-ivory);
+      border-radius: 18px;
+      min-height: 156px;
+      padding: 26px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      gap: 6px;
       cursor: pointer;
-      transition: all 0.22s var(--ease-out);
+      transition: transform 0.22s var(--ease-out), background 0.25s, border-color 0.25s, box-shadow 0.25s;
       user-select: none;
+      color: var(--rw-muted);
     }
 
     .rw-stamp-box:hover {
-      border-color: var(--black);
+      border-color: var(--rw-beige-border);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(20, 18, 16, 0.07);
     }
 
     .rw-stamp-box.is-on {
-      background: var(--black);
-      border-color: var(--black);
-      color: var(--white);
+      background: linear-gradient(155deg, #e5ddd2 0%, #d4c8b8 100%);
+      border: 1.5px solid var(--rw-beige-border);
+      color: var(--rw-ink);
+      box-shadow: 0 8px 24px rgba(20, 18, 16, 0.09);
     }
 
     .rw-stamp-box__label {
-      font-size: 8.5px;
+      font-size: 9.5px;
+      font-weight: 600;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: var(--gray);
+      color: var(--rw-muted);
       display: block;
-      margin-bottom: 10px;
     }
 
     .rw-stamp-box.is-on .rw-stamp-box__label {
-      color: rgba(255,255,255,0.6);
+      color: #3d362e;
     }
 
     .rw-stamp-box__num {
       font-family: var(--font-display);
-      font-size: 30px;
-      font-weight: 300;
+      font-size: 44px;
+      font-weight: 500;
       line-height: 1;
-      margin-bottom: 10px;
-      display: block;
+      color: var(--rw-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin: 4px 0;
+    }
+
+    .rw-stamp-box.is-on .rw-stamp-box__num {
+      color: var(--rw-ink);
     }
 
     .rw-stamp-box__val {
-      font-size: 10px;
-      letter-spacing: 1px;
-      font-weight: 400;
+      font-size: 11.5px;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+      color: var(--rw-body);
+    }
+
+    .rw-stamp-box__state {
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(20, 18, 16, 0.08);
+      color: var(--rw-ink);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .rw-stamp-box.is-on .rw-stamp-box__state {
+      opacity: 1;
     }
 
     .rw-lines-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
 
     .rw-line-card {
-      border: 1px solid var(--border);
-      padding: 24px;
+      border: 1px solid var(--rw-hairline);
+      border-radius: 12px;
+      padding: 24px 26px;
       background: #ffffff;
       display: flex;
       flex-direction: column;
@@ -330,33 +490,35 @@
     }
 
     .rw-line-card.is-free {
-      border-color: var(--black);
-      background: #f7f7f7;
+      border: 1.5px solid var(--rw-beige-border);
+      background: var(--rw-beige-bg);
     }
 
     .rw-line-card__tag {
-      font-size: 9px;
+      font-size: 9.5px;
+      font-weight: 600;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--gray);
+      color: var(--rw-muted);
       margin-bottom: 6px;
     }
 
     .rw-line-card__name {
       font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 400;
-      color: var(--black);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--rw-ink);
       margin-bottom: 16px;
     }
 
     .rw-line-card__row {
       display: flex;
       justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--gray);
-      padding: 6px 0;
-      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--rw-body);
+      padding: 7px 0;
+      border-top: 1px solid var(--rw-hairline);
     }
 
     .rw-line-card__pay {
@@ -365,25 +527,35 @@
       align-items: baseline;
       padding-top: 12px;
       margin-top: 6px;
-      border-top: 1px solid var(--black);
+      border-top: 1.5px solid var(--rw-ink);
       font-size: 10px;
+      font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--black);
+      color: var(--rw-ink);
     }
 
     .rw-line-card__pay strong {
       font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 400;
+      font-size: 26px;
+      font-weight: 600;
       letter-spacing: 0;
+      color: var(--rw-ink);
     }
 
-    /* Slide 3: Balance Lookup */
+    /* Slide 3: Balance Lookup + Account Gate */
     .rw-lookup-wrap {
-      max-width: 620px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 16px 0 8px;
+      padding: 8px 0;
+    }
+
+    .rw-lookup-desc {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--rw-body);
+      margin-bottom: 20px;
+      line-height: 1.8;
     }
 
     .rw-lookup-form {
@@ -394,36 +566,65 @@
 
     .rw-lookup-input {
       flex: 1;
-      border: 1px solid var(--border);
-      background: #f7f7f7;
+      border: 1.5px solid var(--rw-hairline);
+      border-radius: 10px;
+      background: var(--rw-ivory);
       padding: 16px 18px;
       font-family: var(--font-body);
-      font-size: 13px;
-      color: var(--black);
+      font-size: 13.5px;
+      color: var(--rw-ink);
       outline: none;
       transition: border-color 0.2s, background 0.2s;
     }
 
+    .rw-lookup-input::placeholder {
+      color: #6b645c;
+    }
+
     .rw-lookup-input:focus {
-      border-color: var(--black);
+      border-color: var(--rw-ink);
       background: #ffffff;
     }
 
     .rw-lookup-res {
       display: none;
-      border: 1px solid var(--border);
-      background: #f7f7f7;
-      padding: 28px 32px;
+      border: 1px solid var(--rw-beige-border);
+      border-radius: 14px;
+      background: var(--rw-beige-bg);
+      padding: 28px 30px;
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--rw-ink);
+    }
+
+    .rw-gate-box {
+      margin-top: 18px;
+      padding: 18px 20px;
+      background: #ffffff;
+      border: 1px solid var(--rw-hairline);
+      border-radius: 12px;
+    }
+
+    .rw-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--rw-beige-border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
       font-size: 13px;
-      line-height: 1.85;
-      color: var(--black);
+      letter-spacing: 1.8px;
+      color: var(--rw-ink);
+      margin-top: 8px;
     }
 
     /* Deck Footer Bar (Arrows + Dots) */
     .rw-deck-footer {
-      border-top: 1px solid var(--border);
-      padding: 20px 60px;
-      background: #f7f7f7;
+      border-top: 1px solid var(--rw-hairline);
+      padding: 20px 56px;
+      background: var(--rw-ivory);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -438,21 +639,23 @@
 
     .rw-arrow-btn {
       background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--black);
-      padding: 10px 20px;
+      border: 1px solid var(--rw-hairline);
+      border-radius: 999px;
+      color: var(--rw-ink);
+      padding: 10px 22px;
       font-family: var(--font-body);
-      font-size: 9.5px;
-      letter-spacing: 2.5px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .rw-arrow-btn:hover {
-      background: var(--black);
-      color: var(--white);
-      border-color: var(--black);
+      background: var(--rw-ink);
+      color: #ffffff;
+      border-color: var(--rw-ink);
     }
 
     .rw-dots {
@@ -463,8 +666,8 @@
 
     .rw-dot {
       width: 28px;
-      height: 2px;
-      background: var(--border);
+      height: 2.5px;
+      background: #c8bfb2;
       border: none;
       padding: 0;
       cursor: pointer;
@@ -472,11 +675,11 @@
     }
 
     .rw-dot.is-active {
-      background: var(--black);
+      background: var(--rw-ink);
       width: 44px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .rw-slide {
         padding: 40px 28px 32px;
       }
@@ -484,44 +687,74 @@
       .rw-lines-grid {
         grid-template-columns: 1fr;
       }
+      .rw-stamps-row {
+        gap: 12px;
+      }
+      .rw-stamp-box {
+        min-height: 128px;
+        padding: 18px 8px;
+      }
+      .rw-stamp-box__num {
+        font-size: 34px;
+      }
       .rw-deck-footer {
         padding: 18px 28px;
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .rw-hero {
-        padding: 112px 20px 40px;
+        padding: 112px 20px 32px;
+      }
+      .rw-account-banner {
+        padding: 0 20px;
+      }
+      .rw-account-card {
+        padding: 18px 20px;
+      }
+      .rw-deck {
+        padding: 0 20px;
       }
       .rw-tabs {
         grid-template-columns: 1fr;
       }
       .rw-tab {
         border-right: none;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--rw-hairline);
         padding: 14px 18px;
       }
       .rw-slide {
-        padding: 28px 20px 24px;
+        padding: 28px 18px 24px;
       }
       .rw-stamps-row {
         grid-template-columns: repeat(5, 1fr);
         gap: 6px;
       }
       .rw-stamp-box {
-        padding: 14px 4px;
+        min-height: 98px;
+        border-radius: 11px;
+        padding: 12px 4px;
+        gap: 3px;
+      }
+      .rw-stamp-box__label {
+        font-size: 7.5px;
+        letter-spacing: 1px;
       }
       .rw-stamp-box__num {
-        font-size: 22px;
+        font-size: 24px;
+        margin: 2px 0;
       }
       .rw-stamp-box__val {
         font-size: 8.5px;
+      }
+      .rw-stamp-box__state {
+        display: none;
       }
       .rw-lookup-form {
         flex-direction: column;
       }
       .rw-deck-footer {
-        padding: 16px 20px;
+        padding: 16px 18px;
       }
     }
   </style>
@@ -534,7 +767,7 @@
   <div class="cursor-dot" id="cursor-dot"></div>
   <div class="cursor-ring" id="cursor-ring"></div>
 
-  <!-- Nav -->
+  <!-- Nav (incluye el muñequito de iniciar sesión / perfil vía js/auth.js) -->
   <nav class="nav" id="main-nav">
     <a href="index.html" class="nav__logo">
       <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -583,6 +816,21 @@
     <p class="rw-sub">Por cada uniforme YOSSICO que compras recibes $46.000 COP consumibles. Con 5 sellos acumulas $230.000 COP para llevar un Set Core sin costo.</p>
   </header>
 
+  <!-- Barra de Cuenta YOSSICO Rewards (dinámica: invitado vs. sesión iniciada) -->
+  <section class="rw-account-banner" id="rw-account-banner">
+    <div class="rw-account-card" id="rw-account-card">
+      <div>
+        <span class="rw-account-card__eyebrow">ACTIVA TU TARJETA DE SELLOS</span>
+        <div class="rw-account-card__title">Crea tu cuenta YOSSICO para acumular y canjear tus sellos</div>
+        <p class="rw-account-card__text">Para proteger tu saldo, guardar tus compras automáticamente y desbloquear tu código de canje en el Checkout es indispensable tener tu usuario YOSSICO.</p>
+      </div>
+      <div class="rw-account-actions">
+        <a href="registro.html?next=rewards.html" class="rw-btn-solid">Crear cuenta Rewards →</a>
+        <a href="login.html?next=rewards.html" class="rw-btn-outline">Iniciar sesión</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Deck de 3 Slides -->
   <main class="rw-deck">
     <div class="rw-tabs" role="tablist">
@@ -617,8 +865,8 @@
         <div class="rw-pillars">
           <div class="rw-pillar">
             <span class="rw-pillar__num">01</span>
-            <h3 class="rw-pillar__title">Suma en cada compra</h3>
-            <p class="rw-pillar__text">Cada uniforme acredita 1 sello ($46.000 COP) automáticamente a tu número de celular y correo.</p>
+            <h3 class="rw-pillar__title">Crea tu cuenta y suma</h3>
+            <p class="rw-pillar__text">Registra tu usuario YOSSICO con tu correo y WhatsApp. Cada uniforme comprado acredita 1 sello ($46.000 COP) automáticamente.</p>
           </div>
           <div class="rw-pillar">
             <span class="rw-pillar__num">02</span>
@@ -628,7 +876,7 @@
           <div class="rw-pillar">
             <span class="rw-pillar__num">03</span>
             <h3 class="rw-pillar__title">Canje flexible</h3>
-            <p class="rw-pillar__text">Lleva tu Set Core gratis ($0), o aplícalo a un Set Essentials o Signature pagando solo la diferencia.</p>
+            <p class="rw-pillar__text">Lleva tu Set Core gratis ($0), o aplícalo a un Set Essentials o Signature pagando únicamente la diferencia.</p>
           </div>
         </div>
       </section>
@@ -646,32 +894,37 @@
           </div>
         </div>
 
-        <!-- 5 Sellos Interactivos -->
+        <!-- 5 Sellos Interactivos (Beige suave YOSSICO, puntas curvas y mayor presencia en escritorio) -->
         <div class="rw-stamps-row" id="rw-stamps-row">
           <div class="rw-stamp-box is-on" data-s="1" onclick="setSellosSimulador(1)">
             <span class="rw-stamp-box__label">Sello</span>
             <span class="rw-stamp-box__num">01</span>
             <span class="rw-stamp-box__val">$46.000</span>
+            <span class="rw-stamp-box__state">✓ Activo</span>
           </div>
           <div class="rw-stamp-box is-on" data-s="2" onclick="setSellosSimulador(2)">
             <span class="rw-stamp-box__label">Sello</span>
             <span class="rw-stamp-box__num">02</span>
             <span class="rw-stamp-box__val">$92.000</span>
+            <span class="rw-stamp-box__state">✓ Activo</span>
           </div>
           <div class="rw-stamp-box is-on" data-s="3" onclick="setSellosSimulador(3)">
             <span class="rw-stamp-box__label">Sello</span>
             <span class="rw-stamp-box__num">03</span>
             <span class="rw-stamp-box__val">$138.000</span>
+            <span class="rw-stamp-box__state">✓ Activo</span>
           </div>
           <div class="rw-stamp-box is-on" data-s="4" onclick="setSellosSimulador(4)">
             <span class="rw-stamp-box__label">Sello</span>
             <span class="rw-stamp-box__num">04</span>
             <span class="rw-stamp-box__val">$184.000</span>
+            <span class="rw-stamp-box__state">✓ Activo</span>
           </div>
           <div class="rw-stamp-box is-on" data-s="5" onclick="setSellosSimulador(5)">
             <span class="rw-stamp-box__label">Sello</span>
             <span class="rw-stamp-box__num">05</span>
             <span class="rw-stamp-box__val">$230.000</span>
+            <span class="rw-stamp-box__state">★ Gratis</span>
           </div>
         </div>
 
@@ -718,7 +971,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 03: CONSULTAR MIS SELLOS Y CÓDIGO -->
+      <!-- SLIDE 03: CONSULTAR MIS SELLOS Y ACTIVAR CUENTA -->
       <section class="rw-slide" id="rw-slide-2">
         <div class="rw-slide__head">
           <div>
@@ -726,17 +979,17 @@
             <h2 class="rw-slide__title">Consulta tus sellos <em>y tu código.</em></h2>
           </div>
           <div class="rw-slide__metric">
-            <a href="coleccion.html" class="btn btn--primary" style="padding: 16px 28px; font-size: 10px; letter-spacing: 3px;">VER COLECCIÓN →</a>
+            <a href="coleccion.html" class="rw-btn-solid">VER COLECCIÓN →</a>
           </div>
         </div>
 
         <div class="rw-lookup-wrap">
-          <p style="font-size:13px; font-weight:300; color:var(--gray); margin-bottom:20px; line-height:1.8;">
-            Ingresa el número de WhatsApp o correo electrónico con el que realizaste tus pedidos en YOSSICO para ver tus sellos acumulados y tu código de redención para el Checkout.
+          <p class="rw-lookup-desc">
+            Ingresa el <strong>número de WhatsApp</strong> o <strong>correo electrónico</strong> con el que realizaste tus pedidos en YOSSICO para verificar tus sellos acumulados en tiempo real.
           </p>
           <div class="rw-lookup-form">
-            <input type="text" id="rw-lookup-input" class="rw-lookup-input" placeholder="Número de WhatsApp (ej. 300 123 4567) o correo..." onkeydown="if(event.key==='Enter')consultarRewardsPage()">
-            <button type="button" class="btn btn--primary" style="padding: 16px 32px; font-size: 10px; letter-spacing: 3px; white-space:nowrap;" onclick="consultarRewardsPage()">CONSULTAR →</button>
+            <input type="text" id="rw-lookup-input" class="rw-lookup-input" placeholder="WhatsApp (ej. 300 123 4567) o tu@correo.com" onkeydown="if(event.key==='Enter')consultarRewardsPage()">
+            <button type="button" class="rw-btn-solid" style="padding: 16px 32px; border-radius: 10px; white-space:nowrap;" onclick="consultarRewardsPage()">CONSULTAR →</button>
           </div>
           <div id="rw-lookup-res" class="rw-lookup-res"></div>
         </div>
@@ -748,7 +1001,7 @@
           <button type="button" class="rw-dot is-active" onclick="irSlideRewards(0)" aria-label="Slide 1"></button>
           <button type="button" class="rw-dot" onclick="irSlideRewards(1)" aria-label="Slide 2"></button>
           <button type="button" class="rw-dot" onclick="irSlideRewards(2)" aria-label="Slide 3"></button>
-          <span id="rw-slide-counter" style="font-size:10px; letter-spacing:2.5px; color:var(--gray); margin-left:8px;">01 / 03</span>
+          <span id="rw-slide-counter" style="font-size:10.5px; font-weight:500; letter-spacing:2.5px; color:var(--rw-body); margin-left:8px;">01 / 03</span>
         </div>
         <div class="rw-nav-btns">
           <button type="button" class="rw-arrow-btn" onclick="moverSlideRewards(-1)">← Anterior</button>
@@ -821,8 +1074,16 @@
 
   <script src="script.js"></script>
   <script src="cart.js?v=2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/rewards.js"></script>
   <script>
     let _rwSlideIdx = 0;
+    let _rwCurrentUser = null;
+
+    function escRw(str) {
+      return String(str || '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+    }
 
     window.irSlideRewards = function(idx) {
       _rwSlideIdx = (idx + 3) % 3;
@@ -865,38 +1126,140 @@
       document.getElementById('rw-card-core')?.classList.toggle('is-free', restCore === 0);
     };
 
-    window.consultarRewardsPage = function() {
+    window.copiarCodigoRw = function(code, btn) {
+      if (!code) return;
+      navigator.clipboard?.writeText(code).then(() => {
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = '¡Copiado!';
+          setTimeout(() => { btn.textContent = orig; }, 2000);
+        }
+      });
+    };
+
+    window.consultarRewardsPage = async function() {
       const inp = document.getElementById('rw-lookup-input');
       const res = document.getElementById('rw-lookup-res');
       if (!inp || !res) return;
-      const q = (inp.value || '').trim().toLowerCase();
+      const q = (inp.value || '').trim();
       if (q.length < 5) {
         res.style.display = 'block';
-        res.textContent = 'Ingresa tu número de WhatsApp (10 dígitos) o correo electrónico.';
+        res.innerHTML = 'Ingresa tu número de WhatsApp (10 dígitos) o tu correo electrónico.';
         return;
       }
-      const digits = q.replace(/\D/g, '');
-      let mirror = {};
-      try { mirror = JSON.parse(localStorage.getItem('yossico_loyalty_ledger_v1_mirror') || localStorage.getItem('yossico_loyalty_ledger_v1') || '{}'); } catch (_) {}
-      const key = Object.keys(mirror).find(k => k.includes(q) || (digits.length >= 7 && k.includes(digits)));
+
       res.style.display = 'block';
-      if (key && mirror[key] && Number(mirror[key].sellos || mirror[key].sellosActivos || 0) > 0) {
-        const sellos = Number(mirror[key].sellos || mirror[key].sellosActivos || 0);
-        const acum = sellos * 46000;
-        const cod = mirror[key].codigo || '';
-        res.innerHTML =
-          '<strong>TARJETA ACTIVA · ' + sellos + ' / 5 SELLOS</strong><br>' +
-          'Saldo consumible disponible: <strong>$' + acum.toLocaleString('es-CO') + ' COP</strong>.<br>' +
-          (sellos >= 5
-            ? 'Tienes cubierto el 100% de un Set Línea Core ($229.900 COP → $0 a pagar), o puedes aplicarlo a Essentials ($45.900 excedente) o Signature ($109.900 excedente).'
-            : 'Puedes redimirlo hoy en el Checkout o sumar ' + (5 - sellos) + ' uniforme(s) más para completar $230.000 COP.') +
-          (cod ? '<br>Código para Checkout: <strong style="letter-spacing:1.5px; border-bottom:1px solid #111;">' + cod + '</strong>' : '');
+      res.innerHTML = 'Consultando tu tarjeta YOSSICO Rewards en tiempo real…';
+
+      const isEmail = q.includes('@');
+      const info = await window.YOSSICO_REWARDS.consultarSaldo({
+        query: q,
+        email: isEmail ? q : (_rwCurrentUser?.email || ''),
+        telefono: !isEmail ? q : (_rwCurrentUser?.user_metadata?.telefono || '')
+      });
+
+      const regUrl = window.YOSSICO_REWARDS.buildRegistroUrl({
+        next: 'rewards.html',
+        email: isEmail ? q : '',
+        tel: !isEmail ? q : ''
+      });
+      const logUrl = window.YOSSICO_REWARDS.buildLoginUrl({
+        next: 'rewards.html',
+        email: isEmail ? q : ''
+      });
+
+      if (info.sellos > 0) {
+        const estadoTexto = info.desbloqueaCoreGratis
+          ? 'Tienes cubierto el <strong>100% de un Set Línea Core ($229.900 COP → $0 a pagar)</strong>, o puedes aplicarlo a Essentials ($' + info.restanteEssentials.toLocaleString('es-CO') + ' excedente) o Signature ($' + info.restanteSignature.toLocaleString('es-CO') + ' excedente).'
+          : 'Puedes redimir este saldo en tu próximo pedido o sumar <strong>' + info.faltanParaCore + ' uniforme(s) más</strong> para completar $230.000 COP y llevar un Set Core gratis.';
+
+        if (_rwCurrentUser) {
+          res.innerHTML =
+            '<div style="font-size:10px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#4b4640; margin-bottom:6px;">TARJETA ACTIVA · ' + info.sellos + ' / 5 SELLOS</div>' +
+            '<div style="font-family:var(--font-display); font-size:28px; font-weight:500; color:#141210; line-height:1.15; margin-bottom:8px;">Saldo disponible: $' + info.saldo.toLocaleString('es-CO') + ' COP</div>' +
+            '<p style="margin-bottom:14px; color:#2a2724;">' + estadoTexto + '</p>' +
+            '<div class="rw-code-pill"><span>' + escRw(info.codigo) + '</span>' +
+            '<button type="button" onclick="copiarCodigoRw(\'' + escRw(info.codigo) + '\', this)" style="background:#141210; color:#fff; border:none; border-radius:6px; padding:6px 12px; font-size:9.5px; letter-spacing:1.8px; text-transform:uppercase; cursor:pointer;">Copiar</button></div>';
+        } else {
+          res.innerHTML =
+            '<div style="font-size:10px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#4b4640; margin-bottom:6px;">TARJETA ENCONTRADA · ' + info.sellos + ' / 5 SELLOS</div>' +
+            '<div style="font-family:var(--font-display); font-size:28px; font-weight:500; color:#141210; line-height:1.15; margin-bottom:8px;">Tienes $' + info.saldo.toLocaleString('es-CO') + ' COP acumulados</div>' +
+            '<p style="color:#2a2724;">' + estadoTexto + '</p>' +
+            '<div class="rw-gate-box">' +
+              '<div style="font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#4b4640; margin-bottom:6px;">🔒 CÓDIGO PROTEGIDO: ' + escRw(window.YOSSICO_REWARDS.enmascararCodigo(info.codigo)) + '</div>' +
+              '<p style="font-size:13px; color:#2a2724; margin-bottom:14px;">Para proteger tus sellos y desbloquear tu código de canje en el Checkout, crea tu usuario YOSSICO o inicia sesión con este correo/WhatsApp.</p>' +
+              '<div class="rw-account-actions">' +
+                '<a href="' + regUrl + '" class="rw-btn-solid">Crear cuenta y desbloquear →</a>' +
+                '<a href="' + logUrl + '" class="rw-btn-outline">Ya tengo cuenta</a>' +
+              '</div>' +
+            '</div>';
+        }
       } else {
-        res.innerHTML =
-          'Aún no registramos sellos previos asociados a <strong>' + q.replace(/[<>&"]/g, '') + '</strong>.<br>' +
-          'Con tu primer uniforme en YOSSICO activas automáticamente tu primer sello por <strong>+$46.000 COP consumibles</strong>.';
+        if (_rwCurrentUser) {
+          res.innerHTML =
+            '<div style="font-size:10px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#4b4640; margin-bottom:6px;">TU CUENTA ESTÁ LISTA · 0 / 5 SELLOS</div>' +
+            '<p style="color:#2a2724; margin-bottom:14px;">Aún no registramos compras pagadas asociadas a <strong>' + escRw(q) + '</strong>. Con tu primer uniforme en YOSSICO acreditas automáticamente tu primer sello por <strong>+$46.000 COP consumibles</strong>.</p>' +
+            '<a href="coleccion.html" class="rw-btn-solid">Explorar colección →</a>';
+        } else {
+          res.innerHTML =
+            '<div style="font-size:10px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#4b4640; margin-bottom:6px;">ACTIVA TU TARJETA YOSSICO REWARDS</div>' +
+            '<p style="color:#2a2724; margin-bottom:16px;">Aún no encontramos sellos asociados a <strong>' + escRw(q) + '</strong>. Crea tu cuenta YOSSICO ahora para activar tu Tarjeta de 5 Sellos y acumular <strong>+$46.000 COP</strong> desde tu primer uniforme.</p>' +
+            '<div class="rw-account-actions">' +
+              '<a href="' + regUrl + '" class="rw-btn-solid">Crear mi cuenta ahora →</a>' +
+              '<a href="' + logUrl + '" class="rw-btn-outline">Iniciar sesión</a>' +
+            '</div>';
+        }
       }
     };
+
+    async function initRewardsAccountBanner() {
+      if (!window.YOSSICO_AUTH || !window.YOSSICO_REWARDS) return;
+      try {
+        const user = await window.YOSSICO_AUTH.getUser();
+        _rwCurrentUser = user;
+        if (!user) return;
+
+        const meta = user.user_metadata || {};
+        const nombre = meta.nombre || meta.full_name || user.email.split('@')[0];
+        const telMeta = meta.telefono || '';
+
+        const info = await window.YOSSICO_REWARDS.consultarSaldo({
+          email: user.email,
+          telefono: telMeta
+        });
+
+        // Pre-llenar el buscador de Slide 03 con el dato del usuario
+        const inp = document.getElementById('rw-lookup-input');
+        if (inp && !inp.value) inp.value = telMeta || user.email;
+
+        // Actualizar banner superior con el estado real de su cuenta
+        const card = document.getElementById('rw-account-card');
+        if (card) {
+          const sellosTxt = info.sellos + ' / 5 sellos';
+          const saldoTxt = '$' + info.saldo.toLocaleString('es-CO') + ' COP';
+          card.innerHTML =
+            '<div>' +
+              '<span class="rw-account-card__eyebrow">✓ CUENTA ACTIVA · ' + escRw(user.email) + '</span>' +
+              '<div class="rw-account-card__title">Hola, ' + escRw(nombre) + ' · ' + sellosTxt + ' (' + saldoTxt + ')</div>' +
+              '<p class="rw-account-card__text">' +
+                (info.sellos > 0
+                  ? 'Tu código personal de canje está desbloqueado: <strong style="letter-spacing:1.4px;">' + escRw(info.codigo) + '</strong>'
+                  : 'Tu tarjeta ya está activa. Cada uniforme que compres con tu cuenta suma automáticamente +$46.000 COP.') +
+              '</p>' +
+            '</div>' +
+            '<div class="rw-account-actions">' +
+              (info.sellos > 0
+                ? '<button type="button" class="rw-btn-solid" onclick="copiarCodigoRw(\'' + escRw(info.codigo) + '\', this)">Copiar código</button>'
+                : '<a href="coleccion.html" class="rw-btn-solid">Elegir mi uniforme →</a>') +
+              '<a href="perfil.html#rewards" class="rw-btn-outline">Ver en Mi Perfil</a>' +
+            '</div>';
+        }
+      } catch (_) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(initRewardsAccountBanner, 120);
+    });
   </script>
 </body>
 

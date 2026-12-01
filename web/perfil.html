@@ -566,6 +566,14 @@
                     </a>
                 </li>
                 <li>
+                    <a href="#" data-section="rewards">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg>
+                        YOSSICO Rewards
+                    </a>
+                </li>
+                <li>
                     <a href="#" data-section="envio">
                         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round">
                             <path
@@ -721,6 +729,26 @@
                 <div id="discounts-content" class="dash-loader">Cargando…</div>
             </section>
 
+            <!-- 5. YOSSICO Rewards -->
+            <section class="dash-section" id="section-rewards">
+                <div class="dash-section__header">
+                    <p class="dash-section__tag">Programa de Fidelidad · +$46.000 COP por uniforme</p>
+                    <h1 class="dash-section__title">Mi Tarjeta YOSSICO Rewards</h1>
+                </div>
+                <div class="dash-alert" id="rewards-alert"></div>
+                <div id="perfil-rewards-card" style="background:#ffffff; border:1px solid var(--border); border-radius:14px; padding:32px; margin-bottom:24px;">
+                    <div class="dash-loader" style="padding:24px 0;">Consultando tus sellos en tiempo real…</div>
+                </div>
+                <div style="background:#ffffff; border:1px solid var(--border); border-radius:14px; padding:24px 28px;">
+                    <p style="font-size:10px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#4b4640; margin-bottom:8px;">WhatsApp vinculado a tu tarjeta</p>
+                    <p style="font-size:12.5px; color:#2a2724; margin-bottom:14px; line-height:1.6;">Mantén tu número de WhatsApp actualizado para que cada pedido que hagas por web o WhatsApp acredite tus sellos automáticamente.</p>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                        <input id="rewards-wa-input" type="tel" placeholder="Ej: 300 123 4567" style="flex:1; min-width:200px; padding:12px 14px; border:1px solid #cfc8be; border-radius:10px; font-family:var(--font-body); font-size:13.5px; color:#141210; outline:none;">
+                        <button type="button" class="dash-btn dash-btn--dark" id="rewards-wa-save" style="border-radius:10px;">Guardar WhatsApp</button>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -732,6 +760,7 @@
     <script src="script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/rewards.js"></script>
     <script>
         /* ── Dashboard Logic ─────────────────────────────────── */
         document.addEventListener('DOMContentLoaded', async () => {
@@ -834,9 +863,115 @@
                 link.classList.add('active');
                 document.getElementById(`section-${section}`).classList.add('active');
 
-                // Lazy load discounts
+                // Lazy load discounts / rewards
                 if (section === 'descuentos') loadDiscounts();
+                if (section === 'rewards') loadPerfilRewards();
             });
+
+            /* ── Load YOSSICO Rewards Card ──────────────────────── */
+            async function loadPerfilRewards() {
+                const box = document.getElementById('perfil-rewards-card');
+                const waIn = document.getElementById('rewards-wa-input');
+                if (!box || !window.YOSSICO_REWARDS) return;
+                const telMeta = user.user_metadata?.telefono || '';
+                if (waIn && !waIn.value) waIn.value = telMeta;
+
+                const info = await window.YOSSICO_REWARDS.consultarSaldo({
+                    email: user.email,
+                    telefono: waIn?.value || telMeta
+                });
+
+                const stampsHtml = [1, 2, 3, 4, 5].map(i => {
+                    const on = info.sellos >= i;
+                    const bg = on
+                        ? 'background:linear-gradient(155deg,#e5ddd2 0%,#d4c8b8 100%);border:1.5px solid #9f9280;color:#141210;box-shadow:0 6px 16px rgba(20,18,16,0.08);'
+                        : 'background:#f8f6f2;border:1.5px dashed #c1b7a9;color:#4b4640;';
+                    return `<div style="${bg}border-radius:16px;min-height:112px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;">
+                        <span style="font-size:8.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;">Sello</span>
+                        <span style="font-family:var(--font-display);font-size:32px;font-weight:500;line-height:1;">0${i}</span>
+                        <span style="font-size:10px;font-weight:600;">$${(i * 46000).toLocaleString('es-CO')}</span>
+                    </div>`;
+                }).join('');
+
+                const fmt = v => '$' + Math.max(0, v).toLocaleString('es-CO');
+                box.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--border);">
+                        <div>
+                            <div style="font-size:9.5px;font-weight:600;letter-spacing:2.8px;text-transform:uppercase;color:#4b4640;margin-bottom:6px;">TARJETA DIGITAL ACTIVA</div>
+                            <div style="font-family:var(--font-display);font-size:34px;font-weight:500;color:#141210;line-height:1.05;">${info.sellos} de 5 sellos</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-family:var(--font-display);font-size:34px;font-weight:500;color:#141210;line-height:1;">${fmt(info.saldo)} COP</div>
+                            <div style="font-size:9.5px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#4b4640;margin-top:4px;">Saldo consumible disponible</div>
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px;">${stampsHtml}</div>
+                    <div style="background:#efeae2;border:1px solid #cfc8be;border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+                        <div>
+                            <div style="font-size:9.5px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:#4b4640;">TU CÓDIGO PARA EL CHECKOUT</div>
+                            <div style="font-size:16px;font-weight:600;letter-spacing:2px;color:#141210;margin-top:4px;">${info.codigo || 'Se activa con tu primer uniforme'}</div>
+                            <div style="font-size:12px;color:#2a2724;margin-top:4px;">
+                                ${info.desbloqueaCoreGratis
+                                    ? '¡Felicidades! Tienes 1 Set Core ($229.900) <strong>100% GRATIS</strong>, o aplica tu saldo a Essentials (' + fmt(info.restanteEssentials) + ') / Signature (' + fmt(info.restanteSignature) + ').'
+                                    : (info.sellos > 0
+                                        ? 'Te faltan <strong>' + info.faltanParaCore + ' uniforme(s)</strong> para llevar un Set Core ($229.900) gratis, o canjea tu saldo hoy.'
+                                        : 'Con tu primer uniforme en YOSSICO acreditas automáticamente tu primer sello (+$46.000 COP).')}
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            ${info.sellos > 0 ? `<button type="button" class="dash-btn dash-btn--dark" id="perfil-copy-rw" style="border-radius:999px;">Copiar código</button>` : ''}
+                            <a href="coleccion.html" class="dash-btn dash-btn--outline" style="border-radius:999px;background:#fff;">Ver colección →</a>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('perfil-copy-rw')?.addEventListener('click', (ev) => {
+                    navigator.clipboard?.writeText(info.codigo).then(() => {
+                        ev.target.textContent = '¡Copiado!';
+                        setTimeout(() => { ev.target.textContent = 'Copiar código'; }, 2000);
+                    });
+                });
+            }
+
+            document.getElementById('rewards-wa-save')?.addEventListener('click', async () => {
+                const waVal = (document.getElementById('rewards-wa-input')?.value || '').trim();
+                const alertEl = document.getElementById('rewards-alert');
+                if (waVal.replace(/\D/g, '').length < 7) {
+                    alertEl.textContent = 'Ingresa un número de WhatsApp válido (mínimo 10 dígitos).';
+                    alertEl.className = 'dash-alert error show';
+                    return;
+                }
+                const btn = document.getElementById('rewards-wa-save');
+                btn.disabled = true;
+                btn.textContent = 'Guardando…';
+                try {
+                    await YOSSICO_AUTH.getSb().auth.updateUser({ data: { telefono: waVal } });
+                    if (window.YOSSICO_REWARDS) {
+                        await window.YOSSICO_REWARDS.registrarMiembroRewards({
+                            nombre: `${profile?.nombre_completo || ''} ${profile?.apellido || ''}`.trim() || user.email,
+                            email: user.email,
+                            telefono: waVal,
+                            origen: 'perfil_vincular_wa',
+                            userId: user.id
+                        });
+                    }
+                    user.user_metadata = Object.assign({}, user.user_metadata, { telefono: waVal });
+                    alertEl.textContent = 'WhatsApp vinculado correctamente a tu Tarjeta YOSSICO Rewards.';
+                    alertEl.className = 'dash-alert success show';
+                    await loadPerfilRewards();
+                    setTimeout(() => { alertEl.className = 'dash-alert'; }, 3500);
+                } catch (_) {
+                    alertEl.textContent = 'No se pudo guardar el WhatsApp. Intenta de nuevo.';
+                    alertEl.className = 'dash-alert error show';
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Guardar WhatsApp';
+                }
+            });
+
+            if (window.location.hash === '#rewards') {
+                const rwLink = document.querySelector('#dash-nav [data-section="rewards"]');
+                if (rwLink) rwLink.click();
+            }
 
             /* ── Profile Edit ─────────────────────────────────── */
             document.getElementById('edit-profile-btn').addEventListener('click', () => {

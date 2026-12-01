@@ -146,6 +146,7 @@
             menu.innerHTML = `
         <div class="nav__user-email">${emailShort}</div>
         <a href="perfil.html" class="nav__user-link">Mi Perfil</a>
+        <a href="perfil.html#rewards" class="nav__user-link">YOSSICO Rewards</a>
         <button class="nav__user-link nav__user-logout" id="nav-logout-btn">Cerrar sesión</button>
       `;
             document.getElementById('nav-logout-btn')
@@ -158,6 +159,16 @@
         }
     }
 
+    function getSafeNextUrl(fallback = 'perfil.html') {
+        try {
+            const next = new URLSearchParams(window.location.search).get('next');
+            if (next && /^[a-zA-Z0-9_\-./#?=&]+$/.test(next) && !next.startsWith('//') && !next.toLowerCase().startsWith('http')) {
+                return next;
+            }
+        } catch (_) {}
+        return fallback;
+    }
+
     /* ── Page Guards ─────────────────────────────────────────── */
     /** Redirect to login.html if not authenticated */
     async function requireAuth() {
@@ -166,10 +177,10 @@
         return user;
     }
 
-    /** Redirect to perfil.html if already authenticated */
+    /** Redirect to next or perfil.html if already authenticated */
     async function requireGuest() {
         const user = await getUser();
-        if (user) { window.location.replace('perfil.html'); }
+        if (user) { window.location.replace(getSafeNextUrl('perfil.html')); }
     }
 
     /* ── Init ────────────────────────────────────────────────── */
@@ -218,6 +229,7 @@
         upsertProfile,
         getDiscounts,
         updateNavState,
+        getSafeNextUrl,
         requireAuth,
         requireGuest,
     };
