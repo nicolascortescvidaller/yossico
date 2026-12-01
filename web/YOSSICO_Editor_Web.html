@@ -1759,7 +1759,7 @@
       countdown: {
         visible: true,
         eyebrow: 'DROP 01 — APERTURA',
-        targetDate: '2026-12-01T00:00',
+        targetDate: '2026-12-27T20:00',
         ctaText: 'Avisarme al abrir'
       },
       hero: {
@@ -2774,7 +2774,7 @@
       const c = landingCfg.countdown || {};
       setC('le-cd-visible', c.visible);
       setV('le-cd-eyebrow', c.eyebrow);
-      setV('le-cd-date', (c.targetDate || '2026-12-01T00:00').slice(0, 16));
+      setV('le-cd-date', (c.targetDate || '2026-12-27T20:00').slice(0, 16));
       setV('le-cd-cta', c.ctaText);
 
       const h = landingCfg.hero || {};

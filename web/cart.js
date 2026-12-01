@@ -376,7 +376,7 @@ function cardCartImage(card, gallery, colorBtn) {
    Para probar compras antes de abrir: ?tienda=abierta (se recuerda en
    ese navegador; ?tienda=auto lo devuelve al modo normal). */
 const YOSSICO_TIENDA = (() => {
-    const APERTURA_POR_DEFECTO = '2026-12-01T00:00';
+    const APERTURA_POR_DEFECTO = '2026-12-27T20:00';
     const SUPA = 'https://mgzevtcipwfpqgolmpwm.supabase.co';
     const SUPA_PUB = 'sb_publishable_1bxubqO9tCMdrCTuWj9CKA_irvrSa19';
     const CFG_KEY = 'yossico_landing_config';
@@ -391,13 +391,15 @@ const YOSSICO_TIENDA = (() => {
     const en = () => { try { return localStorage.getItem('yos_lang') === 'en'; } catch (_) { return false; } };
 
     function fechaApertura() {
-        let raw = APERTURA_POR_DEFECTO;
+        const defaultTs = new Date(APERTURA_POR_DEFECTO).getTime();
         try {
             const cfg = JSON.parse(localStorage.getItem(CFG_KEY) || 'null');
-            if (cfg && cfg.countdown && cfg.countdown.targetDate) raw = cfg.countdown.targetDate;
+            if (cfg && cfg.countdown && cfg.countdown.targetDate) {
+                const ts = new Date(cfg.countdown.targetDate).getTime();
+                if (!isNaN(ts) && ts > Date.now()) return ts;
+            }
         } catch (_) {}
-        const ts = new Date(raw).getTime();
-        return isNaN(ts) ? new Date(APERTURA_POR_DEFECTO).getTime() : ts;
+        return defaultTs;
     }
 
     function abierta() {

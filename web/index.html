@@ -2173,7 +2173,7 @@
   <script>
     /* ── Countdown to Aug 19 2026 00:00 local time ─────────────── */
     (function () {
-      window.__YOSSICO_COUNTDOWN_TARGET = new Date('2026-12-01T00:00:00').getTime();
+      window.__YOSSICO_COUNTDOWN_TARGET = new Date('2026-12-27T20:00:00').getTime();
 
       const elW = document.getElementById('cd-weeks');
       const elD = document.getElementById('cd-days');
@@ -2638,7 +2638,7 @@
         if (btn && c.ctaText !== undefined) btn.textContent = c.ctaText;
         if (c.targetDate) {
           const ts = new Date(c.targetDate).getTime();
-          if (!isNaN(ts)) window.__YOSSICO_COUNTDOWN_TARGET = ts;
+          if (!isNaN(ts) && ts > Date.now()) window.__YOSSICO_COUNTDOWN_TARGET = ts;
         }
       }
     }
