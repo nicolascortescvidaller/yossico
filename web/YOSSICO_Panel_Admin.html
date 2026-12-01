@@ -13210,8 +13210,8 @@ window.renderPuntosLoyalty = function() {
     for (let i = 1; i <= meta; i++) {
       const filled = c.sellosActivos >= i;
       const bg = filled
-        ? 'background:#dfd7cb;color:#141210;border-color:#9f9280;'
-        : 'background:#f8f6f2;color:#6b645c;border:1px dashed #c1b7a9;';
+        ? 'background:#e5e3e0;color:#111111;border-color:#b5b2ae;'
+        : 'background:#f5f4f2;color:#666666;border:1px dashed #c8c6c3;';
       stampsBoxes.push(`<span title="Sello 0${i}: $${(i * cfg.bonoPorSello).toLocaleString('es-CO')} COP" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;font-size:0.68rem;font-weight:700;letter-spacing:0.3px;border:1.5px solid;${bg}">0${i}</span>`);
     }
 

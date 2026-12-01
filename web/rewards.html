@@ -35,15 +35,15 @@
 
   <style>
     :root {
-      --rw-ink: #141210;
-      --rw-body: #2a2724;
-      --rw-muted: #4b4640;
-      --rw-beige-bg: #efeae2;
-      --rw-beige-card: #ddd4c7;
-      --rw-beige-card-deep: #cec2b0;
-      --rw-beige-border: #9f9280;
-      --rw-ivory: #f8f6f2;
-      --rw-hairline: #cfc8be;
+      --rw-ink: #111111;
+      --rw-body: #2e2e2e;
+      --rw-muted: #4a4a4a;
+      --rw-beige-bg: #e5e3e0;
+      --rw-beige-card: #e5e3e0;
+      --rw-beige-card-deep: #e5e3e0;
+      --rw-beige-border: #b5b2ae;
+      --rw-ivory: #f5f4f2;
+      --rw-hairline: #c8c6c3;
     }
 
     body {
@@ -210,7 +210,7 @@
       grid-template-columns: repeat(3, 1fr);
       border: 1px solid var(--rw-hairline);
       border-bottom: none;
-      background: var(--rw-ivory);
+      background: #e5e3e0;
     }
 
     .rw-tab {
@@ -388,8 +388,8 @@
     }
 
     .rw-stamp-box {
-      border: 1.5px dashed #c1b7a9;
-      background: var(--rw-ivory);
+      border: 1.5px dashed #c8c6c3;
+      background: #f5f4f2;
       border-radius: 18px;
       min-height: 156px;
       padding: 26px 14px;
@@ -406,16 +406,16 @@
     }
 
     .rw-stamp-box:hover {
-      border-color: var(--rw-beige-border);
+      border-color: #111111;
       transform: translateY(-3px);
-      box-shadow: 0 8px 22px rgba(20, 18, 16, 0.07);
+      box-shadow: 0 6px 18px rgba(17, 17, 17, 0.06);
     }
 
     .rw-stamp-box.is-on {
-      background: linear-gradient(155deg, #e5ddd2 0%, #d4c8b8 100%);
-      border: 1.5px solid var(--rw-beige-border);
+      background: #e5e3e0;
+      border: 1.5px solid #b5b2ae;
       color: var(--rw-ink);
-      box-shadow: 0 8px 24px rgba(20, 18, 16, 0.09);
+      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.05);
     }
 
     .rw-stamp-box__label {
@@ -428,7 +428,7 @@
     }
 
     .rw-stamp-box.is-on .rw-stamp-box__label {
-      color: #3d362e;
+      color: #2e2e2e;
     }
 
     .rw-stamp-box__num {
@@ -624,7 +624,7 @@
     .rw-deck-footer {
       border-top: 1px solid var(--rw-hairline);
       padding: 20px 56px;
-      background: var(--rw-ivory);
+      background: #e5e3e0;
       display: flex;
       justify-content: space-between;
       align-items: center;

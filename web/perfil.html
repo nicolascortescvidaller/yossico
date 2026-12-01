@@ -884,8 +884,8 @@
                 const stampsHtml = [1, 2, 3, 4, 5].map(i => {
                     const on = info.sellos >= i;
                     const bg = on
-                        ? 'background:linear-gradient(155deg,#e5ddd2 0%,#d4c8b8 100%);border:1.5px solid #9f9280;color:#141210;box-shadow:0 6px 16px rgba(20,18,16,0.08);'
-                        : 'background:#f8f6f2;border:1.5px dashed #c1b7a9;color:#4b4640;';
+                        ? 'background:#e5e3e0;border:1.5px solid #b5b2ae;color:#111111;box-shadow:0 4px 14px rgba(17,17,17,0.05);'
+                        : 'background:#f5f4f2;border:1.5px dashed #c8c6c3;color:#4a4a4a;';
                     return `<div style="${bg}border-radius:16px;min-height:112px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;">
                         <span style="font-size:8.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;">Sello</span>
                         <span style="font-family:var(--font-display);font-size:32px;font-weight:500;line-height:1;">0${i}</span>
@@ -906,7 +906,7 @@
                         </div>
                     </div>
                     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px;">${stampsHtml}</div>
-                    <div style="background:#efeae2;border:1px solid #cfc8be;border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+                    <div style="background:#e5e3e0;border:1px solid #c8c6c3;border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
                         <div>
                             <div style="font-size:9.5px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:#4b4640;">TU CÓDIGO PARA EL CHECKOUT</div>
                             <div style="font-size:16px;font-weight:600;letter-spacing:2px;color:#141210;margin-top:4px;">${info.codigo || 'Se activa con tu primer uniforme'}</div>
