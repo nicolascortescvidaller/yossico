@@ -1709,7 +1709,10 @@
     }
     @media (max-width: 600px) {
       .yossico-loyalty {
-        padding: 56px 20px 64px;
+        padding: 52px 16px 60px;
+      }
+      .yl-head {
+        margin-bottom: 28px;
       }
       .yl-tabs {
         grid-template-columns: 1fr;
@@ -1717,24 +1720,72 @@
       .yl-tab {
         border-right: none;
         border-bottom: 1px solid var(--border);
-        padding: 14px 18px;
+        padding: 14px 16px;
+      }
+      .yl-slide {
+        padding: 26px 16px 22px;
+      }
+      .yl-slide__top {
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        gap: 14px;
+      }
+      .yl-slide__figure {
+        text-align: left;
+        width: 100%;
+      }
+      .yl-slide__figure-val {
+        font-size: 30px;
+      }
+      .yl-step-card {
+        padding: 24px 18px;
       }
       .yl-stamps-grid {
-        gap: 6px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+        margin-bottom: 22px;
       }
       .yl-stamp {
-        min-height: 92px;
+        min-width: 0;
+        min-height: 86px;
         border-radius: 10px;
-        padding: 12px 4px;
+        padding: 10px 2px;
+        gap: 2px;
+      }
+      .yl-stamp__lbl {
+        font-size: 7px;
+        letter-spacing: 0.8px;
       }
       .yl-stamp__num {
-        font-size: 22px;
+        font-size: 21px;
+        margin: 2px 0;
       }
       .yl-stamp__amt {
         font-size: 8.5px;
+        letter-spacing: 0;
+        white-space: nowrap;
+      }
+      .yl-line-box {
+        padding: 18px 16px;
       }
       .yl-lookup-row {
         flex-direction: column;
+      }
+      .yl-footer {
+        padding: 14px 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .yl-dots {
+        justify-content: center;
+      }
+      .yl-arrows {
+        width: 100%;
+      }
+      .yl-arrow {
+        flex: 1;
+        text-align: center;
       }
     }
   </style>

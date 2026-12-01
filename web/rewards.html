@@ -704,16 +704,31 @@
 
     @media (max-width: 640px) {
       .rw-hero {
-        padding: 112px 20px 32px;
+        padding: 112px 18px 28px;
       }
       .rw-account-banner {
-        padding: 0 20px;
+        padding: 0 18px;
       }
       .rw-account-card {
-        padding: 18px 20px;
+        padding: 18px;
+        gap: 14px;
+      }
+      .rw-account-card__title {
+        font-size: 22px;
+      }
+      .rw-account-actions {
+        width: 100%;
+      }
+      .rw-account-actions .rw-btn-solid,
+      .rw-account-actions .rw-btn-outline {
+        flex: 1 1 100%;
+        width: 100%;
+        padding: 13px 16px;
+        text-align: center;
       }
       .rw-deck {
-        padding: 0 20px;
+        padding: 0 18px;
+        margin-bottom: 72px;
       }
       .rw-tabs {
         grid-template-columns: 1fr;
@@ -721,40 +736,90 @@
       .rw-tab {
         border-right: none;
         border-bottom: 1px solid var(--rw-hairline);
-        padding: 14px 18px;
+        padding: 14px 16px;
       }
       .rw-slide {
-        padding: 28px 18px 24px;
+        padding: 26px 16px 22px;
+      }
+      .rw-slide__head {
+        margin-bottom: 26px;
+        padding-bottom: 18px;
+        gap: 14px;
+      }
+      .rw-slide__metric {
+        text-align: left;
+        width: 100%;
+      }
+      .rw-slide__metric-val {
+        font-size: 32px;
+      }
+      .rw-pillar {
+        padding: 24px 18px;
       }
       .rw-stamps-row {
-        grid-template-columns: repeat(5, 1fr);
-        gap: 6px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+        margin-bottom: 24px;
       }
       .rw-stamp-box {
-        min-height: 98px;
-        border-radius: 11px;
-        padding: 12px 4px;
-        gap: 3px;
+        min-width: 0;
+        min-height: 88px;
+        border-radius: 10px;
+        padding: 10px 2px;
+        gap: 2px;
       }
       .rw-stamp-box__label {
-        font-size: 7.5px;
-        letter-spacing: 1px;
+        font-size: 7px;
+        letter-spacing: 0.8px;
       }
       .rw-stamp-box__num {
-        font-size: 24px;
+        font-size: 22px;
         margin: 2px 0;
       }
       .rw-stamp-box__val {
         font-size: 8.5px;
+        letter-spacing: 0;
+        white-space: nowrap;
       }
       .rw-stamp-box__state {
         display: none;
       }
+      .rw-line-card {
+        padding: 18px 16px;
+      }
+      .rw-line-card__name {
+        font-size: 22px;
+      }
+      .rw-line-card__pay strong {
+        font-size: 22px;
+      }
       .rw-lookup-form {
         flex-direction: column;
       }
+      .rw-lookup-res {
+        padding: 20px 16px;
+      }
+      .rw-code-pill {
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: space-between;
+      }
       .rw-deck-footer {
-        padding: 16px 18px;
+        padding: 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .rw-dots {
+        justify-content: center;
+      }
+      .rw-nav-btns {
+        width: 100%;
+      }
+      .rw-arrow-btn {
+        flex: 1;
+        text-align: center;
+        padding: 11px 12px;
       }
     }
   </style>

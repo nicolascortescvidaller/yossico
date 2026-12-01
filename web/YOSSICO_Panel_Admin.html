@@ -3779,7 +3779,15 @@
     </div>
 
     <!-- 4 KPIs MINIMALISTAS MONOCROMÁTICOS -->
-    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--grisCl); border:1px solid var(--grisCl); margin-bottom:1.35rem;">
+    <style>
+      .adm-rew-kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--grisCl); border:1px solid var(--grisCl); margin-bottom:1.35rem; }
+      .adm-rew-lines { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--grisCl); border:1px solid var(--grisCl); margin-bottom:1.25rem; }
+      @media (max-width: 768px) {
+        .adm-rew-kpis { grid-template-columns: repeat(2, 1fr); }
+        .adm-rew-lines { grid-template-columns: 1fr; }
+      }
+    </style>
+    <div class="adm-rew-kpis">
       <div style="background:var(--blanco); padding:1rem 1.15rem;">
         <div style="font-size:0.56rem; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.35rem;">01 · Tarjetas Activas</div>
         <div id="loy-kpi-clientas" style="font-family:'Cormorant Garamond',serif; font-size:1.85rem; font-weight:400; color:var(--negro); line-height:1.1;">0</div>
@@ -3873,7 +3881,7 @@
 
     <!-- SLIDE 02: ESCALA POR LÍNEA & CONFIGURACIÓN ($46.000 POR SELLO) -->
     <div id="adm-rew-slide-1" style="display:none;">
-      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--grisCl); border:1px solid var(--grisCl); margin-bottom:1.25rem;">
+      <div class="adm-rew-lines">
         <div style="background:var(--blanco); padding:1.5rem;">
           <div style="font-size:0.56rem; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.4rem;">LÍNEA 01 · CORE</div>
           <div style="font-family:'Cormorant Garamond',serif; font-size:1.45rem; color:var(--negro); margin-bottom:0.2rem;">Bogotá &amp; Manta</div>

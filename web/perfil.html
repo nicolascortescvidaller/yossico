@@ -462,21 +462,48 @@
             color: var(--gray);
         }
 
+        /* YOSSICO Rewards Card inside Perfil */
+        .perfil-rw-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+        .perfil-rw-stamps {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .perfil-rw-stamp {
+            border-radius: 16px;
+            min-height: 112px;
+            min-width: 0;
+            padding: 16px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            text-align: center;
+        }
+
         /* Responsive */
         @media (max-width: 900px) {
             .dashboard {
                 grid-template-columns: 1fr;
-                margin-top: 0;
+                margin-top: 60px;
             }
 
             .dash-sidebar {
                 position: static;
                 height: auto;
-                padding: 32px;
+                padding: 28px 20px;
             }
 
             .dash-content {
-                padding: 32px 24px;
+                padding: 28px 18px;
             }
 
             .profile-grid,
@@ -487,6 +514,28 @@
             .discount-card {
                 flex-direction: column;
                 align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .perfil-rw-card {
+                padding: 20px 14px;
+            }
+            .perfil-rw-stamps {
+                gap: 5px;
+            }
+            .perfil-rw-stamp {
+                min-height: 82px;
+                border-radius: 10px;
+                padding: 10px 2px;
+                gap: 2px;
+            }
+            .perfil-rw-stamp .prw-num {
+                font-size: 21px !important;
+            }
+            .perfil-rw-stamp .prw-amt {
+                font-size: 8.5px !important;
+                white-space: nowrap;
             }
         }
     </style>
@@ -736,7 +785,7 @@
                     <h1 class="dash-section__title">Mi Tarjeta YOSSICO Rewards</h1>
                 </div>
                 <div class="dash-alert" id="rewards-alert"></div>
-                <div id="perfil-rewards-card" style="background:#ffffff; border:1px solid var(--border); border-radius:14px; padding:32px; margin-bottom:24px;">
+                <div id="perfil-rewards-card" class="perfil-rw-card">
                     <div class="dash-loader" style="padding:24px 0;">Consultando tus sellos en tiempo real…</div>
                 </div>
                 <div style="background:#ffffff; border:1px solid var(--border); border-radius:14px; padding:24px 28px;">
@@ -886,26 +935,26 @@
                     const bg = on
                         ? 'background:#e5e3e0;border:1.5px solid #b5b2ae;color:#111111;box-shadow:0 4px 14px rgba(17,17,17,0.05);'
                         : 'background:#f5f4f2;border:1.5px dashed #c8c6c3;color:#4a4a4a;';
-                    return `<div style="${bg}border-radius:16px;min-height:112px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;">
-                        <span style="font-size:8.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;">Sello</span>
-                        <span style="font-family:var(--font-display);font-size:32px;font-weight:500;line-height:1;">0${i}</span>
-                        <span style="font-size:10px;font-weight:600;">$${(i * 46000).toLocaleString('es-CO')}</span>
+                    return `<div class="perfil-rw-stamp" style="${bg}">
+                        <span style="font-size:8px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;">Sello</span>
+                        <span class="prw-num" style="font-family:var(--font-display);font-size:32px;font-weight:500;line-height:1;">0${i}</span>
+                        <span class="prw-amt" style="font-size:10px;font-weight:600;">$${(i * 46000).toLocaleString('es-CO')}</span>
                     </div>`;
                 }).join('');
 
                 const fmt = v => '$' + Math.max(0, v).toLocaleString('es-CO');
                 box.innerHTML = `
-                    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--border);">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--border);">
                         <div>
-                            <div style="font-size:9.5px;font-weight:600;letter-spacing:2.8px;text-transform:uppercase;color:#4b4640;margin-bottom:6px;">TARJETA DIGITAL ACTIVA</div>
-                            <div style="font-family:var(--font-display);font-size:34px;font-weight:500;color:#141210;line-height:1.05;">${info.sellos} de 5 sellos</div>
+                            <div style="font-size:9.5px;font-weight:600;letter-spacing:2.8px;text-transform:uppercase;color:#4a4a4a;margin-bottom:6px;">TARJETA DIGITAL ACTIVA</div>
+                            <div style="font-family:var(--font-display);font-size:30px;font-weight:500;color:#111111;line-height:1.05;">${info.sellos} de 5 sellos</div>
                         </div>
-                        <div style="text-align:right;">
-                            <div style="font-family:var(--font-display);font-size:34px;font-weight:500;color:#141210;line-height:1;">${fmt(info.saldo)} COP</div>
-                            <div style="font-size:9.5px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#4b4640;margin-top:4px;">Saldo consumible disponible</div>
+                        <div>
+                            <div style="font-family:var(--font-display);font-size:30px;font-weight:500;color:#111111;line-height:1;">${fmt(info.saldo)} COP</div>
+                            <div style="font-size:9.5px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#4a4a4a;margin-top:4px;">Saldo consumible disponible</div>
                         </div>
                     </div>
-                    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px;">${stampsHtml}</div>
+                    <div class="perfil-rw-stamps">${stampsHtml}</div>
                     <div style="background:#e5e3e0;border:1px solid #c8c6c3;border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
                         <div>
                             <div style="font-size:9.5px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:#4b4640;">TU CÓDIGO PARA EL CHECKOUT</div>
