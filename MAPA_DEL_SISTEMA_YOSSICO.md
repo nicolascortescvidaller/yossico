@@ -21,9 +21,11 @@
 | **Email Administrador** | Recepción de alertas de ventas y leads | `customerserviceyossico@gmail.com` |
 | **Meta Business Portfolio** | Portafolio Comercial aislado (`Yossico`) | Business ID: `29272529245699449` |
 | **Página de Facebook Oficial** | Fanpage oficial (`Yossico`) | Page ID: `61597146534812` |
-| **Cuenta Publicitaria Meta** | `Yossico Ads` (COP · America/Bogota) | Ad Account ID: `1493175199337486` |
+| **Instagram Profesional** | Cuenta de Negocio (`@yossico.co`, Compras y ventas minoristas) | `@yossico.co` |
+| **Cuenta Publicitaria Meta** | `Yossico Ads` (COP · America/Bogota) | Ad Account ID: `1493175199337486` (conectada a Pixel) |
 | **Meta Pixel / Dataset** | `YOSSICO Pixel` (e-commerce + CAPI) | Pixel ID: `1786758519049499` |
-| **Feed Catálogo Meta** | Feed XML RSS 2.0 automático para Commerce Manager | [`web/catalogo-meta.xml`](file:///Users/nicolascortesvidaller/yossico/web/catalogo-meta.xml) (`https://yossico.com/catalogo-meta.xml`) |
+| **Dominio Verificado Meta** | `yossico.com` (meta-tag en `web/index.html`) | Domain ID: `4685743798324437` |
+| **Catálogo Meta & Data Feed** | `Yossico Catálogo` sincronizado cada hora con [`web/catalogo-meta.xml`](file:///Users/nicolascortesvidaller/yossico/web/catalogo-meta.xml) | Catalog ID: `2136316967252851` · Feed ID: `1012731001310986` |
 
 ---
 
