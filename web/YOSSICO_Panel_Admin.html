@@ -1850,7 +1850,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
       <div>
         <div class="section-title" style="margin:0; font-size:1rem; color:var(--negro);">1. Detalle de Gastos Pre-Operacionales (Una sola vez)</div>
-        <div style="font-size:0.74rem; color:var(--grisMed); margin-top:0.2rem;">Agrega nuevos ítems con el formulario alineado abajo o pulsa <strong>«✏️ Editar»</strong> en cualquier fila para modificar categoría, descripción, monto o estado directamente en la tabla.</div>
+        <div style="font-size:0.74rem; color:var(--grisMed); margin-top:0.2rem;">Agrega nuevos ítems abajo, registra directamente en la columna <strong>«Aporte Socio (COP)»</strong> lo que Felipe haya aportado por ítem (se suma automáticamente al total retornado arriba), o pulsa <strong>«✏️ Editar»</strong> para modificar cualquier fila.</div>
       </div>
     </div>
 
@@ -1891,14 +1891,15 @@
       <table class="preop-table">
         <thead>
           <tr>
-            <th style="width:16%;">Categoría</th>
-            <th style="width:20%;">Descripción</th>
-            <th style="width:13%;">Aportante</th>
-            <th class="col-money" style="width:13%;">Monto (COP)</th>
-            <th class="col-money" style="width:13%;">70% Nicolás</th>
-            <th class="col-money th-socio30" style="width:14%;">30% Retorno Socio → Nico</th>
-            <th style="text-align:center; width:11%;">Estado</th>
-            <th style="text-align:right; width:110px;">Acciones</th>
+            <th style="width:13%;">Categoría</th>
+            <th style="width:17%;">Descripción</th>
+            <th style="width:11%;">Aportante</th>
+            <th class="col-money" style="width:11%;">Monto (COP)</th>
+            <th class="col-money" style="width:11%;">70% Nicolás</th>
+            <th class="col-money th-socio30" style="width:12%;">30% Socio → Nico</th>
+            <th class="col-money" style="width:13%; background:#e5e3e0; color:#111111;">Aporte Socio (COP)</th>
+            <th style="text-align:center; width:9%;">Estado</th>
+            <th style="text-align:right; width:95px;">Acciones</th>
           </tr>
         </thead>
         <tbody id="tabla-gastos-preoperacionales"></tbody>
@@ -1907,16 +1908,41 @@
     </div>
   </div>
 
-  <!-- TABLA 2: GASTOS OPERACIONALES MENSUALES EN USD (TECH STACK & LÍNEA) -->
+  <!-- TABLA 2: GASTOS OPERACIONALES MENSUALES EN USD (TECH STACK & LÍNEA · DIVISIÓN 70% / 30% · PAGO DÍA 5) -->
   <div style="background:var(--blanco); border:1px solid var(--grisCl); border-radius:8px; padding:1.25rem;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
       <div>
-        <div class="section-title" style="margin:0; font-size:1rem; color:var(--negro);">2. Gastos Operacionales Mensuales Fijos (Tech Stack & Línea — USD)</div>
-        <div style="font-size:0.74rem; color:var(--grisMed); margin-top:0.2rem;">Costos mensuales recurrentes en dólares contemplados en el registro oficial. También puedes agregar o editar ítems mensuales aquí mismo.</div>
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.25rem;">
+          <div class="section-title" style="margin:0; font-size:1rem; color:var(--negro);">2. Gastos Operacionales Mensuales Fijos (Tech Stack &amp; Línea — 70% / 30%)</div>
+          <span style="background:#111111; color:#ffffff; font-size:0.62rem; font-weight:700; padding:3px 10px; border-radius:99px; letter-spacing:0.8px; text-transform:uppercase;">📅 CONSIGNACIÓN SOCIO: LOS 5 DE CADA MES</span>
+        </div>
+        <div style="font-size:0.74rem; color:var(--grisMed); margin-top:0.2rem;">Costos mensuales recurrentes divididos <strong>70% Nicolás / 30% Socio</strong>. El socio debe consignar su <strong>30% el día 5 de cada mes</strong>.</div>
       </div>
       <div style="display:flex; align-items:center; gap:0.5rem; background:var(--grisF); padding:0.4rem 0.75rem; border-radius:6px; border:1px solid var(--grisCl);">
         <span style="font-size:0.68rem; font-weight:700; color:var(--negro); text-transform:uppercase; letter-spacing:0.8px;">TRM (COP/USD):</span>
         <input type="number" id="preop-trm-input" value="4200" min="3000" max="7000" step="50" style="width:82px; height:30px; padding:0 0.5rem; border:1px solid var(--grisCl); border-radius:4px; font-weight:700; font-size:0.8rem; text-align:right; background:var(--blanco); color:var(--negro);" oninput="renderGastosPreoperacionales()">
+      </div>
+    </div>
+
+    <!-- Resumen Ejecutivo 70 / 30 Mensual (Consignación Día 5 de cada mes) -->
+    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.85rem; margin-bottom:1.15rem;" class="adm-rew-lines">
+      <div style="background:var(--grisF); border:1px solid var(--grisCl); border-radius:8px; padding:0.9rem 1.05rem;">
+        <div style="font-size:0.62rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--grisMed);">Total OPEX Fijo (100%)</div>
+        <div id="opex-usd-kpi-total" style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:var(--negro); margin-top:0.2rem; font-variant-numeric:tabular-nums;">$99 USD / mes</div>
+        <div id="opex-usd-kpi-total-cop" style="font-size:0.7rem; color:var(--grisMed); margin-top:0.15rem;">$415.800 COP / mes</div>
+      </div>
+      <div style="background:var(--grisF); border:1px solid var(--grisCl); border-radius:8px; padding:0.9rem 1.05rem;">
+        <div style="font-size:0.62rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--grisMed);">Cuota 70% Nicolás (Mensual)</div>
+        <div id="opex-usd-kpi-nico70" style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:var(--negro); margin-top:0.2rem; font-variant-numeric:tabular-nums;">$69,30 USD / mes</div>
+        <div id="opex-usd-kpi-nico70-cop" style="font-size:0.7rem; color:var(--grisMed); margin-top:0.15rem;">$291.060 COP / mes</div>
+      </div>
+      <div style="background:#0C4E57; border:1px solid #093b42; border-radius:8px; padding:0.9rem 1.05rem; color:#ffffff;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+          <span style="font-size:0.62rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:#ccfbf1;">30% Cuota Socio · Día 5</span>
+          <span style="background:#ffffff; color:#0C4E57; font-size:0.58rem; font-weight:800; padding:2px 7px; border-radius:99px;">📅 LOS 5 DE CADA MES</span>
+        </div>
+        <div id="opex-usd-kpi-socio30" style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; color:#ffffff; margin-top:0.2rem; font-variant-numeric:tabular-nums;">$29,70 USD / mes</div>
+        <div id="opex-usd-kpi-socio30-cop" style="font-size:0.74rem; color:#99f6e4; font-weight:600; margin-top:0.15rem;">Consignar $124.740 COP cada 5 de mes</div>
       </div>
     </div>
 
@@ -1941,13 +1967,14 @@
       <table class="preop-table" style="margin-bottom:0;">
         <thead>
           <tr>
-            <th style="width:22%;">Concepto</th>
-            <th style="width:28%;">Observaciones</th>
-            <th class="col-money" style="width:12%;">Mensual (USD)</th>
-            <th class="col-money" style="width:13%;">Mensual (COP)</th>
-            <th class="col-money" style="width:12%;">Anual (USD)</th>
-            <th class="col-money" style="width:13%;">Anual (COP)</th>
-            <th style="text-align:right; width:90px;">Acciones</th>
+            <th style="width:17%;">Concepto</th>
+            <th style="width:20%;">Observaciones</th>
+            <th class="col-money" style="width:11%;">Mensual (USD)</th>
+            <th class="col-money" style="width:11%;">Mensual (COP)</th>
+            <th class="col-money" style="width:12%;">70% Nicolás (Mes)</th>
+            <th class="col-money th-socio30" style="width:13%;">30% Socio · Día 5</th>
+            <th class="col-money" style="width:11%;">Anual (12m)</th>
+            <th style="text-align:right; width:78px;">Acciones</th>
           </tr>
         </thead>
         <tbody id="tabla-gastos-mensuales-usd"></tbody>
@@ -10557,7 +10584,9 @@ function getResumenPreoperacional() {
   const totalPreop = items.reduce((s, it) => s + (parseFloat(it.monto) || 0), 0);
   const cuotaNico70 = Math.round(totalPreop * 0.70);
   const retornoSocio30 = Math.round(totalPreop * 0.30);
-  const abonoSocio = Math.max(0, parseFloat(localStorage.getItem('yossico_preop_abono_socio') || '0') || 0);
+  const abonoItemsSocio = items.reduce((s, it) => s + Math.max(0, parseFloat(it.aporteSocio) || 0), 0);
+  const abonoGeneralSocio = Math.max(0, parseFloat(localStorage.getItem('yossico_preop_abono_socio') || '0') || 0);
+  const abonoSocio = abonoItemsSocio + abonoGeneralSocio;
   const saldoSocio = Math.max(0, retornoSocio30 - abonoSocio);
   const incluirEnCostos = localStorage.getItem('yossico_preop_incluir_costos') === 'true';
   const fondoBase40 = 40000000;
@@ -10568,6 +10597,8 @@ function getResumenPreoperacional() {
     totalPreop,
     cuotaNico70,
     retornoSocio30,
+    abonoItemsSocio,
+    abonoGeneralSocio,
     abonoSocio,
     saldoSocio,
     incluirEnCostos,
@@ -10578,6 +10609,23 @@ function getResumenPreoperacional() {
   };
 }
 
+window.guardarAporteSocioItemPreop = function(idx, val) {
+  const list = getGastosPreoperacionalesList();
+  const item = list[idx];
+  if (!item) return;
+  const num = Math.max(0, parseFloat(val) || 0);
+  item.aporteSocio = num;
+  saveGastosPreoperacionalesList(list);
+  if (typeof registrarAccionAdmin === 'function') {
+    registrarAccionAdmin('Pre-Operacionales', `Actualizó aporte del socio en "${item.descripcion}"`, `Aporte socio: ${fCOP(num)}`);
+  }
+  renderGastosPreoperacionales();
+  if (typeof renderBalanceGeneral === 'function') renderBalanceGeneral();
+  if (typeof actualizarSimulador === 'function') {
+    actualizarSimulador(document.getElementById('sim-slider')?.value || 100);
+  }
+};
+
 window.toggleIncluirPreopEnRentabilidad = function(checked) {
   localStorage.setItem('yossico_preop_incluir_costos', checked ? 'true' : 'false');
   renderFinanzas(window.todosPedidos || []);
@@ -10587,21 +10635,29 @@ window.guardarAbonoPreopSocio = function(val) {
   const num = Math.max(0, parseFloat(val) || 0);
   localStorage.setItem('yossico_preop_abono_socio', String(num));
   renderGastosPreoperacionales();
+  if (typeof renderBalanceGeneral === 'function') renderBalanceGeneral();
   if (typeof actualizarSimulador === 'function') {
     actualizarSimulador(document.getElementById('sim-slider')?.value || 100);
   }
 };
 
 window.marcarRetornoSocioPagadoTotal = function() {
-  const res = getResumenPreoperacional();
-  localStorage.setItem('yossico_preop_abono_socio', String(res.retornoSocio30));
+  const list = getGastosPreoperacionalesList();
+  list.forEach(it => {
+    const m = parseFloat(it.monto) || 0;
+    it.aporteSocio = Math.round(m * 0.30);
+  });
+  saveGastosPreoperacionalesList(list);
+  localStorage.setItem('yossico_preop_abono_socio', '0');
   const inp = document.getElementById('preop-abono-socio-input');
-  if (inp) inp.value = res.retornoSocio30;
+  if (inp) inp.value = 0;
+  const res = getResumenPreoperacional();
   renderGastosPreoperacionales();
+  if (typeof renderBalanceGeneral === 'function') renderBalanceGeneral();
   if (typeof actualizarSimulador === 'function') {
     actualizarSimulador(document.getElementById('sim-slider')?.value || 100);
   }
-  mostrarToast(`Retorno del socio (${fCOP(res.retornoSocio30)}) marcado como 100% pagado a Nicolás ✓`, 'ok');
+  mostrarToast(`Retorno del socio (${fCOP(res.retornoSocio30)}) marcado como 100% cubierto por ítem ✓`, 'ok');
 };
 
 window.agregarRubroPreoperacional = function() {
@@ -10657,12 +10713,14 @@ window.guardarEdicionInlinePreop = function(idx) {
   const cat = (document.getElementById('preop-edit-cat-' + idx)?.value || item.categoria).trim();
   const desc = (document.getElementById('preop-edit-desc-' + idx)?.value || item.descripcion).trim();
   const monto = Math.max(0, parseFloat(document.getElementById('preop-edit-monto-' + idx)?.value || '0') || 0);
+  const aporteSocio = Math.max(0, parseFloat(document.getElementById('preop-edit-aporte-' + idx)?.value || item.aporteSocio || '0') || 0);
   let estado = document.getElementById('preop-edit-est-' + idx)?.value || item.estado;
   if (monto > 0 && estado === 'Por ver') estado = 'Pagado';
 
   item.categoria = cat || 'Otros Pre-Operacionales';
   item.descripcion = desc || 'Ítem Pre-Operacional';
   item.monto = monto;
+  item.aporteSocio = aporteSocio;
   item.estado = estado;
 
   window._preopEditIndex = null;
@@ -10803,8 +10861,12 @@ function renderGastosPreoperacionales() {
 
   const abonoInp = document.getElementById('preop-abono-socio-input');
   if (abonoInp && document.activeElement !== abonoInp) {
-    abonoInp.value = res.abonoSocio;
+    abonoInp.value = res.abonoGeneralSocio;
   }
+  setTxt(
+    'preop-progreso-abono-txt',
+    `${pctAbonado.toFixed(1)}% retornado (${fCOP(res.abonoSocio)}: ${fCOP(res.abonoItemsSocio)} por ítem + ${fCOP(res.abonoGeneralSocio)} abono general)`
+  );
   const barraAbono = document.getElementById('preop-barra-abono-socio');
   if (barraAbono) barraAbono.style.width = pctAbonado + '%';
 
@@ -10844,6 +10906,8 @@ function renderGastosPreoperacionales() {
       const m = parseFloat(it.monto) || 0;
       const nico70 = Math.round(m * 0.70);
       const socio30 = Math.round(m * 0.30);
+      const aporteSocio = Math.max(0, parseFloat(it.aporteSocio) || 0);
+      const faltaItem = Math.max(0, socio30 - aporteSocio);
       const isPorVer = m === 0 || /por ver/i.test(it.estado);
 
       if (window._preopEditIndex === idx) {
@@ -10856,9 +10920,10 @@ function renderGastosPreoperacionales() {
           <td class="col-money"><input type="number" id="preop-edit-monto-${idx}" class="preop-inline-input" style="text-align:right; font-weight:700;" value="${m}" min="0" step="10000" oninput="actualizarPreviewInlinePreop(${idx}, this.value)" onkeydown="if(event.key==='Enter')guardarEdicionInlinePreop(${idx});if(event.key==='Escape')cancelarEdicionInlinePreop();"></td>
           <td class="col-money" id="preop-edit-n70-${idx}" style="font-weight:600;">${fCOP(nico70)}</td>
           <td class="col-money td-socio30" id="preop-edit-s30-${idx}">${fCOP(socio30)}</td>
+          <td class="col-money"><input type="number" id="preop-edit-aporte-${idx}" class="preop-inline-input" style="text-align:right; font-weight:700;" value="${aporteSocio}" min="0" step="10000" onkeydown="if(event.key==='Enter')guardarEdicionInlinePreop(${idx});if(event.key==='Escape')cancelarEdicionInlinePreop();"></td>
           <td style="text-align:center;"><select id="preop-edit-est-${idx}" class="preop-inline-input">${estOptionsHtml}</select></td>
           <td style="text-align:right; white-space:nowrap;">
-            <button type="button" onclick="guardarEdicionInlinePreop(${idx})" style="background:#0C4E57; color:#fff; border:none; border-radius:4px; padding:4px 9px; font-size:0.66rem; font-weight:700; cursor:pointer; margin-right:3px;">✓ Guardar</button>
+            <button type="button" onclick="guardarEdicionInlinePreop(${idx})" style="background:#0C4E57; color:#fff; border:none; border-radius:4px; padding:4px 9px; font-size:0.66rem; font-weight:700; cursor:pointer; margin-right:3px;">✓</button>
             <button type="button" onclick="cancelarEdicionInlinePreop()" style="background:var(--grisCl); color:var(--negro); border:none; border-radius:4px; padding:4px 7px; font-size:0.66rem; font-weight:700; cursor:pointer;">✕</button>
           </td>
         </tr>`;
@@ -10870,6 +10935,14 @@ function renderGastosPreoperacionales() {
           ? 'background:#dbeafe;color:#1e3a8a;'
           : 'background:#dcfce7;color:#14532d;');
 
+      const aporteSubHtml = isPorVer && m === 0
+        ? ''
+        : (faltaItem === 0 && socio30 > 0
+          ? `<div style="font-size:0.6rem; color:#15803d; font-weight:700; margin-top:2px;">✓ 30% cubierto</div>`
+          : (aporteSocio > 0
+            ? `<div style="font-size:0.6rem; color:#0C4E57; font-weight:600; margin-top:2px;">Falta: ${fCOP(faltaItem)}</div>`
+            : `<div style="font-size:0.58rem; color:var(--grisMed); margin-top:2px;">Sin aporte aún</div>`));
+
       return `<tr>
         <td><strong>${it.categoria}</strong></td>
         <td>${it.descripcion}</td>
@@ -10877,6 +10950,10 @@ function renderGastosPreoperacionales() {
         <td class="col-money" style="font-weight:700;">${isPorVer && m === 0 ? '<span style="color:var(--grisMed);font-weight:500;">Por ver ($0)</span>' : fCOP(m)}</td>
         <td class="col-money" style="color:var(--grisMed); font-weight:600;">${isPorVer && m === 0 ? '—' : fCOP(nico70)}</td>
         <td class="col-money td-socio30">${isPorVer && m === 0 ? '<span style="font-weight:500;opacity:0.75;">Por ver</span>' : fCOP(socio30)}</td>
+        <td class="col-money" style="background:rgba(229,227,224,0.35);">
+          <input type="number" value="${aporteSocio}" min="0" step="10000" onchange="guardarAporteSocioItemPreop(${idx}, this.value)" style="width:105px; padding:4px 6px; border:1px solid var(--grisCl); border-radius:4px; text-align:right; font-weight:700; font-size:0.76rem; background:var(--blanco); color:var(--negro); font-variant-numeric:tabular-nums;" title="Ingresa cuánto ha aportado el socio para este ítem">
+          ${aporteSubHtml}
+        </td>
         <td style="text-align:center;"><span style="display:inline-block; font-size:0.65rem; font-weight:700; padding:3px 10px; border-radius:99px; white-space:nowrap; ${badgeColor}">${it.estado}</span></td>
         <td style="text-align:right; white-space:nowrap;">
           <button type="button" onclick="editarMontoRubroPreop(${idx})" style="background:var(--blanco); color:var(--negro); border:1px solid var(--grisCl); border-radius:4px; padding:3px 8px; font-size:0.65rem; font-weight:600; cursor:pointer; margin-right:3px;" title="Editar fila en línea">✏️ Editar</button>
@@ -10900,27 +10977,48 @@ function renderGastosPreoperacionales() {
         ${fCOP(res.cuotaNico70)}
         <div style="font-size:0.62rem; font-weight:500; color:#94a3b8; margin-top:2px;">70% Nicolás</div>
       </td>
-      <td class="col-money" style="font-size:0.98rem; font-weight:700; background:#0C4E57; color:#ffffff; border-left:2px solid #14b8a6;">
+      <td class="col-money" style="font-size:0.95rem; font-weight:700; background:#0C4E57; color:#ffffff; border-left:2px solid #14b8a6;">
         ${fCOP(res.retornoSocio30)}
-        <div style="font-size:0.62rem; font-weight:600; color:#99f6e4; margin-top:2px;">30% Retorno Socio → Nico</div>
+        <div style="font-size:0.62rem; font-weight:600; color:#99f6e4; margin-top:2px;">30% Meta Socio</div>
       </td>
-      <td colspan="2" style="text-align:center; font-size:0.68rem; font-weight:600; color:#99f6e4;">
-        Adquisición 30% Compañía
+      <td class="col-money" style="font-size:0.95rem; font-weight:700; background:#1f2937; color:#ffffff; border-left:1px solid rgba(255,255,255,0.15);">
+        ${fCOP(res.abonoItemsSocio)}
+        <div style="font-size:0.6rem; font-weight:500; color:#99f6e4; margin-top:2px;">Suma aportes ítems</div>
+      </td>
+      <td colspan="2" style="text-align:center; font-size:0.66rem; font-weight:600; color:#99f6e4;">
+        Pendiente: ${fCOP(res.saldoSocio)}
       </td>
     </tr>`;
   }
 
-  // 4. Renderizar Tabla 2: Gastos Operacionales Mensuales en USD ($99 USD/mes -> $1.188 USD/año)
+  // 4. Renderizar Tabla 2: Gastos Operacionales Mensuales en USD (70% Nicolás / 30% Socio · Consignación los 5 de cada mes)
   const trm = Math.max(1000, parseFloat(document.getElementById('preop-trm-input')?.value || '4200') || 4200);
   const tbodyUsd = document.getElementById('tabla-gastos-mensuales-usd');
   const tfootUsd = document.getElementById('tfoot-gastos-mensuales-usd');
   const totalUsdMes = res.totalUsdMes;
   const totalUsdAnual = res.totalUsdAnual;
+  const totalCopMes = Math.round(totalUsdMes * trm);
+  const nico70UsdMes = totalUsdMes * 0.70;
+  const socio30UsdMes = totalUsdMes * 0.30;
+  const nico70CopMes = Math.round(totalCopMes * 0.70);
+  const socio30CopMes = Math.round(totalCopMes * 0.30);
+  const fmtUsd = (v) => '$' + Number(v).toLocaleString('es-CO', { minimumFractionDigits: v % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }) + ' USD';
+
+  setTxt('opex-usd-kpi-total', `${fmtUsd(totalUsdMes)} / mes`);
+  setTxt('opex-usd-kpi-total-cop', `${fCOP(totalCopMes)} / mes · Anual: ${fmtUsd(totalUsdAnual)}`);
+  setTxt('opex-usd-kpi-nico70', `${fmtUsd(nico70UsdMes)} / mes`);
+  setTxt('opex-usd-kpi-nico70-cop', `${fCOP(nico70CopMes)} / mes (70%)`);
+  setTxt('opex-usd-kpi-socio30', `${fmtUsd(socio30UsdMes)} / mes`);
+  setTxt('opex-usd-kpi-socio30-cop', `Consignar ${fCOP(socio30CopMes)} cada 5 de mes`);
 
   if (tbodyUsd) {
     tbodyUsd.innerHTML = res.usdItems.map((r, idx) => {
       const usdVal = parseFloat(r.usdMes) || 0;
       const copMes = Math.round(usdVal * trm);
+      const nicoUsd = usdVal * 0.70;
+      const socioUsd = usdVal * 0.30;
+      const nicoCop = Math.round(copMes * 0.70);
+      const socioCop = Math.round(copMes * 0.30);
       const usdAnual = usdVal * 12;
       const copAnual = Math.round(usdAnual * trm);
 
@@ -10930,8 +11028,9 @@ function renderGastosPreoperacionales() {
           <td><input type="text" id="usd-edit-obs-${idx}" class="preop-inline-input" value="${String(r.obs || '').replace(/"/g, '&quot;')}" onkeydown="if(event.key==='Enter')guardarEdicionInlineUsd(${idx});if(event.key==='Escape')cancelarEdicionInlineUsd();"></td>
           <td class="col-money"><input type="number" id="usd-edit-val-${idx}" class="preop-inline-input" style="text-align:right; font-weight:700;" value="${usdVal}" min="0" step="1" onkeydown="if(event.key==='Enter')guardarEdicionInlineUsd(${idx});if(event.key==='Escape')cancelarEdicionInlineUsd();"></td>
           <td class="col-money" style="color:var(--grisMed);">${fCOP(copMes)}</td>
-          <td class="col-money">$${usdAnual.toLocaleString('es-CO')} USD</td>
-          <td class="col-money" style="color:var(--grisMed);">${fCOP(copAnual)}</td>
+          <td class="col-money" style="color:var(--grisMed);">${fCOP(nicoCop)}</td>
+          <td class="col-money td-socio30">${fCOP(socioCop)}</td>
+          <td class="col-money">${fmtUsd(usdAnual)}</td>
           <td style="text-align:right; white-space:nowrap;">
             <button type="button" onclick="guardarEdicionInlineUsd(${idx})" style="background:#0C4E57; color:#fff; border:none; border-radius:4px; padding:4px 8px; font-size:0.65rem; font-weight:700; cursor:pointer; margin-right:3px;">✓</button>
             <button type="button" onclick="cancelarEdicionInlineUsd()" style="background:var(--grisCl); color:var(--negro); border:none; border-radius:4px; padding:4px 7px; font-size:0.65rem; font-weight:700; cursor:pointer;">✕</button>
@@ -10942,13 +11041,23 @@ function renderGastosPreoperacionales() {
       return `<tr>
         <td><strong>${r.concepto}</strong></td>
         <td style="color:var(--grisMed); font-size:0.75rem;">${r.obs || ''}</td>
-        <td class="col-money" style="font-weight:700;">$${usdVal.toLocaleString('es-CO')} USD</td>
+        <td class="col-money" style="font-weight:700;">${fmtUsd(usdVal)}</td>
         <td class="col-money" style="color:var(--grisMed);">${fCOP(copMes)}</td>
-        <td class="col-money" style="font-weight:600;">$${usdAnual.toLocaleString('es-CO')} USD</td>
-        <td class="col-money" style="color:var(--grisMed);">${fCOP(copAnual)}</td>
+        <td class="col-money">
+          <div style="font-weight:600; color:var(--negro);">${fCOP(nicoCop)}</div>
+          <div style="font-size:0.62rem; color:var(--grisMed);">${fmtUsd(nicoUsd)}</div>
+        </td>
+        <td class="col-money td-socio30">
+          <div style="font-weight:700;">${fCOP(socioCop)}</div>
+          <div style="font-size:0.62rem; opacity:0.85;">${fmtUsd(socioUsd)}</div>
+        </td>
+        <td class="col-money">
+          <div style="font-weight:600;">${fmtUsd(usdAnual)}</div>
+          <div style="font-size:0.62rem; color:var(--grisMed);">${fCOP(copAnual)}</div>
+        </td>
         <td style="text-align:right; white-space:nowrap;">
-          <button type="button" onclick="editarRubroMensualUsd(${idx})" style="background:var(--blanco); color:var(--negro); border:1px solid var(--grisCl); border-radius:4px; padding:3px 8px; font-size:0.65rem; font-weight:600; cursor:pointer; margin-right:3px;" title="Editar fila">✏️</button>
-          <button type="button" onclick="eliminarRubroMensualUsd(${idx})" style="background:var(--blanco); border:1px solid var(--grisCl); color:var(--rojo); border-radius:4px; padding:3px 7px; font-size:0.65rem; font-weight:700; cursor:pointer;" title="Eliminar">✕</button>
+          <button type="button" onclick="editarRubroMensualUsd(${idx})" style="background:var(--blanco); color:var(--negro); border:1px solid var(--grisCl); border-radius:4px; padding:3px 7px; font-size:0.65rem; font-weight:600; cursor:pointer; margin-right:2px;" title="Editar fila">✏️</button>
+          <button type="button" onclick="eliminarRubroMensualUsd(${idx})" style="background:var(--blanco); border:1px solid var(--grisCl); color:var(--rojo); border-radius:4px; padding:3px 6px; font-size:0.65rem; font-weight:700; cursor:pointer;" title="Eliminar">✕</button>
         </td>
       </tr>`;
     }).join('');
@@ -10957,24 +11066,28 @@ function renderGastosPreoperacionales() {
     tfootUsd.innerHTML = `
       <tr style="background:#111111; color:#ffffff; border-top:2px solid #0C4E57; font-weight:700;">
         <td colspan="2" style="color:#ffffff; font-size:0.78rem;">
-          TOTAL MENSUAL & PROYECCIÓN ANUAL (OPEX FIJO)
-          <div style="font-size:0.64rem; font-weight:400; color:#cbd5e1; margin-top:2px;">Infraestructura digital y atención en línea</div>
+          TOTAL MENSUAL OPEX FIJO (70% / 30%)
+          <div style="font-size:0.64rem; font-weight:500; color:#99f6e4; margin-top:2px;">📅 Consignación obligatoria del 30% del socio: día 5 de cada mes</div>
         </td>
-        <td class="col-money" style="font-size:0.92rem; color:#5eead4;">
-          $${totalUsdMes.toLocaleString('es-CO')} USD
-          <div style="font-size:0.6rem; font-weight:500; color:#cbd5e1; margin-top:2px;">Por mes</div>
+        <td class="col-money" style="font-size:0.9rem; color:#5eead4;">
+          ${fmtUsd(totalUsdMes)}
+          <div style="font-size:0.6rem; font-weight:500; color:#cbd5e1; margin-top:2px;">100% / mes</div>
         </td>
-        <td class="col-money" style="font-size:0.88rem; color:#ffffff;">
-          ${fCOP(Math.round(totalUsdMes * trm))}
+        <td class="col-money" style="font-size:0.86rem; color:#ffffff;">
+          ${fCOP(totalCopMes)}
           <div style="font-size:0.6rem; font-weight:500; color:#94a3b8; margin-top:2px;">COP / mes</div>
         </td>
-        <td class="col-money" style="font-size:0.92rem; color:#5eead4; background:#0C4E57;">
-          $${totalUsdAnual.toLocaleString('es-CO')} USD
-          <div style="font-size:0.6rem; font-weight:500; color:#ccfbf1; margin-top:2px;">Proyección 12 meses</div>
+        <td class="col-money" style="font-size:0.86rem; color:#e2e8f0;">
+          ${fCOP(nico70CopMes)}
+          <div style="font-size:0.6rem; font-weight:500; color:#94a3b8; margin-top:2px;">70% (${fmtUsd(nico70UsdMes)})</div>
         </td>
-        <td class="col-money" style="font-size:0.88rem; color:#ffffff; background:#0C4E57;">
-          ${fCOP(Math.round(totalUsdAnual * trm))}
-          <div style="font-size:0.6rem; font-weight:500; color:#ccfbf1; margin-top:2px;">COP / año</div>
+        <td class="col-money" style="font-size:0.94rem; color:#ffffff; background:#0C4E57; border-left:2px solid #14b8a6;">
+          ${fCOP(socio30CopMes)}
+          <div style="font-size:0.6rem; font-weight:600; color:#99f6e4; margin-top:2px;">30% (${fmtUsd(socio30UsdMes)}) · Día 5</div>
+        </td>
+        <td class="col-money" style="font-size:0.84rem; color:#5eead4;">
+          ${fmtUsd(totalUsdAnual)}
+          <div style="font-size:0.58rem; font-weight:500; color:#cbd5e1; margin-top:2px;">${fCOP(Math.round(totalUsdAnual * trm))}</div>
         </td>
         <td></td>
       </tr>
