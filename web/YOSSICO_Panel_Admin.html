@@ -2012,10 +2012,18 @@
 
         </div>
 <div id="sub-opex" class="fin-subtab-content">
-<!-- GASTOS OPERATIVOS (OPEX) -->
+<!-- GASTOS OPERATIVOS (OPEX) — EDICIÓN EXCLUSIVA PERFIL MAESTRO (NICOLÁS) -->
         <div style="margin-top: 0;">
-          <div class="section-title" style="margin-bottom:1rem;font-size:1rem">Gastos Operativos (Fijos / Publicidad / Empaques)</div>
-          <div class="opex-add-bar">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+            <div class="section-title" style="margin:0; font-size:1rem">Gastos Operativos (Fijos / Publicidad / Empaques)</div>
+            <span id="opex-master-badge" style="font-size:0.62rem; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; padding:3px 10px; border-radius:99px; background:#e5e3e0; color:#111111; border:1px solid #b5b2ae;">👑 Edición exclusiva: Nicolás</span>
+          </div>
+
+          <div id="opex-readonly-banner" style="display:none; background:#e5e3e0; border:1px solid #b5b2ae; border-radius:6px; padding:0.85rem 1.1rem; margin-bottom:1rem; font-size:0.76rem; color:#111111;">
+            <strong>🔒 Modo solo lectura:</strong> Únicamente <strong>Nicolás (Perfil Maestro)</strong> puede registrar, editar o eliminar gastos operativos (OPEX).
+          </div>
+
+          <div class="opex-add-bar" id="opex-add-form-wrap">
             <div class="preop-field">
               <label for="opex-categoria">Categoría</label>
               <select id="opex-categoria">
@@ -2029,11 +2037,11 @@
             </div>
             <div class="preop-field">
               <label for="opex-desc">Descripción</label>
-              <input type="text" id="opex-desc" placeholder="Ej: Pauta Meta Ads / Cajas de envío...">
+              <input type="text" id="opex-desc" placeholder="Ej: Pauta Meta Ads / Cajas de envío..." onkeydown="if(event.key==='Enter')agregarGastoFijo()">
             </div>
             <div class="preop-field">
               <label for="opex-monto">Monto (COP)</label>
-              <input type="number" id="opex-monto" placeholder="Ej: 500000">
+              <input type="number" id="opex-monto" placeholder="Ej: 500000" min="0" step="1000" onkeydown="if(event.key==='Enter')agregarGastoFijo()">
             </div>
             <button type="button" class="btn btn-negro preop-submit-btn" onclick="agregarGastoFijo()">+ Registrar Gasto</button>
           </div>
@@ -2042,15 +2050,17 @@
             <table class="preop-table">
               <thead>
                 <tr>
-                  <th>Fecha</th>
-                  <th>Categoría</th>
+                  <th style="width:13%;">Fecha</th>
+                  <th style="width:18%;">Categoría</th>
                   <th>Descripción</th>
-                  <th class="col-money">Monto (COP)</th>
+                  <th class="col-money" style="width:18%;">Monto (COP)</th>
+                  <th id="opex-th-acciones" style="text-align:right; width:115px;">Acciones</th>
                 </tr>
               </thead>
               <tbody id="tabla-gastos-operativos">
-                <tr><td colspan="4" class="loading">Cargando...</td></tr>
+                <tr><td colspan="5" class="loading">Cargando...</td></tr>
               </tbody>
+              <tfoot id="tfoot-gastos-operativos"></tfoot>
             </table>
           </div>
         </div>
@@ -9077,12 +9087,23 @@ document.addEventListener('keydown', e => {
   }
 });
 
+function esPerfilMaestroNicolas() {
+  const activeId = window._activeAdminUserId || localStorage.getItem('yossico_active_profile_id') || 'nicolas';
+  return activeId === 'nicolas';
+}
+
+window._opexEditId = null;
+
 async function agregarGastoFijo() {
+  if (!esPerfilMaestroNicolas()) {
+    mostrarToast("Solo Nicolás (Perfil Maestro) puede registrar gastos operativos", "err");
+    return;
+  }
   const categoria = document.getElementById('opex-categoria').value.trim();
   const descripcion = document.getElementById('opex-desc').value.trim();
   const monto = parseFloat(document.getElementById('opex-monto').value);
 
-  if (!categoria || !monto) { mostrarToast("Categoría y monto obligatorios", "err"); return; }
+  if (!categoria || isNaN(monto) || monto <= 0) { mostrarToast("Categoría y monto válidos son obligatorios", "err"); return; }
 
   const nuevoGasto = {
     id: 'gasto-' + Date.now(),
@@ -9100,31 +9121,188 @@ async function agregarGastoFijo() {
     localGastos.unshift(nuevoGasto);
     localStorage.setItem('yossico_local_gastos', JSON.stringify(localGastos));
   } catch (_) {}
-  
+
+  if (typeof registrarAccionAdmin === 'function') {
+    registrarAccionAdmin('Gastos Operativos (OPEX)', `Registró gasto "${descripcion || categoria}"`, `Categoría: ${categoria} · Monto: ${fCOP(monto)}`);
+  }
+
   mostrarToast("Gasto agregado ✓", "ok");
-  document.getElementById('opex-categoria').value = '';
+  document.getElementById('opex-categoria').value = 'Publicidad';
   document.getElementById('opex-desc').value = '';
   document.getElementById('opex-monto').value = '';
   cargarGastos();
 }
 
-function renderGastosLista() {
-  const tbody = document.getElementById('tabla-gastos-operativos');
-  if(!tbody) return; // Si no estamos en la tab, evitamos errores
-  
-  if (!todosGastos.length) {
-    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--grisMed)">No hay gastos registrados</td></tr>';
+window.editarGastoOpex = function(id) {
+  if (!esPerfilMaestroNicolas()) {
+    mostrarToast("Solo Nicolás (Perfil Maestro) puede editar gastos operativos", "err");
     return;
   }
+  window._opexEditId = String(id);
+  renderGastosLista();
+  setTimeout(() => {
+    const inp = document.getElementById('opex-edit-monto');
+    if (inp) { inp.focus(); inp.select(); }
+  }, 30);
+};
+
+window.cancelarEdicionGastoOpex = function() {
+  window._opexEditId = null;
+  renderGastosLista();
+};
+
+window.guardarEdicionGastoOpex = async function(id) {
+  if (!esPerfilMaestroNicolas()) {
+    mostrarToast("Solo Nicolás (Perfil Maestro) puede editar gastos operativos", "err");
+    return;
+  }
+  const fechaVal = (document.getElementById('opex-edit-fecha')?.value || '').trim();
+  const categoria = (document.getElementById('opex-edit-cat')?.value || 'Otros').trim();
+  const descripcion = (document.getElementById('opex-edit-desc')?.value || '').trim();
+  const monto = parseFloat(document.getElementById('opex-edit-monto')?.value || '0');
+  if (isNaN(monto) || monto < 0) {
+    mostrarToast("Ingresa un monto válido en COP", "err");
+    return;
+  }
+
+  const fechaIso = fechaVal ? `${fechaVal}T12:00:00.000Z` : new Date().toISOString();
+  const idStr = String(id);
+
+  // 1. Actualizar en Supabase si es un UUID real
+  try {
+    ensureSb();
+    if (sb && !idStr.startsWith('gasto-')) {
+      const { error } = await sb.from('gastos_operativos')
+        .update({ fecha: fechaIso, categoria, descripcion, monto })
+        .eq('id', idStr);
+      if (error) console.warn('Error actualizando gasto OPEX en Supabase:', error);
+    }
+  } catch (_) {}
+
+  // 2. Actualizar en respaldo local y memoria
+  try {
+    const localGastos = JSON.parse(localStorage.getItem('yossico_local_gastos') || '[]');
+    const idxL = localGastos.findIndex(x => String(x.id) === idStr);
+    if (idxL >= 0) {
+      localGastos[idxL] = Object.assign({}, localGastos[idxL], { fecha: fechaIso, categoria, descripcion, monto });
+      localStorage.setItem('yossico_local_gastos', JSON.stringify(localGastos));
+    }
+  } catch (_) {}
+
+  const idxM = (todosGastos || []).findIndex(x => String(x.id) === idStr);
+  if (idxM >= 0) {
+    todosGastos[idxM] = Object.assign({}, todosGastos[idxM], { fecha: fechaIso, categoria, descripcion, monto });
+  }
+
+  if (typeof registrarAccionAdmin === 'function') {
+    registrarAccionAdmin('Gastos Operativos (OPEX)', `Editó gasto "${descripcion || categoria}"`, `Nuevo monto: ${fCOP(monto)} · Fecha: ${fechaVal || 'hoy'}`);
+  }
+
+  window._opexEditId = null;
+  mostrarToast("Gasto operativo actualizado ✓", "ok");
+  cargarGastos();
+};
+
+window.eliminarGastoOpex = async function(id) {
+  if (!esPerfilMaestroNicolas()) {
+    mostrarToast("Solo Nicolás (Perfil Maestro) puede eliminar gastos operativos", "err");
+    return;
+  }
+  const idStr = String(id);
+  const g = (todosGastos || []).find(x => String(x.id) === idStr);
+  const label = g ? `${g.descripcion || g.categoria} (${fCOP(g.monto)})` : idStr;
+  if (!confirm(`¿Eliminar el gasto operativo "${label}"?`)) return;
+
+  try {
+    ensureSb();
+    if (sb && !idStr.startsWith('gasto-')) {
+      await sb.from('gastos_operativos').delete().eq('id', idStr);
+    }
+  } catch (_) {}
+
+  try {
+    const localGastos = JSON.parse(localStorage.getItem('yossico_local_gastos') || '[]');
+    localStorage.setItem('yossico_local_gastos', JSON.stringify(localGastos.filter(x => String(x.id) !== idStr)));
+  } catch (_) {}
+
+  todosGastos = (todosGastos || []).filter(x => String(x.id) !== idStr);
+  if (typeof registrarAccionAdmin === 'function') {
+    registrarAccionAdmin('Gastos Operativos (OPEX)', `Eliminó gasto "${label}"`, 'Registro removido de OPEX');
+  }
+  window._opexEditId = null;
+  mostrarToast("Gasto eliminado ✓", "ok");
+  cargarGastos();
+};
+
+function renderGastosLista() {
+  const tbody = document.getElementById('tabla-gastos-operativos');
+  const tfoot = document.getElementById('tfoot-gastos-operativos');
+  if (!tbody) return;
+
+  const esMaster = esPerfilMaestroNicolas();
+  const formWrap = document.getElementById('opex-add-form-wrap');
+  const roBanner = document.getElementById('opex-readonly-banner');
+  const thAcc = document.getElementById('opex-th-acciones');
+  const badge = document.getElementById('opex-master-badge');
+
+  if (formWrap) formWrap.style.display = esMaster ? '' : 'none';
+  if (roBanner) roBanner.style.display = esMaster ? 'none' : 'block';
+  if (thAcc) thAcc.style.display = esMaster ? '' : 'none';
+  if (badge) {
+    badge.textContent = esMaster ? '👑 Edición activa · Nicolás (Maestro)' : '🔒 Solo lectura · Edición exclusiva Nicolás';
+  }
+
+  const colSpan = esMaster ? 5 : 4;
+  if (!todosGastos.length) {
+    tbody.innerHTML = `<tr><td colspan="${colSpan}" style="text-align:center;color:var(--grisMed)">No hay gastos registrados</td></tr>`;
+    if (tfoot) tfoot.innerHTML = '';
+    return;
+  }
+
+  const catsOpex = ['Publicidad', 'Empaques', 'Software', 'Logistica', 'Nomina', 'Otros'];
+  const totalOpex = todosGastos.reduce((s, g) => s + (parseFloat(g.monto || 0) || 0), 0);
+
   tbody.innerHTML = todosGastos.map(g => {
+    const idStr = String(g.id ?? '');
     const fechaStr = (g.fecha || g.created_at || new Date().toISOString()).split('T')[0];
+
+    if (esMaster && window._opexEditId === idStr) {
+      const catOpts = catsOpex.map(c => `<option value="${c}" ${c === g.categoria ? 'selected' : ''}>${c}</option>`).join('');
+      return `<tr style="background:rgba(12, 78, 87, 0.08);">
+        <td><input type="date" id="opex-edit-fecha" class="preop-inline-input" value="${fechaStr}"></td>
+        <td><select id="opex-edit-cat" class="preop-inline-input">${catOpts}</select></td>
+        <td><input type="text" id="opex-edit-desc" class="preop-inline-input" value="${escHtml(g.descripcion || '')}" onkeydown="if(event.key==='Enter')guardarEdicionGastoOpex('${escHtml(idStr)}');if(event.key==='Escape')cancelarEdicionGastoOpex();"></td>
+        <td class="col-money"><input type="number" id="opex-edit-monto" class="preop-inline-input" style="text-align:right;font-weight:700;" value="${parseFloat(g.monto || 0) || 0}" min="0" step="1000" onkeydown="if(event.key==='Enter')guardarEdicionGastoOpex('${escHtml(idStr)}');if(event.key==='Escape')cancelarEdicionGastoOpex();"></td>
+        <td style="text-align:right;white-space:nowrap;">
+          <button type="button" onclick="guardarEdicionGastoOpex('${escHtml(idStr)}')" style="background:#0C4E57;color:#fff;border:none;border-radius:4px;padding:4px 9px;font-size:0.66rem;font-weight:700;cursor:pointer;margin-right:3px;">✓</button>
+          <button type="button" onclick="cancelarEdicionGastoOpex()" style="background:var(--grisCl);color:var(--negro);border:none;border-radius:4px;padding:4px 7px;font-size:0.66rem;font-weight:700;cursor:pointer;">✕</button>
+        </td>
+      </tr>`;
+    }
+
+    const accTd = esMaster
+      ? `<td style="text-align:right;white-space:nowrap;">
+          <button type="button" onclick="editarGastoOpex('${escHtml(idStr)}')" style="background:var(--blanco);color:var(--negro);border:1px solid var(--grisCl);border-radius:4px;padding:3px 8px;font-size:0.65rem;font-weight:600;cursor:pointer;margin-right:3px;" title="Editar gasto">✏️ Editar</button>
+          <button type="button" onclick="eliminarGastoOpex('${escHtml(idStr)}')" style="background:var(--blanco);border:1px solid var(--grisCl);color:var(--rojo);border-radius:4px;padding:3px 7px;font-size:0.65rem;font-weight:700;cursor:pointer;" title="Eliminar gasto">✕</button>
+        </td>`
+      : '';
+
     return `<tr>
-      <td style="font-size:0.7rem;color:var(--grisMed)">${fechaStr}</td>
-      <td><strong>${g.categoria}</strong></td>
-      <td>${g.descripcion || ''}</td>
-      <td style="text-align:right;color:var(--rojo)">${fCOP(g.monto)}</td>
+      <td style="font-size:0.72rem;color:var(--grisMed);">${fechaStr}</td>
+      <td><strong>${escHtml(g.categoria)}</strong></td>
+      <td>${escHtml(g.descripcion || '')}</td>
+      <td class="col-money" style="color:var(--rojo);font-weight:700;">${fCOP(g.monto)}</td>
+      ${accTd}
     </tr>`;
   }).join('');
+
+  if (tfoot) {
+    tfoot.innerHTML = `<tr style="background:#111111;color:#ffffff;font-weight:700;">
+      <td colspan="3" style="color:#ffffff;font-size:0.76rem;letter-spacing:0.6px;">TOTAL GASTOS OPERATIVOS (OPEX)</td>
+      <td class="col-money" style="color:#ffffff;font-size:0.92rem;">${fCOP(totalOpex)}</td>
+      ${esMaster ? '<td></td>' : ''}
+    </tr>`;
+  }
 }
 
 function exportarFinanzasCSV() {
@@ -12700,6 +12878,8 @@ function actualizarUIPerfilActivo() {
   if (kpiAct) kpiAct.textContent = p.nombre;
   const kpiRol = document.getElementById('aeq-kpi-activo-rol');
   if (kpiRol) kpiRol.textContent = p.rol;
+
+  if (typeof renderGastosLista === 'function') renderGastosLista();
 }
 
 window.abrirModalMiPerfil = function() {
