@@ -1294,6 +1294,7 @@
 
         <div style="display:flex; gap:0.5rem; border-bottom:1px solid var(--grisCl); margin-bottom:1.75rem; overflow-x:auto; padding-bottom:1px;">
           <button class="subtab-btn active" onclick="cambiarSubTabFinanzas('sub-resumen', this)">Resumen & KPIs</button>
+          <button class="subtab-btn" id="btn-subtab-balance" onclick="cambiarSubTabFinanzas('sub-balance', this)" style="font-weight:700;">⚖️ Balance General</button>
           <button class="subtab-btn" id="btn-subtab-preop" onclick="cambiarSubTabFinanzas('sub-preop', this)" style="font-weight:700; color:#0C4E57;">🏛️ Pre-Operacionales & Retorno Socio (30%)</button>
           <button class="subtab-btn" onclick="cambiarSubTabFinanzas('sub-unit', this)">Unit Economics</button>
           <button class="subtab-btn" onclick="cambiarSubTabFinanzas('sub-opex', this)">Gastos Operativos (OPEX)</button>
@@ -2213,8 +2214,128 @@
             </div>
           </div>
 
-        </div>
+        </div><!-- /sub-simulador -->
 
+        <!-- SUB-PESTAÑA: BALANCE GENERAL CONSOLIDADO (ACTIVOS = PASIVOS + PATRIMONIO) -->
+        <div id="sub-balance" class="fin-subtab-content">
+          <style>
+            .bg-kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--grisCl); border:1px solid var(--grisCl); margin-bottom:1.35rem; }
+            .bg-kpi { background:var(--blanco); padding:1rem 1.15rem; }
+            .bg-kpi__lbl { font-size:0.58rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.3rem; }
+            .bg-kpi__val { font-family:'Cormorant Garamond',serif; font-size:1.75rem; font-weight:600; color:var(--negro); line-height:1.1; font-variant-numeric:tabular-nums; }
+            .bg-kpi__sub { font-size:0.68rem; color:var(--grisMed); margin-top:0.25rem; line-height:1.4; }
+            .bg-cols { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; align-items:start; }
+            .bg-card { background:var(--blanco); border:1px solid var(--grisCl); }
+            .bg-card__head { background:#111111; color:#ffffff; padding:0.85rem 1.15rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem; }
+            .bg-card__head h4 { margin:0; font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:500; letter-spacing:0.5px; }
+            .bg-card__head span { font-size:0.6rem; letter-spacing:2px; text-transform:uppercase; opacity:0.8; }
+            .bg-group-hdr { background:#e5e3e0; color:#111111; padding:0.55rem 1.15rem; font-size:0.64rem; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; border-top:1px solid var(--grisCl); border-bottom:1px solid var(--grisCl); display:flex; justify-content:space-between; }
+            .bg-row { display:flex; justify-content:space-between; align-items:flex-start; gap:0.85rem; padding:0.75rem 1.15rem; border-bottom:1px solid #eceae7; font-size:0.78rem; }
+            .bg-row__name { font-weight:600; color:var(--negro); line-height:1.35; }
+            .bg-row__note { font-size:0.68rem; color:var(--grisMed); margin-top:2px; line-height:1.45; }
+            .bg-row__val { text-align:right; font-weight:700; color:var(--negro); white-space:nowrap; font-variant-numeric:tabular-nums; }
+            .bg-badge-pend { display:inline-block; background:#e5e3e0; color:#2e2e2e; border:1px solid #b5b2ae; padding:2px 8px; border-radius:4px; font-size:0.64rem; font-weight:600; letter-spacing:0.4px; }
+            .bg-badge-auto { display:inline-block; background:#f5f4f2; color:#4a4a4a; border:1px solid #c8c6c3; padding:1px 6px; border-radius:3px; font-size:0.58rem; font-weight:600; letter-spacing:0.8px; text-transform:uppercase; margin-left:6px; vertical-align:middle; }
+            .bg-edit-link { background:none; border:none; color:#0C4E57; text-decoration:underline; cursor:pointer; font-size:0.66rem; font-weight:600; padding:0; margin-top:3px; display:inline-block; font-family:inherit; }
+            .bg-total-row { display:flex; justify-content:space-between; align-items:center; padding:0.9rem 1.15rem; background:#f5f4f2; border-top:1.5px solid #111111; font-size:0.84rem; font-weight:700; color:#111111; font-variant-numeric:tabular-nums; }
+            .bg-alert-gaps { background:#e5e3e0; border:1px solid #b5b2ae; padding:0.95rem 1.2rem; margin-bottom:1.25rem; font-size:0.76rem; color:#111111; line-height:1.6; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+            @media (max-width: 900px) {
+              .bg-kpis { grid-template-columns:repeat(2, 1fr); }
+              .bg-cols { grid-template-columns:1fr; }
+            }
+          </style>
+
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; padding-bottom:1rem; margin-bottom:1.15rem; border-bottom:1px solid var(--grisCl);">
+            <div>
+              <div style="font-size:0.6rem; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.25rem;">ESTADO DE SITUACIÓN FINANCIERA · NIIF PYMES COLOMBIA</div>
+              <div class="section-title" style="margin:0; font-size:1.5rem; font-family:'Cormorant Garamond',serif; font-weight:400; color:var(--negro);">Balance General Consolidado — YOSSICO</div>
+              <div style="font-size:0.74rem; color:var(--grisMed); margin-top:0.2rem;" id="bg-fecha-corte">Corte en vivo con datos confirmados del Panel Administrativo</div>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-gris btn-sm" onclick="exportarBalanceGeneralCSV()">⬇ Exportar CSV</button>
+              <button type="button" class="btn btn-negro btn-sm" onclick="renderBalanceGeneral()">↻ Actualizar Balance</button>
+            </div>
+          </div>
+
+          <!-- Aviso transparente de cuentas pendientes por confirmar (sin inventar datos) -->
+          <div class="bg-alert-gaps" id="bg-alert-gaps">
+            <div>
+              <strong>⚖️ Balance en construcción con datos 100% reales:</strong> Las cuentas marcadas como <span class="bg-badge-pend">Pendiente por confirmar</span> no tienen saldo inventado. Puedes tocar <em>Confirmar saldo</em> en cualquiera de ellas o pasarnos los valores para completar el cuadre contable exacto.
+            </div>
+            <span id="bg-gaps-count" style="font-size:0.68rem; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; background:#111111; color:#ffffff; padding:4px 10px;">—</span>
+          </div>
+
+          <!-- 4 KPIs de la Ecuación Patrimonial -->
+          <div class="bg-kpis">
+            <div class="bg-kpi">
+              <div class="bg-kpi__lbl">01 · Total Activos</div>
+              <div class="bg-kpi__val" id="bg-kpi-activos">$0</div>
+              <div class="bg-kpi__sub" id="bg-kpi-activos-sub">Corrientes + No Corrientes</div>
+            </div>
+            <div class="bg-kpi">
+              <div class="bg-kpi__lbl">02 · Total Pasivos</div>
+              <div class="bg-kpi__val" id="bg-kpi-pasivos">$0</div>
+              <div class="bg-kpi__sub" id="bg-kpi-pasivos-sub">Obligaciones confirmadas</div>
+            </div>
+            <div class="bg-kpi">
+              <div class="bg-kpi__lbl">03 · Total Patrimonio</div>
+              <div class="bg-kpi__val" id="bg-kpi-patrimonio">$0</div>
+              <div class="bg-kpi__sub" id="bg-kpi-patrimonio-sub">Capital + Pre-Op + Resultado</div>
+            </div>
+            <div class="bg-kpi" id="bg-kpi-ecuacion-box">
+              <div class="bg-kpi__lbl">04 · Ecuación Patrimonial</div>
+              <div class="bg-kpi__val" id="bg-kpi-ecuacion" style="font-size:1.35rem;">Parcial</div>
+              <div class="bg-kpi__sub" id="bg-kpi-ecuacion-sub">Activos = Pasivos + Patrimonio</div>
+            </div>
+          </div>
+
+          <!-- Cuerpo Consolidado a 2 Columnas: ACTIVOS vs. PASIVOS + PATRIMONIO -->
+          <div class="bg-cols">
+            <!-- COLUMNA IZQUIERDA: ACTIVOS -->
+            <div class="bg-card">
+              <div class="bg-card__head">
+                <h4>ACTIVOS</h4>
+                <span>Recursos y Derechos</span>
+              </div>
+              <div id="bg-activos-body"></div>
+              <div class="bg-total-row">
+                <span>TOTAL ACTIVOS REGISTRADOS</span>
+                <span id="bg-total-activos">$0</span>
+              </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: PASIVOS Y PATRIMONIO -->
+            <div style="display:flex; flex-direction:column; gap:1.25rem;">
+              <div class="bg-card">
+                <div class="bg-card__head">
+                  <h4>PASIVOS</h4>
+                  <span>Obligaciones con Terceros</span>
+                </div>
+                <div id="bg-pasivos-body"></div>
+                <div class="bg-total-row">
+                  <span>TOTAL PASIVOS REGISTRADOS</span>
+                  <span id="bg-total-pasivos">$0</span>
+                </div>
+              </div>
+
+              <div class="bg-card">
+                <div class="bg-card__head">
+                  <h4>PATRIMONIO</h4>
+                  <span>Aportes &amp; Resultados (70% / 30%)</span>
+                </div>
+                <div id="bg-patrimonio-body"></div>
+                <div class="bg-total-row">
+                  <span>TOTAL PATRIMONIO REGISTRADO</span>
+                  <span id="bg-total-patrimonio">$0</span>
+                </div>
+                <div class="bg-total-row" style="background:#111111; color:#ffffff; border-top:none;">
+                  <span>TOTAL PASIVOS + PATRIMONIO</span>
+                  <span id="bg-total-pas-pat">$0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- /sub-balance -->
 
       </div>
     
@@ -4600,6 +4721,10 @@ function cambiarSubTabFinanzas(tabId, btn) {
   }
   if (typeof renderGastosPreoperacionales === 'function') {
     renderGastosPreoperacionales();
+  }
+  if (tabId === 'sub-balance' && typeof renderBalanceGeneral === 'function') {
+    renderBalanceGeneral();
+    if (typeof cargarBalanceManualRemoto === 'function') cargarBalanceManualRemoto();
   }
 }
 
@@ -8529,6 +8654,7 @@ function renderFinanzas(pedidos) {
   try { renderCashflow(pagados, todosGastos); } catch(e) { console.warn('renderCashflow error:', e); }
   try { renderMetaMensual(); } catch(e) { console.warn('renderMetaMensual error:', e); }
   try { if (typeof renderGastosPreoperacionales === 'function') renderGastosPreoperacionales(); } catch(e) { console.warn('renderGastosPreoperacionales error:', e); }
+  try { if (typeof renderBalanceGeneral === 'function') renderBalanceGeneral(); } catch(e) { console.warn('renderBalanceGeneral error:', e); }
 
 
 
@@ -13477,6 +13603,431 @@ window.exportarPuntosLoyaltyCSV = function() {
   const csv = '\uFEFF' + [cols.join(';'), ...rows.map(r => r.join(';'))].join('\n');
   descargarCSV(csv, `YOSSICO_Tarjetero_Sellos_46K_${dHoy()}.csv`);
   mostrarToast('Tarjetero de Puntos & Sellos exportado a CSV ✓', 'ok');
+};
+
+// ── BALANCE GENERAL CONSOLIDADO (ESTADO DE SITUACIÓN FINANCIERA · SIN DATOS INVENTADOS) ──
+const BALANCE_MANUAL_KEY = 'yossico_balance_manual_v1';
+
+function getBalanceManual() {
+  try {
+    const raw = localStorage.getItem(BALANCE_MANUAL_KEY);
+    if (raw) return JSON.parse(raw) || {};
+  } catch (_) {}
+  return {};
+}
+
+function saveBalanceManual(data) {
+  localStorage.setItem(BALANCE_MANUAL_KEY, JSON.stringify(data || {}));
+  try {
+    ensureSb();
+    if (sb && adminPin) {
+      sb.rpc('set_config', {
+        p_clave: BALANCE_MANUAL_KEY,
+        p_valor: data || {},
+        pin: adminPin
+      }).catch(() => {});
+    }
+  } catch (_) {}
+}
+
+window.cargarBalanceManualRemoto = async function() {
+  try {
+    ensureSb();
+    if (!sb) return;
+    const { data, error } = await sb.rpc('get_config', { p_clave: BALANCE_MANUAL_KEY });
+    if (!error && data && typeof data === 'object') {
+      const merged = Object.assign({}, data, getBalanceManual());
+      localStorage.setItem(BALANCE_MANUAL_KEY, JSON.stringify(merged));
+      renderBalanceGeneral();
+    }
+  } catch (_) {}
+};
+
+window.editarCuentaBalanceManual = function(clave, titulo, esNegativo) {
+  const cur = getBalanceManual();
+  const actual = cur[clave] !== undefined && cur[clave] !== null ? cur[clave] : '';
+  const resp = prompt(
+    `${titulo}\n\nIngresa el saldo real confirmado en COP (sin puntos ni signos, ej: 15000000).\nDeja el campo vacío y acepta si deseas volverlo a "Pendiente por confirmar":`,
+    actual
+  );
+  if (resp === null) return;
+  const clean = resp.trim();
+  if (clean === '') {
+    delete cur[clave];
+  } else {
+    const num = Number(clean.replace(/[^\d.-]/g, ''));
+    if (isNaN(num)) {
+      mostrarToast('Ingresa un número válido en COP', 'err');
+      return;
+    }
+    cur[clave] = esNegativo ? -Math.abs(num) : Math.max(0, num);
+  }
+  saveBalanceManual(cur);
+  if (typeof registrarAccionAdmin === 'function') {
+    registrarAccionAdmin('Balance General', `Actualizó cuenta "${titulo}"`, clean === '' ? 'Marcada como Pendiente por confirmar' : `Saldo confirmado: ${fCOP(cur[clave])}`);
+  }
+  renderBalanceGeneral();
+  mostrarToast(`Cuenta "${titulo}" actualizada ✓`, 'ok');
+};
+
+function calcularEstructuraBalanceGeneral() {
+  const manual = getBalanceManual();
+  const valManual = (k) => (manual[k] !== undefined && manual[k] !== null && manual[k] !== '') ? Number(manual[k]) : null;
+
+  // 1. Inventario de mercancías al costo (real desde stockData)
+  let invCosto = 0;
+  let invUnidades = 0;
+  (stockData || []).forEach(s => {
+    const q = parseInt(s.stock || 0, 10) || 0;
+    if (q > 0) {
+      invUnidades += q;
+      invCosto += q * (parseFloat(s.costo_produccion || 0) || 0);
+    }
+  });
+
+  // 2. Pedidos reales (pagados vs pendientes)
+  const pedidos = Array.isArray(window.todosPedidos) ? window.todosPedidos : [];
+  const pagados = pedidos.filter(p => esPagado(p.estado));
+  const pendientes = pedidos.filter(p => String(p.estado || '').toLowerCase() === 'pendiente');
+  const ingresosBrutos = pagados.reduce((s, p) => s + (parseFloat(p.total || 0) || 0), 0);
+  const totalPendientes = pendientes.reduce((s, p) => s + (parseFloat(p.total || 0) || 0), 0);
+
+  let cogs = 0;
+  pagados.forEach(p => {
+    (p.items || []).forEach(item => {
+      let cUni = parseFloat(item.costo_unitario || 0) || 0;
+      if (!cUni) {
+        const prod = (stockData || []).find(s => s.nombre === item.nombre && s.color === item.color);
+        cUni = prod && prod.costo_produccion ? (parseFloat(prod.costo_produccion) || 0) : 0;
+      }
+      cogs += cUni * (parseInt(item.qty || 1, 10) || 1);
+    });
+  });
+
+  const sumOpex = (typeof todosGastos !== 'undefined' ? todosGastos : []).reduce((s, g) => s + (parseFloat(g.monto || 0) || 0), 0);
+  const sumPauta = (typeof todaPauta !== 'undefined' ? todaPauta : (window.todaPauta || [])).reduce((s, p) => s + (parseFloat(p.monto || 0) || 0), 0);
+  const resultadoEjercicio = ingresosBrutos - cogs - sumOpex - sumPauta;
+
+  // 3. Pre-Operacionales reales (desde getGastosPreoperacionalesList)
+  const preopList = typeof getGastosPreoperacionalesList === 'function' ? getGastosPreoperacionalesList() : [];
+  const preopRes = typeof getResumenPreoperacional === 'function'
+    ? getResumenPreoperacional()
+    : { totalPreop: 0, cuotaNico70: 0, retornoSocio30: 0, abonoSocio: 0, saldoSocio: 0 };
+
+  let activosFijos = 0;
+  let intangibles = 0;
+  let diferidosPreop = 0;
+  const detFijos = [], detIntang = [], detDif = [];
+
+  preopList.forEach(it => {
+    const m = parseFloat(it.monto || 0) || 0;
+    const cat = String(it.categoria || '').toLowerCase();
+    if (cat.includes('activo') || cat.includes('impresora')) {
+      activosFijos += m;
+      if (m > 0) detFijos.push(`${it.descripcion} (${fCOP(m)})`);
+    } else if (cat.includes('propiedad') || cat.includes('infraestructura')) {
+      intangibles += m;
+      if (m > 0) detIntang.push(`${it.descripcion} (${fCOP(m)})`);
+    } else {
+      diferidosPreop += m;
+      if (m > 0) detDif.push(`${it.descripcion} (${fCOP(m)})`);
+    }
+  });
+
+  // 4. Pasivos automáticos reales: Puntos YOSSICO Rewards + Gift Cards activas
+  let pasivoRewards = 0;
+  let clientasRewards = 0;
+  try {
+    if (typeof construirTarjeteroConsolidado === 'function') {
+      const tarj = construirTarjeteroConsolidado();
+      tarj.forEach(c => {
+        if (c.saldoCop > 0) {
+          pasivoRewards += c.saldoCop;
+          clientasRewards++;
+        }
+      });
+    }
+  } catch (_) {}
+
+  let pasivoGiftcards = 0;
+  let countGiftcards = 0;
+  (todasSubs || []).forEach(s => {
+    if (s.name && s.name.startsWith('GIFTCARD|') && !s.used && !(s.discount_code || '').startsWith('YOSS46K-')) {
+      const monto = s.saldo_restante != null ? Number(s.saldo_restante) : (Number(s.name.split('|')[1]) || 0);
+      if (monto > 0) {
+        pasivoGiftcards += monto;
+        countGiftcards++;
+      }
+    }
+  });
+
+  // Construcción estructurada (null = Pendiente por confirmar, NUNCA inventado)
+  const activosCorrientes = [
+    {
+      clave: 'efectivo_bancos',
+      nombre: 'Efectivo y Equivalentes (Caja / Bancos)',
+      valor: valManual('efectivo_bancos'),
+      editable: true,
+      nota: 'Saldo real disponible hoy en cuentas bancarias, Nequi/Daviplata y caja de YOSSICO.'
+    },
+    {
+      clave: 'inventario_costo',
+      nombre: 'Inventario de Mercancías (al Costo)',
+      valor: invCosto,
+      auto: true,
+      nota: `${invUnidades} unidades en stock valorizadas al costo de producción cargado en Inventario.`
+    },
+    {
+      clave: 'cuentas_cobrar',
+      nombre: 'Cuentas por Cobrar a Clientes',
+      valor: valManual('cuentas_cobrar'),
+      editable: true,
+      nota: pendientes.length > 0
+        ? `Hay ${pendientes.length} pedido(s) en estado "pendiente" por ${fCOP(totalPendientes)} (confirmar si corresponde a cartera exigible).`
+        : 'Sin pedidos pendientes registrados; confirmar si existen ventas a crédito o cuentas por cobrar.'
+    },
+    {
+      clave: 'anticipos_proveedores',
+      nombre: 'Anticipos a Proveedores / Fábrica',
+      valor: valManual('anticipos_proveedores'),
+      editable: true,
+      nota: 'Dinero ya pagado por telas, confección o producción que aún no ha ingresado a inventario.'
+    }
+  ];
+
+  const activosNoCorrientes = [
+    {
+      clave: 'activos_fijos',
+      nombre: 'Propiedad, Planta y Equipo (Activos Fijos)',
+      valor: activosFijos,
+      auto: true,
+      nota: detFijos.length ? detFijos.join(' · ') : 'Desde pestaña Pre-Operacionales (Activos Fijos).'
+    },
+    {
+      clave: 'intangibles',
+      nombre: 'Intangibles y Propiedad Intelectual',
+      valor: intangibles,
+      auto: true,
+      nota: detIntang.length ? detIntang.join(' · ') : 'Marca, dominio, branding, web y hosting.'
+    },
+    {
+      clave: 'diferidos_preop',
+      nombre: 'Gastos Diferidos (Muestras y Constitución)',
+      valor: diferidosPreop,
+      auto: true,
+      nota: detDif.length ? detDif.join(' · ') : 'Muestras y registro mercantil.'
+    },
+    {
+      clave: 'depreciacion_acum',
+      nombre: '(-) Depreciación y Amortización Acumulada',
+      valor: valManual('depreciacion_acum'),
+      editable: true,
+      esNegativo: true,
+      nota: 'Confirmar si se registra depreciación acumulada a la fecha sobre activos fijos/intangibles.'
+    }
+  ];
+
+  const pasivosCorrientes = [
+    {
+      clave: 'pasivo_rewards',
+      nombre: 'Pasivo por Puntos YOSSICO Rewards',
+      valor: pasivoRewards,
+      auto: true,
+      nota: clientasRewards > 0
+        ? `Saldo consumible vigente en ${clientasRewards} tarjeta(s) activa(s) (NIIF 15).`
+        : 'Sin saldo consumible pendiente de redimir a hoy.'
+    },
+    {
+      clave: 'pasivo_giftcards',
+      nombre: 'Gift Cards Activas por Redimir',
+      valor: pasivoGiftcards,
+      auto: true,
+      nota: countGiftcards > 0
+        ? `${countGiftcards} Gift Card(s) vigente(s) aún no redimidas.`
+        : 'Sin Gift Cards pendientes de redimir.'
+    },
+    {
+      clave: 'cxp_celular_cuotas',
+      nombre: 'Cuotas Pendientes — Celular (12 cuotas)',
+      valor: valManual('cxp_celular_cuotas'),
+      editable: true,
+      nota: 'El celular ($2.599.000) figura "Pagado en 12 cuotas". Confirmar saldo pendiente y si lo paga YOSSICO o Nicolás.'
+    },
+    {
+      clave: 'cxp_proveedores',
+      nombre: 'Cuentas por Pagar a Proveedores / Fábrica',
+      valor: valManual('cxp_proveedores'),
+      editable: true,
+      nota: 'Saldos pendientes por pagar de producción, telas, empaques o servicios.'
+    },
+    {
+      clave: 'obligaciones_financieras',
+      nombre: 'Obligaciones Financieras (Bancos / Tarjetas)',
+      valor: valManual('obligaciones_financieras'),
+      editable: true,
+      nota: 'Créditos bancarios, tarjetas de crédito empresariales o préstamos vigentes.'
+    },
+    {
+      clave: 'impuestos_pagar',
+      nombre: 'Impuestos por Pagar (IVA / Retefuente / ICA / Renta)',
+      valor: valManual('impuestos_pagar'),
+      editable: true,
+      nota: 'Obligaciones fiscales causadas y pendientes de pago a la DIAN / Secretaría de Hacienda.'
+    }
+  ];
+
+  const capitalBaseVal = valManual('capital_base_confirmado') !== null ? valManual('capital_base_confirmado') : 40000000;
+  const capitalBaseConfirmado = valManual('capital_base_confirmado') !== null;
+
+  const patrimonio = [
+    {
+      clave: 'capital_base_confirmado',
+      nombre: 'Capital / Fondo Operativo Base',
+      valor: capitalBaseVal,
+      editable: true,
+      auto: !capitalBaseConfirmado,
+      nota: capitalBaseConfirmado
+        ? 'Capital base confirmado manualmente.'
+        : 'Presupuesto base declarado ($40.000.000). Por confirmar cuánto ya ingresó efectivamente en efectivo/inventario (Nicolás 70% vs Felipe 30%).'
+    },
+    {
+      clave: 'aportes_preop_nico',
+      nombre: 'Aportes Pre-Operacionales (100% Nicolás)',
+      valor: preopRes.totalPreop,
+      auto: true,
+      nota: `Cuota Nico 70%: ${fCOP(preopRes.cuotaNico70)} · Retorno pendiente socio (30%): ${fCOP(preopRes.saldoSocio)} (abonado: ${fCOP(preopRes.abonoSocio || 0)}).`
+    },
+    {
+      clave: 'resultado_ejercicio',
+      nombre: 'Resultado del Ejercicio (Utilidad / Pérdida Neta)',
+      valor: resultadoEjercicio,
+      auto: true,
+      nota: `Ingresos cobrados (${fCOP(ingresosBrutos)}) − Costo ventas (${fCOP(cogs)}) − OPEX (${fCOP(sumOpex)}) − Pauta (${fCOP(sumPauta)}).`
+    }
+  ];
+
+  const sumConfirmados = (arr) => arr.reduce((s, r) => s + (r.valor !== null ? Number(r.valor) : 0), 0);
+  const countPendientes = (arr) => arr.filter(r => r.valor === null).length;
+
+  const totActCorr = sumConfirmados(activosCorrientes);
+  const totActNoCorr = sumConfirmados(activosNoCorrientes);
+  const totActivos = totActCorr + totActNoCorr;
+  const totPasivos = sumConfirmados(pasivosCorrientes);
+  const totPatrimonio = sumConfirmados(patrimonio);
+  const totPasPat = totPasivos + totPatrimonio;
+  const diferencia = totActivos - totPasPat;
+  const totalHuecos = countPendientes(activosCorrientes) + countPendientes(activosNoCorrientes) + countPendientes(pasivosCorrientes);
+
+  return {
+    activosCorrientes, activosNoCorrientes, pasivosCorrientes, patrimonio,
+    totActCorr, totActNoCorr, totActivos, totPasivos, totPatrimonio, totPasPat, diferencia, totalHuecos
+  };
+}
+
+function renderFilasBalanceHtml(rows) {
+  return rows.map(r => {
+    const isPend = r.valor === null;
+    const valHtml = isPend
+      ? `<span class="bg-badge-pend">Pendiente por confirmar</span>`
+      : `<span style="${r.valor < 0 ? 'color:var(--rojo);' : ''}">${fCOP(r.valor)}</span>`;
+    const editBtn = r.editable
+      ? `<br><button type="button" class="bg-edit-link" onclick="editarCuentaBalanceManual('${r.clave}', '${escHtml(r.nombre)}', ${Boolean(r.esNegativo)})">${isPend ? '+ Confirmar saldo' : '✎ Editar'}</button>`
+      : '';
+    return `<div class="bg-row">
+      <div style="flex:1; min-width:0;">
+        <div class="bg-row__name">${escHtml(r.nombre)}${r.auto ? '<span class="bg-badge-auto">Auto</span>' : ''}</div>
+        <div class="bg-row__note">${escHtml(r.nota)}</div>
+      </div>
+      <div class="bg-row__val">${valHtml}${editBtn}</div>
+    </div>`;
+  }).join('');
+}
+
+window.renderBalanceGeneral = function() {
+  const actBody = document.getElementById('bg-activos-body');
+  const pasBody = document.getElementById('bg-pasivos-body');
+  const patBody = document.getElementById('bg-patrimonio-body');
+  if (!actBody || !pasBody || !patBody) return;
+
+  const b = calcularEstructuraBalanceGeneral();
+
+  const fechaEl = document.getElementById('bg-fecha-corte');
+  if (fechaEl) {
+    const hoyStr = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
+    fechaEl.textContent = `Corte al ${hoyStr} · Consolidado en tiempo real con datos confirmados de YOSSICO`;
+  }
+
+  actBody.innerHTML =
+    `<div class="bg-group-hdr"><span>Activos Corrientes</span><span>${fCOP(b.totActCorr)}</span></div>` +
+    renderFilasBalanceHtml(b.activosCorrientes) +
+    `<div class="bg-group-hdr"><span>Activos No Corrientes</span><span>${fCOP(b.totActNoCorr)}</span></div>` +
+    renderFilasBalanceHtml(b.activosNoCorrientes);
+
+  pasBody.innerHTML =
+    `<div class="bg-group-hdr"><span>Pasivos Corrientes</span><span>${fCOP(b.totPasivos)}</span></div>` +
+    renderFilasBalanceHtml(b.pasivosCorrientes);
+
+  patBody.innerHTML =
+    `<div class="bg-group-hdr"><span>Capital Social, Aportes &amp; Resultados</span><span>${fCOP(b.totPatrimonio)}</span></div>` +
+    renderFilasBalanceHtml(b.patrimonio);
+
+  const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setT('bg-kpi-activos', fCOP(b.totActivos));
+  setT('bg-kpi-activos-sub', `Corrientes ${fCOP(b.totActCorr)} · No Corr. ${fCOP(b.totActNoCorr)}`);
+  setT('bg-kpi-pasivos', fCOP(b.totPasivos));
+  setT('bg-kpi-patrimonio', fCOP(b.totPatrimonio));
+  setT('bg-total-activos', fCOP(b.totActivos));
+  setT('bg-total-pasivos', fCOP(b.totPasivos));
+  setT('bg-total-patrimonio', fCOP(b.totPatrimonio));
+  setT('bg-total-pas-pat', fCOP(b.totPasPat));
+
+  const gapsBadge = document.getElementById('bg-gaps-count');
+  const alertBox = document.getElementById('bg-alert-gaps');
+  const eqVal = document.getElementById('bg-kpi-ecuacion');
+  const eqSub = document.getElementById('bg-kpi-ecuacion-sub');
+
+  if (b.totalHuecos > 0) {
+    if (alertBox) alertBox.style.display = 'flex';
+    if (gapsBadge) gapsBadge.textContent = `${b.totalHuecos} cuenta(s) por confirmar`;
+    if (eqVal) { eqVal.textContent = '⏳ Parcial'; eqVal.style.color = '#111111'; }
+    if (eqSub) eqSub.textContent = `Diferencia actual: ${fCOP(b.diferencia)} (faltan ${b.totalHuecos} saldos por confirmar)`;
+  } else {
+    if (alertBox) alertBox.style.display = 'none';
+    if (Math.abs(b.diferencia) < 1) {
+      if (eqVal) { eqVal.textContent = '✓ Cuadrado ($0)'; eqVal.style.color = 'var(--verde)'; }
+      if (eqSub) eqSub.textContent = 'Activos = Pasivos + Patrimonio (Cuadre exacto)';
+    } else {
+      if (eqVal) { eqVal.textContent = fCOP(b.diferencia); eqVal.style.color = 'var(--rojo)'; }
+      if (eqSub) eqSub.textContent = 'Descuadre entre Activos y (Pasivos + Patrimonio)';
+    }
+  }
+};
+
+window.exportarBalanceGeneralCSV = function() {
+  const b = calcularEstructuraBalanceGeneral();
+  const cols = ['Seccion', 'Subgrupo', 'Cuenta', 'Saldo_COP', 'Estado', 'Detalle'];
+  const toRows = (sec, sub, arr) => arr.map(r => [
+    sec,
+    sub,
+    r.nombre,
+    r.valor === null ? '' : r.valor,
+    r.valor === null ? 'PENDIENTE POR CONFIRMAR' : (r.auto ? 'AUTOMATICO PANEL' : 'CONFIRMADO'),
+    r.nota
+  ]);
+  const all = [
+    ...toRows('ACTIVOS', 'Activos Corrientes', b.activosCorrientes),
+    ...toRows('ACTIVOS', 'Activos No Corrientes', b.activosNoCorrientes),
+    ['ACTIVOS', 'TOTAL', 'TOTAL ACTIVOS REGISTRADOS', b.totActivos, 'CALCULADO', ''],
+    ...toRows('PASIVOS', 'Pasivos Corrientes', b.pasivosCorrientes),
+    ['PASIVOS', 'TOTAL', 'TOTAL PASIVOS REGISTRADOS', b.totPasivos, 'CALCULADO', ''],
+    ...toRows('PATRIMONIO', 'Capital y Resultados', b.patrimonio),
+    ['PATRIMONIO', 'TOTAL', 'TOTAL PATRIMONIO REGISTRADO', b.totPatrimonio, 'CALCULADO', ''],
+    ['ECUACION', 'RESUMEN', 'TOTAL PASIVOS + PATRIMONIO', b.totPasPat, 'CALCULADO', `Diferencia: ${b.diferencia}`]
+  ].map(row => row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'));
+
+  const csv = '\uFEFF' + [cols.join(';'), ...all].join('\n');
+  descargarCSV(csv, `YOSSICO_Balance_General_${dHoy()}.csv`);
+  mostrarToast('Balance General exportado a CSV ✓', 'ok');
 };
 </script>
 </body>
