@@ -877,9 +877,78 @@
         <span style="font-size:1.2rem">⚠️</span>
         <span id="alerta-stock-texto">Prendas con stock crítico</span>
       </div>
+
+      <!-- INVENTARIO POR BODEGAS: SEDE NORTE (381) & SEDE SUR (219) = 600 UNIFORMES -->
+      <div class="stock-section" style="margin-bottom:1.75rem; background:var(--blanco); padding:1.25rem; border:1px solid var(--grisCl); border-radius:6px;">
+        <style>
+          .bod-kpis { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--grisCl); border:1px solid var(--grisCl); margin:1rem 0 1.15rem; }
+          .bod-kpi { background:var(--blanco); padding:1rem 1.15rem; }
+          .bod-kpi.is-accent { background:#e5e3e0; }
+          .bod-kpi__lbl { font-size:0.6rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--grisMed); }
+          .bod-kpi__val { font-family:'Cormorant Garamond',serif; font-size:1.85rem; font-weight:600; color:#111111; line-height:1.1; margin:0.2rem 0; font-variant-numeric:tabular-nums; }
+          .bod-kpi__sub { font-size:0.72rem; color:var(--grisOsc); font-variant-numeric:tabular-nums; }
+          .bod-filters { display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem; }
+          .bod-pill { background:var(--blanco); color:var(--negro); border:1px solid var(--grisCl); padding:0.45rem 0.9rem; font-size:0.7rem; font-weight:600; letter-spacing:0.6px; cursor:pointer; font-family:inherit; transition:all 0.2s; }
+          .bod-pill.active { background:#111111; color:#ffffff; border-color:#111111; }
+          .bod-sml { font-family:'Montserrat',sans-serif; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+          .bod-zero { color:#9ca3af; font-weight:400; }
+          .bod-inp-sm { width:46px; padding:3px 4px; border:1px solid var(--grisCl); text-align:center; font-weight:700; font-size:0.74rem; font-variant-numeric:tabular-nums; }
+          @media (max-width: 768px) {
+            .bod-kpis { grid-template-columns: 1fr; }
+          }
+        </style>
+
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.75rem;">
+          <div>
+            <div style="font-size:0.58rem; font-weight:700; letter-spacing:2.8px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.2rem;">CONTROL MULTI-BODEGA · 12 REFERENCIAS · 36 VARIANTES (S / M / L)</div>
+            <div class="section-title" style="margin:0; font-size:1.35rem; font-family:'Cormorant Garamond',serif; color:var(--negro);">Inventario por Bodegas — Sede Norte &amp; Sede Sur</div>
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-gris btn-sm" onclick="exportarBodegasCSV()">⬇ Exportar CSV</button>
+            <button type="button" class="btn btn-gris btn-sm" onclick="restaurarBodegasIniciales()">↺ Restaurar 600 Iniciales</button>
+            <button type="button" class="btn btn-negro btn-sm" onclick="sincronizarBodegasConTiendaWeb()">☁️ Sincronizar con Tienda Web</button>
+          </div>
+        </div>
+
+        <!-- 3 KPIs de Bodegas -->
+        <div class="bod-kpis">
+          <div class="bod-kpi">
+            <div class="bod-kpi__lbl">01 · Inventario General (Total)</div>
+            <div class="bod-kpi__val" id="bod-kpi-total">600 uniformes</div>
+            <div class="bod-kpi__sub" id="bod-kpi-total-sml">S: 300 · M: 240 · L: 60 (12 referencias)</div>
+          </div>
+          <div class="bod-kpi is-accent">
+            <div class="bod-kpi__lbl">02 · Bodega Sede Norte</div>
+            <div class="bod-kpi__val" id="bod-kpi-norte">381 uniformes</div>
+            <div class="bod-kpi__sub" id="bod-kpi-norte-sml">S: 186 · M: 153 · L: 42 (63.5%)</div>
+          </div>
+          <div class="bod-kpi is-accent">
+            <div class="bod-kpi__lbl">03 · Bodega Sede Sur</div>
+            <div class="bod-kpi__val" id="bod-kpi-sur">219 uniformes</div>
+            <div class="bod-kpi__sub" id="bod-kpi-sur-sml">S: 114 · M: 87 · L: 18 (36.5%)</div>
+          </div>
+        </div>
+
+        <!-- Filtros de Vista -->
+        <div class="bod-filters">
+          <button type="button" class="bod-pill active" id="bod-btn-todas" onclick="setVistaBodegas('todas')">Todas las Bodegas (600)</button>
+          <button type="button" class="bod-pill" id="bod-btn-norte" onclick="setVistaBodegas('norte')">📍 Solo Sede Norte (381)</button>
+          <button type="button" class="bod-pill" id="bod-btn-sur" onclick="setVistaBodegas('sur')">📍 Solo Sede Sur (219)</button>
+          <button type="button" class="bod-pill" id="bod-btn-variantes" onclick="setVistaBodegas('variantes')">Por Variante SKU (36 tallas)</button>
+        </div>
+
+        <div class="tabla-wrap" style="border:1px solid var(--grisCl);">
+          <table class="preop-table" style="margin-bottom:0;">
+            <thead id="thead-bodegas"></thead>
+            <tbody id="tbody-bodegas"></tbody>
+            <tfoot id="tfoot-bodegas"></tfoot>
+          </table>
+        </div>
+      </div>
+
       <div class="stock-section">
         <div class="flex-between">
-          <div class="section-title" style="margin-bottom:0">Inventario en tiempo real</div>
+          <div class="section-title" style="margin-bottom:0">Inventario sincronizado en Tienda Web (Supabase)</div>
           <button class="btn btn-gris btn-sm" onclick="cargarStock()">↻ Actualizar</button>
         </div>
         
@@ -7059,6 +7128,8 @@ async function cargarStock() {
   if (error) { if(grid) grid.innerHTML=`<div class="loading" style="color:var(--rojo)">Error: ${error.message}</div>`; return; }
   stockData = data || [];
   renderStock();
+  if (typeof renderInventarioBodegas === "function") renderInventarioBodegas();
+  if (typeof cargarBodegasRemoto === "function") cargarBodegasRemoto();
   if(typeof actualizarSimulador === "function") actualizarSimulador(100);
   filtrarSKUs();
   chkStockBajo();
@@ -14323,6 +14394,328 @@ window.exportarBalanceGeneralCSV = function() {
   const csv = '\uFEFF' + [cols.join(';'), ...all].join('\n');
   descargarCSV(csv, `YOSSICO_Balance_General_${dHoy()}.csv`);
   mostrarToast('Balance General exportado a CSV ✓', 'ok');
+};
+
+// ── INVENTARIO MULTI-BODEGA: SEDE NORTE (381) & SEDE SUR (219) = 600 UNIFORMES ──
+const BODEGAS_STORAGE_KEY = 'yossico_inventario_bodegas_v1';
+const BODEGAS_INITIAL_DEFAULT = [
+  { modelo: 'Oslo',   color: 'Negro',          ref: '42389-S27', norte: { S: 25, M: 20, L: 5 }, sur: { S: 0,  M: 0,  L: 0 } },
+  { modelo: 'Oslo',   color: 'Azul',           ref: '42389-S21', norte: { S: 25, M: 20, L: 0 }, sur: { S: 0,  M: 0,  L: 5 } },
+  { modelo: 'Oslo',   color: 'Rojo vino',      ref: '42389-S24', norte: { S: 0,  M: 0,  L: 0 }, sur: { S: 25, M: 20, L: 5 } },
+  { modelo: 'Bogotá', color: 'Azul',           ref: '42015-Z9',  norte: { S: 7,  M: 20, L: 5 }, sur: { S: 18, M: 0,  L: 0 } },
+  { modelo: 'Manta',  color: 'Rojo vino',      ref: '42342-Z17', norte: { S: 25, M: 20, L: 5 }, sur: { S: 0,  M: 0,  L: 0 } },
+  { modelo: 'Manta',  color: 'Azul',           ref: '42342-Z9',  norte: { S: 24, M: 20, L: 5 }, sur: { S: 1,  M: 0,  L: 0 } },
+  { modelo: 'Manta',  color: 'Negro',          ref: '42342-Z21', norte: { S: 0,  M: 0,  L: 5 }, sur: { S: 25, M: 20, L: 0 } },
+  { modelo: 'Kyoto',  color: 'Azul',           ref: '42393-P3',  norte: { S: 25, M: 20, L: 5 }, sur: { S: 0,  M: 0,  L: 0 } },
+  { modelo: 'Milan',  color: 'Negro',          ref: '42384-P6',  norte: { S: 7,  M: 6,  L: 5 }, sur: { S: 18, M: 14, L: 0 } },
+  { modelo: 'Lima',   color: 'Negro',          ref: '42020-G27', norte: { S: 0,  M: 10, L: 5 }, sur: { S: 25, M: 10, L: 0 } },
+  { modelo: 'Lima',   color: 'Azul petróleo',  ref: '42020-G20', norte: { S: 23, M: 17, L: 0 }, sur: { S: 2,  M: 3,  L: 5 } },
+  { modelo: 'Lima',   color: 'Verde oliva',    ref: '42020-G12', norte: { S: 25, M: 0,  L: 2 }, sur: { S: 0,  M: 20, L: 3 } }
+];
+
+window._bodVista = 'todas';
+window._bodEditIdx = null;
+window._bodRemotoCargado = false;
+
+function getBodegasData() {
+  try {
+    const raw = localStorage.getItem(BODEGAS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (_) {}
+  return JSON.parse(JSON.stringify(BODEGAS_INITIAL_DEFAULT));
+}
+
+function saveBodegasData(list) {
+  localStorage.setItem(BODEGAS_STORAGE_KEY, JSON.stringify(list));
+  try {
+    ensureSb();
+    if (sb && adminPin) {
+      sb.rpc('set_config', {
+        p_clave: BODEGAS_STORAGE_KEY,
+        p_valor: list,
+        pin: adminPin
+      }).catch(() => {});
+    }
+  } catch (_) {}
+}
+
+window.cargarBodegasRemoto = async function() {
+  if (window._bodRemotoCargado) return;
+  window._bodRemotoCargado = true;
+  try {
+    ensureSb();
+    if (!sb) return;
+    const { data, error } = await sb.rpc('get_config', { p_clave: BODEGAS_STORAGE_KEY });
+    if (!error && Array.isArray(data) && data.length > 0) {
+      localStorage.setItem(BODEGAS_STORAGE_KEY, JSON.stringify(data));
+      renderInventarioBodegas();
+    }
+  } catch (_) {}
+};
+
+window.setVistaBodegas = function(v) {
+  window._bodVista = v;
+  window._bodEditIdx = null;
+  ['todas', 'norte', 'sur', 'variantes'].forEach(k => {
+    document.getElementById('bod-btn-' + k)?.classList.toggle('active', k === v);
+  });
+  renderInventarioBodegas();
+};
+
+window.editarFilaBodega = function(idx) {
+  window._bodEditIdx = idx;
+  renderInventarioBodegas();
+};
+
+window.cancelarEdicionBodega = function() {
+  window._bodEditIdx = null;
+  renderInventarioBodegas();
+};
+
+window.guardarEdicionBodega = function(idx) {
+  const list = getBodegasData();
+  const r = list[idx];
+  if (!r) return;
+  const gVal = (id, fb) => {
+    const el = document.getElementById(id);
+    return el ? Math.max(0, parseInt(el.value, 10) || 0) : fb;
+  };
+  r.norte = { S: gVal('bod-e-ns', r.norte.S), M: gVal('bod-e-nm', r.norte.M), L: gVal('bod-e-nl', r.norte.L) };
+  r.sur   = { S: gVal('bod-e-ss', r.sur.S),   M: gVal('bod-e-sm', r.sur.M),   L: gVal('bod-e-sl', r.sur.L) };
+  window._bodEditIdx = null;
+  saveBodegasData(list);
+  if (typeof registrarAccionAdmin === 'function') {
+    const tN = r.norte.S + r.norte.M + r.norte.L;
+    const tS = r.sur.S + r.sur.M + r.sur.L;
+    registrarAccionAdmin('Inventario Bodegas', `Actualizó ${r.modelo} ${r.color} (${r.ref})`, `Norte: ${r.norte.S}/${r.norte.M}/${r.norte.L} (${tN}) · Sur: ${r.sur.S}/${r.sur.M}/${r.sur.L} (${tS})`);
+  }
+  renderInventarioBodegas();
+  mostrarToast(`${r.modelo} ${r.color} actualizado ✓`, 'ok');
+};
+
+window.trasladarEntreBodegas = function(idx) {
+  const list = getBodegasData();
+  const r = list[idx];
+  if (!r) return;
+  const dir = prompt(
+    `Traslado interno — ${r.modelo} ${r.color} (${r.ref})\n` +
+    `Sede Norte: ${r.norte.S} S / ${r.norte.M} M / ${r.norte.L} L\n` +
+    `Sede Sur: ${r.sur.S} S / ${r.sur.M} M / ${r.sur.L} L\n\n` +
+    `Escribe 1 para mover de NORTE → SUR, o 2 para mover de SUR → NORTE:`,
+    '1'
+  );
+  if (dir !== '1' && dir !== '2') return;
+  const talla = (prompt('¿Qué talla deseas trasladar? (S, M o L):', 'S') || '').trim().toUpperCase();
+  if (!['S', 'M', 'L'].includes(talla)) { mostrarToast('Talla inválida (usa S, M o L)', 'err'); return; }
+  const orig = dir === '1' ? r.norte : r.sur;
+  const dest = dir === '1' ? r.sur : r.norte;
+  const maxDisp = orig[talla] || 0;
+  if (maxDisp <= 0) { mostrarToast(`No hay unidades talla ${talla} en la bodega de origen`, 'warn'); return; }
+  const cant = parseInt(prompt(`¿Cuántas unidades talla ${talla} deseas mover? (Máximo disponible: ${maxDisp}):`, '1'), 10);
+  if (!cant || cant <= 0 || cant > maxDisp) { mostrarToast('Cantidad inválida', 'err'); return; }
+  orig[talla] -= cant;
+  dest[talla] += cant;
+  saveBodegasData(list);
+  if (typeof registrarAccionAdmin === 'function') {
+    registrarAccionAdmin('Inventario Bodegas', `Trasladó ${cant} ud(s) de ${r.modelo} ${r.color} T${talla}`, dir === '1' ? 'Sede Norte → Sede Sur' : 'Sede Sur → Sede Norte');
+  }
+  renderInventarioBodegas();
+  mostrarToast(`Traslado registrado (${cant} ud(s) T${talla}) ✓`, 'ok');
+};
+
+window.restaurarBodegasIniciales = function() {
+  if (!confirm('¿Restaurar el inventario inicial exacto de 600 uniformes (381 en Sede Norte y 219 en Sede Sur)?')) return;
+  saveBodegasData(JSON.parse(JSON.stringify(BODEGAS_INITIAL_DEFAULT)));
+  window._bodEditIdx = null;
+  renderInventarioBodegas();
+  mostrarToast('Inventario inicial de 600 uniformes restaurado ✓', 'ok');
+};
+
+window.sincronizarBodegasConTiendaWeb = async function() {
+  ensureSb();
+  if (!sb) { mostrarToast('Sin conexión con Supabase', 'err'); return; }
+  const list = getBodegasData();
+  if (!confirm('¿Sincronizar las cantidades totales (Sede Norte + Sede Sur) de las 12 referencias (36 variantes S/M/L) con el inventario de la tienda web en Supabase?')) return;
+  mostrarToast('Sincronizando 36 variantes con Supabase…', 'ok');
+  let actualizadas = 0;
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  for (const r of list) {
+    for (const talla of ['S', 'M', 'L']) {
+      const total = (r.norte[talla] || 0) + (r.sur[talla] || 0);
+      const match = (stockData || []).find(p =>
+        norm(p.nombre) === norm(r.modelo) &&
+        norm(p.color) === norm(r.color) &&
+        String(p.talla || '').toUpperCase() === talla
+      );
+      if (match && match.id) {
+        const { error } = await sb.from('productos').update({ stock: total, updated_at: new Date().toISOString() }).eq('id', match.id);
+        if (!error) actualizadas++;
+      } else {
+        const { error } = await sb.from('productos').insert([{ nombre: r.modelo, color: r.color, talla, stock: total }]);
+        if (!error) actualizadas++;
+      }
+    }
+  }
+  if (typeof registrarAccionAdmin === 'function') {
+    registrarAccionAdmin('Inventario Bodegas', 'Sincronizó Sede Norte + Sede Sur con Tienda Web', `${actualizadas} variantes actualizadas en Supabase`);
+  }
+  mostrarToast(`✓ ${actualizadas} variantes sincronizadas con la tienda web`, 'ok');
+  cargarStock();
+};
+
+window.exportarBodegasCSV = function() {
+  const list = getBodegasData();
+  const cols = ['Modelo', 'Color', 'Referencia', 'Talla', 'SKU_Variante', 'Sede_Norte', 'Sede_Sur', 'Total_General'];
+  const rows = [];
+  list.forEach(r => {
+    ['S', 'M', 'L'].forEach(t => {
+      const n = r.norte[t] || 0;
+      const s = r.sur[t] || 0;
+      rows.push([r.modelo, r.color, r.ref, t, `${r.ref}-${t}`, n, s, n + s].map(v => `"${String(v).replace(/"/g, '""')}"`).join(';'));
+    });
+  });
+  const csv = '\uFEFF' + [cols.join(';'), ...rows].join('\n');
+  descargarCSV(csv, `YOSSICO_Inventario_Bodegas_Norte_Sur_${dHoy()}.csv`);
+  mostrarToast('Inventario Sede Norte & Sede Sur exportado a CSV ✓', 'ok');
+};
+
+window.renderInventarioBodegas = function() {
+  const thead = document.getElementById('thead-bodegas');
+  const tbody = document.getElementById('tbody-bodegas');
+  const tfoot = document.getElementById('tfoot-bodegas');
+  if (!thead || !tbody || !tfoot) return;
+
+  const list = getBodegasData();
+  const sumN = { S: 0, M: 0, L: 0 };
+  const sumS = { S: 0, M: 0, L: 0 };
+  list.forEach(r => {
+    sumN.S += r.norte.S || 0; sumN.M += r.norte.M || 0; sumN.L += r.norte.L || 0;
+    sumS.S += r.sur.S || 0;   sumS.M += r.sur.M || 0;   sumS.L += r.sur.L || 0;
+  });
+  const totN = sumN.S + sumN.M + sumN.L;
+  const totS = sumS.S + sumS.M + sumS.L;
+  const totG = totN + totS;
+  const pctN = totG > 0 ? ((totN / totG) * 100).toFixed(1) : '0.0';
+  const pctS = totG > 0 ? ((totS / totG) * 100).toFixed(1) : '0.0';
+
+  const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setT('bod-kpi-total', `${totG} uniformes`);
+  setT('bod-kpi-total-sml', `S: ${sumN.S + sumS.S} · M: ${sumN.M + sumS.M} · L: ${sumN.L + sumS.L} (${list.length} referencias)`);
+  setT('bod-kpi-norte', `${totN} uniformes`);
+  setT('bod-kpi-norte-sml', `S: ${sumN.S} · M: ${sumN.M} · L: ${sumN.L} (${pctN}%)`);
+  setT('bod-kpi-sur', `${totS} uniformes`);
+  setT('bod-kpi-sur-sml', `S: ${sumS.S} · M: ${sumS.M} · L: ${sumS.L} (${pctS}%)`);
+
+  setT('bod-btn-todas', `Todas las Bodegas (${totG})`);
+  setT('bod-btn-norte', `📍 Solo Sede Norte (${totN})`);
+  setT('bod-btn-sur', `📍 Solo Sede Sur (${totS})`);
+  setT('bod-btn-variantes', `Por Variante SKU (${list.length * 3} tallas)`);
+
+  const fmtTri = (obj) => {
+    const f = n => n === 0 ? `<span class="bod-zero">0</span>` : `<strong>${n}</strong>`;
+    return `<span class="bod-sml">${f(obj.S)} / ${f(obj.M)} / ${f(obj.L)}</span>`;
+  };
+
+  if (window._bodVista === 'variantes') {
+    thead.innerHTML = `<tr>
+      <th>SKU Variante</th>
+      <th>Modelo &amp; Color</th>
+      <th style="text-align:center;">Talla</th>
+      <th class="col-money">Sede Norte</th>
+      <th class="col-money">Sede Sur</th>
+      <th class="col-money">Total General</th>
+    </tr>`;
+    const vRows = [];
+    list.forEach(r => {
+      ['S', 'M', 'L'].forEach(t => {
+        const n = r.norte[t] || 0;
+        const s = r.sur[t] || 0;
+        vRows.push(`<tr>
+          <td><code style="background:var(--grisF);border:1px solid var(--grisCl);padding:2px 6px;font-size:0.7rem;font-weight:600;">${r.ref}-${t}</code></td>
+          <td><strong>${escHtml(r.modelo)}</strong> · ${escHtml(r.color)}</td>
+          <td style="text-align:center;font-weight:700;">${t}</td>
+          <td class="col-money">${n === 0 ? '<span class="bod-zero">0</span>' : `<strong>${n}</strong>`}</td>
+          <td class="col-money">${s === 0 ? '<span class="bod-zero">0</span>' : `<strong>${s}</strong>`}</td>
+          <td class="col-money" style="font-weight:700;">${n + s}</td>
+        </tr>`);
+      });
+    });
+    tbody.innerHTML = vRows.join('');
+    tfoot.innerHTML = `<tr style="background:#111111;color:#ffffff;font-weight:700;">
+      <td colspan="3" style="color:#ffffff;">TOTAL (${list.length * 3} VARIANTES)</td>
+      <td class="col-money" style="color:#ffffff;">${totN}</td>
+      <td class="col-money" style="color:#ffffff;">${totS}</td>
+      <td class="col-money" style="color:#ffffff;">${totG}</td>
+    </tr>`;
+    return;
+  }
+
+  const showN = window._bodVista !== 'sur';
+  const showS = window._bodVista !== 'norte';
+
+  thead.innerHTML = `<tr>
+    <th>Modelo</th>
+    <th>Color</th>
+    <th>Referencia</th>
+    ${showN ? '<th style="text-align:center;">Norte S / M / L</th><th class="col-money">Total Norte</th>' : ''}
+    ${showS ? '<th style="text-align:center;">Sur S / M / L</th><th class="col-money">Total Sur</th>' : ''}
+    <th class="col-money">Total</th>
+    <th style="text-align:right; width:135px;">Acciones</th>
+  </tr>`;
+
+  tbody.innerHTML = list.map((r, idx) => {
+    const tN = (r.norte.S || 0) + (r.norte.M || 0) + (r.norte.L || 0);
+    const tS = (r.sur.S || 0) + (r.sur.M || 0) + (r.sur.L || 0);
+    const tAll = tN + tS;
+
+    if (window._bodEditIdx === idx) {
+      return `<tr style="background:#e5e3e0;">
+        <td><strong>${escHtml(r.modelo)}</strong></td>
+        <td>${escHtml(r.color)}</td>
+        <td><code>${escHtml(r.ref)}</code></td>
+        ${showN ? `<td style="text-align:center;white-space:nowrap;">
+          <input id="bod-e-ns" type="number" min="0" value="${r.norte.S}" class="bod-inp-sm"> /
+          <input id="bod-e-nm" type="number" min="0" value="${r.norte.M}" class="bod-inp-sm"> /
+          <input id="bod-e-nl" type="number" min="0" value="${r.norte.L}" class="bod-inp-sm">
+        </td><td class="col-money" style="font-weight:700;">${tN}</td>` : ''}
+        ${showS ? `<td style="text-align:center;white-space:nowrap;">
+          <input id="bod-e-ss" type="number" min="0" value="${r.sur.S}" class="bod-inp-sm"> /
+          <input id="bod-e-sm" type="number" min="0" value="${r.sur.M}" class="bod-inp-sm"> /
+          <input id="bod-e-sl" type="number" min="0" value="${r.sur.L}" class="bod-inp-sm">
+        </td><td class="col-money" style="font-weight:700;">${tS}</td>` : ''}
+        <td class="col-money" style="font-weight:700;">${tAll}</td>
+        <td style="text-align:right;white-space:nowrap;">
+          <button type="button" onclick="guardarEdicionBodega(${idx})" style="background:#111111;color:#fff;border:none;padding:4px 9px;font-size:0.65rem;font-weight:700;cursor:pointer;margin-right:3px;">✓</button>
+          <button type="button" onclick="cancelarEdicionBodega()" style="background:var(--blanco);color:#111;border:1px solid var(--grisCl);padding:4px 7px;font-size:0.65rem;font-weight:700;cursor:pointer;">✕</button>
+        </td>
+      </tr>`;
+    }
+
+    return `<tr>
+      <td><strong>${escHtml(r.modelo)}</strong></td>
+      <td>${escHtml(r.color)}</td>
+      <td><code style="background:var(--grisF);border:1px solid var(--grisCl);padding:2px 6px;font-size:0.7rem;">${escHtml(r.ref)}</code></td>
+      ${showN ? `<td style="text-align:center;">${fmtTri(r.norte)}</td><td class="col-money" style="font-weight:700;">${tN === 0 ? '<span class="bod-zero">0</span>' : tN}</td>` : ''}
+      ${showS ? `<td style="text-align:center;">${fmtTri(r.sur)}</td><td class="col-money" style="font-weight:700;">${tS === 0 ? '<span class="bod-zero">0</span>' : tS}</td>` : ''}
+      <td class="col-money" style="font-weight:700;">${tAll}</td>
+      <td style="text-align:right;white-space:nowrap;">
+        <button type="button" onclick="trasladarEntreBodegas(${idx})" style="background:var(--blanco);color:#111;border:1px solid var(--grisCl);padding:3px 7px;font-size:0.64rem;font-weight:600;cursor:pointer;margin-right:3px;" title="Trasladar unidades entre Sede Norte y Sede Sur">⇄ Mover</button>
+        <button type="button" onclick="editarFilaBodega(${idx})" style="background:var(--blanco);color:#111;border:1px solid var(--grisCl);padding:3px 7px;font-size:0.64rem;font-weight:600;cursor:pointer;" title="Editar cantidades">✏️</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  tfoot.innerHTML = `<tr style="background:#111111;color:#ffffff;font-weight:700;">
+    <td colspan="2" style="color:#ffffff;">TOTAL INVENTARIO</td>
+    <td style="color:#cbd5e1;font-size:0.72rem;">${totG} comprados</td>
+    ${showN ? `<td style="text-align:center;color:#ffffff;">${sumN.S} / ${sumN.M} / ${sumN.L}</td><td class="col-money" style="color:#ffffff;font-size:0.92rem;">${totN}</td>` : ''}
+    ${showS ? `<td style="text-align:center;color:#ffffff;">${sumS.S} / ${sumS.M} / ${sumS.L}</td><td class="col-money" style="color:#ffffff;font-size:0.92rem;">${totS}</td>` : ''}
+    <td class="col-money" style="color:#ffffff;font-size:0.95rem;">${totG}</td>
+    <td></td>
+  </tr>`;
 };
 </script>
 </body>
