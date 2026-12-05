@@ -1270,6 +1270,16 @@
       document.querySelectorAll('.rw-dot').forEach((d, i) => d.classList.toggle('is-active', i === _rwSlideIdx));
       const cnt = document.getElementById('rw-slide-counter');
       if (cnt) cnt.textContent = '0' + (_rwSlideIdx + 1) + ' / 03';
+      const deck = document.querySelector('.rw-deck');
+      if (deck) {
+        requestAnimationFrame(() => {
+          const rect = deck.getBoundingClientRect();
+          if (rect.top < 95 || rect.bottom < window.innerHeight * 0.55) {
+            const targetY = Math.max(0, rect.top + window.scrollY - 115);
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
+          }
+        });
+      }
     };
 
     window.moverSlideRewards = function(delta) {

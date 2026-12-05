@@ -1353,6 +1353,7 @@
       margin: 0 auto;
       border: 1px solid var(--border);
       background: var(--white);
+      overflow-anchor: none;
     }
     .yl-tabs {
       display: grid;
@@ -1748,15 +1749,17 @@
     }
     .yl-arrow {
       background: var(--white);
-      border: 1px solid var(--border);
+      border: 1px solid #b5b2ae;
+      border-radius: 999px;
       color: var(--black);
-      padding: 10px 18px;
+      padding: 11px 22px;
       font-family: var(--font-body);
-      font-size: 9px;
-      letter-spacing: 2.5px;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.22s var(--ease-out);
     }
     .yl-arrow:hover {
       background: var(--black);
@@ -2083,6 +2086,17 @@
       document.querySelectorAll('#yossico-loyalty .yl-dot').forEach((d, i) => d.classList.toggle('is-active', i === _ylHomeSlide));
       const c = document.getElementById('yl-home-counter');
       if (c) c.textContent = '0' + (_ylHomeSlide + 1) + ' / 03';
+      // Evita saltos de scroll hacia la siguiente sección ("Por qué YOSSICO es diferente") cuando cambia la altura del slide
+      const deck = document.querySelector('#yossico-loyalty .yl-deck');
+      if (deck) {
+        requestAnimationFrame(() => {
+          const rect = deck.getBoundingClientRect();
+          if (rect.top < 95 || rect.bottom < window.innerHeight * 0.55) {
+            const targetY = Math.max(0, rect.top + window.scrollY - 115);
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
+          }
+        });
+      }
     };
     window.moverSlideHomeRewards = function(d) {
       irSlideHomeRewards(_ylHomeSlide + d);
