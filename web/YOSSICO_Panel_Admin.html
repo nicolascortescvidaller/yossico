@@ -881,18 +881,27 @@
       <!-- INVENTARIO POR BODEGAS: SEDE NORTE (381) & SEDE SUR (219) = 600 UNIFORMES -->
       <div class="stock-section" style="margin-bottom:1.75rem; background:var(--blanco); padding:1.25rem; border:1px solid var(--grisCl); border-radius:6px;">
         <style>
-          .bod-kpis { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--grisCl); border:1px solid var(--grisCl); margin:1rem 0 1.15rem; }
-          .bod-kpi { background:var(--blanco); padding:1rem 1.15rem; }
-          .bod-kpi.is-accent { background:#e5e3e0; }
-          .bod-kpi__lbl { font-size:0.6rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--grisMed); }
-          .bod-kpi__val { font-family:'Cormorant Garamond',serif; font-size:1.85rem; font-weight:600; color:#111111; line-height:1.1; margin:0.2rem 0; font-variant-numeric:tabular-nums; }
-          .bod-kpi__sub { font-size:0.72rem; color:var(--grisOsc); font-variant-numeric:tabular-nums; }
+          .bod-kpis { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:1.1rem 0 0.9rem; }
+          .bod-kpi { background:var(--blanco); border:1px solid var(--grisCl); border-radius:10px; padding:1.05rem 1.2rem; }
+          .bod-kpi.is-norte { background:#f6f4f1; border-color:#c8c6c3; }
+          .bod-kpi.is-sur { background:#e5e3e0; border-color:#b5b2ae; }
+          .bod-kpi__lbl { font-size:0.6rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#4a4a4a; display:flex; justify-content:space-between; align-items:center; }
+          .bod-kpi__val { font-family:'Cormorant Garamond',serif; font-size:1.95rem; font-weight:600; color:#111111; line-height:1.1; margin:0.25rem 0; font-variant-numeric:tabular-nums; }
+          .bod-kpi__sub { font-size:0.72rem; color:#2e2e2e; font-variant-numeric:tabular-nums; }
+          .bod-split-bar { height:8px; background:#e5e3e0; border-radius:999px; overflow:hidden; display:flex; margin-bottom:1.15rem; border:1px solid #c8c6c3; }
+          .bod-split-bar__norte { background:#111111; height:100%; transition:width 0.35s ease; }
+          .bod-split-bar__sur { background:#8c877f; height:100%; transition:width 0.35s ease; }
           .bod-filters { display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem; }
-          .bod-pill { background:var(--blanco); color:var(--negro); border:1px solid var(--grisCl); padding:0.45rem 0.9rem; font-size:0.7rem; font-weight:600; letter-spacing:0.6px; cursor:pointer; font-family:inherit; transition:all 0.2s; }
+          .bod-pill { background:var(--blanco); color:var(--negro); border:1px solid var(--grisCl); border-radius:999px; padding:0.46rem 0.95rem; font-size:0.7rem; font-weight:600; letter-spacing:0.5px; cursor:pointer; font-family:inherit; transition:all 0.2s; }
           .bod-pill.active { background:#111111; color:#ffffff; border-color:#111111; }
-          .bod-sml { font-family:'Montserrat',sans-serif; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+          .bod-chips { display:inline-flex; gap:5px; align-items:center; justify-content:center; flex-wrap:nowrap; }
+          .bod-chip { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:6px; font-size:0.7rem; font-weight:700; background:#e5e3e0; color:#111111; border:1px solid #c8c6c3; font-variant-numeric:tabular-nums; white-space:nowrap; }
+          .bod-chip__t { font-size:0.58rem; font-weight:600; color:#4a4a4a; letter-spacing:0.5px; }
+          .bod-chip.is-zero { background:#f8f7f5; color:#9ca3af; border:1px dashed #d6d3ce; font-weight:500; }
+          .bod-chip.is-zero .bod-chip__t { color:#b0aba4; }
+          .bod-swatch { display:inline-block; width:11px; height:11px; border-radius:50%; border:1px solid rgba(0,0,0,0.22); margin-right:6px; vertical-align:middle; flex-shrink:0; }
           .bod-zero { color:#9ca3af; font-weight:400; }
-          .bod-inp-sm { width:46px; padding:3px 4px; border:1px solid var(--grisCl); text-align:center; font-weight:700; font-size:0.74rem; font-variant-numeric:tabular-nums; }
+          .bod-inp-sm { width:46px; padding:3px 4px; border:1px solid var(--grisCl); border-radius:4px; text-align:center; font-weight:700; font-size:0.74rem; font-variant-numeric:tabular-nums; }
           @media (max-width: 768px) {
             .bod-kpis { grid-template-columns: 1fr; }
           }
@@ -900,7 +909,7 @@
 
         <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.75rem;">
           <div>
-            <div style="font-size:0.58rem; font-weight:700; letter-spacing:2.8px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.2rem;">CONTROL MULTI-BODEGA · 12 REFERENCIAS · 36 VARIANTES (S / M / L)</div>
+            <div style="font-size:0.58rem; font-weight:700; letter-spacing:2.8px; text-transform:uppercase; color:var(--grisMed); margin-bottom:0.2rem;">CONTROL MULTI-BODEGA · 12 REFERENCIAS · 36 VARIANTES · TRAZABILIDAD KARDEX</div>
             <div class="section-title" style="margin:0; font-size:1.35rem; font-family:'Cormorant Garamond',serif; color:var(--negro);">Inventario por Bodegas — Sede Norte &amp; Sede Sur</div>
           </div>
           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
@@ -913,20 +922,26 @@
         <!-- 3 KPIs de Bodegas -->
         <div class="bod-kpis">
           <div class="bod-kpi">
-            <div class="bod-kpi__lbl">01 · Inventario General (Total)</div>
+            <div class="bod-kpi__lbl"><span>01 · Inventario General</span><span>100%</span></div>
             <div class="bod-kpi__val" id="bod-kpi-total">600 uniformes</div>
             <div class="bod-kpi__sub" id="bod-kpi-total-sml">S: 300 · M: 240 · L: 60 (12 referencias)</div>
           </div>
-          <div class="bod-kpi is-accent">
-            <div class="bod-kpi__lbl">02 · Bodega Sede Norte</div>
+          <div class="bod-kpi is-norte">
+            <div class="bod-kpi__lbl"><span>02 · Bodega Sede Norte</span><span id="bod-kpi-norte-pct">63.5%</span></div>
             <div class="bod-kpi__val" id="bod-kpi-norte">381 uniformes</div>
-            <div class="bod-kpi__sub" id="bod-kpi-norte-sml">S: 186 · M: 153 · L: 42 (63.5%)</div>
+            <div class="bod-kpi__sub" id="bod-kpi-norte-sml">S: 186 · M: 153 · L: 42</div>
           </div>
-          <div class="bod-kpi is-accent">
-            <div class="bod-kpi__lbl">03 · Bodega Sede Sur</div>
+          <div class="bod-kpi is-sur">
+            <div class="bod-kpi__lbl"><span>03 · Bodega Sede Sur</span><span id="bod-kpi-sur-pct">36.5%</span></div>
             <div class="bod-kpi__val" id="bod-kpi-sur">219 uniformes</div>
-            <div class="bod-kpi__sub" id="bod-kpi-sur-sml">S: 114 · M: 87 · L: 18 (36.5%)</div>
+            <div class="bod-kpi__sub" id="bod-kpi-sur-sml">S: 114 · M: 87 · L: 18</div>
           </div>
+        </div>
+
+        <!-- Barra visual de proporción Sede Norte vs Sede Sur -->
+        <div class="bod-split-bar" title="Distribución física: Sede Norte (oscuro) vs Sede Sur (piedra)">
+          <div class="bod-split-bar__norte" id="bod-bar-norte" style="width:63.5%;"></div>
+          <div class="bod-split-bar__sur" id="bod-bar-sur" style="width:36.5%;"></div>
         </div>
 
         <!-- Filtros de Vista -->
@@ -935,6 +950,7 @@
           <button type="button" class="bod-pill" id="bod-btn-norte" onclick="setVistaBodegas('norte')">📍 Solo Sede Norte (381)</button>
           <button type="button" class="bod-pill" id="bod-btn-sur" onclick="setVistaBodegas('sur')">📍 Solo Sede Sur (219)</button>
           <button type="button" class="bod-pill" id="bod-btn-variantes" onclick="setVistaBodegas('variantes')">Por Variante SKU (36 tallas)</button>
+          <button type="button" class="bod-pill" id="bod-btn-kardex" onclick="setVistaBodegas('kardex')">📋 Kardex / Movimientos (0)</button>
         </div>
 
         <div class="tabla-wrap" style="border:1px solid var(--grisCl);">
@@ -1063,6 +1079,12 @@
           <div class="form-group"><label>Color</label><input type="text" id="f-color" placeholder="Automático" oninput="actualizarStockPreview()"></div>
           <div class="form-group"><label>Talla *</label><select id="f-talla" onchange="actualizarStockPreview()"><option value="">Seleccionar...</option><option>S</option><option>M</option><option>L</option></select></div>
           <div class="form-group"><label>Cantidad</label><input type="number" id="f-cantidad" value="1" min="1"></div>
+          <div class="form-group"><label>Bodega de Despacho *</label>
+            <select id="f-bodega">
+              <option value="norte">📍 Sede Norte</option>
+              <option value="sur">📍 Sede Sur</option>
+            </select>
+          </div>
           <div class="form-group"><label>Valor (COP) *</label><input type="number" id="f-valor" placeholder="269900"></div>
           <div class="form-group"><label>Método pago *</label>
             <select id="f-pago" onchange="checkEfectivo()">
@@ -6833,6 +6855,17 @@ async function cambiarEstado(id, nuevoEstado, sel) {
     pedidoLocal.historial_estados = nuevoHist;
   }
 
+  // Trazabilidad automática en Bodegas (Sede Norte / Sede Sur) + Kardex
+  try {
+    if (pedidoLocal) {
+      if (esPagado(nuevoEstado) && typeof descontarPedidoDeBodega === 'function') {
+        descontarPedidoDeBodega(pedidoLocal);
+      } else if (String(nuevoEstado || '').toLowerCase() === 'cancelado' && typeof devolverPedidoABodega === 'function') {
+        devolverPedidoABodega(pedidoLocal);
+      }
+    }
+  } catch (eBod) { console.warn('Trazabilidad bodega:', eBod); }
+
   mostrarToast('Pedido → ' + nuevoEstado, 'ok');
   cargarPedidos(); cargarStock(); cargarProduccion(); cargarCotizaciones(); cargarPauta();
 }
@@ -7298,7 +7331,24 @@ function actualizarStockPreview() {
   const prev=document.getElementById("stock-preview"),nums=document.getElementById("stock-preview-nums");
   if(!n||!t){prev.style.display="none";return;}
   const m=stockData.find(s=>s.nombre===n&&(c?s.color.includes(c):true)&&s.talla===t);
-  if(m){prev.style.display="block";const cl=m.stock===0?"talla-cero":m.stock<=2?"talla-bajo":"talla-ok";nums.innerHTML=`<div class="talla-badge ${cl}" style="padding:.3rem 1rem">${t}: <strong>${m.stock}</strong> uds</div>`;}
+  let htmlPrev = '';
+  if (typeof buscarStockBodegasPorItem === 'function' && n && t) {
+    const bod = buscarStockBodegasPorItem(n, c, t);
+    if (bod) {
+      const selBod = document.getElementById('f-bodega');
+      if (selBod) {
+        if (bod.norte === 0 && bod.sur > 0) selBod.value = 'sur';
+        else if (bod.sur === 0 && bod.norte > 0) selBod.value = 'norte';
+      }
+      htmlPrev += `<div class="talla-badge ${bod.norte > 0 ? 'talla-ok' : 'talla-cero'}" style="padding:.35rem .85rem">📍 Sede Norte (${t}): <strong>${bod.norte}</strong></div>`;
+      htmlPrev += `<div class="talla-badge ${bod.sur > 0 ? 'talla-ok' : 'talla-cero'}" style="padding:.35rem .85rem">📍 Sede Sur (${t}): <strong>${bod.sur}</strong></div>`;
+    }
+  }
+  if (!htmlPrev && m) {
+    const cl=m.stock===0?"talla-cero":m.stock<=2?"talla-bajo":"talla-ok";
+    htmlPrev = `<div class="talla-badge ${cl}" style="padding:.3rem 1rem">${t}: <strong>${m.stock}</strong> uds</div>`;
+  }
+  if (htmlPrev) { prev.style.display="block"; nums.innerHTML=htmlPrev; }
   else prev.style.display="none";
 }
 function checkEfectivo(){document.getElementById("efectivo-banner").classList.toggle("visible",document.getElementById("f-pago").value==="Efectivo");}
@@ -7310,14 +7360,18 @@ async function registrarVenta() {
   const dir=document.getElementById("f-direccion").value.trim()||"N/A";
   const sku=document.getElementById("f-sku").value,color=document.getElementById("f-color").value.trim()||"-";
   const talla=document.getElementById("f-talla").value,cantidad=parseInt(document.getElementById("f-cantidad").value)||1;
+  const bodega=document.getElementById("f-bodega")?.value || "norte";
   const valor=parseInt(document.getElementById("f-valor").value),pago=document.getElementById("f-pago").value;
   if(!sku||!talla||!valor||!pago){mostrarToast("Completa Prenda, Talla, Valor y Pago","err");return;}
-  const items=[{nombre:sku,color,talla,qty:cantidad,price:valor}];
+  const items=[{nombre:sku,color,talla,qty:cantidad,price:valor,bodega}];
   const estado=pago==="Efectivo"?"Efectivo - Pendiente":"Pagado - "+pago;
-  const {error}=await sb.from("pedidos").insert([{cliente_nombre:nombre,cliente_telefono:telefono,cliente_ciudad:ciudad,cliente_direccion:dir,items,total:valor,estado,drop_numero:"Admin POS"}]);
+  const {data:insPed,error}=await sb.from("pedidos").insert([{cliente_nombre:nombre,cliente_telefono:telefono,cliente_ciudad:ciudad,cliente_direccion:dir,items,total:valor,estado,drop_numero:"Admin POS"}]).select("id").single();
   if(error){mostrarToast("Error: "+error.message,"err");return;}
   await sb.rpc("decrementar_stock",{items});
-  mostrarToast("Venta registrada ✓","ok");
+  if (typeof descontarPedidoDeBodega === 'function') {
+    descontarPedidoDeBodega({ id: insPed?.id || ('POS-' + Date.now()), cliente_nombre: nombre, items }, bodega);
+  }
+  mostrarToast(`Venta registrada y descontada de ${bodega === 'sur' ? 'Sede Sur' : 'Sede Norte'} ✓`,"ok");
   limpiarFormulario();cargarPedidos();cargarStock();
     cargarProduccion();
     cargarCotizaciones();
@@ -14417,6 +14471,190 @@ window._bodVista = 'todas';
 window._bodEditIdx = null;
 window._bodRemotoCargado = false;
 
+const BODEGAS_KARDEX_KEY = 'yossico_bodegas_kardex_v1';
+const BODEGAS_PEDIDOS_MAP_KEY = 'yossico_bodegas_pedidos_map_v1';
+
+const BOD_COLOR_HEX = {
+  'negro': '#111111',
+  'azul': '#1d3557',
+  'rojo vino': '#6b1d2f',
+  'azul petroleo': '#0c4e57',
+  'verde oliva': '#4a5d43'
+};
+
+function normBodStr(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+}
+
+function getColorSwatchHtml(colorName) {
+  const hex = BOD_COLOR_HEX[normBodStr(colorName)] || '#9ca3af';
+  return `<span class="bod-swatch" style="background:${hex};"></span>`;
+}
+
+function getBodegasKardex() {
+  try {
+    const raw = localStorage.getItem(BODEGAS_KARDEX_KEY);
+    if (raw) return JSON.parse(raw) || [];
+  } catch (_) {}
+  return [];
+}
+
+function registrarMovimientoBodega({ tipo, bodega, ref, producto, talla, delta, motivo, pedidoId }) {
+  const kardex = getBodegasKardex();
+  const activeId = window._activeAdminUserId || localStorage.getItem('yossico_active_profile_id') || 'nicolas';
+  const prof = (typeof getAdminProfiles === 'function' ? getAdminProfiles()[activeId] : null) || { nombre: activeId === 'felipe' ? 'Felipe' : 'Nicolás' };
+  kardex.unshift({
+    id: 'mov-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+    ts: new Date().toISOString(),
+    usuario: prof.nombre,
+    tipo,
+    bodega,
+    ref: ref || '',
+    producto,
+    talla: talla || '',
+    delta,
+    motivo: motivo || '',
+    pedidoId: pedidoId || ''
+  });
+  const trimmed = kardex.slice(0, 400);
+  localStorage.setItem(BODEGAS_KARDEX_KEY, JSON.stringify(trimmed));
+  try {
+    ensureSb();
+    if (sb && adminPin) {
+      sb.rpc('set_config', { p_clave: BODEGAS_KARDEX_KEY, p_valor: trimmed, pin: adminPin }).catch(() => {});
+    }
+  } catch (_) {}
+}
+
+function getBodegasPedidosMap() {
+  try {
+    const raw = localStorage.getItem(BODEGAS_PEDIDOS_MAP_KEY);
+    if (raw) return JSON.parse(raw) || {};
+  } catch (_) {}
+  return {};
+}
+
+function saveBodegasPedidosMap(map) {
+  localStorage.setItem(BODEGAS_PEDIDOS_MAP_KEY, JSON.stringify(map || {}));
+  try {
+    ensureSb();
+    if (sb && adminPin) {
+      sb.rpc('set_config', { p_clave: BODEGAS_PEDIDOS_MAP_KEY, p_valor: map || {}, pin: adminPin }).catch(() => {});
+    }
+  } catch (_) {}
+}
+
+function encontrarFilaBodega(list, nombre, color) {
+  const nNorm = normBodStr(nombre);
+  const cNorm = normBodStr(color);
+  let hit = list.find(r => normBodStr(r.modelo) === nNorm && (!cNorm || normBodStr(r.color) === cNorm || cNorm.includes(normBodStr(r.color))));
+  if (!hit && nNorm) {
+    hit = list.find(r => nNorm.includes(normBodStr(r.modelo)) && (!cNorm || normBodStr(r.color) === cNorm || cNorm.includes(normBodStr(r.color))));
+  }
+  return hit || null;
+}
+
+window.buscarStockBodegasPorItem = function(nombre, color, talla) {
+  const list = getBodegasData();
+  const r = encontrarFilaBodega(list, nombre, color);
+  const t = String(talla || '').toUpperCase();
+  if (!r || !['S', 'M', 'L'].includes(t)) return null;
+  return { ref: r.ref, modelo: r.modelo, color: r.color, norte: r.norte[t] || 0, sur: r.sur[t] || 0 };
+};
+
+window.descontarPedidoDeBodega = function(pedido, bodegaForzada) {
+  if (!pedido || !pedido.id || !Array.isArray(pedido.items) || !pedido.items.length) return;
+  const pedId = String(pedido.id);
+  const pedMap = getBodegasPedidosMap();
+  if (pedMap[pedId] && pedMap[pedId].estado === 'descontado') return; // Evita doble descuento
+
+  const list = getBodegasData();
+  const movimientos = [];
+  let bodegaElegida = bodegaForzada === 'sur' ? 'sur' : (bodegaForzada === 'norte' ? 'norte' : null);
+
+  for (const it of pedido.items) {
+    const qty = Math.max(1, parseInt(it.qty || it.cantidad || 1, 10) || 1);
+    const t = String(it.talla || it.size || 'S').toUpperCase();
+    if (!['S', 'M', 'L'].includes(t)) continue;
+    const fila = encontrarFilaBodega(list, it.nombre || it.name || it.producto, it.color);
+    if (!fila) continue;
+
+    let bod = bodegaElegida;
+    if (!bod) {
+      const dispN = fila.norte[t] || 0;
+      const dispS = fila.sur[t] || 0;
+      if (dispN >= qty && dispS < qty) bod = 'norte';
+      else if (dispS >= qty && dispN < qty) bod = 'sur';
+      else {
+        const resp = prompt(
+          `Asignar Bodega de Despacho — Pedido #${pedId.slice(0, 8)} (${pedido.cliente_nombre || 'Cliente'})\n` +
+          `Prenda: ${fila.modelo} ${fila.color} Talla ${t} (x${qty})\n` +
+          `• 1 = Sede Norte (Disponibles: ${dispN} uds)\n` +
+          `• 2 = Sede Sur (Disponibles: ${dispS} uds)\n\n` +
+          `Escribe 1 (Sede Norte) o 2 (Sede Sur):`,
+          dispN >= qty ? '1' : '2'
+        );
+        bod = resp === '2' ? 'sur' : 'norte';
+      }
+      bodegaElegida = bod;
+    }
+
+    fila[bod][t] = Math.max(0, (fila[bod][t] || 0) - qty);
+    movimientos.push({ ref: fila.ref, modelo: fila.modelo, color: fila.color, talla: t, qty, bodega: bod });
+    registrarMovimientoBodega({
+      tipo: 'Venta / Pedido',
+      bodega: bod === 'sur' ? 'Sede Sur' : 'Sede Norte',
+      ref: `${fila.ref}-${t}`,
+      producto: `${fila.modelo} · ${fila.color}`,
+      talla: t,
+      delta: -qty,
+      motivo: `Pedido #${pedId.slice(0, 8)} (${pedido.cliente_nombre || 'Cliente'})`,
+      pedidoId: pedId
+    });
+  }
+
+  if (movimientos.length > 0) {
+    saveBodegasData(list);
+    pedMap[pedId] = { estado: 'descontado', bodega: bodegaElegida === 'sur' ? 'Sede Sur' : 'Sede Norte', items: movimientos, ts: new Date().toISOString() };
+    saveBodegasPedidosMap(pedMap);
+    if (typeof _savePedidoMeta === 'function') {
+      _savePedidoMeta(pedId, { bodegaDespacho: pedMap[pedId].bodega });
+    }
+    renderInventarioBodegas();
+  }
+};
+
+window.devolverPedidoABodega = function(pedido) {
+  if (!pedido || !pedido.id) return;
+  const pedId = String(pedido.id);
+  const pedMap = getBodegasPedidosMap();
+  const reg = pedMap[pedId];
+  if (!reg || reg.estado !== 'descontado' || !Array.isArray(reg.items)) return;
+
+  const list = getBodegasData();
+  reg.items.forEach(m => {
+    const fila = list.find(r => r.ref === m.ref) || encontrarFilaBodega(list, m.modelo, m.color);
+    if (!fila) return;
+    fila[m.bodega][m.talla] = (fila[m.bodega][m.talla] || 0) + (m.qty || 1);
+    registrarMovimientoBodega({
+      tipo: 'Devolución / Cancelación',
+      bodega: m.bodega === 'sur' ? 'Sede Sur' : 'Sede Norte',
+      ref: `${fila.ref}-${m.talla}`,
+      producto: `${fila.modelo} · ${fila.color}`,
+      talla: m.talla,
+      delta: +(m.qty || 1),
+      motivo: `Cancelación Pedido #${pedId.slice(0, 8)} (${pedido.cliente_nombre || 'Cliente'})`,
+      pedidoId: pedId
+    });
+  });
+
+  saveBodegasData(list);
+  pedMap[pedId] = Object.assign({}, reg, { estado: 'devuelto', devueltoTs: new Date().toISOString() });
+  saveBodegasPedidosMap(pedMap);
+  renderInventarioBodegas();
+  mostrarToast(`Stock devuelto automáticamente a ${reg.bodega} ✓`, 'ok');
+};
+
 function getBodegasData() {
   try {
     const raw = localStorage.getItem(BODEGAS_STORAGE_KEY);
@@ -14448,18 +14686,28 @@ window.cargarBodegasRemoto = async function() {
   try {
     ensureSb();
     if (!sb) return;
-    const { data, error } = await sb.rpc('get_config', { p_clave: BODEGAS_STORAGE_KEY });
-    if (!error && Array.isArray(data) && data.length > 0) {
-      localStorage.setItem(BODEGAS_STORAGE_KEY, JSON.stringify(data));
-      renderInventarioBodegas();
+    const [rData, rKardex, rMap] = await Promise.all([
+      sb.rpc('get_config', { p_clave: BODEGAS_STORAGE_KEY }),
+      sb.rpc('get_config', { p_clave: BODEGAS_KARDEX_KEY }),
+      sb.rpc('get_config', { p_clave: BODEGAS_PEDIDOS_MAP_KEY })
+    ]);
+    if (!rData.error && Array.isArray(rData.data) && rData.data.length > 0) {
+      localStorage.setItem(BODEGAS_STORAGE_KEY, JSON.stringify(rData.data));
     }
+    if (!rKardex.error && Array.isArray(rKardex.data)) {
+      localStorage.setItem(BODEGAS_KARDEX_KEY, JSON.stringify(rKardex.data));
+    }
+    if (!rMap.error && rMap.data && typeof rMap.data === 'object') {
+      localStorage.setItem(BODEGAS_PEDIDOS_MAP_KEY, JSON.stringify(rMap.data));
+    }
+    renderInventarioBodegas();
   } catch (_) {}
 };
 
 window.setVistaBodegas = function(v) {
   window._bodVista = v;
   window._bodEditIdx = null;
-  ['todas', 'norte', 'sur', 'variantes'].forEach(k => {
+  ['todas', 'norte', 'sur', 'variantes', 'kardex'].forEach(k => {
     document.getElementById('bod-btn-' + k)?.classList.toggle('active', k === v);
   });
   renderInventarioBodegas();
@@ -14487,9 +14735,18 @@ window.guardarEdicionBodega = function(idx) {
   r.sur   = { S: gVal('bod-e-ss', r.sur.S),   M: gVal('bod-e-sm', r.sur.M),   L: gVal('bod-e-sl', r.sur.L) };
   window._bodEditIdx = null;
   saveBodegasData(list);
+  const tN = r.norte.S + r.norte.M + r.norte.L;
+  const tS = r.sur.S + r.sur.M + r.sur.L;
+  registrarMovimientoBodega({
+    tipo: 'Ajuste Manual',
+    bodega: 'Norte / Sur',
+    ref: r.ref,
+    producto: `${r.modelo} · ${r.color}`,
+    talla: 'S/M/L',
+    delta: 0,
+    motivo: `Norte: ${r.norte.S}/${r.norte.M}/${r.norte.L} (${tN}) · Sur: ${r.sur.S}/${r.sur.M}/${r.sur.L} (${tS})`
+  });
   if (typeof registrarAccionAdmin === 'function') {
-    const tN = r.norte.S + r.norte.M + r.norte.L;
-    const tS = r.sur.S + r.sur.M + r.sur.L;
     registrarAccionAdmin('Inventario Bodegas', `Actualizó ${r.modelo} ${r.color} (${r.ref})`, `Norte: ${r.norte.S}/${r.norte.M}/${r.norte.L} (${tN}) · Sur: ${r.sur.S}/${r.sur.M}/${r.sur.L} (${tS})`);
   }
   renderInventarioBodegas();
@@ -14519,6 +14776,15 @@ window.trasladarEntreBodegas = function(idx) {
   orig[talla] -= cant;
   dest[talla] += cant;
   saveBodegasData(list);
+  registrarMovimientoBodega({
+    tipo: 'Traslado Interno',
+    bodega: dir === '1' ? 'Norte → Sur' : 'Sur → Norte',
+    ref: `${r.ref}-${talla}`,
+    producto: `${r.modelo} · ${r.color}`,
+    talla,
+    delta: cant,
+    motivo: dir === '1' ? 'Traslado físico de Sede Norte a Sede Sur' : 'Traslado físico de Sede Sur a Sede Norte'
+  });
   if (typeof registrarAccionAdmin === 'function') {
     registrarAccionAdmin('Inventario Bodegas', `Trasladó ${cant} ud(s) de ${r.modelo} ${r.color} T${talla}`, dir === '1' ? 'Sede Norte → Sede Sur' : 'Sede Sur → Sede Norte');
   }
@@ -14605,19 +14871,61 @@ window.renderInventarioBodegas = function() {
   setT('bod-kpi-total', `${totG} uniformes`);
   setT('bod-kpi-total-sml', `S: ${sumN.S + sumS.S} · M: ${sumN.M + sumS.M} · L: ${sumN.L + sumS.L} (${list.length} referencias)`);
   setT('bod-kpi-norte', `${totN} uniformes`);
-  setT('bod-kpi-norte-sml', `S: ${sumN.S} · M: ${sumN.M} · L: ${sumN.L} (${pctN}%)`);
+  setT('bod-kpi-norte-pct', `${pctN}%`);
+  setT('bod-kpi-norte-sml', `S: ${sumN.S} · M: ${sumN.M} · L: ${sumN.L}`);
   setT('bod-kpi-sur', `${totS} uniformes`);
-  setT('bod-kpi-sur-sml', `S: ${sumS.S} · M: ${sumS.M} · L: ${sumS.L} (${pctS}%)`);
+  setT('bod-kpi-sur-pct', `${pctS}%`);
+  setT('bod-kpi-sur-sml', `S: ${sumS.S} · M: ${sumS.M} · L: ${sumS.L}`);
 
+  const barN = document.getElementById('bod-bar-norte');
+  const barS = document.getElementById('bod-bar-sur');
+  if (barN) barN.style.width = `${pctN}%`;
+  if (barS) barS.style.width = `${pctS}%`;
+
+  const kardexList = getBodegasKardex();
   setT('bod-btn-todas', `Todas las Bodegas (${totG})`);
   setT('bod-btn-norte', `📍 Solo Sede Norte (${totN})`);
   setT('bod-btn-sur', `📍 Solo Sede Sur (${totS})`);
   setT('bod-btn-variantes', `Por Variante SKU (${list.length * 3} tallas)`);
+  setT('bod-btn-kardex', `📋 Kardex / Movimientos (${kardexList.length})`);
 
   const fmtTri = (obj) => {
-    const f = n => n === 0 ? `<span class="bod-zero">0</span>` : `<strong>${n}</strong>`;
-    return `<span class="bod-sml">${f(obj.S)} / ${f(obj.M)} / ${f(obj.L)}</span>`;
+    const chip = (t, n) => `<span class="bod-chip ${n === 0 ? 'is-zero' : ''}"><span class="bod-chip__t">${t}</span>${n}</span>`;
+    return `<div class="bod-chips">${chip('S', obj.S || 0)}${chip('M', obj.M || 0)}${chip('L', obj.L || 0)}</div>`;
   };
+
+  if (window._bodVista === 'kardex') {
+    thead.innerHTML = `<tr>
+      <th style="width:14%;">Fecha</th>
+      <th style="width:12%;">Usuario</th>
+      <th style="width:15%;">Movimiento</th>
+      <th style="width:13%;">Bodega</th>
+      <th style="width:20%;">Producto / SKU</th>
+      <th style="text-align:center;width:8%;">Cant.</th>
+      <th>Detalle / Pedido</th>
+    </tr>`;
+    if (!kardexList.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--grisMed);">Aún no hay movimientos registrados. Cada venta pagada, cancelación, traslado o ajuste quedará trazado aquí automáticamente.</td></tr>';
+    } else {
+      tbody.innerHTML = kardexList.map(m => {
+        const dt = new Date(m.ts).toLocaleString('es-CO', { timeZone: 'America/Bogota', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+        const deltaHtml = m.delta < 0
+          ? `<span style="color:var(--rojo);font-weight:700;">${m.delta}</span>`
+          : (m.delta > 0 ? `<span style="color:#15803d;font-weight:700;">+${m.delta}</span>` : `<span style="color:var(--grisMed);">—</span>`);
+        return `<tr>
+          <td style="font-size:0.7rem;color:var(--grisMed);white-space:nowrap;">${dt}</td>
+          <td style="font-weight:600;font-size:0.74rem;">${escHtml(m.usuario)}</td>
+          <td><span style="display:inline-block;padding:2px 8px;border-radius:99px;font-size:0.64rem;font-weight:700;background:#e5e3e0;color:#111;">${escHtml(m.tipo)}</span></td>
+          <td style="font-weight:600;font-size:0.74rem;">${escHtml(m.bodega)}</td>
+          <td><strong>${escHtml(m.producto)}</strong> <code style="font-size:0.66rem;color:var(--grisMed);">${escHtml(m.ref)}</code></td>
+          <td style="text-align:center;">${deltaHtml}</td>
+          <td style="font-size:0.72rem;color:var(--grisOsc);">${escHtml(m.motivo)}</td>
+        </tr>`;
+      }).join('');
+    }
+    tfoot.innerHTML = '';
+    return;
+  }
 
   if (window._bodVista === 'variantes') {
     thead.innerHTML = `<tr>
@@ -14696,8 +15004,8 @@ window.renderInventarioBodegas = function() {
 
     return `<tr>
       <td><strong>${escHtml(r.modelo)}</strong></td>
-      <td>${escHtml(r.color)}</td>
-      <td><code style="background:var(--grisF);border:1px solid var(--grisCl);padding:2px 6px;font-size:0.7rem;">${escHtml(r.ref)}</code></td>
+      <td>${getColorSwatchHtml(r.color)}${escHtml(r.color)}</td>
+      <td><code style="background:var(--grisF);border:1px solid var(--grisCl);padding:2px 7px;border-radius:4px;font-size:0.7rem;font-weight:600;">${escHtml(r.ref)}</code></td>
       ${showN ? `<td style="text-align:center;">${fmtTri(r.norte)}</td><td class="col-money" style="font-weight:700;">${tN === 0 ? '<span class="bod-zero">0</span>' : tN}</td>` : ''}
       ${showS ? `<td style="text-align:center;">${fmtTri(r.sur)}</td><td class="col-money" style="font-weight:700;">${tS === 0 ? '<span class="bod-zero">0</span>' : tS}</td>` : ''}
       <td class="col-money" style="font-weight:700;">${tAll}</td>
