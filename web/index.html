@@ -1494,72 +1494,142 @@
       color: #2a2724;
       line-height: 1.8;
     }
-    /* Slide 2: 5 Stamps (Tono oficial YOSSICO #e5e3e0, curvas y presencia en escritorio) */
+    /* Slide 2: 5 Stamps — Fiel a la Carta de Estampillas Oficial YOSSICO */
+    .yl-stamp-tray {
+      background: #f6f4f1;
+      border: 1px solid #e2dfda;
+      border-radius: 22px;
+      padding: 30px 26px 26px;
+      margin-bottom: 28px;
+    }
+    .yl-stamp-tray__inner {
+      background: #ffffff;
+      border: 1px solid #e4e1dc;
+      border-radius: 18px;
+      padding: 30px 22px 26px;
+    }
     .yl-stamps-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 16px;
-      margin-bottom: 32px;
     }
     .yl-stamp {
-      border: 1.5px dashed #c8c6c3;
-      background: #f5f4f2;
-      border-radius: 18px;
-      min-height: 148px;
-      padding: 24px 12px;
+      background: transparent;
+      border: none;
+      padding: 6px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       text-align: center;
-      gap: 5px;
       cursor: pointer;
-      transition: transform 0.22s var(--ease-out), background 0.25s, border-color 0.25s, box-shadow 0.25s;
+      transition: transform 0.22s var(--ease-out);
       user-select: none;
-      color: #4a4a4a;
+      color: #111111;
     }
     .yl-stamp:hover {
-      border-color: #111111;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(17, 17, 17, 0.06);
+      transform: translateY(-4px);
     }
-    .yl-stamp.is-filled {
-      background: #e5e3e0;
-      border: 1.5px solid #b5b2ae;
-      color: #111111;
-      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.05);
-    }
-    .yl-stamp__lbl {
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      color: #4a4a4a;
-      display: block;
-    }
-    .yl-stamp.is-filled .yl-stamp__lbl {
-      color: #2e2e2e;
-    }
-    .yl-stamp__num {
-      font-family: var(--font-display);
-      font-size: 40px;
-      font-weight: 500;
-      line-height: 1;
-      color: #4a4a4a;
+    .yl-stamp__coin {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: #f6f4f1;
+      border: 1.5px dashed #b5b1ab;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-bottom: 12px;
+    }
+    .yl-stamp.is-filled .yl-stamp__coin {
+      background: transparent;
+      border: none;
+    }
+    .yl-stamp__coin-img {
+      display: none;
       width: 100%;
-      margin: 4px 0;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(20, 16, 12, 0.18));
+    }
+    .yl-stamp.is-filled .yl-stamp__coin-img {
+      display: block;
+    }
+    .yl-stamp__num {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1;
+      color: #6b6761;
     }
     .yl-stamp.is-filled .yl-stamp__num {
-      color: #111111;
+      display: none;
+    }
+    .yl-stamp__lbl {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #5a5752;
+      display: block;
+      margin-bottom: 4px;
     }
     .yl-stamp__amt {
-      font-size: 11px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: #111111;
+      margin-bottom: 9px;
+    }
+    .yl-stamp__pill {
+      font-size: 8.5px;
       font-weight: 600;
-      letter-spacing: 0.8px;
-      color: #2e2e2e;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #d4d1cc;
+      color: #6e6b66;
+      white-space: nowrap;
+    }
+    .yl-stamp__pill.is-active-pill {
+      background: #eeece8;
+      border-color: #eeece8;
+      color: #3a3835;
+    }
+    .yl-stamp__pill.is-highlight-pill {
+      background: #111111;
+      border-color: #111111;
+      color: #ffffff;
+    }
+    .yl-stamp-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 16px 4px;
+      margin-top: 20px;
+      border-top: 1px solid #dcd9d4;
+      border-bottom: 1px solid #dcd9d4;
+    }
+    .yl-stamp-summary-bar__lbl {
+      font-size: 13px;
+      color: #4a4a4a;
+    }
+    .yl-stamp-summary-bar__val {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 400;
+      color: #111111;
+      line-height: 1;
+    }
+    .yl-stamp-summary-note {
+      text-align: center;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 19px;
+      color: #1a1816;
+      margin-top: 16px;
     }
     .yl-lines-grid {
       display: grid;
@@ -1741,30 +1811,52 @@
       .yl-step-card {
         padding: 24px 18px;
       }
+      .yl-stamp-tray {
+        padding: 14px 10px 16px;
+        border-radius: 16px;
+        margin-bottom: 22px;
+      }
+      .yl-stamp-tray__inner {
+        padding: 16px 6px 14px;
+        border-radius: 14px;
+      }
       .yl-stamps-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 5px;
-        margin-bottom: 22px;
+        gap: 4px;
       }
       .yl-stamp {
         min-width: 0;
-        min-height: 86px;
-        border-radius: 10px;
-        padding: 10px 2px;
-        gap: 2px;
+        padding: 2px 1px;
       }
-      .yl-stamp__lbl {
-        font-size: 7px;
-        letter-spacing: 0.8px;
+      .yl-stamp__coin {
+        width: 46px;
+        height: 46px;
+        margin-bottom: 7px;
       }
       .yl-stamp__num {
-        font-size: 21px;
-        margin: 2px 0;
+        font-size: 18px;
+      }
+      .yl-stamp__lbl {
+        font-size: 6.5px;
+        letter-spacing: 0.5px;
+        margin-bottom: 2px;
       }
       .yl-stamp__amt {
         font-size: 8.5px;
         letter-spacing: 0;
         white-space: nowrap;
+        margin-bottom: 5px;
+      }
+      .yl-stamp__pill {
+        font-size: 6px;
+        letter-spacing: 0.4px;
+        padding: 2px 5px;
+      }
+      .yl-stamp-summary-bar__val {
+        font-size: 24px;
+      }
+      .yl-stamp-summary-note {
+        font-size: 16px;
       }
       .yl-line-box {
         padding: 18px 16px;
@@ -1861,32 +1953,61 @@
           </div>
         </div>
 
-        <div class="yl-stamps-grid" id="yl-stamps-grid">
-          <div class="yl-stamp is-filled" data-step="1" onclick="simularSelloYossico(1)">
-            <span class="yl-stamp__lbl">Sello</span>
-            <span class="yl-stamp__num">01</span>
-            <span class="yl-stamp__amt">$46.000</span>
+        <div class="yl-stamp-tray">
+          <div class="yl-stamp-tray__inner">
+            <div class="yl-stamps-grid" id="yl-stamps-grid">
+              <div class="yl-stamp is-filled" data-step="1" onclick="simularSelloYossico(1)">
+                <div class="yl-stamp__coin">
+                  <img src="img/rewards/sello-y-medallon.png" alt="Sello YOSSICO 01" class="yl-stamp__coin-img">
+                  <span class="yl-stamp__num">01</span>
+                </div>
+                <span class="yl-stamp__lbl">SELLO 01</span>
+                <span class="yl-stamp__amt">$46.000</span>
+                <span class="yl-stamp__pill is-active-pill">✓ ACTIVO</span>
+              </div>
+              <div class="yl-stamp is-filled" data-step="2" onclick="simularSelloYossico(2)">
+                <div class="yl-stamp__coin">
+                  <img src="img/rewards/sello-y-medallon.png" alt="Sello YOSSICO 02" class="yl-stamp__coin-img">
+                  <span class="yl-stamp__num">02</span>
+                </div>
+                <span class="yl-stamp__lbl">SELLO 02</span>
+                <span class="yl-stamp__amt">$92.000</span>
+                <span class="yl-stamp__pill is-active-pill">✓ ACTIVO</span>
+              </div>
+              <div class="yl-stamp is-filled" data-step="3" onclick="simularSelloYossico(3)">
+                <div class="yl-stamp__coin">
+                  <img src="img/rewards/sello-y-medallon.png" alt="Sello YOSSICO 03" class="yl-stamp__coin-img">
+                  <span class="yl-stamp__num">03</span>
+                </div>
+                <span class="yl-stamp__lbl">SELLO 03</span>
+                <span class="yl-stamp__amt">$138.000</span>
+                <span class="yl-stamp__pill is-active-pill">✓ ACTIVO</span>
+              </div>
+              <div class="yl-stamp is-filled" data-step="4" onclick="simularSelloYossico(4)">
+                <div class="yl-stamp__coin">
+                  <img src="img/rewards/sello-y-medallon.png" alt="Sello YOSSICO 04" class="yl-stamp__coin-img">
+                  <span class="yl-stamp__num">04</span>
+                </div>
+                <span class="yl-stamp__lbl">SELLO 04</span>
+                <span class="yl-stamp__amt">$184.000</span>
+                <span class="yl-stamp__pill is-active-pill">✓ ACTIVO</span>
+              </div>
+              <div class="yl-stamp is-filled" data-step="5" onclick="simularSelloYossico(5)">
+                <div class="yl-stamp__coin">
+                  <img src="img/rewards/sello-y-medallon.png" alt="Sello YOSSICO 05" class="yl-stamp__coin-img">
+                  <span class="yl-stamp__num">05</span>
+                </div>
+                <span class="yl-stamp__lbl">SELLO 05</span>
+                <span class="yl-stamp__amt">$230.000</span>
+                <span class="yl-stamp__pill is-highlight-pill">★ GRATIS</span>
+              </div>
+            </div>
           </div>
-          <div class="yl-stamp is-filled" data-step="2" onclick="simularSelloYossico(2)">
-            <span class="yl-stamp__lbl">Sello</span>
-            <span class="yl-stamp__num">02</span>
-            <span class="yl-stamp__amt">$92.000</span>
+          <div class="yl-stamp-summary-bar">
+            <span class="yl-stamp-summary-bar__lbl">Tu saldo</span>
+            <span class="yl-stamp-summary-bar__val" id="yl-sim-tray-val">$230.000 COP</span>
           </div>
-          <div class="yl-stamp is-filled" data-step="3" onclick="simularSelloYossico(3)">
-            <span class="yl-stamp__lbl">Sello</span>
-            <span class="yl-stamp__num">03</span>
-            <span class="yl-stamp__amt">$138.000</span>
-          </div>
-          <div class="yl-stamp is-filled" data-step="4" onclick="simularSelloYossico(4)">
-            <span class="yl-stamp__lbl">Sello</span>
-            <span class="yl-stamp__num">04</span>
-            <span class="yl-stamp__amt">$184.000</span>
-          </div>
-          <div class="yl-stamp is-filled" data-step="5" onclick="simularSelloYossico(5)">
-            <span class="yl-stamp__lbl">Sello</span>
-            <span class="yl-stamp__num">05</span>
-            <span class="yl-stamp__amt">$230.000</span>
-          </div>
+          <p class="yl-stamp-summary-note" id="yl-sim-tray-note">Tienes $230.000 COP para llevar un Set Core sin costo. Canjéalo en el Checkout.</p>
         </div>
 
         <div class="yl-lines-grid">
@@ -1973,12 +2094,42 @@
       const fmt = (v) => '$' + Math.max(0, v).toLocaleString('es-CO');
       document.querySelectorAll('#yl-stamps-grid .yl-stamp').forEach(el => {
         const s = parseInt(el.getAttribute('data-step'), 10);
-        el.classList.toggle('is-filled', s <= step);
+        const on = s <= step;
+        el.classList.toggle('is-filled', on);
+        const pill = el.querySelector('.yl-stamp__pill');
+        if (pill) {
+          pill.classList.remove('is-active-pill', 'is-highlight-pill');
+          if (on) {
+            if (s === 5) {
+              pill.textContent = '★ GRATIS';
+              pill.classList.add('is-highlight-pill');
+            } else if (s === step) {
+              pill.textContent = 'NUEVO';
+              pill.classList.add('is-highlight-pill');
+            } else {
+              pill.textContent = '✓ ACTIVO';
+              pill.classList.add('is-active-pill');
+            }
+          } else {
+            pill.textContent = s === 5 ? 'SET CORE' : 'PENDIENTE';
+          }
+        }
       });
       const countEl = document.getElementById('yl-sim-count-txt');
       const valEl = document.getElementById('yl-sim-value');
+      const trayVal = document.getElementById('yl-sim-tray-val');
+      const trayNote = document.getElementById('yl-sim-tray-note');
       if (countEl) countEl.textContent = step + ' de 5 sellos';
       if (valEl) valEl.textContent = fmt(acumulado) + ' COP';
+      if (trayVal) trayVal.textContent = fmt(acumulado) + ' COP';
+      if (trayNote) {
+        const faltan = 5 - step;
+        trayNote.textContent = faltan <= 0
+          ? 'Tienes $230.000 COP para llevar un Set Core sin costo. Canjéalo en el Checkout.'
+          : (faltan === 1
+            ? 'Te falta 1 compra para tu Set Core sin costo.'
+            : 'Te faltan ' + faltan + ' compras para tu Set Core sin costo.');
+      }
 
       const abonoStr = '−' + fmt(acumulado);
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };

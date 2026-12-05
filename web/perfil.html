@@ -932,13 +932,24 @@
 
                 const stampsHtml = [1, 2, 3, 4, 5].map(i => {
                     const on = info.sellos >= i;
-                    const bg = on
-                        ? 'background:#e5e3e0;border:1.5px solid #b5b2ae;color:#111111;box-shadow:0 4px 14px rgba(17,17,17,0.05);'
-                        : 'background:#f5f4f2;border:1.5px dashed #c8c6c3;color:#4a4a4a;';
-                    return `<div class="perfil-rw-stamp" style="${bg}">
-                        <span style="font-size:8px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;">Sello</span>
-                        <span class="prw-num" style="font-family:var(--font-display);font-size:32px;font-weight:500;line-height:1;">0${i}</span>
-                        <span class="prw-amt" style="font-size:10px;font-weight:600;">$${(i * 46000).toLocaleString('es-CO')}</span>
+                    const isLatest = on && (i === Math.min(info.sellos, 5));
+                    const pillTxt = on
+                        ? (i === 5 ? '★ GRATIS' : (isLatest ? 'NUEVO' : '✓ ACTIVO'))
+                        : (i === 5 ? 'SET CORE' : 'PENDIENTE');
+                    const pillStyle = on
+                        ? ((i === 5 || isLatest) ? 'background:#111111;color:#ffffff;border:1px solid #111111;' : 'background:#eeece8;color:#3a3835;border:1px solid #eeece8;')
+                        : 'background:#ffffff;color:#6e6b66;border:1px solid #d4d1cc;';
+                    const coinHtml = on
+                        ? `<img src="img/rewards/sello-y-medallon.png" alt="Sello 0${i}" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(20,16,12,0.18));">`
+                        : `<span class="prw-num" style="font-family:var(--font-display);font-size:26px;font-weight:400;color:#6b6761;line-height:1;">0${i}</span>`;
+                    const coinBoxStyle = on
+                        ? 'width:74px;height:74px;max-width:100%;aspect-ratio:1/1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:8px;'
+                        : 'width:74px;height:74px;max-width:100%;aspect-ratio:1/1;border-radius:50%;background:#f6f4f1;border:1.5px dashed #b5b1ab;display:flex;align-items:center;justify-content:center;margin-bottom:8px;';
+                    return `<div class="perfil-rw-stamp" style="padding:8px 2px;background:transparent;border:none;">
+                        <div style="${coinBoxStyle}">${coinHtml}</div>
+                        <span style="font-size:8px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:#5a5752;">SELLO 0${i}</span>
+                        <span class="prw-amt" style="font-size:11px;font-weight:500;color:#111111;margin:2px 0 6px;">$${(i * 46000).toLocaleString('es-CO')}</span>
+                        <span style="${pillStyle}font-size:7px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap;">${pillTxt}</span>
                     </div>`;
                 }).join('');
 

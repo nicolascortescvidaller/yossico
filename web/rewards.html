@@ -379,98 +379,167 @@
       line-height: 1.8;
     }
 
-    /* Slide 2: Interactive 5-Stamp Card (BEIGE SUAVE + CURVA + MÁS GRANDE EN ESCRITORIO) */
+    /* Slide 2: Interactive 5-Stamp Card — Fiel a la Carta de Estampillas Oficial YOSSICO */
+    .rw-stamp-tray {
+      background: #f6f4f1;
+      border: 1px solid #e2dfda;
+      border-radius: 22px;
+      padding: 32px 28px 28px;
+      margin-bottom: 32px;
+    }
+
+    .rw-stamp-tray__inner {
+      background: #ffffff;
+      border: 1px solid #e4e1dc;
+      border-radius: 18px;
+      padding: 32px 24px 28px;
+    }
+
     .rw-stamps-row {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 18px;
-      margin-bottom: 40px;
     }
 
     .rw-stamp-box {
-      border: 1.5px dashed #c8c6c3;
-      background: #f5f4f2;
-      border-radius: 18px;
-      min-height: 156px;
-      padding: 26px 14px;
+      background: transparent;
+      border: none;
+      padding: 6px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       text-align: center;
-      gap: 6px;
       cursor: pointer;
-      transition: transform 0.22s var(--ease-out), background 0.25s, border-color 0.25s, box-shadow 0.25s;
+      transition: transform 0.22s var(--ease-out);
       user-select: none;
-      color: var(--rw-muted);
+      color: var(--rw-ink);
     }
 
     .rw-stamp-box:hover {
-      border-color: #111111;
-      transform: translateY(-3px);
-      box-shadow: 0 6px 18px rgba(17, 17, 17, 0.06);
+      transform: translateY(-4px);
     }
 
-    .rw-stamp-box.is-on {
-      background: #e5e3e0;
-      border: 1.5px solid #b5b2ae;
-      color: var(--rw-ink);
-      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.05);
+    .rw-stamp-coin {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #f6f4f1;
+      border: 1.5px dashed #b5b1ab;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      position: relative;
+      transition: transform 0.25s var(--ease-out), border-color 0.25s;
+    }
+
+    .rw-stamp-box.is-on .rw-stamp-coin {
+      background: transparent;
+      border: none;
+    }
+
+    .rw-stamp-coin__img {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(20, 16, 12, 0.18));
+    }
+
+    .rw-stamp-box.is-on .rw-stamp-coin__img {
+      display: block;
+    }
+
+    .rw-stamp-coin__num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 400;
+      color: #6b6761;
+      line-height: 1;
+    }
+
+    .rw-stamp-box.is-on .rw-stamp-coin__num {
+      display: none;
     }
 
     .rw-stamp-box__label {
       font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--rw-muted);
-      display: block;
-    }
-
-    .rw-stamp-box.is-on .rw-stamp-box__label {
-      color: #2e2e2e;
-    }
-
-    .rw-stamp-box__num {
-      font-family: var(--font-display);
-      font-size: 44px;
       font-weight: 500;
-      line-height: 1;
-      color: var(--rw-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      margin: 4px 0;
-    }
-
-    .rw-stamp-box.is-on .rw-stamp-box__num {
-      color: var(--rw-ink);
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #5a5752;
+      display: block;
+      margin-bottom: 4px;
     }
 
     .rw-stamp-box__val {
-      font-size: 11.5px;
-      letter-spacing: 0.8px;
-      font-weight: 600;
-      color: var(--rw-body);
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      font-weight: 500;
+      color: #111111;
+      margin-bottom: 10px;
     }
 
-    .rw-stamp-box__state {
+    .rw-stamp-box__pill {
       font-size: 8.5px;
       font-weight: 600;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      margin-top: 4px;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(20, 18, 16, 0.08);
-      color: var(--rw-ink);
-      opacity: 0;
-      transition: opacity 0.2s;
+      background: #ffffff;
+      border: 1px solid #d4d1cc;
+      color: #6e6b66;
+      white-space: nowrap;
+      transition: all 0.2s;
     }
 
-    .rw-stamp-box.is-on .rw-stamp-box__state {
-      opacity: 1;
+    .rw-stamp-box__pill.is-active-pill {
+      background: #eeece8;
+      border-color: #eeece8;
+      color: #3a3835;
+    }
+
+    .rw-stamp-box__pill.is-highlight-pill {
+      background: #111111;
+      border-color: #111111;
+      color: #ffffff;
+    }
+
+    .rw-stamp-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 18px 4px;
+      margin-top: 22px;
+      border-top: 1px solid #dcd9d4;
+      border-bottom: 1px solid #dcd9d4;
+    }
+
+    .rw-stamp-summary-bar__lbl {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: #4a4a4a;
+    }
+
+    .rw-stamp-summary-bar__val {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 400;
+      color: #111111;
+      line-height: 1;
+    }
+
+    .rw-stamp-summary-note {
+      text-align: center;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 20px;
+      font-weight: 400;
+      color: #1a1816;
+      margin-top: 18px;
+      line-height: 1.4;
     }
 
     .rw-lines-grid {
@@ -756,33 +825,52 @@
       .rw-pillar {
         padding: 24px 18px;
       }
+      .rw-stamp-tray {
+        padding: 16px 12px 18px;
+        border-radius: 16px;
+        margin-bottom: 24px;
+      }
+      .rw-stamp-tray__inner {
+        padding: 18px 8px 16px;
+        border-radius: 14px;
+      }
       .rw-stamps-row {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 5px;
-        margin-bottom: 24px;
+        gap: 4px;
       }
       .rw-stamp-box {
         min-width: 0;
-        min-height: 88px;
-        border-radius: 10px;
-        padding: 10px 2px;
-        gap: 2px;
+        padding: 2px 1px;
+      }
+      .rw-stamp-coin {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 8px;
+      }
+      .rw-stamp-coin__num {
+        font-size: 19px;
       }
       .rw-stamp-box__label {
-        font-size: 7px;
-        letter-spacing: 0.8px;
-      }
-      .rw-stamp-box__num {
-        font-size: 22px;
-        margin: 2px 0;
+        font-size: 6.5px;
+        letter-spacing: 0.6px;
+        margin-bottom: 2px;
       }
       .rw-stamp-box__val {
         font-size: 8.5px;
         letter-spacing: 0;
         white-space: nowrap;
+        margin-bottom: 6px;
       }
-      .rw-stamp-box__state {
-        display: none;
+      .rw-stamp-box__pill {
+        font-size: 6px;
+        letter-spacing: 0.4px;
+        padding: 2px 5px;
+      }
+      .rw-stamp-summary-bar__val {
+        font-size: 24px;
+      }
+      .rw-stamp-summary-note {
+        font-size: 16px;
       }
       .rw-line-card {
         padding: 18px 16px;
@@ -959,38 +1047,63 @@
           </div>
         </div>
 
-        <!-- 5 Sellos Interactivos (Beige suave YOSSICO, puntas curvas y mayor presencia en escritorio) -->
-        <div class="rw-stamps-row" id="rw-stamps-row">
-          <div class="rw-stamp-box is-on" data-s="1" onclick="setSellosSimulador(1)">
-            <span class="rw-stamp-box__label">Sello</span>
-            <span class="rw-stamp-box__num">01</span>
-            <span class="rw-stamp-box__val">$46.000</span>
-            <span class="rw-stamp-box__state">✓ Activo</span>
+        <!-- Carta de 5 Sellos Oficial YOSSICO (Medallones metálicos Y + píldoras de estado) -->
+        <div class="rw-stamp-tray">
+          <div class="rw-stamp-tray__inner">
+            <div class="rw-stamps-row" id="rw-stamps-row">
+              <div class="rw-stamp-box is-on" data-s="1" onclick="setSellosSimulador(1)">
+                <div class="rw-stamp-coin">
+                  <img src="img/rewards/sello-y-medallon.png" alt="Sello YOSSICO 01" class="rw-stamp-coin__img">
+                  <span class="rw-stamp-coin__num">01</span>
+                </div>
+                <span class="rw-stamp-box__label">SELLO 01</span>
+                <span class="rw-stamp-box__val">$46.000</span>
+                <span class="rw-stamp-box__pill is-active-pill" data-pill="1">✓ ACTIVO</span>
+              </div>
+              <div class="rw-stamp-box is-on" data-s="2" onclick="setSellosSimulador(2)">
+                <div class="rw-stamp-coin">
+                  <img src="img/rewards/sello-y-medallon.png" alt="Sello YOSSICO 02" class="rw-stamp-coin__img">
+                  <span class="rw-stamp-coin__num">02</span>
+                </div>
+                <span class="rw-stamp-box__label">SELLO 02</span>
+                <span class="rw-stamp-box__val">$92.000</span>
+                <span class="rw-stamp-box__pill is-active-pill" data-pill="2">✓ ACTIVO</span>
+              </div>
+              <div class="rw-stamp-box is-on" data-s="3" onclick="setSellosSimulador(3)">
+                <div class="rw-stamp-coin">
+                  <img src="img/rewards/sello-y-medallon.png" alt="Sello YOSSICO 03" class="rw-stamp-coin__img">
+                  <span class="rw-stamp-coin__num">03</span>
+                </div>
+                <span class="rw-stamp-box__label">SELLO 03</span>
+                <span class="rw-stamp-box__val">$138.000</span>
+                <span class="rw-stamp-box__pill is-active-pill" data-pill="3">✓ ACTIVO</span>
+              </div>
+              <div class="rw-stamp-box is-on" data-s="4" onclick="setSellosSimulador(4)">
+                <div class="rw-stamp-coin">
+                  <img src="img/rewards/sello-y-medallon.png" alt="Sello YOSSICO 04" class="rw-stamp-coin__img">
+                  <span class="rw-stamp-coin__num">04</span>
+                </div>
+                <span class="rw-stamp-box__label">SELLO 04</span>
+                <span class="rw-stamp-box__val">$184.000</span>
+                <span class="rw-stamp-box__pill is-active-pill" data-pill="4">✓ ACTIVO</span>
+              </div>
+              <div class="rw-stamp-box is-on" data-s="5" onclick="setSellosSimulador(5)">
+                <div class="rw-stamp-coin">
+                  <img src="img/rewards/sello-y-medallon.png" alt="Sello YOSSICO 05" class="rw-stamp-coin__img">
+                  <span class="rw-stamp-coin__num">05</span>
+                </div>
+                <span class="rw-stamp-box__label">SELLO 05</span>
+                <span class="rw-stamp-box__val">$230.000</span>
+                <span class="rw-stamp-box__pill is-highlight-pill" data-pill="5">★ GRATIS</span>
+              </div>
+            </div>
           </div>
-          <div class="rw-stamp-box is-on" data-s="2" onclick="setSellosSimulador(2)">
-            <span class="rw-stamp-box__label">Sello</span>
-            <span class="rw-stamp-box__num">02</span>
-            <span class="rw-stamp-box__val">$92.000</span>
-            <span class="rw-stamp-box__state">✓ Activo</span>
+
+          <div class="rw-stamp-summary-bar">
+            <span class="rw-stamp-summary-bar__lbl">Tu saldo</span>
+            <span class="rw-stamp-summary-bar__val" id="rw-sim-tray-val">$230.000 COP</span>
           </div>
-          <div class="rw-stamp-box is-on" data-s="3" onclick="setSellosSimulador(3)">
-            <span class="rw-stamp-box__label">Sello</span>
-            <span class="rw-stamp-box__num">03</span>
-            <span class="rw-stamp-box__val">$138.000</span>
-            <span class="rw-stamp-box__state">✓ Activo</span>
-          </div>
-          <div class="rw-stamp-box is-on" data-s="4" onclick="setSellosSimulador(4)">
-            <span class="rw-stamp-box__label">Sello</span>
-            <span class="rw-stamp-box__num">04</span>
-            <span class="rw-stamp-box__val">$184.000</span>
-            <span class="rw-stamp-box__state">✓ Activo</span>
-          </div>
-          <div class="rw-stamp-box is-on" data-s="5" onclick="setSellosSimulador(5)">
-            <span class="rw-stamp-box__label">Sello</span>
-            <span class="rw-stamp-box__num">05</span>
-            <span class="rw-stamp-box__val">$230.000</span>
-            <span class="rw-stamp-box__state">★ Gratis</span>
-          </div>
+          <p class="rw-stamp-summary-note" id="rw-sim-tray-note">Tienes $230.000 COP para llevar un Set Core sin costo. Canjéalo en el Checkout.</p>
         </div>
 
         <!-- 3 Tarjetas de Línea: Core, Essentials, Signature -->
@@ -1170,11 +1283,41 @@
 
       document.querySelectorAll('#rw-stamps-row .rw-stamp-box').forEach(box => {
         const s = parseInt(box.getAttribute('data-s'), 10);
-        box.classList.toggle('is-on', s <= n);
+        const on = s <= n;
+        box.classList.toggle('is-on', on);
+        const pill = box.querySelector('.rw-stamp-box__pill');
+        if (pill) {
+          pill.classList.remove('is-active-pill', 'is-highlight-pill');
+          if (on) {
+            if (s === 5) {
+              pill.textContent = '★ GRATIS';
+              pill.classList.add('is-highlight-pill');
+            } else if (s === n) {
+              pill.textContent = 'NUEVO';
+              pill.classList.add('is-highlight-pill');
+            } else {
+              pill.textContent = '✓ ACTIVO';
+              pill.classList.add('is-active-pill');
+            }
+          } else {
+            pill.textContent = s === 5 ? 'SET CORE' : 'PENDIENTE';
+          }
+        }
       });
 
       document.getElementById('rw-sim-total').textContent = fmt(acum) + ' COP';
       document.getElementById('rw-sim-stamps-lbl').textContent = n + ' de 5 sellos activos';
+      const trayVal = document.getElementById('rw-sim-tray-val');
+      const trayNote = document.getElementById('rw-sim-tray-note');
+      if (trayVal) trayVal.textContent = fmt(acum) + ' COP';
+      if (trayNote) {
+        const faltan = 5 - n;
+        trayNote.textContent = faltan <= 0
+          ? 'Tienes $230.000 COP para llevar un Set Core sin costo. Canjéalo en el Checkout.'
+          : (faltan === 1
+            ? 'Te falta 1 compra para tu Set Core sin costo.'
+            : 'Te faltan ' + faltan + ' compras para tu Set Core sin costo.');
+      }
 
       const abonoStr = '−' + fmt(acum);
       document.getElementById('rw-abono-core').textContent = abonoStr;

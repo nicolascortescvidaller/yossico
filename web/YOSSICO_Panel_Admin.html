@@ -13636,10 +13636,11 @@ window.renderPuntosLoyalty = function() {
     const stampsBoxes = [];
     for (let i = 1; i <= meta; i++) {
       const filled = c.sellosActivos >= i;
-      const bg = filled
-        ? 'background:#e5e3e0;color:#111111;border-color:#b5b2ae;'
-        : 'background:#f5f4f2;color:#666666;border:1px dashed #c8c6c3;';
-      stampsBoxes.push(`<span title="Sello 0${i}: $${(i * cfg.bonoPorSello).toLocaleString('es-CO')} COP" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;font-size:0.68rem;font-weight:700;letter-spacing:0.3px;border:1.5px solid;${bg}">0${i}</span>`);
+      if (filled) {
+        stampsBoxes.push(`<span title="Sello 0${i}: $${(i * cfg.bonoPorSello).toLocaleString('es-CO')} COP" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;"><img src="img/rewards/sello-y-medallon.png" alt="0${i}" style="width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.18));"></span>`);
+      } else {
+        stampsBoxes.push(`<span title="Sello 0${i} pendiente" style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-size:0.64rem;font-weight:600;background:#f6f4f1;color:#6b6761;border:1.5px dashed #b5b1ab;">0${i}</span>`);
+      }
     }
 
     const difCore = Math.max(0, PRECIO_LINEA_CORE - c.saldoCop);
@@ -13682,6 +13683,7 @@ window.renderPuntosLoyalty = function() {
           <button type="button" class="btn btn-gris btn-sm" onclick="modificarSelloClienta('${c.key}', 1)" title="Sumar +1 Sello (+$${cfg.bonoPorSello.toLocaleString('es-CO')} COP)" style="padding:4px 9px;border-radius:0;font-size:0.6rem;letter-spacing:1px;text-transform:uppercase;font-weight:600;color:var(--negro);">+1 Sello</button>
           <button type="button" class="btn btn-negro btn-sm" onclick="redimirPremioClienta('${c.key}')" title="Redimir saldo acumulado o canjear por uniforme" style="padding:4px 10px;border-radius:0;background:var(--negro);color:var(--blanco);font-size:0.6rem;letter-spacing:1px;text-transform:uppercase;font-weight:600;">Canjear</button>
           <button type="button" class="btn btn-gris btn-sm" onclick="enviarTarjetaSellosWA('${c.key}')" title="Enviar estado de sellos y código por WhatsApp" style="padding:4px 9px;border-radius:0;font-size:0.6rem;letter-spacing:1px;text-transform:uppercase;font-weight:600;">WhatsApp</button>
+          ${c.sellosActivos > 0 ? `<a href="img/rewards/tarjeta-sello-${Math.min(5, c.sellosActivos)}.png" target="_blank" download="YOSSICO_Tarjeta_${Math.min(5, c.sellosActivos)}_de_5.png" class="btn btn-gris btn-sm" title="Descargar carta oficial de ${Math.min(5, c.sellosActivos)} de 5 sellos" style="padding:4px 8px;border-radius:0;font-size:0.6rem;letter-spacing:1px;text-transform:uppercase;font-weight:600;text-decoration:none;">🖼 Tarjeta</a>` : ''}
         </div>
       </td>
     </tr>`;
