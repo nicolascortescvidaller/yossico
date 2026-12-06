@@ -127,6 +127,26 @@ serve(async (req) => {
                 ${totalRow}
               </table>
 
+              <!-- YOSSICO Rewards: Estampilla de Compra Oficial -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin:32px 0 0;">
+                <tr>
+                  <td style="background:#f6f4f1; border:1px solid #e2dfda; border-radius:14px; padding:26px 28px; text-align:center;">
+                    <p style="margin:0 0 10px; font-size:9px; letter-spacing:3.5px; text-transform:uppercase; color:#5a5752;">YOSSICO REWARDS · ESTAMPILLA DE COMPRA</p>
+                    <img src="https://yossico.com/img/rewards/sello-y-medallon.png" alt="Estampilla YOSSICO Rewards" width="84" height="84" style="display:block; margin:0 auto 14px; border:0;">
+                    <p style="margin:0 0 8px; font-size:20px; font-family:Georgia, serif; color:#111111;">
+                      Sumaste +$${((items.reduce((acc: number, it: { qty?: number; cantidad?: number }) => acc + (Number(it.qty || it.cantidad) || 1), 0) || 1) * 46000).toLocaleString("es-CO")} COP consumibles
+                    </p>
+                    <p style="margin:0 0 18px; font-size:12px; color:#3d3a36; line-height:1.7;">
+                      Cada uniforme YOSSICO acredita 1 sello (+$46.000 COP). Al completar 5 sellos ($230.000 COP) llevas un Set Línea Core sin costo.
+                    </p>
+                    <a href="https://yossico.com/rewards.html"
+                       style="display:inline-block; padding:11px 24px; background:#111111; color:#ffffff; text-decoration:none; border-radius:999px; font-size:9px; letter-spacing:2.5px; text-transform:uppercase;">
+                      Consultar mi tarjeta de sellos →
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
               <!-- Shipping info -->
               <table width="100%" cellpadding="0" cellspacing="0" style="margin:36px 0 0;">
                 <tr>
