@@ -1400,25 +1400,31 @@
     .yl-tab.is-active .yl-tab__lbl {
       color: var(--white);
     }
+    .yl-slides-stage {
+      display: grid;
+      align-items: center;
+    }
     .yl-slide {
-      display: none;
-      padding: 52px 56px 44px;
-      animation: ylSlideFade 0.35s var(--ease-out);
+      grid-area: 1 / 1;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      padding: 36px 48px 32px;
+      transition: opacity 0.28s var(--ease-out);
     }
     .yl-slide.is-active {
-      display: block;
-    }
-    @keyframes ylSlideFade {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
     }
     .yl-slide__top {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 24px;
-      padding-bottom: 24px;
-      margin-bottom: 36px;
+      gap: 20px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
@@ -1495,29 +1501,29 @@
       color: #2a2724;
       line-height: 1.8;
     }
-    /* Slide 2: 5 Stamps — Fiel a la Carta de Estampillas Oficial YOSSICO */
+    /* Slide 2: 5 Stamps — Compacto para que todo quepa sin perder Anterior/Siguiente */
     .yl-stamp-tray {
       background: #f6f4f1;
       border: 1px solid #e2dfda;
-      border-radius: 22px;
-      padding: 30px 26px 26px;
-      margin-bottom: 28px;
+      border-radius: 18px;
+      padding: 18px 20px 16px;
+      margin-bottom: 18px;
     }
     .yl-stamp-tray__inner {
       background: #ffffff;
       border: 1px solid #e4e1dc;
-      border-radius: 18px;
-      padding: 30px 22px 26px;
+      border-radius: 14px;
+      padding: 18px 16px 14px;
     }
     .yl-stamps-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 16px;
+      gap: 12px;
     }
     .yl-stamp {
       background: transparent;
       border: none;
-      padding: 6px 4px;
+      padding: 4px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1529,18 +1535,18 @@
       color: #111111;
     }
     .yl-stamp:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
     }
     .yl-stamp__coin {
-      width: 92px;
-      height: 92px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       background: #f6f4f1;
       border: 1.5px dashed #b5b1ab;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
     .yl-stamp.is-filled .yl-stamp__coin {
       background: transparent;
@@ -1608,18 +1614,18 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 16px 4px;
-      margin-top: 20px;
+      padding: 10px 4px;
+      margin-top: 12px;
       border-top: 1px solid #dcd9d4;
       border-bottom: 1px solid #dcd9d4;
     }
     .yl-stamp-summary-bar__lbl {
-      font-size: 13px;
+      font-size: 12px;
       color: #4a4a4a;
     }
     .yl-stamp-summary-bar__val {
       font-family: var(--font-display);
-      font-size: 32px;
+      font-size: 26px;
       font-weight: 400;
       color: #111111;
       line-height: 1;
@@ -1628,19 +1634,19 @@
       text-align: center;
       font-family: var(--font-display);
       font-style: italic;
-      font-size: 19px;
+      font-size: 16.5px;
       color: #1a1816;
-      margin-top: 16px;
+      margin-top: 10px;
     }
     .yl-lines-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
     .yl-line-box {
       border: 1px solid #c8c6c3;
       border-radius: 12px;
-      padding: 22px 24px;
+      padding: 14px 18px;
       background: var(--white);
     }
     .yl-line-box.is-free {
@@ -1796,8 +1802,18 @@
         border-bottom: 1px solid var(--border);
         padding: 14px 16px;
       }
+      .yl-slides-stage {
+        display: block;
+      }
       .yl-slide {
+        display: none;
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
         padding: 26px 16px 22px;
+      }
+      .yl-slide.is-active {
+        display: block;
       }
       .yl-slide__top {
         margin-bottom: 24px;
@@ -1912,6 +1928,8 @@
         </button>
       </div>
 
+      <!-- Contenedor de altura unificada (0 saltos entre slides) -->
+      <div class="yl-slides-stage">
       <!-- SLIDE 01: EL RITUAL -->
       <div class="yl-slide is-active" id="yl-home-slide-0">
         <div class="yl-slide__top">
@@ -2065,6 +2083,8 @@
         </div>
       </div>
 
+      </div><!-- /yl-slides-stage -->
+
       <!-- Footer de Navegación de Slides -->
       <div class="yl-footer">
         <div class="yl-dots">
@@ -2089,16 +2109,15 @@
       document.querySelectorAll('#yossico-loyalty .yl-dot').forEach((d, i) => d.classList.toggle('is-active', i === _ylHomeSlide));
       const c = document.getElementById('yl-home-counter');
       if (c) c.textContent = '0' + (_ylHomeSlide + 1) + ' / 03';
-      // Evita saltos de scroll hacia la siguiente sección ("Por qué YOSSICO es diferente") cuando cambia la altura del slide
-      const deck = document.querySelector('#yossico-loyalty .yl-deck');
-      if (deck) {
-        requestAnimationFrame(() => {
-          const rect = deck.getBoundingClientRect();
-          if (rect.top < 95 || rect.bottom < window.innerHeight * 0.55) {
-            const targetY = Math.max(0, rect.top + window.scrollY - 115);
-            window.scrollTo({ top: targetY, behavior: 'smooth' });
-          }
-        });
+      // En móvil (donde la altura puede variar) mantener el módulo enfocado; en escritorio la altura es idéntica y no salta
+      if (window.innerWidth <= 640) {
+        const deck = document.querySelector('#yossico-loyalty .yl-deck');
+        if (deck) {
+          requestAnimationFrame(() => {
+            const rect = deck.getBoundingClientRect();
+            if (rect.top < 80) window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - 95), behavior: 'smooth' });
+          });
+        }
       }
     };
     window.moverSlideHomeRewards = function(d) {

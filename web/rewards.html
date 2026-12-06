@@ -269,28 +269,34 @@
       justify-content: space-between;
     }
 
+    .rw-slides-stage {
+      display: grid;
+      align-items: center;
+    }
+
     .rw-slide {
-      display: none;
-      padding: 58px 56px 48px;
-      animation: rwFade 0.35s var(--ease-out);
+      grid-area: 1 / 1;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      padding: 36px 48px 32px;
+      transition: opacity 0.28s var(--ease-out);
     }
 
     .rw-slide.is-active {
-      display: block;
-    }
-
-    @keyframes rwFade {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
     }
 
     .rw-slide__head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 24px;
-      margin-bottom: 42px;
-      padding-bottom: 24px;
+      gap: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--rw-hairline);
       flex-wrap: wrap;
     }
@@ -379,32 +385,32 @@
       line-height: 1.8;
     }
 
-    /* Slide 2: Interactive 5-Stamp Card — Fiel a la Carta de Estampillas Oficial YOSSICO */
+    /* Slide 2: Interactive 5-Stamp Card — Compacto y de altura unificada */
     .rw-stamp-tray {
       background: #f6f4f1;
       border: 1px solid #e2dfda;
-      border-radius: 22px;
-      padding: 32px 28px 28px;
-      margin-bottom: 32px;
+      border-radius: 18px;
+      padding: 18px 20px 16px;
+      margin-bottom: 18px;
     }
 
     .rw-stamp-tray__inner {
       background: #ffffff;
       border: 1px solid #e4e1dc;
-      border-radius: 18px;
-      padding: 32px 24px 28px;
+      border-radius: 14px;
+      padding: 18px 16px 14px;
     }
 
     .rw-stamps-row {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 18px;
+      gap: 12px;
     }
 
     .rw-stamp-box {
       background: transparent;
       border: none;
-      padding: 6px 4px;
+      padding: 4px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -417,19 +423,19 @@
     }
 
     .rw-stamp-box:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
     }
 
     .rw-stamp-coin {
-      width: 96px;
-      height: 96px;
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
       background: #f6f4f1;
       border: 1.5px dashed #b5b1ab;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
       position: relative;
       transition: transform 0.25s var(--ease-out), border-color 0.25s;
     }
@@ -511,21 +517,21 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 18px 4px;
-      margin-top: 22px;
+      padding: 10px 4px;
+      margin-top: 12px;
       border-top: 1px solid #dcd9d4;
       border-bottom: 1px solid #dcd9d4;
     }
 
     .rw-stamp-summary-bar__lbl {
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 400;
       color: #4a4a4a;
     }
 
     .rw-stamp-summary-bar__val {
       font-family: var(--font-display);
-      font-size: 34px;
+      font-size: 26px;
       font-weight: 400;
       color: #111111;
       line-height: 1;
@@ -535,23 +541,23 @@
       text-align: center;
       font-family: var(--font-display);
       font-style: italic;
-      font-size: 20px;
+      font-size: 16.5px;
       font-weight: 400;
       color: #1a1816;
-      margin-top: 18px;
+      margin-top: 10px;
       line-height: 1.4;
     }
 
     .rw-lines-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 14px;
     }
 
     .rw-line-card {
       border: 1px solid var(--rw-hairline);
       border-radius: 12px;
-      padding: 24px 26px;
+      padding: 14px 18px;
       background: #ffffff;
       display: flex;
       flex-direction: column;
@@ -807,8 +813,18 @@
         border-bottom: 1px solid var(--rw-hairline);
         padding: 14px 16px;
       }
+      .rw-slides-stage {
+        display: block;
+      }
       .rw-slide {
+        display: none;
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
         padding: 26px 16px 22px;
+      }
+      .rw-slide.is-active {
+        display: block;
       }
       .rw-slide__head {
         margin-bottom: 26px;
@@ -1002,6 +1018,7 @@
     </div>
 
     <div class="rw-viewport">
+      <div class="rw-slides-stage">
       <!-- SLIDE 01: EL RITUAL (CÓMO FUNCIONA EN 3 PASOS CORTOS) -->
       <section class="rw-slide is-active" id="rw-slide-0">
         <div class="rw-slide__head">
@@ -1176,6 +1193,8 @@
         </div>
       </section>
 
+      </div><!-- /rw-slides-stage -->
+
       <!-- Barra Inferior del Deck (Navegación de Slides) -->
       <div class="rw-deck-footer">
         <div class="rw-dots">
@@ -1273,15 +1292,14 @@
       document.querySelectorAll('.rw-dot').forEach((d, i) => d.classList.toggle('is-active', i === _rwSlideIdx));
       const cnt = document.getElementById('rw-slide-counter');
       if (cnt) cnt.textContent = '0' + (_rwSlideIdx + 1) + ' / 03';
-      const deck = document.querySelector('.rw-deck');
-      if (deck) {
-        requestAnimationFrame(() => {
-          const rect = deck.getBoundingClientRect();
-          if (rect.top < 95 || rect.bottom < window.innerHeight * 0.55) {
-            const targetY = Math.max(0, rect.top + window.scrollY - 115);
-            window.scrollTo({ top: targetY, behavior: 'smooth' });
-          }
-        });
+      if (window.innerWidth <= 640) {
+        const deck = document.querySelector('.rw-deck');
+        if (deck) {
+          requestAnimationFrame(() => {
+            const rect = deck.getBoundingClientRect();
+            if (rect.top < 80) window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - 95), behavior: 'smooth' });
+          });
+        }
       }
     };
 
