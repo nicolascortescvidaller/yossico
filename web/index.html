@@ -1409,7 +1409,7 @@
       visibility: hidden;
       opacity: 0;
       pointer-events: none;
-      padding: 36px 48px 32px;
+      padding: 28px 44px 24px;
       transition: opacity 0.28s var(--ease-out);
     }
     .yl-slide.is-active {
@@ -1423,8 +1423,8 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 20px;
-      padding-bottom: 18px;
-      margin-bottom: 24px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
@@ -1501,29 +1501,29 @@
       color: #2a2724;
       line-height: 1.8;
     }
-    /* Slide 2: 5 Stamps — Compacto para que todo quepa sin perder Anterior/Siguiente */
+    /* Slide 2: 5 Stamps — Compacto para altura corta y botones siempre visibles */
     .yl-stamp-tray {
       background: #f6f4f1;
       border: 1px solid #e2dfda;
-      border-radius: 18px;
-      padding: 18px 20px 16px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 14px 16px 12px;
+      margin-bottom: 12px;
     }
     .yl-stamp-tray__inner {
       background: #ffffff;
       border: 1px solid #e4e1dc;
-      border-radius: 14px;
-      padding: 18px 16px 14px;
+      border-radius: 12px;
+      padding: 14px 12px 10px;
     }
     .yl-stamps-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
     .yl-stamp {
       background: transparent;
       border: none;
-      padding: 4px 2px;
+      padding: 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1538,15 +1538,15 @@
       transform: translateY(-3px);
     }
     .yl-stamp__coin {
-      width: 72px;
-      height: 72px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       background: #f6f4f1;
       border: 1.5px dashed #b5b1ab;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .yl-stamp.is-filled .yl-stamp__coin {
       background: transparent;
@@ -1557,14 +1557,14 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 8px 14px rgba(20, 16, 12, 0.18));
+      filter: drop-shadow(0 6px 12px rgba(20, 16, 12, 0.16));
     }
     .yl-stamp.is-filled .yl-stamp__coin-img {
       display: block;
     }
     .yl-stamp__num {
       font-family: var(--font-display);
-      font-size: 30px;
+      font-size: 24px;
       font-weight: 400;
       line-height: 1;
       color: #6b6761;
@@ -1573,27 +1573,27 @@
       display: none;
     }
     .yl-stamp__lbl {
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 500;
-      letter-spacing: 2.2px;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: #5a5752;
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     .yl-stamp__amt {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       color: #111111;
-      margin-bottom: 9px;
+      margin-bottom: 6px;
     }
     .yl-stamp__pill {
-      font-size: 8.5px;
+      font-size: 8px;
       font-weight: 600;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
       background: #ffffff;
       border: 1px solid #d4d1cc;
@@ -1613,88 +1613,110 @@
     .yl-stamp-summary-bar {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      padding: 10px 4px;
-      margin-top: 12px;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 4px 2px;
+      margin-top: 10px;
       border-top: 1px solid #dcd9d4;
-      border-bottom: 1px solid #dcd9d4;
+    }
+    .yl-stamp-summary-note {
+      text-align: left;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 14.5px;
+      color: #1a1816;
+      margin: 0;
+    }
+    .yl-stamp-summary-bar__right {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-left: auto;
+      white-space: nowrap;
     }
     .yl-stamp-summary-bar__lbl {
-      font-size: 12px;
-      color: #4a4a4a;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #5a5752;
     }
     .yl-stamp-summary-bar__val {
       font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 400;
+      font-size: 22px;
+      font-weight: 500;
       color: #111111;
       line-height: 1;
-    }
-    .yl-stamp-summary-note {
-      text-align: center;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 16.5px;
-      color: #1a1816;
-      margin-top: 10px;
     }
     .yl-lines-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 12px;
     }
     .yl-line-box {
       border: 1px solid #c8c6c3;
       border-radius: 12px;
-      padding: 14px 18px;
+      padding: 11px 15px;
       background: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
     .yl-line-box.is-free {
       background: #e5e3e0;
       border: 1.5px solid #b5b2ae;
     }
+    .yl-line-box__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
     .yl-line-box__tag {
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 600;
-      letter-spacing: 3px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
       color: #4a4a4a;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     .yl-line-box__name {
       font-family: var(--font-display);
-      font-size: 24px;
+      font-size: 18px;
       font-weight: 500;
+      line-height: 1.1;
       color: #111111;
-      margin-bottom: 14px;
+      margin: 0;
     }
-    .yl-line-box__row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: #2e2e2e;
-      padding: 6px 0;
-      border-top: 1px solid #c8c6c3;
+    .yl-line-box__pay {
+      text-align: right;
+      flex-shrink: 0;
     }
-    .yl-line-box__total {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-top: 10px;
-      margin-top: 4px;
-      border-top: 1.5px solid #141210;
-      font-size: 9.5px;
+    .yl-line-box__pay-lbl {
+      display: block;
+      font-size: 8px;
       font-weight: 600;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
+      color: #5a5752;
+      margin-bottom: 2px;
+    }
+    .yl-line-box__pay strong {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.05;
       color: #141210;
     }
-    .yl-line-box__total strong {
-      font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: 0;
-      color: #141210;
+    .yl-line-box__meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #4a4a4a;
+      padding-top: 6px;
+      border-top: 1px solid #d4d1cc;
     }
     /* Slide 3: Lookup */
     .yl-lookup-box {
@@ -2028,33 +2050,62 @@
             </div>
           </div>
           <div class="yl-stamp-summary-bar">
-            <span class="yl-stamp-summary-bar__lbl">Tu saldo</span>
-            <span class="yl-stamp-summary-bar__val" id="yl-sim-tray-val">$230.000 COP</span>
+            <p class="yl-stamp-summary-note" id="yl-sim-tray-note">Tienes $230.000 COP para llevar un Set Core sin costo. Canjéalo en el Checkout.</p>
+            <div class="yl-stamp-summary-bar__right">
+              <span class="yl-stamp-summary-bar__lbl">Tu saldo</span>
+              <span class="yl-stamp-summary-bar__val" id="yl-sim-tray-val">$230.000 COP</span>
+            </div>
           </div>
-          <p class="yl-stamp-summary-note" id="yl-sim-tray-note">Tienes $230.000 COP para llevar un Set Core sin costo. Canjéalo en el Checkout.</p>
         </div>
 
         <div class="yl-lines-grid">
           <div class="yl-line-box is-free" id="yl-card-core">
-            <div class="yl-line-box__tag">Línea Core</div>
-            <div class="yl-line-box__name">Bogotá · Manta</div>
-            <div class="yl-line-box__row"><span>Precio web</span><span>$229.900</span></div>
-            <div class="yl-line-box__row"><span>Tu saldo</span><span id="yl-abono-core">−$230.000</span></div>
-            <div class="yl-line-box__total"><span>A pagar</span><strong id="yl-rest-core">$0 (Gratis)</strong></div>
+            <div class="yl-line-box__head">
+              <div>
+                <div class="yl-line-box__tag">Línea Core</div>
+                <div class="yl-line-box__name">Bogotá · Manta</div>
+              </div>
+              <div class="yl-line-box__pay">
+                <span class="yl-line-box__pay-lbl">A pagar</span>
+                <strong id="yl-rest-core">$0 (Gratis)</strong>
+              </div>
+            </div>
+            <div class="yl-line-box__meta">
+              <span>Web $229.900</span>
+              <span>Saldo <strong id="yl-abono-core" style="font-weight:600;color:#141210;">−$230.000</strong></span>
+            </div>
           </div>
           <div class="yl-line-box">
-            <div class="yl-line-box__tag">Línea Essentials</div>
-            <div class="yl-line-box__name">Oslo · Lima</div>
-            <div class="yl-line-box__row"><span>Precio web</span><span>$275.900</span></div>
-            <div class="yl-line-box__row"><span>Tu saldo</span><span id="yl-abono-ess">−$230.000</span></div>
-            <div class="yl-line-box__total"><span>A pagar</span><strong id="yl-rest-ess">$45.900</strong></div>
+            <div class="yl-line-box__head">
+              <div>
+                <div class="yl-line-box__tag">Línea Essentials</div>
+                <div class="yl-line-box__name">Oslo · Lima</div>
+              </div>
+              <div class="yl-line-box__pay">
+                <span class="yl-line-box__pay-lbl">A pagar</span>
+                <strong id="yl-rest-ess">$45.900</strong>
+              </div>
+            </div>
+            <div class="yl-line-box__meta">
+              <span>Web $275.900</span>
+              <span>Saldo <strong id="yl-abono-ess" style="font-weight:600;color:#141210;">−$230.000</strong></span>
+            </div>
           </div>
           <div class="yl-line-box">
-            <div class="yl-line-box__tag">Línea Signature</div>
-            <div class="yl-line-box__name">Milan · Kyoto</div>
-            <div class="yl-line-box__row"><span>Precio web</span><span>$339.900</span></div>
-            <div class="yl-line-box__row"><span>Tu saldo</span><span id="yl-abono-sig">−$230.000</span></div>
-            <div class="yl-line-box__total"><span>A pagar</span><strong id="yl-rest-sig">$109.900</strong></div>
+            <div class="yl-line-box__head">
+              <div>
+                <div class="yl-line-box__tag">Línea Signature</div>
+                <div class="yl-line-box__name">Milan · Kyoto</div>
+              </div>
+              <div class="yl-line-box__pay">
+                <span class="yl-line-box__pay-lbl">A pagar</span>
+                <strong id="yl-rest-sig">$109.900</strong>
+              </div>
+            </div>
+            <div class="yl-line-box__meta">
+              <span>Web $339.900</span>
+              <span>Saldo <strong id="yl-abono-sig" style="font-weight:600;color:#141210;">−$230.000</strong></span>
+            </div>
           </div>
         </div>
       </div>
