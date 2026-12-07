@@ -801,16 +801,32 @@
         .pd__guide-title { font-family: var(--font-body); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin: 6px 0 0; }
         .pd__guide-link { font-family: var(--font-body); font-size: 12px; color: var(--black); }
 
-        .pd-wiz__set { display: flex; gap: 14px; align-items: center; background: #f6f6f4; border: 1px solid rgba(17,17,17,0.08); border-radius: 16px; padding: 10px; margin-bottom: 22px; }
-        .pd-wiz__set img { width: 60px; height: 76px; border-radius: 10px; object-fit: cover; object-position: top; background: var(--off-white); }
-        .pd-wiz__set-name { font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--black); margin: 0 0 4px; }
-        .pd-wiz__set-stock { font-family: var(--font-body); font-size: 11px; color: #2f7d52; margin: 0; }
-        .pd-wiz__label { font-family: var(--font-body); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin: 0 0 10px; }
-        .pd-wiz__qty { display: flex; gap: 8px; }
-        .pd-wiz__qty button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(17,17,17,0.18); background: rgba(255,255,255,0.35); font-family: var(--font-body); font-size: 13px; cursor: pointer; transition: all 0.25s; }
-        .pd-wiz__qty button:hover { border-color: rgba(17,17,17,0.45); background: rgba(255,255,255,0.6); }
-        .pd-wiz__qty button.is-on { background: var(--black); color: var(--white); border-color: var(--black); }
-        .pd-wiz__more { font-family: var(--font-body); font-size: 11px; color: var(--gray); margin: 10px 0 20px; }
+        .pd-wiz__adding { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #f6f4f1; border: 1px solid rgba(17,17,17,0.1); border-radius: 12px; padding: 10px 14px; margin: 12px 0 4px; font-family: var(--font-body); font-size: 12px; color: var(--black); }
+        .pd-wiz__adding[hidden] { display: none; }
+        .pd-wiz__adding-cancel { background: none; border: none; padding: 0; cursor: pointer; font-family: var(--font-body); font-size: 11px; color: var(--gray); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+        .pd-wiz__adding-cancel:hover { color: var(--black); }
+        .pd-wiz__sets-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+        .pd-wiz__set { display: flex; gap: 12px; align-items: center; justify-content: space-between; background: #f6f6f4; border: 1px solid rgba(17,17,17,0.08); border-radius: 16px; padding: 10px 12px; margin-bottom: 0; transition: border-color 0.2s; }
+        .pd-wiz__set:hover { border-color: rgba(17,17,17,0.2); }
+        .pd-wiz__set-left { display: flex; gap: 12px; align-items: center; min-width: 0; flex: 1; cursor: pointer; }
+        .pd-wiz__set img { width: 52px; height: 66px; border-radius: 10px; object-fit: cover; object-position: top; background: var(--off-white); flex-shrink: 0; }
+        .pd-wiz__set-info { min-width: 0; }
+        .pd-wiz__set-name { display: flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--black); margin: 0 0 3px; flex-wrap: wrap; }
+        .pd-wiz__set-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18); }
+        .pd-wiz__set-meta { font-family: var(--font-body); font-size: 11px; color: var(--gray); margin: 0; }
+        .pd-wiz__set-stock { font-family: var(--font-body); font-size: 10.5px; color: #2f7d52; margin: 2px 0 0; }
+        .pd-wiz__set-stock.is-low { color: #b03a2e; }
+        .pd-wiz__set-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .pd-wiz__stepper { display: inline-flex; align-items: center; border: 1px solid rgba(17,17,17,0.18); border-radius: 999px; background: #ffffff; height: 32px; overflow: hidden; }
+        .pd-wiz__stepper button { width: 28px; height: 30px; border: none; background: transparent; cursor: pointer; font-family: var(--font-body); font-size: 14px; color: var(--black); display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+        .pd-wiz__stepper button:hover:not(:disabled) { background: rgba(17,17,17,0.06); }
+        .pd-wiz__stepper button:disabled { opacity: 0.3; cursor: not-allowed; }
+        .pd-wiz__stepper span { min-width: 20px; text-align: center; font-family: var(--font-body); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--black); }
+        .pd-wiz__remove { width: 26px; height: 26px; border-radius: 50%; border: none; background: transparent; color: var(--gray); cursor: pointer; font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+        .pd-wiz__remove:hover { background: rgba(17,17,17,0.08); color: var(--black); }
+        .pd-wiz__add-more { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; margin-bottom: 10px; border-radius: 999px; border: 1px dashed rgba(17,17,17,0.28); background: rgba(255,255,255,0.45); font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: 1.4px; text-transform: uppercase; color: var(--black); cursor: pointer; transition: all 0.2s; }
+        .pd-wiz__add-more:hover { border-style: solid; border-color: var(--black); background: #ffffff; }
+        .pd-wiz__more { font-family: var(--font-body); font-size: 11px; color: var(--gray); margin: 4px 0 18px; }
         .pd-wiz__more a { color: var(--black); }
         .pd-wiz__price { padding-top: 16px; border-top: 1px solid rgba(17,17,17,0.1); margin-bottom: 4px; }
         .pd-wiz__unit { display: flex; justify-content: space-between; font-family: var(--font-body); font-size: 12px; color: var(--gray); margin-bottom: 8px; }
@@ -1006,6 +1022,10 @@
 
             <!-- Pedido paso a paso: se abre un paso a la vez -->
             <div class="pd-wiz" id="pd-wiz">
+                <div class="pd-wiz__adding" id="wiz-adding-banner" hidden>
+                    <span id="wiz-adding-text"></span>
+                    <button type="button" class="pd-wiz__adding-cancel" id="wiz-adding-cancel">Cancelar</button>
+                </div>
                 <section class="pd-wiz__step" data-step="1">
                     <button type="button" class="pd-wiz__head" data-goto="1">
                         <span class="pd-wiz__num">1</span>
@@ -1101,21 +1121,17 @@
                 </section>
 
                 <section class="pd-wiz__step" data-step="3">
-                    <div class="pd-wiz__head">
+                    <div class="pd-wiz__head" data-goto="3">
                         <span class="pd-wiz__num">3</span>
-                        <span class="pd-wiz__title">Tu set</span>
+                        <span class="pd-wiz__title" id="wiz-step3-title">Tu pedido</span>
+                        <span class="pd-wiz__value" id="wiz-val-pedido"></span>
                     </div>
                     <div class="pd-wiz__body">
-                        <div class="pd-wiz__set">
-                            <img id="wiz-thumb" src="" alt="">
-                            <div>
-                                <p class="pd-wiz__set-name" id="wiz-set-name"></p>
-                                <p class="pd-wiz__set-stock" id="wiz-set-stock"></p>
-                            </div>
-                        </div>
-                        <p class="pd-wiz__label">¿Cuántos sets quieres?</p>
-                        <div class="pd-wiz__qty" id="wiz-qty"><button type="button" data-qty="1" class="is-on">1</button><button type="button" data-qty="2">2</button><button type="button" data-qty="3">3</button><button type="button" data-qty="4">4</button></div>
-                        <input type="hidden" id="qty-input" value="1">
+                        <div class="pd-wiz__sets-list" id="wiz-sets-list"></div>
+                        <button type="button" class="pd-wiz__add-more" id="wiz-add-more">
+                            <span style="font-size:15px;line-height:1;">+</span>
+                            <span id="wiz-add-more-text">Agregar otro color o talla</span>
+                        </button>
                         <p class="pd-wiz__more">¿Más de 4? <a href="institucional.html">Cotiza la dotación de tu equipo →</a></p>
                         <div class="pd-wiz__price">
                             <div class="pd-wiz__unit" id="wiz-unit-row" hidden>
@@ -1460,29 +1476,93 @@
         document.getElementById('pd-next').addEventListener('click', () => { const t = document.querySelectorAll('.pd__slide').length; goToSlide((currentSlide + 1) % t); });
         buildGallery(currentImgs);
 
-        /* ═══ Pedido paso a paso: 1 color → 2 talla → 3 tu set ═══ */
+        /* ═══ Pedido paso a paso: 1 color → 2 talla → 3 tu pedido (multi-color y multi-talla) ═══ */
         const wiz = {
             // Con un solo color, o si viene del home con ?color=, el paso 1 ya está hecho
             color: (prod.colors.length === 1 || prod.colors.some(c => c.key.toLowerCase() === urlColorParam || c.label.toLowerCase() === urlColorParam))
                 ? initialColorObj.key : null,
             talla: null
         };
+        const selectedSets = [];
+        let addingAnother = false;
+
         const pasos = [...document.querySelectorAll('.pd-wiz__step')];
-        const qtyInput = document.getElementById('qty-input');
         const ENVIO_GRATIS_DESDE = 300000;
         const fmtCOP = n => '$' + Math.round(n).toLocaleString('es-CO');
-        const colorObj = () => prod.colors.find(c => c.key === activeColorKey) || prod.colors[0];
+        const colorObj = (key = activeColorKey) => prod.colors.find(c => c.key === key) || prod.colors[0];
         /* En inglés: nombres de color y "Size" */
         const EN = typeof YOSSICO_MONEDA !== 'undefined' && YOSSICO_MONEDA.enUSD();
         const COLOR_EN = { 'Negro': 'Black', 'Azul Marino': 'Navy', 'Vinotinto': 'Burgundy', 'Azul Pacífico': 'Pacific Blue', 'Verde Oliva': 'Olive Green' };
         const nombreColor = label => (EN && COLOR_EN[label]) || label;
         const palabraTalla = EN ? 'Size' : 'Talla';
 
+        const addingBanner = document.getElementById('wiz-adding-banner');
+        const addingText = document.getElementById('wiz-adding-text');
+        const addMoreBtn = document.getElementById('wiz-add-more');
+        const addMoreText = document.getElementById('wiz-add-more-text');
+        if (addMoreText) {
+            addMoreText.textContent = prod.colors.length > 1
+                ? (EN ? 'Add another color or size' : 'Agregar otro color o talla')
+                : (EN ? 'Add another size' : 'Agregar otra talla');
+        }
+
+        function totalSetsCount() {
+            return selectedSets.reduce((sum, item) => sum + item.qty, 0);
+        }
+
+        function actualizarBannerAgregando() {
+            if (!addingBanner) return;
+            if (!addingAnother || !selectedSets.length) {
+                addingBanner.hidden = true;
+                return;
+            }
+            const n = totalSetsCount();
+            addingText.textContent = EN
+                ? `Adding another set · ${n} ${n === 1 ? 'set' : 'sets'} in your order`
+                : `Agregando otro set · Ya tienes ${n} ${n === 1 ? 'set' : 'sets'} en tu pedido`;
+            addingBanner.hidden = false;
+        }
+
+        function iniciarAgregarOtro() {
+            addingAnother = true;
+            selectedSize = null;
+            wiz.talla = null;
+            sizesContainer.querySelectorAll('.pd__size-btn').forEach(b => b.classList.remove('selected'));
+            document.getElementById('wiz-val-talla').textContent = '';
+            actualizarBannerAgregando();
+            abrirPaso(prod.colors.length > 1 ? 1 : 2, true);
+        }
+
+        function cancelarAgregarOtro() {
+            addingAnother = false;
+            actualizarBannerAgregando();
+            if (selectedSets.length) {
+                const last = selectedSets[selectedSets.length - 1];
+                const c = colorObj(last.colorKey);
+                activeColorKey = c.key;
+                wiz.color = c.key;
+                selectedSize = last.size;
+                wiz.talla = last.size;
+                colorNameEl.textContent = c.label;
+                document.getElementById('wiz-val-color').textContent = nombreColor(c.label);
+                document.getElementById('wiz-val-talla').textContent = `${palabraTalla} ${last.size}`;
+                mostrarColor(c);
+                actualizarResumen();
+                abrirPaso(3, true);
+            } else {
+                abrirPaso(wiz.color ? 2 : 1, true);
+            }
+        }
+
+        document.getElementById('wiz-adding-cancel')?.addEventListener('click', cancelarAgregarOtro);
+        addMoreBtn?.addEventListener('click', iniciarAgregarOtro);
+
         function abrirPaso(n, desplazar) {
-            const hecho = { 1: !!wiz.color, 2: !!wiz.talla };
+            const tieneSets = selectedSets.length > 0;
+            const hecho = { 1: !!wiz.color, 2: !!wiz.talla || (tieneSets && !addingAnother) };
             pasos.forEach(st => {
                 const k = +st.dataset.step;
-                const bloqueado = (k === 2 && !hecho[1]) || (k === 3 && !(hecho[1] && hecho[2]));
+                const bloqueado = (k === 2 && !hecho[1]) || (k === 3 && !tieneSets);
                 st.classList.toggle('is-open', k === n);
                 st.classList.toggle('is-done', !!hecho[k]);
                 st.classList.toggle('is-locked', bloqueado);
@@ -1497,6 +1577,15 @@
                 if (!h.dataset.goto) return;
                 const n = +h.dataset.goto;
                 if (h.closest('.pd-wiz__step').classList.contains('is-locked')) return;
+                if ((n === 1 || n === 2) && selectedSets.length > 1 && !addingAnother) {
+                    iniciarAgregarOtro();
+                    if (n === 2) abrirPaso(2, true);
+                    return;
+                }
+                if (n === 3 && addingAnother) {
+                    cancelarAgregarOtro();
+                    return;
+                }
                 abrirPaso(n);
             });
         });
@@ -1518,8 +1607,22 @@
                 window.history.replaceState({}, '', u.toString());
             } catch (_) {}
             if (stockLoaded) updateSizeButtons();   // conserva la talla si existe en este color
+            if (addingAnother) {
+                selectedSize = null;
+                wiz.talla = null;
+                sizesContainer.querySelectorAll('.pd__size-btn').forEach(b => b.classList.remove('selected'));
+                document.getElementById('wiz-val-talla').textContent = '';
+                abrirPaso(2, true);
+                return;
+            }
+            if (selectedSets.length === 1 && selectedSize) {
+                selectedSets[0].colorKey = c.key;
+                selectedSets[0].colorLabel = c.label;
+                selectedSets[0].colorHex = c.hex;
+                selectedSets[0].img = (c.imgs && c.imgs[0]) || prod.defaultImgs[0];
+            }
             actualizarResumen();
-            abrirPaso(wiz.talla ? 3 : 2, true);
+            abrirPaso(wiz.talla && selectedSets.length ? 3 : 2, true);
         }
         prod.colors.forEach(c => {
             const btn = document.createElement('button');
@@ -1560,8 +1663,29 @@
                 selectedSize = btn.dataset.size;
                 wiz.talla = selectedSize;
                 document.getElementById('wiz-val-talla').textContent = `${palabraTalla} ${selectedSize}`;
+
+                const c = colorObj();
+                const img = (c.imgs && c.imgs[0]) || prod.defaultImgs[0];
+                if (addingAnother || selectedSets.length === 0) {
+                    const existing = selectedSets.find(x => x.colorKey === c.key && x.size === selectedSize);
+                    if (existing) {
+                        const st = getStock(c.key, selectedSize);
+                        if (st === null || existing.qty < st) existing.qty += 1;
+                    } else {
+                        selectedSets.push({ colorKey: c.key, colorLabel: c.label, colorHex: c.hex, img, size: selectedSize, qty: 1 });
+                    }
+                    addingAnother = false;
+                    actualizarBannerAgregando();
+                } else if (selectedSets.length === 1) {
+                    selectedSets[0].colorKey = c.key;
+                    selectedSets[0].colorLabel = c.label;
+                    selectedSets[0].colorHex = c.hex;
+                    selectedSets[0].img = img;
+                    selectedSets[0].size = selectedSize;
+                }
+
                 actualizarResumen();
-                setTimeout(() => abrirPaso(3, true), 250);
+                setTimeout(() => abrirPaso(3, true), 220);
             });
         });
 
@@ -1589,32 +1713,102 @@
             mostrarSugerencia(YOSSICO_TALLA.guardada());
         }
 
-        /* Paso 3 · Tu set: cantidad, total y compra */
-        document.querySelectorAll('#wiz-qty button').forEach(b => {
-            b.addEventListener('click', () => {
-                document.querySelectorAll('#wiz-qty button').forEach(x => x.classList.toggle('is-on', x === b));
-                qtyInput.value = b.dataset.qty;
-                actualizarResumen();
+        /* Paso 3 · Tu pedido: lista de colores/tallas seleccionados, cantidades, total y compra */
+        function renderSetsList() {
+            const listEl = document.getElementById('wiz-sets-list');
+            if (!listEl) return;
+            if (!selectedSets.length) { listEl.innerHTML = ''; return; }
+            listEl.innerHTML = selectedSets.map((item, idx) => {
+                const st = getStock(item.colorKey, item.size);
+                const maxReached = st !== null && item.qty >= st;
+                const stockTxt = st === null ? ''
+                    : st <= LOW_STOCK_THRESHOLD
+                        ? (EN ? `Only ${st} left` : `Últimas ${st} unidades`)
+                        : (EN ? 'Available' : 'Disponible');
+                const stockCls = st !== null && st <= LOW_STOCK_THRESHOLD ? ' is-low' : '';
+                const showRemove = selectedSets.length > 1;
+                return `
+                    <div class="pd-wiz__set" data-idx="${idx}">
+                        <div class="pd-wiz__set-left" data-preview="${item.colorKey}">
+                            <img src="${item.img}" alt="Set ${prod.name} ${item.colorLabel}">
+                            <div class="pd-wiz__set-info">
+                                <p class="pd-wiz__set-name">
+                                    <span class="pd-wiz__set-dot" style="background:${item.colorHex}"></span>
+                                    <span>${prod.name} · ${nombreColor(item.colorLabel)}</span>
+                                </p>
+                                <p class="pd-wiz__set-meta">${palabraTalla} ${item.size}</p>
+                                ${stockTxt ? `<p class="pd-wiz__set-stock${stockCls}">${stockTxt}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="pd-wiz__set-actions">
+                            <div class="pd-wiz__stepper">
+                                <button type="button" data-act="dec" data-idx="${idx}" aria-label="Quitar uno" ${item.qty <= 1 && !showRemove ? 'disabled' : ''}>−</button>
+                                <span>${item.qty}</span>
+                                <button type="button" data-act="inc" data-idx="${idx}" aria-label="Agregar uno" ${maxReached ? 'disabled' : ''}>+</button>
+                            </div>
+                            ${showRemove ? `<button type="button" class="pd-wiz__remove" data-act="rem" data-idx="${idx}" aria-label="Eliminar">×</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            listEl.querySelectorAll('[data-preview]').forEach(el => {
+                el.addEventListener('click', () => {
+                    const c = colorObj(el.dataset.preview);
+                    if (c) mostrarColor(c);
+                });
             });
-        });
+            listEl.querySelectorAll('button[data-act]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = +btn.dataset.idx;
+                    const item = selectedSets[idx];
+                    if (!item) return;
+                    const act = btn.dataset.act;
+                    if (act === 'inc') {
+                        const st = getStock(item.colorKey, item.size);
+                        if (st === null || item.qty < st) item.qty += 1;
+                    } else if (act === 'dec') {
+                        if (item.qty > 1) item.qty -= 1;
+                        else if (selectedSets.length > 1) selectedSets.splice(idx, 1);
+                    } else if (act === 'rem') {
+                        selectedSets.splice(idx, 1);
+                    }
+                    if (!selectedSets.length) {
+                        selectedSize = null;
+                        wiz.talla = null;
+                        document.getElementById('wiz-val-talla').textContent = '';
+                        abrirPaso(2, true);
+                    }
+                    actualizarResumen();
+                });
+            });
+        }
+
         function actualizarResumen() {
-            if (!selectedSize && wiz.talla) {        // la talla se agotó al cambiar de color
+            if (!selectedSize && wiz.talla && !addingAnother && selectedSets.length <= 1) { // la talla se agotó al cambiar de color
                 wiz.talla = null;
+                selectedSets.length = 0;
                 document.getElementById('wiz-val-talla').textContent = '';
                 abrirPaso(2);
             }
-            const qty   = parseInt(qtyInput.value) || 1;
+            renderSetsList();
+
+            const qty = totalSetsCount() || 1;
             const total = prod.price * qty;
-            const c     = colorObj();
-            document.getElementById('wiz-set-name').textContent = `${prod.name} · ${nombreColor(c.label)} · ${palabraTalla} ${selectedSize || '–'}`;
-            const thumb = document.getElementById('wiz-thumb');
-            thumb.src = (c.imgs && c.imgs[0]) || prod.defaultImgs[0];
-            thumb.alt = `Set ${prod.name} ${c.label}`;
-            const st = selectedSize ? getStock(activeColorKey, selectedSize) : null;
-            document.getElementById('wiz-set-stock').textContent =
-                st === null ? '' : st <= LOW_STOCK_THRESHOLD
-                    ? (EN ? `Only ${st} left in this size` : `Últimas ${st} unidades en esta talla`)
-                    : (EN ? 'Available' : 'Disponible');
+
+            const valPed = document.getElementById('wiz-val-pedido');
+            if (valPed) {
+                valPed.textContent = selectedSets.length
+                    ? (qty === 1 ? (EN ? '1 set' : '1 set') : (EN ? `${qty} sets` : `${qty} sets`))
+                    : '';
+            }
+            const addTextEl = document.getElementById('pd-add-text');
+            if (addTextEl) {
+                addTextEl.textContent = qty > 1
+                    ? (EN ? `Add ${qty} sets to cart` : `Agregar ${qty} sets al carrito`)
+                    : (EN ? 'Add to cart' : 'Agregar al carrito');
+            }
+
             // Montos en la moneda visible (COP en español, USD en inglés); el WhatsApp va en COP
             const M = YOSSICO_MONEDA, en = M.enUSD();
             const unidad = M.precio(prod.price), totalVis = unidad * qty;
@@ -1628,7 +1822,18 @@
             ship.textContent = falta <= 0 ? (en ? '✓ Free shipping' : '✓ Envío gratis')
                 : (en ? `You're ${M.fmt(falta, true)} away from free shipping` : `Te faltan ${fmtCOP(falta)} para el envío gratis`);
             ship.classList.toggle('is-free', falta <= 0);
-            const msg = `Hola, quiero pedir ${qty} ${qty > 1 ? 'sets' : 'set'} ${prod.name} en color ${c.label}, talla ${selectedSize || '(por definir)'}. Total ${fmtCOP(total)}.`;
+
+            let msg = '';
+            if (selectedSets.length > 1) {
+                const detalle = selectedSets.map(x => `• ${x.qty} × ${x.colorLabel} (Talla ${x.size})`).join('\n');
+                msg = `Hola, quiero pedir ${qty} sets ${prod.name}:\n${detalle}\nTotal ${fmtCOP(total)}.`;
+            } else if (selectedSets.length === 1) {
+                const x = selectedSets[0];
+                msg = `Hola, quiero pedir ${x.qty} ${x.qty > 1 ? 'sets' : 'set'} ${prod.name} en color ${x.colorLabel}, talla ${x.size}. Total ${fmtCOP(total)}.`;
+            } else {
+                const c = colorObj();
+                msg = `Hola, quiero pedir 1 set ${prod.name} en color ${c.label}, talla ${selectedSize || '(por definir)'}. Total ${fmtCOP(total)}.`;
+            }
             document.getElementById('pd-wa').href = `https://wa.me/573127300661?text=${encodeURIComponent(msg)}`;
         }
 
@@ -1642,10 +1847,18 @@
         });
 
         document.getElementById('pd-add-cart').addEventListener('click', () => {
-            if (!selectedSize) { abrirPaso(2, true); return; }
-            const qty = parseInt(qtyInput.value) || 1;
-            for (let i = 0; i < qty; i++) {
-                addToCart({ name: `${prod.name} (${colorNameEl.textContent})`, size: selectedSize, price: prod.price, img: currentImgs[0], line: prod.line });
+            if (!selectedSets.length) { abrirPaso(2, true); return; }
+            for (const item of selectedSets) {
+                for (let i = 0; i < item.qty; i++) {
+                    const ok = addToCart({
+                        name: `${prod.name} (${item.colorLabel})`,
+                        size: item.size,
+                        price: prod.price,
+                        img: item.img,
+                        line: prod.line
+                    });
+                    if (ok === false) return;
+                }
             }
         });
 
