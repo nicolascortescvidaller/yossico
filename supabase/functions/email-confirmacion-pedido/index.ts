@@ -54,6 +54,22 @@ serve(async (req) => {
           .join("")
       : `<tr><td colspan="2" style="padding:10px 0; font-size:12px; color:#999;">—</td></tr>`;
 
+    /* ── Shipping line (Coordinadora) ── */
+    const coordEnvio = Array.isArray(items) && items[0] && (items[0] as Record<string, unknown>).coordinadora_envio
+      ? (items[0] as Record<string, unknown>).coordinadora_envio as Record<string, unknown>
+      : null;
+    const shippingRow = coordEnvio
+      ? `
+        <tr>
+          <td style="padding:10px 0; border-bottom:1px solid #ebe9e5; font-size:12px; color:#555; font-weight:300;">
+            Envío Coordinadora · Zona ${String(coordEnvio.zona || "L")} (${String(coordEnvio.zonaNombre || "Estándar")}) · ${Number(coordEnvio.pesoKg || 1)} kg
+          </td>
+          <td style="padding:10px 0; border-bottom:1px solid #ebe9e5; font-size:12px; text-align:right; white-space:nowrap; font-weight:500; color:${coordEnvio.esGratis ? "#2D6A4F" : "#333"};">
+            ${coordEnvio.esGratis ? "GRATIS (Obsequio YOSSICO)" : fmtPrice(Number(coordEnvio.costoCliente || 0))}
+          </td>
+        </tr>`
+      : "";
+
     /* ── Discount line ── */
     const discountRow = codigo_descuento
       ? `
@@ -123,6 +139,7 @@ serve(async (req) => {
               <!-- Items table -->
               <table width="100%" cellpadding="0" cellspacing="0">
                 ${itemRows}
+                ${shippingRow}
                 ${discountRow}
                 ${totalRow}
               </table>
