@@ -39,12 +39,22 @@
     .ck-summary__tag { font-family:var(--font-body); font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--gray); margin-bottom:14px; display:block; }
     .ck-summary__title { font-family:var(--font-display); font-weight:300; font-size:34px; color:var(--black); margin-bottom:32px; }
     .ck-items { display:flex; flex-direction:column; gap:18px; margin-bottom:28px; }
-    .ck-item { display:grid; grid-template-columns:205px 1fr auto; gap:22px; align-items:center; padding:18px; background:#fff; border:1px solid var(--border); border-radius:6px; }
-    .ck-item__img { width:205px; height:235px; object-fit:cover; object-position:top; display:block; border-radius:4px; }
-    .ck-item__name { font-family:var(--font-body); font-weight:500; font-size:15px; letter-spacing:1.4px; color:#000000; text-transform:uppercase; margin-bottom:6px; line-height:1.3; }
-    .ck-item__meta { font-family:var(--font-body); font-weight:400; font-size:12px; color:#5a5752; letter-spacing:0.4px; }
-    .ck-item__price { font-family:var(--font-body); font-weight:500; font-size:16px; color:var(--black); white-space:nowrap; text-align:right; }
-    .ck-item__sub { font-family:var(--font-body); font-size:10.5px; color:var(--gray); margin-top:4px; text-align:right; }
+    .ck-item { display:grid; grid-template-columns:175px 1fr; gap:24px; align-items:center; padding:18px; background:#fff; border:1px solid var(--border); border-radius:6px; }
+    .ck-item__img { width:175px; height:215px; object-fit:cover; object-position:top; display:block; border-radius:4px; }
+    .ck-item__info { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px; min-width:0; }
+    .ck-item__name { font-family:var(--font-body); font-weight:500; font-size:17px; letter-spacing:2px; color:#000000; text-transform:uppercase; margin:0; line-height:1.2; }
+    .ck-item__color { font-family:var(--font-body); font-weight:400; font-size:13px; color:#3d3a36; margin:0; line-height:1.3; }
+    .ck-item__meta { font-family:var(--font-body); font-weight:400; font-size:12px; color:#6e6a64; letter-spacing:0.3px; margin:0; line-height:1.3; }
+    .ck-item__price-wrap { margin-top:10px; padding-top:10px; border-top:1px solid #eceae6; width:100%; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+    .ck-item__price { font-family:var(--font-body); font-weight:600; font-size:16.5px; color:var(--black); white-space:nowrap; margin:0; }
+    .ck-item__sub { font-family:var(--font-body); font-size:11px; color:var(--gray); margin:0; }
+    .ck-city-wrap { position:relative; }
+    .ck-city-dropdown { position:absolute; top:100%; left:0; right:0; z-index:40; background:#ffffff; border:1px solid #111111; border-top:none; border-radius:0 0 6px 6px; box-shadow:0 12px 28px rgba(0,0,0,0.12); max-height:220px; overflow-y:auto; display:none; }
+    .ck-city-dropdown.is-open { display:block; }
+    .ck-city-opt { width:100%; display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:#fff; border:none; border-bottom:1px solid #f0eeea; text-align:left; font-family:var(--font-body); font-size:12.5px; color:#111; cursor:pointer; transition:background .15s; }
+    .ck-city-opt:last-child { border-bottom:none; }
+    .ck-city-opt:hover { background:#f6f5f2; }
+    .ck-city-opt__zona { font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#6e6a64; }
     .ck-divider { height:1px; background:var(--border); margin:8px 0 20px; }
     .ck-total-row { display:flex; justify-content:space-between; align-items:baseline; }
     .ck-total-label { font-family:var(--font-body); font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gray); font-weight:500; }
@@ -105,10 +115,10 @@
       .ck-summary { padding:24px 18px 32px; }
       .ck-form-panel { padding:28px 18px 48px; }
       .ck-summary__title, .ck-form-panel__title { font-size:26px; margin-bottom:22px; }
-      .ck-item { grid-template-columns:96px 1fr auto; gap:14px; padding:14px; }
-      .ck-item__img { width:96px; height:116px; }
-      .ck-item__name { font-size:13px; }
-      .ck-item__price { font-size:13.5px; }
+      .ck-item { grid-template-columns:108px 1fr; gap:16px; padding:14px; }
+      .ck-item__img { width:108px; height:132px; }
+      .ck-item__name { font-size:14px; }
+      .ck-item__price { font-size:14.5px; }
     }
   </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -253,18 +263,25 @@
             <button type="button" id="ck-exit-test-mode" style="background:none; border:none; text-decoration:underline; cursor:pointer; font-size:11px; color:#92400e;">Quitar prueba</button>
           </div>
           <div class="ck-items">
-            ${items.map(i => `
+            ${items.map(i => {
+              const rawName = String(i.name || '');
+              const baseName = rawName.split('(')[0].trim();
+              const colorMatch = (rawName.match(/\(([^)]+)\)/) || [])[1] || i.color || '';
+              const colorLine = [colorMatch, i.line || ''].filter(Boolean).join(' · ');
+              return `
               <div class="ck-item">
                 <img loading="lazy" class="ck-item__img" src="${esc(normalizeCartImg(i.img) || CART_IMG_PLACEHOLDER)}" alt="${esc(i.name)}" data-name="${esc(i.name)}" data-key="${esc(i.key || '')}" onerror="cartImgFallback(this)">
-                <div>
-                  <p class="ck-item__name">${esc(i.name)}</p>
-                  <p class="ck-item__meta">${i.line ? esc(i.line) + ' · ' : ''}${enIngles() ? 'Size' : 'Talla'} ${esc(i.size)} · ×${i.qty}</p>
+                <div class="ck-item__info">
+                  <p class="ck-item__name">${esc(baseName || rawName)}</p>
+                  ${colorLine ? `<p class="ck-item__color">${esc(colorLine)}</p>` : ''}
+                  <p class="ck-item__meta">${enIngles() ? 'Size' : 'Talla'} ${esc(i.size)} · ${enIngles() ? 'Qty' : 'Cantidad'}: ${i.qty}</p>
+                  <div class="ck-item__price-wrap">
+                    <p class="ck-item__price">${fmtItem(i.price, i.qty)}</p>
+                    ${Number(i.qty) > 1 ? `<p class="ck-item__sub">(${fmtItem(i.price, 1)} ${enIngles() ? 'each' : 'c/u'})</p>` : ''}
+                  </div>
                 </div>
-                <div>
-                  <p class="ck-item__price">${fmtItem(i.price, i.qty)}</p>
-                  <p class="ck-item__sub">${fmtItem(i.price, 1)} ${enIngles() ? 'each' : 'c/u'}</p>
-                </div>
-              </div>`).join('')}
+              </div>`;
+            }).join('')}
           </div>
           <div class="ck-divider"></div>
           <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
@@ -332,9 +349,10 @@
             <input id="ck-email" type="email" placeholder="tu@correo.com" autocomplete="email" required>
             <span class="ck-field-err-msg">Ingresa un correo electrónico válido.</span>
           </div>
-          <div class="ck-field" id="field-ciudad">
+          <div class="ck-field ck-city-wrap" id="field-ciudad">
             <label for="ck-ciudad">Ciudad</label>
-            <input id="ck-ciudad" type="text" placeholder="Bogotá, Medellín, Cali..." autocomplete="address-level2" required>
+            <input id="ck-ciudad" type="text" placeholder="Escribe tu ciudad (ej. Bogotá, Medellín, Cali...)" autocomplete="off" required>
+            <div class="ck-city-dropdown" id="ck-city-dropdown" role="listbox" aria-label="Ciudades de Colombia"></div>
             <span class="ck-field-err-msg">Ingresa tu ciudad para calcular el envío.</span>
           </div>
           <div class="ck-field" id="field-dir">
@@ -702,8 +720,60 @@
         }
       };
 
-      document.getElementById('ck-ciudad')?.addEventListener('input', recalcularResumenCheckout);
-      document.getElementById('ck-ciudad')?.addEventListener('change', recalcularResumenCheckout);
+      /* ── Autocompletado inteligente de las 65 principales ciudades de Colombia ── */
+      const CIUDADES_COLOMBIA = [
+        'Bogotá D.C.', 'Medellín', 'Cali', 'Barranquilla', 'Cartagena', 'Bucaramanga',
+        'Pereira', 'Manizales', 'Armenia', 'Cúcuta', 'Santa Marta', 'Ibagué',
+        'Villavicencio', 'Neiva', 'Pasto', 'Popayán', 'Montería', 'Sincelejo',
+        'Valledupar', 'Tunja', 'Riohacha', 'Yopal', 'Florencia', 'Quibdó',
+        'San Andrés', 'Leticia', 'Mocoa', 'Arauca', 'San José del Guaviare', 'Inírida',
+        'Mitú', 'Puerto Carreño',
+        'Chía', 'Cajicá', 'Soacha', 'Funza', 'Mosquera', 'Madrid', 'Cota', 'La Calera',
+        'Zipaquirá', 'Facatativá', 'Fusagasugá', 'Girardot', 'Sopó', 'Tabio', 'Tenjo', 'Tocancipá',
+        'Envigado', 'Sabaneta', 'Itagüí', 'Bello', 'Rionegro', 'Apartadó',
+        'Palmira', 'Tuluá', 'Buga', 'Cartago', 'Buenaventura', 'Jamundí',
+        'Floridablanca', 'Piedecuesta', 'Girón', 'Barrancabermeja', 'San Gil',
+        'Dosquebradas', 'Sogamoso', 'Duitama', 'Soledad', 'Ipiales', 'Pitalito', 'Ocaña', 'Magangué'
+      ];
+
+      (function initCityAutocomplete() {
+        const input = document.getElementById('ck-ciudad');
+        const dd = document.getElementById('ck-city-dropdown');
+        if (!input || !dd) return;
+        const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+        const renderOpciones = (q) => {
+          const nq = norm(q);
+          const matches = nq
+            ? CIUDADES_COLOMBIA.filter(c => norm(c).includes(nq)).slice(0, 8)
+            : CIUDADES_COLOMBIA.slice(0, 8);
+          if (!matches.length) { dd.classList.remove('is-open'); return; }
+          dd.innerHTML = matches.map(city => {
+            const z = (typeof YOSSICO_COORDINADORA !== 'undefined') ? YOSSICO_COORDINADORA.detectarZona(city) : 'N';
+            const zNombre = (typeof YOSSICO_COORDINADORA !== 'undefined' && YOSSICO_COORDINADORA.ZONAS[z]) ? YOSSICO_COORDINADORA.ZONAS[z].nombre : '';
+            return `<button type="button" class="ck-city-opt" data-city="${esc(city)}">
+              <span>${esc(city)}</span>
+              <span class="ck-city-opt__zona">Zona ${z}${zNombre ? ' · ' + zNombre : ''}</span>
+            </button>`;
+          }).join('');
+          dd.classList.add('is-open');
+          dd.querySelectorAll('.ck-city-opt').forEach(btn => {
+            btn.addEventListener('mousedown', (e) => {
+              e.preventDefault();
+              input.value = btn.dataset.city;
+              dd.classList.remove('is-open');
+              document.getElementById('field-ciudad')?.classList.remove('ck-field--error');
+              recalcularResumenCheckout();
+            });
+          });
+        };
+
+        input.addEventListener('focus', () => renderOpciones(input.value));
+        input.addEventListener('input', () => { renderOpciones(input.value); recalcularResumenCheckout(); });
+        input.addEventListener('change', recalcularResumenCheckout);
+        input.addEventListener('blur', () => setTimeout(() => dd.classList.remove('is-open'), 150));
+      })();
+
       recalcularResumenCheckout();
 
       /* Quitar estado rojo automáticamente cuando el cliente corrige cada campo */
