@@ -407,21 +407,34 @@
   background: #333333;
 }
 
+body.mobile-menu-open .yos-chat-launcher,
+body.mobile-menu-open .yos-chat-window {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 600px) {
+  body.yos-cookie-open .yos-chat-launcher {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
 @media (max-width: 480px) {
   .yos-chat-launcher {
-    bottom: 16px;
-    right: 16px;
+    bottom: 14px;
+    right: 14px;
     gap: 0;
   }
   .yos-chat-launcher__circle {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
   }
   .yos-chat-launcher__label {
     display: none;
   }
   .yos-chat-window {
-    bottom: 72px;
+    bottom: 68px;
     right: 12px;
     left: 12px;
     width: auto;

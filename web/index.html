@@ -30,7 +30,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.v2.css?v=111">
+  <link rel="stylesheet" href="styles.v2.css?v=115">
   <style>
     /* ── Hero ─────────────────────────────────────────────── */
     .hero {
@@ -823,7 +823,7 @@
       font-weight: 400;
       font-size: 11px;
       letter-spacing: 2px;
-      color: rgba(255, 255, 255, 0.3);
+      color: rgba(255, 255, 255, 0.78);
       margin-bottom: 52px;
     }
 
@@ -865,27 +865,34 @@
     }
 
     @media (max-width: 600px) {
+      .countdown-section {
+        padding: 8px 12px;
+        gap: 6px;
+      }
+
       .hero__left {
-        padding: 56px 22px 64px;
+        padding: 24px 20px 28px;
       }
 
       .hero__label {
-        margin-bottom: 28px;
+        margin-bottom: 14px;
       }
 
       .hero__title {
-        font-size: clamp(54px, 16vw, 72px);
-        margin-bottom: 24px;
+        font-size: clamp(42px, 12vw, 56px);
+        line-height: 1.02;
+        margin-bottom: 14px;
       }
 
       .hero__sub {
-        font-size: 15px;
-        margin-bottom: 32px;
+        font-size: 13.5px;
+        line-height: 1.55;
+        margin-bottom: 20px;
       }
 
       .hero__ctas {
         flex-direction: column;
-        gap: 22px;
+        gap: 14px;
         width: 100%;
       }
 
@@ -893,7 +900,7 @@
         width: 100%;
         max-width: 360px;
         box-sizing: border-box;
-        padding: 20px 24px;
+        padding: 15px 22px;
         justify-content: center;
       }
 
@@ -968,7 +975,7 @@
   <link rel="canonical" href="https://yossico.com/">
   <script src="/analytics.js" defer></script>
   <script src="/i18n.js" defer></script>
-  <script src="/chat-widget.js" defer></script>
+  <script src="/chat-widget.js?v=2" defer></script>
 </head>
 
 <body>
@@ -1130,11 +1137,12 @@
       .destacados__grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 700px) {
-      .destacados { padding: 72px 0 80px; }
-      .destacados__head { padding: 0 20px; margin-bottom: 32px; flex-direction: column; align-items: flex-start; }
-      .destacados__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; gap: 16px; padding: 0 20px 8px; scrollbar-width: none; }
+      .destacados { padding: 64px 0 72px; }
+      .destacados__head { padding: 0 20px; margin-bottom: 24px; flex-direction: column; align-items: flex-start; }
+      .destacados__grid { display: flex; align-items: stretch; overflow-x: auto; overflow-y: hidden !important; overscroll-behavior-x: contain; touch-action: pan-x; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; scroll-padding: 0 20px; gap: 16px; padding: 0 20px 8px; scrollbar-width: none; }
       .destacados__grid::-webkit-scrollbar { display: none; }
       .destacados__card { flex: 0 0 76%; scroll-snap-align: start; }
+      .destacados__card:hover .destacados__img img { transform: none; }
       .destacados__btn { font-size: 12px; padding: 17px 16px; }
     }
   </style>
@@ -1816,13 +1824,36 @@
       .yl-head {
         margin-bottom: 28px;
       }
+      .yossico-loyalty {
+        padding: 48px 14px 56px;
+      }
+      .yl-head {
+        margin-bottom: 18px;
+        gap: 10px;
+      }
       .yl-tabs {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
       }
       .yl-tab {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 3px;
+        padding: 10px 6px;
+        border-right: 1px solid var(--border);
+        border-bottom: none;
+      }
+      .yl-tab:last-child {
         border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 14px 16px;
+      }
+      .yl-tab__num {
+        font-size: 9px;
+      }
+      .yl-tab__lbl {
+        font-size: 8.5px;
+        letter-spacing: 0.6px;
+        line-height: 1.25;
       }
       .yl-slides-stage {
         display: block;
@@ -1832,34 +1863,69 @@
         visibility: visible;
         opacity: 1;
         pointer-events: auto;
-        padding: 26px 16px 22px;
+        padding: 16px 14px 14px;
       }
       .yl-slide.is-active {
         display: block;
       }
       .yl-slide__top {
-        margin-bottom: 24px;
-        padding-bottom: 16px;
-        gap: 14px;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        gap: 10px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .yl-slide__eyebrow {
+        font-size: 8px;
+        margin-bottom: 4px;
+      }
+      .yl-slide__title {
+        font-size: 21px;
+        line-height: 1.1;
       }
       .yl-slide__figure {
-        text-align: left;
-        width: 100%;
+        text-align: right;
+        width: auto;
+        flex-shrink: 0;
+        gap: 8px !important;
+      }
+      .yl-slide__figure img {
+        width: 36px !important;
+        height: 36px !important;
       }
       .yl-slide__figure-val {
-        font-size: 30px;
+        font-size: 20px;
+      }
+      .yl-slide__figure-sub {
+        font-size: 8px;
+      }
+      .yl-steps-grid {
+        gap: 8px;
       }
       .yl-step-card {
-        padding: 24px 18px;
+        padding: 12px 14px;
+      }
+      .yl-step-card__num {
+        font-size: 9px;
+        margin-bottom: 4px;
+      }
+      .yl-step-card__title {
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+      .yl-step-card__text {
+        font-size: 11.5px;
+        line-height: 1.45;
       }
       .yl-stamp-tray {
-        padding: 14px 10px 16px;
-        border-radius: 16px;
-        margin-bottom: 22px;
+        padding: 10px 8px 12px;
+        border-radius: 14px;
+        margin-bottom: 12px;
       }
       .yl-stamp-tray__inner {
-        padding: 16px 6px 14px;
-        border-radius: 14px;
+        padding: 12px 6px 10px;
+        border-radius: 12px;
       }
       .yl-stamps-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1870,12 +1936,12 @@
         padding: 2px 1px;
       }
       .yl-stamp__coin {
-        width: 46px;
-        height: 46px;
-        margin-bottom: 7px;
+        width: 42px;
+        height: 42px;
+        margin-bottom: 5px;
       }
       .yl-stamp__num {
-        font-size: 18px;
+        font-size: 16px;
       }
       .yl-stamp__lbl {
         font-size: 6.5px;
@@ -1886,40 +1952,54 @@
         font-size: 8.5px;
         letter-spacing: 0;
         white-space: nowrap;
-        margin-bottom: 5px;
+        margin-bottom: 4px;
       }
       .yl-stamp__pill {
         font-size: 6px;
         letter-spacing: 0.4px;
         padding: 2px 5px;
       }
+      .yl-stamp-summary-bar {
+        padding: 10px 10px 4px;
+        gap: 8px;
+      }
       .yl-stamp-summary-bar__val {
-        font-size: 24px;
+        font-size: 20px;
       }
       .yl-stamp-summary-note {
-        font-size: 16px;
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      .yl-lines-grid {
+        gap: 8px;
       }
       .yl-line-box {
-        padding: 18px 16px;
+        padding: 12px 14px;
       }
       .yl-lookup-row {
         flex-direction: column;
       }
       .yl-footer {
-        padding: 14px 16px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
+        padding: 10px 14px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
       }
       .yl-dots {
-        justify-content: center;
+        justify-content: flex-start;
       }
       .yl-arrows {
-        width: 100%;
+        width: auto;
+        display: flex;
+        gap: 6px;
       }
       .yl-arrow {
-        flex: 1;
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        font-size: 9px;
         text-align: center;
+        white-space: nowrap;
       }
     }
   </style>
@@ -2514,10 +2594,10 @@
     })();
   </script>
   <script src="productos.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
   <script src="cart.js?v=2"></script>
   <script src="cookie-banner.js" defer></script>
-  <link rel="stylesheet" href="styles.v2.css?v=111">
+  <link rel="stylesheet" href="styles.v2.css?v=115">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/auth.js"></script>

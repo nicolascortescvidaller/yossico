@@ -29,7 +29,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@400;500;600&family=Montserrat:wght@200;300;400&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.v2.css?v=111">
+    <link rel="stylesheet" href="styles.v2.css?v=115">
     <style>
         /* ── Page reset ──────────────────────────────────── */
         body {
@@ -52,7 +52,7 @@
             font-size: 9px;
             letter-spacing: 5px;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.65);
         }
 
         .acr-header__title {
@@ -66,7 +66,7 @@
 
         .acr-header__title em {
             font-style: italic;
-            color: rgba(255, 255, 255, 0.35);
+            color: rgba(255, 255, 255, 0.55);
         }
 
         .acr-header__sub {
@@ -74,7 +74,7 @@
             font-weight: 400;
             font-size: 11px;
             letter-spacing: 2px;
-            color: rgba(255, 255, 255, 0.35);
+            color: rgba(255, 255, 255, 0.72);
             max-width: 480px;
             line-height: 1.8;
             margin-top: 8px;
@@ -157,7 +157,7 @@
             font-size: 8px;
             letter-spacing: 4px;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.58);
             display: block;
             margin-bottom: 16px;
         }
@@ -231,22 +231,37 @@
         }
 
         /* ── Nav overrides on dark page ──────────────────── */
+        .nav {
+            background: rgba(14, 14, 14, 0.94) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+
         .nav__logo,
         .nav__links a {
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.88) !important;
+        }
+
+        .nav__hamburger span {
+            background: #ffffff !important;
+        }
+
+        #lang-toggle,
+        #lang-toggle button,
+        #lang-toggle span {
+            color: rgba(255, 255, 255, 0.85) !important;
         }
 
         .nav__links a:hover {
-            color: var(--white);
+            color: var(--white) !important;
         }
 
         .nav__links a.active {
-            color: var(--white);
+            color: var(--white) !important;
         }
 
         .nav.scrolled {
-            background: rgba(10, 10, 10, 0.88);
-            border-bottom-color: rgba(255, 255, 255, 0.08);
+            background: rgba(10, 10, 10, 0.96) !important;
+            border-bottom-color: rgba(255, 255, 255, 0.1) !important;
         }
 
         .nav__cta {
@@ -319,12 +334,12 @@
   <link rel="canonical" href="https://yossico.com/acronimo.html">
   <script src="/analytics.js" defer></script>
   <script src="/i18n.js" defer></script>
-  <script src="/chat-widget.js" defer></script>
+  <script src="/chat-widget.js?v=2" defer></script>
 </head>
 
 <body>
 <div id="barra-envio-gratis" style="background-color:#000000; color:#FFFFFF; text-align:center; padding:10px 16px; font-size:13px; letter-spacing:0.08em; width:100%; position:fixed; top:0; left:0; z-index:1002;">
-  Envío gratis en compras superiores a $300.000 &nbsp;·&nbsp; Exclusivo para Colombia <span style="display:inline-block; width:14px; height:10px; vertical-align:middle; margin-left:6px; box-shadow:0 0 1px rgba(255,255,255,0.4);"><div style="height:50%;background:#FCD116;"></div><div style="height:25%;background:#003893;"></div><div style="height:25%;background:#CE1126;"></div></span>
+  Envío gratis en compras superiores a $300.000 <span class="hide-mobile">&nbsp;·&nbsp; Exclusivo para Colombia</span> <span style="display:inline-block; width:14px; height:10px; vertical-align:middle; margin-left:6px; box-shadow:0 0 1px rgba(255,255,255,0.4);"><div style="height:50%;background:#FCD116;"></div><div style="height:25%;background:#003893;"></div><div style="height:25%;background:#CE1126;"></div></span>
 </div>
 <div class="cursor-dot" id="cursor-dot"></div>
     <div class="cursor-ring" id="cursor-ring"></div>
@@ -546,7 +561,7 @@
         </div>
     </aside>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="js/auth.js"></script>
     <script src="cart.js?v=2"></script>

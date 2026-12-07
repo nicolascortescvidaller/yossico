@@ -1006,16 +1006,21 @@ body.cursor-hover .cursor-ring {
   }
 
   #barra-envio-gratis {
-    font-size: 10px !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
     height: 34px !important;
     padding: 0 10px !important;
-    letter-spacing: 0.03em !important;
-    white-space: nowrap;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+    text-align: center !important;
     overflow: hidden;
-    text-overflow: ellipsis;
     display: flex !important;
+    flex-wrap: wrap !important;
     align-items: center !important;
     justify-content: center !important;
+  }
+  .hide-mobile {
+    display: none !important;
   }
 
   /* Custom cursor off on touch */
@@ -1027,17 +1032,46 @@ body.cursor-hover .cursor-ring {
     display: none;
   }
 
-  /* All buttons touchable on mobile */
-  button, .btn, .add-to-cart-btn, .cart-checkout,
-  .cart-qty-btn, .nav__hamburger, .sub-form__btn {
+  /* All buttons touchable on mobile + prevent double-tap zoom */
+  button, a, [role="button"], .btn, .add-to-cart-btn, .cart-checkout,
+  .cart-qty-btn, .pd__qty-btn, .pd-wiz__stepper, .pd-wiz__stepper button,
+  .pd__size-btn, .size-btn, .nav__hamburger, .sub-form__btn {
     cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
   .btn, .add-to-cart-btn, .cart-checkout, .sub-form__btn {
     min-height: 44px;
   }
-  .cart-qty-btn {
-    min-width: 36px;
+  .cart-qty-btn, .pd__qty-btn {
+    min-width: 38px;
+    min-height: 38px;
+  }
+  .cart-icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cart-drawer__close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  #lang-toggle button {
     min-height: 36px;
+    padding: 6px 7px;
+  }
+  .pd {
+    padding-bottom: 96px !important;
+  }
+
+  /* Instant content visibility on mobile — prevents blank/faint .reveal blocks on fast scroll */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0s !important;
   }
 
   /* Images never overflow */
@@ -1071,13 +1105,14 @@ body.cursor-hover .cursor-ring {
     display: inline-flex;
     align-items: flex-end;
     justify-content: center;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     margin-left: 2px;
   }
   .nav__mobile-menu {
     display: flex;
     top: 86px;
+    z-index: 1050;
   }
 
   /* Section padding */

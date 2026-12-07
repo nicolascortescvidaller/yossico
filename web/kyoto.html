@@ -28,7 +28,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.v2.css?v=111">
+    <link rel="stylesheet" href="styles.v2.css?v=115">
     <style>
         /* ── Product Detail Layout ─────────────────────── */
         .pd {
@@ -818,7 +818,7 @@
         .pd-wiz__set-stock.is-low { color: #b03a2e; }
         .pd-wiz__set-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
         .pd-wiz__stepper { display: inline-flex; align-items: center; border: 1px solid rgba(17,17,17,0.18); border-radius: 999px; background: #ffffff; height: 32px; overflow: hidden; }
-        .pd-wiz__stepper button { width: 28px; height: 30px; border: none; background: transparent; cursor: pointer; font-family: var(--font-body); font-size: 14px; color: var(--black); display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+        .pd-wiz__stepper button { width: 32px; height: 32px; border: none; background: transparent; cursor: pointer; font-family: var(--font-body); font-size: 16px; color: var(--black); display: flex; align-items: center; justify-content: center; transition: background 0.15s; touch-action: manipulation; user-select: none; }
         .pd-wiz__stepper button:hover:not(:disabled) { background: rgba(17,17,17,0.06); }
         .pd-wiz__stepper button:disabled { opacity: 0.3; cursor: not-allowed; }
         .pd-wiz__stepper span { min-width: 20px; text-align: center; font-family: var(--font-body); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--black); }
@@ -848,7 +848,11 @@
             .pd__back-pill { top: 12px; left: 12px; padding: 9px 14px 9px 10px; }
             .pd__back-pill-long { display: none; }
             .pd__back-pill-short { display: inline; }
-            .pd-wiz__sizes .pd__size-btn { width: 72px; }
+            .pd-wiz__sizes .pd__size-btn { width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0; touch-action: manipulation; }
+            .pd-wiz__stepper { height: 40px; border-color: rgba(17,17,17,0.24); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+            .pd-wiz__stepper button { width: 40px; height: 38px; font-size: 18px; font-weight: 500; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+            .pd-wiz__stepper button:active:not(:disabled) { background: rgba(17,17,17,0.1); }
+            .pd-wiz__stepper span { min-width: 28px; font-size: 13.5px; font-weight: 600; user-select: none; }
         }
 
         /* ── Tablet ─────────────────────────────────── */
@@ -920,12 +924,12 @@
   <link rel="canonical" href="https://yossico.com/kyoto.html">
   <script src="/analytics.js" defer></script>
   <script src="/i18n.js" defer></script>
-  <script src="/chat-widget.js" defer></script>
+  <script src="/chat-widget.js?v=2" defer></script>
 </head>
 
 <body>
 <div id="barra-envio-gratis" style="background-color:#000000; color:#FFFFFF; text-align:center; padding:10px 16px; font-size:13px; letter-spacing:0.08em; width:100%; position:fixed; top:0; left:0; z-index:1002;">
-  Envío gratis en compras superiores a $300.000 &nbsp;·&nbsp; Exclusivo para Colombia <span style="display:inline-block; width:14px; height:10px; vertical-align:middle; margin-left:6px; box-shadow:0 0 1px rgba(255,255,255,0.4);"><div style="height:50%;background:#FCD116;"></div><div style="height:25%;background:#003893;"></div><div style="height:25%;background:#CE1126;"></div></span>
+  Envío gratis en compras superiores a $300.000 <span class="hide-mobile">&nbsp;·&nbsp; Exclusivo para Colombia</span> <span style="display:inline-block; width:14px; height:10px; vertical-align:middle; margin-left:6px; box-shadow:0 0 1px rgba(255,255,255,0.4);"><div style="height:50%;background:#FCD116;"></div><div style="height:25%;background:#003893;"></div><div style="height:25%;background:#CE1126;"></div></span>
 </div>
 <div class="cursor-dot" id="cursor-dot"></div>
     <div class="cursor-ring" id="cursor-ring"></div>
@@ -1247,7 +1251,7 @@
 
     <script src="productos.js"></script>
     <script src="js/talla.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="js/auth.js"></script>
     <script src="cart.js?v=2"></script>
@@ -1339,7 +1343,7 @@
                 const prodNorm = normalizarTextoStock(PRODUCT_NAME);
                 const [resProd, resBod] = await Promise.all([
                     sb.from('productos').select('color, talla, stock').eq('nombre', PRODUCT_NAME),
-                    sb.rpc('get_config', { p_clave: 'yossico_bodegas_v1' }).catch(() => ({ data: null, error: null }))
+                    Promise.resolve(sb.rpc('get_config', { p_clave: 'yossico_bodegas_v1' })).catch(() => ({ data: null, error: null }))
                 ]);
 
                 const mapProd = {};

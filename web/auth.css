@@ -69,14 +69,14 @@
 .auth-alert.show   { display: block; }
 
 @media (max-width: 900px) {
-    .auth-page { grid-template-columns: 1fr; }
-    .auth-panel { position: relative; top: 0; min-height: 0; height: 260px; }
-    .auth-panel__img { object-position: center 22%; }
+    .auth-page { grid-template-columns: 1fr; padding-top: 52px; }
+    .auth-panel { position: relative; top: 0; min-height: 0; height: 280px; }
+    .auth-panel__img { height: 100% !important; width: 100% !important; object-fit: cover !important; object-position: center top !important; }
     .auth-panel__body { left: 24px; right: 24px; bottom: 22px; }
     .auth-panel__tag { margin-bottom: 8px; }
     .auth-panel__headline { font-size: 30px; margin-bottom: 0; }
     .auth-panel__sub { display: none; }
-    .auth-form-panel { padding: 36px 20px 56px; }
+    .auth-form-panel { padding: 36px 20px 96px; }
     .auth-form__sub { margin-bottom: 28px; }
 }
 @media (max-width: 420px) {

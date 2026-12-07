@@ -80,8 +80,20 @@ function onScroll() {
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll(); // run once on load
 
-/* ── Scroll Reveal (Intersection Observer) ─────────────────── */
-const revealEls = document.querySelectorAll('.reveal');
+/* ── Scroll Reveal (Intersection Observer + fast-scroll fallback) ── */
+const revealEls = Array.from(document.querySelectorAll('.reveal'));
+
+function revealInOrAboveViewport() {
+  const limit = window.innerHeight + 120;
+  revealEls.forEach(el => {
+    if (el.classList.contains('is-visible')) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < limit) {
+      el.classList.add('is-visible');
+      revealObserver.unobserve(el);
+    }
+  });
+}
 
 const revealObserver = new IntersectionObserver(
   entries => {
@@ -92,10 +104,21 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  { threshold: 0.01, rootMargin: '0px 0px 100px 0px' }
 );
 
 revealEls.forEach(el => revealObserver.observe(el));
+
+let revealScrollTick = false;
+window.addEventListener('scroll', () => {
+  if (revealScrollTick) return;
+  revealScrollTick = true;
+  requestAnimationFrame(() => {
+    revealInOrAboveViewport();
+    revealScrollTick = false;
+  });
+}, { passive: true });
+revealInOrAboveViewport();
 
 /* ── Hero Vertical Line Growth ─────────────────────────────── */
 const heroLine = document.getElementById('hero-line');
@@ -203,6 +226,7 @@ animId = requestAnimationFrame(animateCursor);
   burger.addEventListener('click', () => {
     const isOpen = burger.classList.toggle('open');
     mobileMenu.classList.toggle('open', isOpen);
+    document.body.classList.toggle('mobile-menu-open', isOpen);
     document.body.style.overflow = isOpen ? 'hidden' : '';
   });
 
@@ -211,6 +235,7 @@ animId = requestAnimationFrame(animateCursor);
     a.addEventListener('click', () => {
       burger.classList.remove('open');
       mobileMenu.classList.remove('open');
+      document.body.classList.remove('mobile-menu-open');
       document.body.style.overflow = '';
     });
   });
@@ -222,6 +247,7 @@ animId = requestAnimationFrame(animateCursor);
         !burger.contains(e.target)) {
       burger.classList.remove('open');
       mobileMenu.classList.remove('open');
+      document.body.classList.remove('mobile-menu-open');
       document.body.style.overflow = '';
     }
   });
