@@ -26,6 +26,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.v2.css?v=115">
   <style>
+    /* Cursor nativo siempre visible en la página de confirmación */
+    html, body, body * { cursor: auto !important; }
+    a, button, label, select, input[type="checkbox"], input[type="radio"] { cursor: pointer !important; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="password"], textarea { cursor: text !important; }
+    .cursor-dot, .cursor-ring { display: none !important; }
+
     /* ── Gracias page ── */
     .grc-page {
       min-height: 100vh;

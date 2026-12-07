@@ -28,6 +28,11 @@
   <script src="cookie-banner.js" defer></script>
   <style>
     .nav { background: rgba(255,255,255,0.97) !important; border-bottom: 1px solid #efede9; }
+    /* Cursor nativo siempre visible en todo el Checkout (nunca se desaparece) */
+    html, body, .ck-page, .ck-page * { cursor: auto !important; }
+    a, button, label, select, input[type="radio"], input[type="checkbox"], .ck-pay-option, .ck-city-opt { cursor: pointer !important; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"], textarea { cursor: text !important; }
+    .cursor-dot, .cursor-ring { display: none !important; }
     .ck-page { min-height:100vh; background:#FFFFFF; display:grid; grid-template-rows:auto 1fr; }
     @media (max-width: 600px) { .ck-page { min-height:calc(100vh - 34px); } }
     .ck-page * { color: #000000; }
