@@ -580,6 +580,7 @@
       }
     }
 </style>
+  <script src="js/coordinadora.js"></script>
 </head>
 <body>
 
@@ -4336,13 +4337,16 @@ KYOTO (Azul) — Talla M × 1</textarea>
           01 · Tarjetero de Clientas
         </button>
         <button type="button" id="adm-rew-tab-1" onclick="cambiarSlideAdminRewards(1)" style="background:none; border:none; border-bottom:2px solid transparent; padding:0.75rem 1.25rem; font-family:'Montserrat',sans-serif; font-size:0.64rem; font-weight:500; letter-spacing:2.5px; text-transform:uppercase; color:var(--grisMed); cursor:pointer;">
-          02 · Escala por Línea &amp; Reglas ($46.000)
+          02 · Escala &amp; Reglas ($46.000)
+        </button>
+        <button type="button" id="adm-rew-tab-2" onclick="cambiarSlideAdminRewards(2)" style="background:none; border:none; border-bottom:2px solid transparent; padding:0.75rem 1.25rem; font-family:'Montserrat',sans-serif; font-size:0.64rem; font-weight:500; letter-spacing:2.5px; text-transform:uppercase; color:var(--grisMed); cursor:pointer;">
+          03 · Tarjeta 5 Sellos &amp; Tarjeta de Regalo
         </button>
       </div>
       <div style="display:flex; align-items:center; gap:0.4rem; padding-bottom:0.4rem;">
-        <span id="adm-rew-counter" style="font-size:0.62rem; letter-spacing:2px; color:var(--grisMed); margin-right:0.35rem;">01 / 02</span>
-        <button type="button" class="btn btn-gris btn-sm" style="border-radius:0; padding:4px 10px;" onclick="cambiarSlideAdminRewards(0)">←</button>
-        <button type="button" class="btn btn-gris btn-sm" style="border-radius:0; padding:4px 10px;" onclick="cambiarSlideAdminRewards(1)">→</button>
+        <span id="adm-rew-counter" style="font-size:0.62rem; letter-spacing:2px; color:var(--grisMed); margin-right:0.35rem;">01 / 03</span>
+        <button type="button" class="btn btn-gris btn-sm" style="border-radius:0; padding:4px 10px;" onclick="cambiarSlideAdminRewards(Math.max(0, (window._admRewSlide||0) - 1))">←</button>
+        <button type="button" class="btn btn-gris btn-sm" style="border-radius:0; padding:4px 10px;" onclick="cambiarSlideAdminRewards(Math.min(2, (window._admRewSlide||0) + 1))">→</button>
       </div>
     </div>
 
@@ -4445,6 +4449,76 @@ KYOTO (Azul) — Talla M × 1</textarea>
             <span style="font-size:0.6rem; color:var(--grisMed); text-transform:uppercase; letter-spacing:1.5px; font-weight:600;">Meta Sellos:</span>
             <input type="number" id="loyalty-cfg-meta" value="5" step="1" min="2" max="12" style="width:52px; background:var(--blanco); color:var(--negro); border:1px solid var(--grisCl); border-radius:0; padding:3px 6px; font-weight:600; font-size:0.76rem; text-align:center;" onchange="guardarConfigPuntosLoyalty()">
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 03: VISTA PREVIA TARJETA DE 5 SELLOS & TARJETA DE REGALO (GIFT CARD) -->
+    <div id="adm-rew-slide-2" style="display:none;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:1.5rem; align-items:start;">
+        <!-- PANEL A: TARJETA OFICIAL DE 5 SELLOS -->
+        <div style="background:#f6f4f1; border:1px solid #d8d5cf; padding:1.25rem; display:flex; flex-direction:column; gap:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div>
+              <div style="font-size:0.56rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#5a5752;">VISTA CLIENTE · YOSSICO REWARDS</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:1.35rem; color:#111; margin-top:2px;">Tarjeta de 5 Sellos Oficial</div>
+            </div>
+            <div style="display:flex; gap:4px;">
+              <button type="button" class="btn btn-gris btn-sm adm-s5-btn" data-n="1" onclick="actualizarPreviewTarjeta5Sellos(1)" style="padding:3px 9px; font-size:0.68rem;">1/5</button>
+              <button type="button" class="btn btn-gris btn-sm adm-s5-btn" data-n="2" onclick="actualizarPreviewTarjeta5Sellos(2)" style="padding:3px 9px; font-size:0.68rem;">2/5</button>
+              <button type="button" class="btn btn-gris btn-sm adm-s5-btn" data-n="3" onclick="actualizarPreviewTarjeta5Sellos(3)" style="padding:3px 9px; font-size:0.68rem;">3/5</button>
+              <button type="button" class="btn btn-gris btn-sm adm-s5-btn" data-n="4" onclick="actualizarPreviewTarjeta5Sellos(4)" style="padding:3px 9px; font-size:0.68rem;">4/5</button>
+              <button type="button" class="btn btn-negro btn-sm adm-s5-btn" data-n="5" onclick="actualizarPreviewTarjeta5Sellos(5)" style="padding:3px 9px; font-size:0.68rem;">5/5</button>
+            </div>
+          </div>
+          <div style="background:#ffffff; border:1px solid #e2dfda; border-radius:12px; padding:0.75rem; text-align:center;">
+            <img id="adm-s5-img" src="img/rewards/tarjeta-sello-5.png" alt="Tarjeta 5 Sellos YOSSICO" style="width:100%; max-width:460px; height:auto; border-radius:8px; display:block; margin:0 auto;">
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #e2dfda; padding:0.7rem 0.9rem; font-size:0.75rem;">
+            <span id="adm-s5-desc" style="color:#333;">5 de 5 sellos · Set Core ($229.900) <strong>sin costo</strong></span>
+            <strong id="adm-s5-saldo" style="font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:#111;">$230.000 COP</strong>
+          </div>
+        </div>
+
+        <!-- PANEL B: TARJETA DE REGALO (GIFT CARD YOSSICO) -->
+        <div style="background:#f6f4f1; border:1px solid #d8d5cf; padding:1.25rem; display:flex; flex-direction:column; gap:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div>
+              <div style="font-size:0.56rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#5a5752;">VISTA CLIENTE · GIFT CARD</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:1.35rem; color:#111; margin-top:2px;">Tarjeta de Regalo YOSSICO</div>
+            </div>
+            <button type="button" class="btn btn-negro btn-sm" onclick="imprimirGiftCardPreviewAdmin()" style="font-size:0.64rem; letter-spacing:1.2px; text-transform:uppercase; padding:5px 12px;">🖨️ Imprimir / PDF</button>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.55rem;">
+            <div>
+              <label style="display:block; font-size:0.58rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#5a5752; margin-bottom:3px;">Para (Destinatario)</label>
+              <input id="adm-gc-para" type="text" value="Dra. Camila Vargas" oninput="actualizarPreviewGiftCardAdmin()" style="width:100%; padding:0.42rem 0.55rem; border:1px solid #ccc; font-size:0.76rem; background:#fff;">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.58rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#5a5752; margin-bottom:3px;">Valor de la Tarjeta</label>
+              <select id="adm-gc-monto" onchange="actualizarPreviewGiftCardAdmin()" style="width:100%; padding:0.42rem 0.55rem; border:1px solid #ccc; font-size:0.76rem; background:#fff;">
+                <option value="100000">$100.000 COP (Bono Parcial)</option>
+                <option value="229900" selected>$229.900 COP (1 Set Línea Core)</option>
+                <option value="275900">$275.900 COP (1 Set Línea Essentials)</option>
+                <option value="339900">$339.900 COP (1 Set Línea Signature)</option>
+                <option value="500000">$500.000 COP (Experiencia Doble)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.55rem;">
+            <div>
+              <label style="display:block; font-size:0.58rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#5a5752; margin-bottom:3px;">Código Gift Card</label>
+              <input id="adm-gc-code" type="text" value="GC-YOSS-2026" oninput="actualizarPreviewGiftCardAdmin()" style="width:100%; padding:0.42rem 0.55rem; border:1px solid #ccc; font-size:0.76rem; background:#fff; text-transform:uppercase; font-family:monospace;">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.58rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#5a5752; margin-bottom:3px;">Mensaje Corto</label>
+              <input id="adm-gc-msg" type="text" value="Un detalle diseñado para acompañarte en cada turno." oninput="actualizarPreviewGiftCardAdmin()" style="width:100%; padding:0.42rem 0.55rem; border:1px solid #ccc; font-size:0.76rem; background:#fff;">
+            </div>
+          </div>
+
+          <!-- Render en vivo de la Gift Card YOSSICO -->
+          <div id="adm-gc-preview-stage"></div>
         </div>
       </div>
     </div>
@@ -7009,9 +7083,12 @@ function renderEnvios() {
     const flHtml = fl
       ? `<div style="display:inline-flex; align-items:center; gap:5px; font-size:0.72rem; font-weight:700;">
            <span style="display:inline-block; padding:1px 6px; border-radius:4px; background:${fl.zonaInfo.color}; color:${fl.zonaInfo.textColor || '#fff'}; font-size:0.62rem; font-weight:800;">${fl.zona}</span>
-           <span>${fCOP(fl.costo)}</span>
+           <span>${fCOP(fl.costoReal || fl.costo)}</span>
          </div>
-         <div style="font-size:0.62rem; color:var(--grisMed); margin-top:2px;">${fl.zonaInfo.nombre} · ${fl.pesoKg} kg (${fl.unidades} u.)</div>`
+         <div style="font-size:0.62rem; color:${fl.esGratis ? '#2e7d32' : '#0058b0'}; font-weight:600; margin-top:2px;">
+           ${fl.esGratis ? 'Gratis cliente (Asume YOSSICO)' : 'Cobrado al cliente: ' + fCOP(fl.costoCliente)}
+         </div>
+         <div style="font-size:0.6rem; color:var(--grisMed);">${fl.zonaInfo.nombre} · ${fl.pesoKg} kg (${fl.unidades} u.)</div>`
       : '—';
     return `<tr>
       <td><input type="checkbox" class="chk-envio" value="${p.id}" style="margin-right:8px;"><code style="font-size:.7rem">${(p.id||"").split("-")[0]}</code></td>
@@ -7079,9 +7156,12 @@ function renderPedidos(pedidos) {
         ${(() => {
           if (typeof calcularFletePedido !== 'function') return '';
           const fl = calcularFletePedido(p);
-          return `<div style="margin-top:4px; display:inline-flex; align-items:center; gap:4px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:4px; padding:1px 5px; font-size:0.58rem; color:#334155;" title="Tarifa Coordinadora Zona ${fl.zona} (${fl.zonaInfo.nombre}) · ${fl.pesoKg} kg">
+          const lbl = fl.esGratis
+            ? `Envío ${fl.zona}: <strong>Gratis</strong> (Coord. ${fCOP(fl.costoReal || fl.costo)})`
+            : `Envío ${fl.zona}: <strong>${fCOP(fl.costoCliente || fl.costo)}</strong>`;
+          return `<div style="margin-top:4px; display:inline-flex; align-items:center; gap:4px; background:${fl.esGratis ? '#ecfdf5' : '#f1f5f9'}; border:1px solid ${fl.esGratis ? '#a7f3d0' : '#cbd5e1'}; border-radius:4px; padding:1px 5px; font-size:0.58rem; color:${fl.esGratis ? '#065f46' : '#334155'};" title="Tarifa Coordinadora Zona ${fl.zona} (${fl.zonaInfo.nombre}) · ${fl.pesoKg} kg">
             <span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:${fl.zonaInfo.color};"></span>
-            <span>Envío ${fl.zona}: <strong>${fCOP(fl.costo)}</strong></span>
+            <span>${lbl}</span>
           </div>`;
         })()}
       </td>
@@ -7244,12 +7324,26 @@ function calcularFleteCoordinadora(ciudad, numUniformes = 1, zonaOverride = null
 }
 
 function calcularFletePedido(p) {
+  if (typeof YOSSICO_COORDINADORA !== 'undefined') {
+    const tr = YOSSICO_COORDINADORA.parsearTrazaPedido(p);
+    return {
+      zona: tr.zona,
+      zonaInfo: tr.zonaInfo,
+      pesoKg: tr.pesoKg,
+      unidades: tr.unidades,
+      costo: tr.costoReal,
+      costoReal: tr.costoReal,
+      costoCliente: tr.costoCliente,
+      esGratis: tr.esGratis,
+      trazabilidadWeb: !!tr.trazabilidadWeb
+    };
+  }
   if (!p) return calcularFleteCoordinadora('Bogotá', 1);
   const unidades = (p.items || []).reduce((s, i) => s + (parseInt(i.qty || 1, 10) || 1), 0) || 1;
   return calcularFleteCoordinadora(p.cliente_ciudad || 'Bogotá', unidades);
 }
 
-/* ── RÓTULO DE ENVÍO TÉRMICO 10×15 cm (Identidad YOSSICO — SIN Rewards) ── */
+/* ── RÓTULO DE ENVÍO TÉRMICO 10×15 cm (Identidad Editorial YOSSICO · Dinámico · SIN Rewards) ── */
 function buildRotuloEnvioCardHTML(data, opts = {}) {
   const ref = String(data.ref || 'PEDIDO').toUpperCase();
   const nombre = data.nombre || '—';
@@ -7264,90 +7358,109 @@ function buildRotuloEnvioCardHTML(data, opts = {}) {
   const flete = calcularFleteCoordinadora(ciudad, totalUnidades);
   const pageBreak = opts.pageBreak ? 'page-break-after:always;' : '';
 
+  // Densidad adaptativa según cantidad de ítems para eliminar espacios en blanco muertos
+  const n = items.length;
+  const compacto = n >= 5;
+  const amplio = n <= 2;
+  const bodyPad = compacto ? '10px 14px 8px' : (amplio ? '16px 16px 12px' : '13px 16px 10px');
+  const bodyGap = compacto ? '7px' : (amplio ? '12px' : '10px');
+  const itemPad = compacto ? '4px 0' : (amplio ? '7px 0' : '6px 0');
+  const itemFont = compacto ? '10.5px' : (amplio ? '12.5px' : '11.5px');
+
   const itemsHtml = items.map(it =>
-    `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #e5e5e5;font-size:11.5px;color:#111;">
-       <span style="font-weight:600;">${escAdminHtml(it.label)}</span>
-       ${it.talla ? `<span style="font-family:monospace;font-size:11px;font-weight:700;padding:1px 6px;border:1px solid #111;border-radius:3px;">T ${escAdminHtml(it.talla)} · ×${it.qty || 1}</span>` : ''}
+    `<div style="display:flex;justify-content:space-between;align-items:center;padding:${itemPad};border-bottom:1px solid #e5e5e5;font-size:${itemFont};color:#111;">
+       <span style="font-weight:600;padding-right:8px;">${escAdminHtml(it.label)}</span>
+       ${it.talla ? `<span style="font-family:monospace;font-size:10.5px;font-weight:700;padding:1.5px 7px;border:1px solid #111;border-radius:3px;white-space:nowrap;">T ${escAdminHtml(it.talla)} · ×${it.qty || 1}</span>` : ''}
      </div>`
   ).join('');
 
+  // Checklist de control de empaque para pedidos de 1-3 líneas (útil y elimina el hueco vacío)
+  const checklistHtml = n <= 3 ? `
+    <div style="display:flex;justify-content:space-between;gap:6px;padding:7px 10px;background:#faf9f7;border:1px dashed #bdb9b2;border-radius:4px;font-size:8.5px;color:#333;letter-spacing:0.4px;">
+      <span>☐ Tallas verificadas</span>
+      <span>☐ Revisión calidad</span>
+      <span>☐ Empaque sellado</span>
+    </div>` : '';
+
   return `
-    <div class="yoss-rotulo-10x15" style="${pageBreak}width:100mm;min-height:148mm;background:#ffffff;border:2px solid #111111;display:flex;flex-direction:column;font-family:'Helvetica Neue',Arial,sans-serif;color:#111111;box-sizing:border-box;overflow:hidden;">
-      <!-- Cabecera Editorial YOSSICO -->
-      <div style="background:#111111;color:#ffffff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+    <div class="yoss-rotulo-10x15" style="${pageBreak}width:100mm;background:#ffffff;border:2px solid #111111;display:flex;flex-direction:column;font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;color:#111111;box-sizing:border-box;overflow:hidden;">
+      <!-- Cabecera Editorial YOSSICO (Tipografía oficial Cormorant Garamond fina y estilizada) -->
+      <div style="background:#111111;color:#ffffff;padding:13px 16px 12px;display:flex;justify-content:space-between;align-items:center;">
         <div>
-          <div style="font-family:Georgia,'Times New Roman',serif;font-size:21px;letter-spacing:6px;font-weight:700;line-height:1;">YOSSICO</div>
-          <div style="font-size:7.5px;letter-spacing:2.4px;color:#d1cfc9;margin-top:4px;text-transform:uppercase;">RÓTULO DE ENVÍO · BOGOTÁ</div>
+          <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:27px;letter-spacing:9px;font-weight:400;line-height:0.95;color:#ffffff;">YOSSICO</div>
+          <div style="font-size:7px;letter-spacing:2.8px;color:#cbc8c2;margin-top:5px;text-transform:uppercase;font-weight:500;">RÓTULO DE ENVÍO · BOGOTÁ</div>
         </div>
-        <div style="text-align:right;">
-          <div style="font-size:7px;letter-spacing:1.8px;color:#b8b5ae;text-transform:uppercase;">PEDIDO</div>
-          <div style="font-family:monospace;font-size:15px;font-weight:700;letter-spacing:0.5px;">#${escAdminHtml(ref)}</div>
+        <div style="text-align:right;border-left:1px solid rgba(255,255,255,0.2);padding-left:12px;">
+          <div style="font-size:6.5px;letter-spacing:2px;color:#b8b5ae;text-transform:uppercase;font-weight:500;">PEDIDO</div>
+          <div style="font-family:monospace;font-size:14.5px;font-weight:700;letter-spacing:0.6px;margin-top:2px;">#${escAdminHtml(ref)}</div>
         </div>
       </div>
 
       <!-- Banda Logística Coordinadora (Zona + Peso) -->
-      <div style="background:#f3f2ef;border-bottom:1.5px solid #111111;padding:7px 16px;display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;">
+      <div style="background:#f3f2ef;border-bottom:1.5px solid #111111;padding:7px 16px;display:flex;justify-content:space-between;align-items:center;font-size:8.5px;letter-spacing:1.2px;text-transform:uppercase;">
         <div style="display:flex;align-items:center;gap:6px;">
-          <span style="display:inline-block;background:#111111;color:#ffffff;font-weight:800;padding:2px 7px;border-radius:3px;font-size:9.5px;letter-spacing:0.8px;">ZONA ${flete.zona} · ${flete.zonaInfo.nombre}</span>
-          <span style="color:#444;font-weight:700;">COORDINADORA</span>
+          <span style="display:inline-block;background:#111111;color:#ffffff;font-weight:700;padding:2.5px 8px;border-radius:3px;font-size:8.5px;letter-spacing:1px;">ZONA ${flete.zona} · ${flete.zonaInfo.nombre}</span>
+          <span style="color:#444;font-weight:600;">COORDINADORA</span>
         </div>
-        <div style="font-weight:800;color:#111;">${flete.pesoKg} KG · ${totalUnidades} ${totalUnidades === 1 ? 'SET' : 'SETS'}</div>
+        <div style="font-weight:700;color:#111;">${flete.pesoKg} KG · ${totalUnidades} ${totalUnidades === 1 ? 'SET' : 'SETS'}</div>
       </div>
 
-      <!-- Cuerpo Principal -->
-      <div style="padding:14px 16px 10px;flex:1;display:flex;flex-direction:column;gap:10px;">
+      <!-- Cuerpo Principal (Ajuste dinámico sin espacios vacíos muertos) -->
+      <div style="padding:${bodyPad};display:flex;flex-direction:column;gap:${bodyGap};">
         <!-- Destinatario -->
-        <div style="border-bottom:1px solid #d6d3ce;padding-bottom:9px;">
-          <div style="font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#666;margin-bottom:3px;font-weight:700;">DESTINATARIO</div>
-          <div style="font-size:18px;font-weight:800;line-height:1.15;color:#000;">${escAdminHtml(nombre)}</div>
+        <div style="border-bottom:1px solid #d6d3ce;padding-bottom:8px;">
+          <div style="font-size:7px;letter-spacing:2.2px;text-transform:uppercase;color:#666;margin-bottom:3px;font-weight:600;">DESTINATARIO</div>
+          <div style="font-size:${amplio ? '19px' : '17px'};font-weight:700;line-height:1.15;color:#000;">${escAdminHtml(nombre)}</div>
         </div>
 
         <!-- Teléfono & Ciudad -->
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div>
-            <div style="font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#666;margin-bottom:2px;font-weight:700;">TELÉFONO</div>
-            <div style="font-size:13.5px;font-weight:700;color:#000;">${escAdminHtml(telefono)}</div>
+            <div style="font-size:7px;letter-spacing:2.2px;text-transform:uppercase;color:#666;margin-bottom:2px;font-weight:600;">TELÉFONO</div>
+            <div style="font-size:13px;font-weight:700;color:#000;">${escAdminHtml(telefono)}</div>
           </div>
           <div>
-            <div style="font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#666;margin-bottom:2px;font-weight:700;">CIUDAD DESTINO</div>
-            <div style="font-size:13.5px;font-weight:700;color:#000;">${escAdminHtml(ciudad)}</div>
+            <div style="font-size:7px;letter-spacing:2.2px;text-transform:uppercase;color:#666;margin-bottom:2px;font-weight:600;">CIUDAD DESTINO</div>
+            <div style="font-size:13px;font-weight:700;color:#000;">${escAdminHtml(ciudad)}</div>
           </div>
         </div>
 
         <!-- Dirección -->
-        <div style="border-bottom:1px solid #d6d3ce;padding-bottom:9px;">
-          <div style="font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#666;margin-bottom:2px;font-weight:700;">DIRECCIÓN DE ENTREGA</div>
-          <div style="font-size:13px;font-weight:700;color:#000;line-height:1.3;">${escAdminHtml(direccion)}</div>
+        <div style="border-bottom:1px solid #d6d3ce;padding-bottom:8px;">
+          <div style="font-size:7px;letter-spacing:2.2px;text-transform:uppercase;color:#666;margin-bottom:2px;font-weight:600;">DIRECCIÓN DE ENTREGA</div>
+          <div style="font-size:12.5px;font-weight:700;color:#000;line-height:1.3;">${escAdminHtml(direccion)}</div>
         </div>
 
         <!-- Contenido del paquete -->
-        <div style="flex:1;">
-          <div style="font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#666;margin-bottom:4px;font-weight:700;">CONTENIDO DEL PAQUETE</div>
+        <div>
+          <div style="font-size:7px;letter-spacing:2.2px;text-transform:uppercase;color:#666;margin-bottom:4px;font-weight:600;">CONTENIDO DEL PAQUETE (${totalUnidades} ${totalUnidades === 1 ? 'UNID.' : 'UNIDS.'})</div>
           ${itemsHtml}
         </div>
 
-        <!-- Fecha, Guía & Manejo -->
+        ${checklistHtml}
+
+        <!-- Fecha & Guía/Bodega -->
         <div style="border-top:1px solid #d6d3ce;padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:10px;">
           <div>
-            <div style="font-size:7px;letter-spacing:1.8px;text-transform:uppercase;color:#666;font-weight:700;">FECHA DESPACHO</div>
-            <div style="font-weight:700;color:#111;margin-top:1px;">${escAdminHtml(fecha)}</div>
+            <div style="font-size:6.8px;letter-spacing:2px;text-transform:uppercase;color:#666;font-weight:600;">FECHA DESPACHO</div>
+            <div style="font-weight:700;color:#111;margin-top:2px;">${escAdminHtml(fecha)}</div>
           </div>
           <div>
-            <div style="font-size:7px;letter-spacing:1.8px;text-transform:uppercase;color:#666;font-weight:700;">${guia ? 'GUÍA COORDINADORA' : 'ORIGEN / BODEGA'}</div>
-            <div style="font-weight:700;color:#111;margin-top:1px;font-family:${guia ? 'monospace' : 'inherit'};">${escAdminHtml(guia || bodega)}</div>
+            <div style="font-size:6.8px;letter-spacing:2px;text-transform:uppercase;color:#666;font-weight:600;">${guia ? 'GUÍA COORDINADORA' : 'ORIGEN / BODEGA'}</div>
+            <div style="font-weight:700;color:#111;margin-top:2px;font-family:${guia ? 'monospace' : 'inherit'};">${escAdminHtml(guia || bodega)}</div>
           </div>
         </div>
 
         <!-- Aviso de Manejo (Sin Rewards) -->
-        <div style="background:#f6f5f2;border:1px solid #111;border-radius:4px;padding:6px 10px;text-align:center;font-size:8px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#111;">
+        <div style="background:#f6f5f2;border:1px solid #111;border-radius:4px;padding:6px 8px;text-align:center;font-size:7.5px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#111;">
           ✦ PRENDA DE ALTA CONFECCIÓN · MANEJAR CON CUIDADO · NO PERFORAR ✦
         </div>
       </div>
 
       <!-- Footer Remitente -->
-      <div style="border-top:2px solid #111111;padding:8px 16px;font-size:8.5px;color:#333;display:flex;justify-content:space-between;align-items:center;background:#ffffff;">
+      <div style="border-top:2px solid #111111;padding:8px 16px;font-size:8px;color:#333;display:flex;justify-content:space-between;align-items:center;background:#ffffff;">
         <span>Remitente: <strong>YOSSICO</strong> — Bogotá, Colombia</span>
-        <span style="font-weight:700;letter-spacing:0.5px;">yossico.com</span>
+        <span style="font-weight:700;letter-spacing:0.6px;">yossico.com</span>
       </div>
     </div>`;
 }
@@ -7380,10 +7493,12 @@ function abrirVentanaImpresionTermica(titulo, bodyHtml, pageW = '100mm', pageH =
   const v = window.open('', '_blank', 'width=760,height=960');
   if (!v) { mostrarToast('Permite las ventanas emergentes para imprimir', 'warn'); return; }
   v.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escAdminHtml(titulo)}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
       @page { size: ${pageW} ${pageH}; margin: 0; }
       * { box-sizing: border-box; margin: 0; padding: 0; }
-      body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #e8e6e2; display: flex; flex-direction: column; align-items: center; padding: 20px; gap: 16px; }
+      body { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; background: #e8e6e2; display: flex; flex-direction: column; align-items: center; padding: 20px; gap: 16px; }
       .controls { display: flex; gap: 8px; }
       .btn { padding: 9px 22px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-weight: 700; border-radius: 999px; border: 1px solid #111; }
       .btn-print { background: #111; color: #fff; }
@@ -14595,24 +14710,99 @@ window.renderPuntosLoyalty = function() {
 };
 
 window.cambiarSlideAdminRewards = function(idx) {
-  const s0 = document.getElementById('adm-rew-slide-0');
-  const s1 = document.getElementById('adm-rew-slide-1');
-  const t0 = document.getElementById('adm-rew-tab-0');
-  const t1 = document.getElementById('adm-rew-tab-1');
+  window._admRewSlide = idx;
+  [0, 1, 2].forEach(i => {
+    const s = document.getElementById('adm-rew-slide-' + i);
+    const t = document.getElementById('adm-rew-tab-' + i);
+    if (s) s.style.display = i === idx ? 'block' : 'none';
+    if (t) {
+      t.style.borderBottom = i === idx ? '2px solid var(--negro)' : '2px solid transparent';
+      t.style.color = i === idx ? 'var(--negro)' : 'var(--grisMed)';
+      t.style.fontWeight = i === idx ? '600' : '500';
+    }
+  });
   const ctr = document.getElementById('adm-rew-counter');
-  if (s0) s0.style.display = idx === 0 ? 'block' : 'none';
-  if (s1) s1.style.display = idx === 1 ? 'block' : 'none';
-  if (t0) {
-    t0.style.borderBottom = idx === 0 ? '2px solid var(--negro)' : '2px solid transparent';
-    t0.style.color = idx === 0 ? 'var(--negro)' : 'var(--grisMed)';
-    t0.style.fontWeight = idx === 0 ? '600' : '500';
+  if (ctr) ctr.textContent = `0${idx + 1} / 03`;
+  if (idx === 2) {
+    actualizarPreviewTarjeta5Sellos(5);
+    actualizarPreviewGiftCardAdmin();
   }
-  if (t1) {
-    t1.style.borderBottom = idx === 1 ? '2px solid var(--negro)' : '2px solid transparent';
-    t1.style.color = idx === 1 ? 'var(--negro)' : 'var(--grisMed)';
-    t1.style.fontWeight = idx === 1 ? '600' : '500';
+};
+
+window.actualizarPreviewTarjeta5Sellos = function(n) {
+  const num = Math.max(1, Math.min(5, parseInt(n || 5, 10)));
+  const img = document.getElementById('adm-s5-img');
+  if (img) img.src = `img/rewards/tarjeta-sello-${num}.png`;
+  const saldo = num * 46000;
+  const faltan = 5 - num;
+  const desc = document.getElementById('adm-s5-desc');
+  const salEl = document.getElementById('adm-s5-saldo');
+  if (desc) {
+    desc.innerHTML = faltan === 0
+      ? `5 de 5 sellos · Set Core ($229.900) <strong>sin costo</strong>`
+      : `${num} de 5 sellos · Faltan ${faltan} ${faltan === 1 ? 'compra' : 'compras'} para Set Core sin costo`;
   }
-  if (ctr) ctr.textContent = idx === 0 ? '01 / 02' : '02 / 02';
+  if (salEl) salEl.textContent = `$${saldo.toLocaleString('es-CO')} COP`;
+  document.querySelectorAll('.adm-s5-btn').forEach(b => {
+    const on = Number(b.dataset.n) === num;
+    b.className = 'btn btn-sm adm-s5-btn ' + (on ? 'btn-negro' : 'btn-gris');
+  });
+};
+
+function buildGiftCardEditorialHTML(para, monto, code, msg) {
+  const montoNum = parseInt(monto || 229900, 10);
+  const subLinea = montoNum === 229900 ? 'Equivalente a 1 Set Línea Core'
+    : montoNum === 275900 ? 'Equivalente a 1 Set Línea Essentials'
+    : montoNum === 339900 ? 'Equivalente a 1 Set Línea Signature'
+    : 'Saldo consumible en toda la colección';
+  return `
+    <div style="width:100%;max-width:460px;margin:0 auto;background:#141210;color:#ffffff;border-radius:14px;padding:24px 26px;font-family:'Montserrat',sans-serif;position:relative;overflow:hidden;border:1px solid #2b2723;box-shadow:0 16px 36px rgba(0,0,0,0.22);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:14px;">
+        <div>
+          <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;letter-spacing:8px;font-weight:400;line-height:1;">YOSSICO</div>
+          <div style="font-size:8px;letter-spacing:3px;text-transform:uppercase;color:#c9c3b8;margin-top:5px;">TARJETA DE REGALO · GIFT CARD</div>
+        </div>
+        <img src="img/rewards/sello-y-medallon.png" alt="Y" style="width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));">
+      </div>
+      <div style="padding:18px 0 14px;">
+        <div style="font-size:8.5px;letter-spacing:2.5px;text-transform:uppercase;color:#b8b2a7;">PARA</div>
+        <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-style:italic;color:#ffffff;margin-top:2px;">${escAdminHtml(para || 'Invitada Especial')}</div>
+        <div style="font-size:11px;color:#d6d1c8;margin-top:6px;line-height:1.5;">${escAdminHtml(msg || '')}</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:12px 15px;">
+        <div>
+          <div style="font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#b8b2a7;">VALOR DISPONIBLE</div>
+          <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:500;line-height:1.05;margin-top:2px;">$${montoNum.toLocaleString('es-CO')} <span style="font-size:12px;letter-spacing:1px;">COP</span></div>
+          <div style="font-size:9.5px;color:#c9c3b8;margin-top:2px;">${subLinea}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#b8b2a7;">CÓDIGO CHECKOUT</div>
+          <div style="font-family:monospace;font-size:13px;font-weight:700;letter-spacing:1.2px;background:#ffffff;color:#141210;padding:4px 10px;border-radius:4px;margin-top:4px;">${escAdminHtml((code || 'GC-YOSS-2026').toUpperCase())}</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:8.5px;color:#a8a298;letter-spacing:1px;">
+        <span>Canjeable en <strong>yossico.com</strong> · Saldo parcial acumulable</span>
+        <span>BOGOTÁ · COLOMBIA</span>
+      </div>
+    </div>`;
+}
+
+window.actualizarPreviewGiftCardAdmin = function() {
+  const stage = document.getElementById('adm-gc-preview-stage');
+  if (!stage) return;
+  const para = document.getElementById('adm-gc-para')?.value || 'Dra. Camila Vargas';
+  const monto = document.getElementById('adm-gc-monto')?.value || '229900';
+  const code = document.getElementById('adm-gc-code')?.value || 'GC-YOSS-2026';
+  const msg = document.getElementById('adm-gc-msg')?.value || '';
+  stage.innerHTML = buildGiftCardEditorialHTML(para, monto, code, msg);
+};
+
+window.imprimirGiftCardPreviewAdmin = function() {
+  const para = document.getElementById('adm-gc-para')?.value || 'Dra. Camila Vargas';
+  const monto = document.getElementById('adm-gc-monto')?.value || '229900';
+  const code = document.getElementById('adm-gc-code')?.value || 'GC-YOSS-2026';
+  const msg = document.getElementById('adm-gc-msg')?.value || '';
+  abrirVentanaImpresionTermica(`Tarjeta de Regalo ${code}`, buildGiftCardEditorialHTML(para, monto, code, msg), '150mm', '100mm');
 };
 
 window.agregarSelloManualAdmin = function() {

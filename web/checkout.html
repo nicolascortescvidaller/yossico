@@ -182,6 +182,7 @@
 
   <script src="script.js"></script>
   <script src="cart.js?v=2"></script>
+  <script src="js/coordinadora.js"></script>
   <script>
     /* ── Checkout page logic ─────────────────────────────── */
     // WA_NUMBER and CART_KEY are already declared in cart.js (global scope)
@@ -254,8 +255,25 @@
               </div>`).join('')}
           </div>
           <div class="ck-divider"></div>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--gray);">
+              <span>Subtotal prendas</span>
+              <span id="ck-subtotal-display">${fmtPrice(t)}</span>
+            </div>
+            <div id="ck-discount-summary-row" style="display:none; justify-content:space-between; font-size:12.5px; color:#27ae60; font-weight:500;">
+              <span id="ck-discount-summary-lbl">Descuento</span>
+              <span id="ck-discount-summary-val">−$0</span>
+            </div>
+            <div id="ck-shipping-row" style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; font-size:12.5px; color:var(--black); padding:10px 12px; background:#f6f5f2; border:1px solid #e2dfd9; border-radius:8px;">
+              <div>
+                <div style="font-weight:600; letter-spacing:0.3px;">Envío Coordinadora</div>
+                <div id="ck-shipping-sub" style="font-size:11px; color:var(--gray); margin-top:2px; line-height:1.4;">Ingresa tu ciudad para calcular la tarifa exacta</div>
+              </div>
+              <div id="ck-shipping-val" style="font-weight:700; white-space:nowrap; text-align:right;">—</div>
+            </div>
+          </div>
           <div class="ck-total-row">
-            <span class="ck-total-label">Total</span>
+            <span class="ck-total-label">Total a pagar</span>
             <span class="ck-total-value" id="ck-total-display">${fmtPrice(t)}</span>
           </div>
           <p class="ck-cop-note" id="ck-cop-note" data-moneda="cop" hidden></p>
@@ -508,13 +526,73 @@
           appliedFinalTotal = newTotal;
           discountPct = dType === 'porcentaje' ? dVal : 0;
           discountMonto = dType === 'monto' ? dVal : (t - newTotal);
-          window.__ckDesc = { pct: discountPct, monto: discountMonto, code: code, finalTotal: newTotal };
+          window.__ckDesc = { pct: discountPct, monto: discountMonto, code: code, finalTotal: newTotal, envioGratis: dType === 'envio', label: labelDesc };
+          if (typeof recalcularResumenCheckout === 'function') recalcularResumenCheckout();
+          msg.style.color = '#27ae60';
+          msg.textContent = `¡Código aplicado! ${labelDesc}`;
+          msg.style.display = 'block';
           
         } catch (err) {
           console.warn('Discount validation error:', err);
           msg.style.color = '#c0392b'; msg.textContent = 'Error al validar. Intenta de nuevo.'; msg.style.display = 'block';
         }
       });
+
+      /* ── Cálculo en vivo de Envío Coordinadora (>= $300.000 GRATIS, < $300.000 tarifa oficial) ── */
+      let envioActual = null;
+      function recalcularResumenCheckout() {
+        const ciudadInput = document.getElementById('ck-ciudad')?.value.trim() || '';
+        const totalUnidades = items.reduce((s, i) => s + (parseInt(i.qty, 10) || 1), 0) || 1;
+        const subtotalNeto = (window.__ckDesc && typeof window.__ckDesc.finalTotal === 'number') ? window.__ckDesc.finalTotal : t;
+        const cuponEnvioGratis = !!(window.__ckDesc && window.__ckDesc.envioGratis);
+
+        if (typeof YOSSICO_COORDINADORA !== 'undefined') {
+          envioActual = YOSSICO_COORDINADORA.calcularEnvio({
+            ciudad: ciudadInput || 'Bogotá',
+            subtotal: subtotalNeto,
+            unidades: totalUnidades,
+            envioGratisPorCupon: cuponEnvioGratis
+          });
+        } else {
+          const gratis = subtotalNeto >= 300000 || cuponEnvioGratis;
+          envioActual = { zona: 'L', zonaInfo: { nombre: 'Local' }, pesoKg: 1, unidades: totalUnidades, costoReal: 7785, costoCliente: gratis ? 0 : 7785, esGratis: gratis, faltaParaGratis: Math.max(0, 300000 - subtotalNeto) };
+        }
+
+        const descRow = document.getElementById('ck-discount-summary-row');
+        const descLbl = document.getElementById('ck-discount-summary-lbl');
+        const descVal = document.getElementById('ck-discount-summary-val');
+        if (descRow && window.__ckDesc && (window.__ckDesc.monto > 0 || window.__ckDesc.envioGratis)) {
+          descRow.style.display = 'flex';
+          if (descLbl) descLbl.textContent = `Código ${window.__ckDesc.code} (${window.__ckDesc.label || ''})`;
+          if (descVal) descVal.textContent = window.__ckDesc.envioGratis ? 'Envío Gratis' : `−${fmtPrice(window.__ckDesc.monto)}`;
+        } else if (descRow) {
+          descRow.style.display = 'none';
+        }
+
+        const shipVal = document.getElementById('ck-shipping-val');
+        const shipSub = document.getElementById('ck-shipping-sub');
+        if (shipVal && shipSub && envioActual) {
+          const destinoLbl = ciudadInput ? `${ciudadInput} · Zona ${envioActual.zona} (${envioActual.zonaInfo.nombre})` : `Estimado Bogotá · Zona ${envioActual.zona} (escribe tu ciudad)`;
+          if (envioActual.esGratis) {
+            shipVal.innerHTML = '<span style="color:#27ae60;">GRATIS</span><div style="font-size:9.5px;font-weight:500;color:#27ae60;">Obsequio YOSSICO</div>';
+            shipSub.textContent = `${destinoLbl} · ${envioActual.pesoKg} kg · Compra ≥ $300.000`;
+          } else {
+            shipVal.innerHTML = `<span style="color:#111;">${fmtPrice(envioActual.costoCliente)}</span>`;
+            shipSub.innerHTML = `${destinoLbl} · ${envioActual.pesoKg} kg` + (envioActual.faltaParaGratis > 0 ? `<br><span style="color:#0C4E57;">Agrega ${fmtPrice(envioActual.faltaParaGratis)} más para envío gratis</span>` : '');
+          }
+        }
+
+        const granTotal = subtotalNeto + (envioActual ? envioActual.costoCliente : 0);
+        const totalEl = document.getElementById('ck-total-display');
+        if (totalEl) totalEl.textContent = fmtPrice(granTotal);
+        notaPesos(granTotal);
+        window.__ckEnvio = envioActual;
+        window.__ckGranTotal = granTotal;
+      }
+
+      document.getElementById('ck-ciudad')?.addEventListener('input', recalcularResumenCheckout);
+      document.getElementById('ck-ciudad')?.addEventListener('change', recalcularResumenCheckout);
+      recalcularResumenCheckout();
 
       document.getElementById('ck-confirm').addEventListener('click', () => {
         const nombre  = document.getElementById('ck-nombre').value.trim();
@@ -554,11 +632,16 @@
           return;
         }
 
-        let finalTotal = (discountPct > 0 || discountMonto > 0) ? appliedFinalTotal : t;
+        recalcularResumenCheckout();
+        const subtotalNeto = (discountPct > 0 || discountMonto > 0) ? appliedFinalTotal : t;
+        const costoEnvioCliente = envioActual ? envioActual.costoCliente : 0;
+        let finalTotal = subtotalNeto + costoEnvioCliente;
 
         /* ── 1. Guardar datos para gracias.html ────────────────── */
         sessionStorage.setItem('yossico_ultimo_pedido', JSON.stringify({
           nombre, tel, email, ciudad, items,
+          subtotal: subtotalNeto,
+          envio: envioActual,
           total: finalTotal,
           codigo_descuento: dcode || null,
           origen: 'whatsapp',
@@ -570,7 +653,12 @@
           waMsg += `▸ ${i.name} | ${i.line || ''} | Talla ${i.size} | ×${i.qty} | ${fmtPesos(i.price * i.qty)}%0A`;
         });
         if (dcode) waMsg += `%0ACódigo: ${dcode}%0A`;
-        waMsg += `%0A*Total: ${fmtPesos(finalTotal)}*%0A`;
+        if (envioActual) {
+          waMsg += envioActual.esGratis
+            ? `%0AEnvío Coordinadora (Zona ${envioActual.zona} · ${envioActual.pesoKg} kg): *GRATIS (Obsequio YOSSICO)*%0A`
+            : `%0AEnvío Coordinadora (Zona ${envioActual.zona} · ${envioActual.pesoKg} kg): ${fmtPesos(envioActual.costoCliente)}%0A`;
+        }
+        waMsg += `%0A*Total a pagar: ${fmtPesos(finalTotal)}*%0A`;
         waMsg += `%0ANombre: ${nombre}`;
         if (tel)   waMsg += `%0ATeléfono: ${tel}`;
         waMsg += `%0ACiudad: ${ciudad}`;
@@ -611,13 +699,28 @@
               texto_autorizacion:   'Aceptación expresa de Términos, Retracto y Autorización informada para Tratamiento de Datos Personales (Ley 1581 / Ley 1480).'
             };
 
-            // Incluir metadatos probatorios dentro del JSONB de items[0] (garantizado sin migraciones)
+            // Incluir metadatos probatorios + trazabilidad Coordinadora dentro del JSONB de items[0]
             if (itemsForDb.length > 0) {
               itemsForDb[0].sic_consent = legalAudit;
+              if (envioActual) {
+                itemsForDb[0].coordinadora_envio = {
+                  transportadora: 'Coordinadora',
+                  ciudad,
+                  zona: envioActual.zona,
+                  zonaNombre: envioActual.zonaInfo.nombre,
+                  pesoKg: envioActual.pesoKg,
+                  costoReal: envioActual.costoReal,
+                  costoCliente: envioActual.costoCliente,
+                  esGratis: envioActual.esGratis
+                };
+              }
             }
 
+            const coordTraceStr = (typeof YOSSICO_COORDINADORA !== 'undefined' && envioActual)
+              ? YOSSICO_COORDINADORA.serializarTraza(envioActual)
+              : '';
             const legalAuditStr = `[SIC HABEAS DATA]: Términos v2.0 (Aceptado), Privacidad v2.0 (Aceptado), Retracto 5 días (Informado). Fecha: ${legalAudit.timestamp_utc}. UA: ${navigator.userAgent.slice(0, 120)}`;
-            const notaFinal = notas ? `${notas}\n\n${legalAuditStr}` : legalAuditStr;
+            const notaFinal = [notas, coordTraceStr, legalAuditStr].filter(Boolean).join('\n\n');
 
             let pedidoInsertado = null;
             let insertError = null;
@@ -629,6 +732,7 @@
               cliente_email:        email || null,
               cliente_ciudad:       ciudad,
               cliente_direccion:    dir,
+              empresa_envio:        'Coordinadora',
               items:                itemsForDb,
               total:                finalTotal,
               estado:               'pendiente',
@@ -706,7 +810,7 @@
               const isGiftCard = dcode.startsWith('GC-');
               const isRecurrentMember = dcode.startsWith('CAMPUS-') || dcode.startsWith('STUDENT-') || dcode.startsWith('PRIVE-');
               if (isGiftCard) {
-                const montoDescontado = t - finalTotal;
+                const montoDescontado = Math.max(0, t - subtotalNeto);
                 const { error: gcError } = await sb.rpc('usar_giftcard', { codigo: dcode, monto_a_descontar: montoDescontado });
                 if (gcError) console.warn('[checkout] usar_giftcard error:', gcError.message);
               } else if (!isRecurrentMember) {
@@ -856,6 +960,7 @@
           setIfEmpty('ck-tel', meta.telefono || '');
           setIfEmpty('ck-ciudad', prof?.ciudad || '');
           setIfEmpty('ck-dir', prof?.direccion || '');
+          document.getElementById('ck-ciudad')?.dispatchEvent(new Event('input', { bubbles: true }));
 
           const authNote = document.getElementById('ck-rewards-auth-note');
           if (authNote) {
