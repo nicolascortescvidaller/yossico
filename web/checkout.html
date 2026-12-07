@@ -24,10 +24,11 @@
   <title>Checkout — YOSSICO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.v2.css?v=111">
+  <link rel="stylesheet" href="styles.v2.css?v=114">
   <script src="cookie-banner.js" defer></script>
   <style>
     .ck-page { min-height:100vh; background:#FFFFFF; display:grid; grid-template-rows:auto 1fr; }
+    @media (max-width: 600px) { .ck-page { min-height:calc(100vh - 34px); } }
     .ck-page * { color: #000000; }
     .ck-submit { color: #FFFFFF !important; }
     .ck-submit * { fill: #FFFFFF !important; }
@@ -72,7 +73,7 @@
     .ck-cop-note { font-family:var(--font-body); font-size:11px; color:var(--gray); text-align:right; margin:8px 0 0; }
     .ck-submit svg { width:18px; height:18px; fill:currentColor; }
     .ck-legal { font-family:var(--font-body); font-size:9px; color:var(--gray-light); text-align:center; margin-top:12px; letter-spacing:0.5px; line-height:1.7; }
-    .ck-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh; gap:16px; text-align:center; }
+    .ck-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:calc(100vh - 180px); gap:16px; text-align:center; padding:0 24px; max-width:520px; margin:0 auto; box-sizing:border-box; }
     .ck-empty p { font-family:var(--font-display); font-weight:300; font-size:28px; color:var(--black); }
     .ck-empty a { font-family:var(--font-body); font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--black); text-decoration:underline; text-underline-offset:4px; }
     /* Payment method options */
@@ -107,11 +108,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/analytics.js" defer></script>
   <script src="/i18n.js" defer></script>
-  <script src="/chat-widget.js" defer></script>
+  <script src="/chat-widget.js?v=2" defer></script>
 </head>
 <body>
 <div id="barra-envio-gratis" style="background-color:#000000; color:#FFFFFF; text-align:center; padding:10px 16px; font-size:13px; letter-spacing:0.08em; width:100%; position:fixed; top:0; left:0; z-index:1002;">
-  Envío gratis en compras superiores a $300.000 &nbsp;·&nbsp; Exclusivo para Colombia <span style="display:inline-block; width:14px; height:10px; vertical-align:middle; margin-left:6px; box-shadow:0 0 1px rgba(255,255,255,0.4);"><div style="height:50%;background:#FCD116;"></div><div style="height:25%;background:#003893;"></div><div style="height:25%;background:#CE1126;"></div></span>
+  Envío gratis en compras superiores a $300.000 <span class="hide-mobile">&nbsp;·&nbsp; Exclusivo para Colombia</span> <span style="display:inline-block; width:14px; height:10px; vertical-align:middle; margin-left:6px; box-shadow:0 0 1px rgba(255,255,255,0.4);"><div style="height:50%;background:#FCD116;"></div><div style="height:25%;background:#003893;"></div><div style="height:25%;background:#CE1126;"></div></span>
 </div>
 <div class="cursor-dot" id="cursor-dot"></div>
   <div class="cursor-ring" id="cursor-ring"></div>
@@ -180,7 +181,7 @@
     </div>
   </aside>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
   <script src="cart.js?v=2"></script>
   <script src="js/coordinadora.js"></script>
   <script>
@@ -357,20 +358,43 @@
           <div class="ck-payment-methods" id="ck-payment-methods" style="margin:28px 0 0">
             <p style="font-family:var(--font-body);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:16px">Método de pago</p>
 
-            <label class="ck-pay-option" id="opt-wompi">
-              <input type="radio" name="metodo-pago" value="wompi" id="radio-wompi">
+            <label class="ck-pay-option ck-pay-option--selected" id="opt-breb">
+              <input type="radio" name="metodo-pago" value="breb" id="radio-breb" checked>
               <div class="ck-pay-option__body">
                 <div class="ck-pay-option__title">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-                  Pago digital
-                  <span class="ck-pay-badge ck-pay-badge--soon" id="wompi-badge">Próximamente</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  Transferencia Inmediata Bre-B
+                  <span class="ck-pay-badge ck-pay-badge--active">Inmediato · 0% recargo</span>
                 </div>
-                <div class="ck-pay-option__desc">Tarjeta débito / crédito · Nequi · PSE · Bancolombia</div>
+                <div class="ck-pay-option__desc">Transfiere desde cualquier banco o billetera en Colombia (Daviplata, Bancolombia, Nequi, Nu, BBVA)</div>
               </div>
             </label>
 
-            <label class="ck-pay-option ck-pay-option--selected" id="opt-whatsapp">
-              <input type="radio" name="metodo-pago" value="whatsapp" id="radio-whatsapp" checked>
+            <!-- Tarjeta de instrucciones Llave Bre-B -->
+            <div id="ck-breb-box" style="margin:-4px 0 14px; padding:18px 20px; background:#f6f5f2; border:1px solid #d8d4cc; border-radius:8px; font-size:12px; color:#141210;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid #e2dfd9;">
+                <div>
+                  <div style="font-size:9px; font-weight:600; letter-spacing:2.2px; text-transform:uppercase; color:#5a5752;">Llave Bre-B Oficial</div>
+                  <div style="font-family:monospace; font-size:17px; font-weight:700; color:#111; margin-top:3px;" id="ck-breb-llave">@davi3202562307</div>
+                  <div style="font-size:11px; color:#555; margin-top:2px;">Titular: <strong>Nicolás Cortés Vidaller</strong> · Daviplata / Bre-B</div>
+                </div>
+                <button type="button" id="ck-copy-breb" onclick="copiarTextoBreB('@davi3202562307', this)" style="padding:8px 14px; background:#111; color:#fff; border:none; border-radius:999px; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; cursor:pointer; white-space:nowrap;">Copiar llave</button>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 0; border-bottom:1px solid #e2dfd9;">
+                <div>
+                  <div style="font-size:9px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#5a5752;">Monto exacto a transferir</div>
+                  <div style="font-family:var(--font-display); font-size:22px; font-weight:500; color:#111; margin-top:2px;" id="ck-breb-monto">${fmtPrice(t)}</div>
+                </div>
+                <button type="button" id="ck-copy-monto" onclick="copiarTextoBreB(String(Math.round(window.__ckGranTotal || ${t})), this)" style="padding:7px 14px; background:#fff; color:#111; border:1px solid #111; border-radius:999px; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; cursor:pointer; white-space:nowrap;">Copiar monto</button>
+              </div>
+              <div style="padding-top:12px;">
+                <label for="ck-breb-ref" style="display:block; font-size:9.5px; font-weight:600; letter-spacing:1.8px; text-transform:uppercase; color:#5a5752; margin-bottom:6px;"># de comprobante / referencia Bre-B <span style="font-weight:400; text-transform:none; letter-spacing:0;">(opcional si ya transferiste)</span></label>
+                <input id="ck-breb-ref" type="text" placeholder="Ej: 849201 o últimos dígitos del comprobante" style="width:100%; padding:10px 12px; border:1px solid #d4d1cc; border-radius:4px; background:#fff; font-size:12.5px; font-family:inherit; color:#111;">
+              </div>
+            </div>
+
+            <label class="ck-pay-option" id="opt-whatsapp">
+              <input type="radio" name="metodo-pago" value="whatsapp" id="radio-whatsapp">
               <div class="ck-pay-option__body">
                 <div class="ck-pay-option__title">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -378,6 +402,18 @@
                   <span class="ck-pay-badge ck-pay-badge--active">Disponible</span>
                 </div>
                 <div class="ck-pay-option__desc">Confirma tu pedido y coordina el pago directamente con el equipo YOSSICO</div>
+              </div>
+            </label>
+
+            <label class="ck-pay-option" id="opt-wompi">
+              <input type="radio" name="metodo-pago" value="wompi" id="radio-wompi">
+              <div class="ck-pay-option__body">
+                <div class="ck-pay-option__title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  Tarjeta / PSE (Wompi)
+                  <span class="ck-pay-badge ck-pay-badge--soon" id="wompi-badge">Próximamente</span>
+                </div>
+                <div class="ck-pay-option__desc">Tarjeta débito / crédito · PSE · Bancolombia</div>
               </div>
             </label>
           </div>
@@ -585,10 +621,30 @@
         const granTotal = subtotalNeto + (envioActual ? envioActual.costoCliente : 0);
         const totalEl = document.getElementById('ck-total-display');
         if (totalEl) totalEl.textContent = fmtPrice(granTotal);
+        const brebMontoEl = document.getElementById('ck-breb-monto');
+        if (brebMontoEl) brebMontoEl.textContent = fmtPesos(granTotal);
         notaPesos(granTotal);
         window.__ckEnvio = envioActual;
         window.__ckGranTotal = granTotal;
       }
+
+      window.copiarTextoBreB = function(txt, btn) {
+        if (!txt) return;
+        const done = () => {
+          if (!btn) return;
+          const orig = btn.textContent;
+          btn.textContent = '✓ Copiado';
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(done);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          ta.remove(); done();
+        }
+      };
 
       document.getElementById('ck-ciudad')?.addEventListener('input', recalcularResumenCheckout);
       document.getElementById('ck-ciudad')?.addEventListener('change', recalcularResumenCheckout);
@@ -636,6 +692,9 @@
         const subtotalNeto = (discountPct > 0 || discountMonto > 0) ? appliedFinalTotal : t;
         const costoEnvioCliente = envioActual ? envioActual.costoCliente : 0;
         let finalTotal = subtotalNeto + costoEnvioCliente;
+        const esBreB = !!document.getElementById('radio-breb')?.checked;
+        const brebRef = (document.getElementById('ck-breb-ref')?.value || '').trim();
+        const metodoPago = esBreB ? 'breb' : 'whatsapp';
 
         /* ── 1. Guardar datos para gracias.html ────────────────── */
         sessionStorage.setItem('yossico_ultimo_pedido', JSON.stringify({
@@ -644,11 +703,17 @@
           envio: envioActual,
           total: finalTotal,
           codigo_descuento: dcode || null,
-          origen: 'whatsapp',
+          metodo_pago: metodoPago,
+          breb_llave: '@davi3202562307',
+          breb_titular: 'Nicolás Cortés Vidaller',
+          breb_ref: brebRef || null,
+          origen: esBreB ? 'breb' : 'whatsapp',
         }));
 
         /* ── 2. Construir URL de WhatsApp (sincrónico) ─────────── */
-        let waMsg = 'Hola YOSSICO, quiero confirmar mi pedido:%0A%0A';
+        let waMsg = esBreB
+          ? 'Hola YOSSICO, confirmo mi pedido con pago Bre-B:%0A%0A'
+          : 'Hola YOSSICO, quiero confirmar mi pedido:%0A%0A';
         items.forEach(i => {
           waMsg += `▸ ${i.name} | ${i.line || ''} | Talla ${i.size} | ×${i.qty} | ${fmtPesos(i.price * i.qty)}%0A`;
         });
@@ -659,6 +724,11 @@
             : `%0AEnvío Coordinadora (Zona ${envioActual.zona} · ${envioActual.pesoKg} kg): ${fmtPesos(envioActual.costoCliente)}%0A`;
         }
         waMsg += `%0A*Total a pagar: ${fmtPesos(finalTotal)}*%0A`;
+        if (esBreB) {
+          waMsg += `%0AMétodo: *Bre-B (@davi3202562307)*`;
+          if (brebRef) waMsg += `%0AComprobante Bre-B: *${brebRef}*`;
+          waMsg += `%0A`;
+        }
         waMsg += `%0ANombre: ${nombre}`;
         if (tel)   waMsg += `%0ATeléfono: ${tel}`;
         waMsg += `%0ACiudad: ${ciudad}`;
@@ -714,13 +784,25 @@
                   esGratis: envioActual.esGratis
                 };
               }
+              if (esBreB) {
+                itemsForDb[0].pago_breb = {
+                  metodo: 'Bre-B',
+                  llave: '@davi3202562307',
+                  titular: 'Nicolás Cortés Vidaller',
+                  referencia: brebRef || null,
+                  monto: finalTotal
+                };
+              }
             }
 
+            const brebTraceStr = esBreB
+              ? `[BRE-B|llave=@davi3202562307|titular=Nicolás Cortés Vidaller|ref=${brebRef || 'pendiente'}|monto=${Math.round(finalTotal)}]`
+              : '';
             const coordTraceStr = (typeof YOSSICO_COORDINADORA !== 'undefined' && envioActual)
               ? YOSSICO_COORDINADORA.serializarTraza(envioActual)
               : '';
             const legalAuditStr = `[SIC HABEAS DATA]: Términos v2.0 (Aceptado), Privacidad v2.0 (Aceptado), Retracto 5 días (Informado). Fecha: ${legalAudit.timestamp_utc}. UA: ${navigator.userAgent.slice(0, 120)}`;
-            const notaFinal = [notas, coordTraceStr, legalAuditStr].filter(Boolean).join('\n\n');
+            const notaFinal = [notas, brebTraceStr, coordTraceStr, legalAuditStr].filter(Boolean).join('\n\n');
 
             let pedidoInsertado = null;
             let insertError = null;
@@ -884,10 +966,13 @@
 
     // Inicializar selector de método de pago (una vez renderizado el checkout)
     function initMetodoPago() {
+      const radioBreB     = document.getElementById('radio-breb');
       const radioWompi    = document.getElementById('radio-wompi');
       const radioWA       = document.getElementById('radio-whatsapp');
+      const optBreB       = document.getElementById('opt-breb');
       const optWompi      = document.getElementById('opt-wompi');
       const optWA         = document.getElementById('opt-whatsapp');
+      const brebBox       = document.getElementById('ck-breb-box');
       const btnWA         = document.getElementById('ck-confirm');
       const contenedorW   = document.getElementById('wompi-btn-container');
       const legalTxt      = document.getElementById('ck-legal-txt');
@@ -907,24 +992,35 @@
         optWompi.style.cursor    = 'not-allowed';
       }
 
-      // Cambio entre métodos
-      [radioWompi, radioWA].forEach(r => r.addEventListener('change', () => {
-        const esWompi = radioWompi.checked;
-        optWompi.classList.toggle('ck-pay-option--selected', esWompi);
-        optWA.classList.toggle('ck-pay-option--selected',   !esWompi);
+      const syncMetodoUI = () => {
+        const esBreB = !!(radioBreB && radioBreB.checked);
+        const esWompi = !!(radioWompi && radioWompi.checked);
+        const esWA = !!(radioWA && radioWA.checked);
+        optBreB?.classList.toggle('ck-pay-option--selected', esBreB);
+        optWompi?.classList.toggle('ck-pay-option--selected', esWompi);
+        optWA?.classList.toggle('ck-pay-option--selected', esWA);
+        if (brebBox) brebBox.style.display = esBreB ? 'block' : 'none';
 
         if (esWompi && WOMPI_ACTIVO) {
-          btnWA.innerHTML            = 'Pagar con Wompi';
-          btnWA.style.backgroundColor= '#1f2022'; // slight differentiation
-          contenedorW.style.display  = 'none';
-          legalTxt.textContent       = 'Al confirmar, se abrirá la pasarela segura de Wompi para procesar tu pago con tarjeta o PSE.';
+          btnWA.innerHTML             = 'Pagar con Wompi';
+          btnWA.style.backgroundColor = '#1f2022';
+          if (contenedorW) contenedorW.style.display = 'none';
+          if (legalTxt) legalTxt.textContent = 'Al confirmar, se abrirá la pasarela segura de Wompi para procesar tu pago con tarjeta o PSE.';
+        } else if (esBreB) {
+          btnWA.innerHTML             = '⚡ Confirmar pedido Bre-B y enviar comprobante';
+          btnWA.style.backgroundColor = '#111111';
+          if (contenedorW) contenedorW.style.display = 'none';
+          if (legalTxt) legalTxt.textContent = 'Al confirmar, guardamos tu pedido y abrimos WhatsApp para que adjuntes la captura de tu transferencia Bre-B a @davi3202562307.';
         } else {
-          btnWA.innerHTML            = '<svg viewBox="0 0 24 24" style="width:16px;vertical-align:middle;margin-right:8px;fill:currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Confirmar pedido por WhatsApp';
-          btnWA.style.backgroundColor= '';
-          contenedorW.style.display  = 'none';
-          legalTxt.textContent       = 'Al confirmar, serás redirigido a WhatsApp para finalizar tu pedido con el equipo YOSSICO.';
+          btnWA.innerHTML             = '<svg viewBox="0 0 24 24" style="width:16px;vertical-align:middle;margin-right:8px;fill:currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Confirmar pedido por WhatsApp';
+          btnWA.style.backgroundColor = '';
+          if (contenedorW) contenedorW.style.display = 'none';
+          if (legalTxt) legalTxt.textContent = 'Al confirmar, serás redirigido a WhatsApp para finalizar tu pedido con el equipo YOSSICO.';
         }
-      }));
+      };
+
+      [radioBreB, radioWompi, radioWA].filter(Boolean).forEach(r => r.addEventListener('change', syncMetodoUI));
+      syncMetodoUI();
     }
 
     // ckInit = render + métodos de pago. (Antes era un "monkey-patch" que, por el
