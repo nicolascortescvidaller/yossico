@@ -705,6 +705,10 @@
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
         Envíos / Logística
       </button>
+      <button class="tab-btn" id="tab-btn-etiquetas" onclick="cambiarTab('etiquetas',this)" style="border-left: 3px solid #0058b0; font-weight: 500;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+        Etiquetas &amp; Coordinadora
+      </button>
       <button class="tab-btn" onclick="cambiarTab('stock',this)">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
         Inventario
@@ -842,6 +846,7 @@
           <div class="section-title" style="margin:0;font-size:1.1rem">Logística y Despachos</div>
           
           <div class="filtros-bar" style="margin:0; gap:0.5rem; display:flex; flex-wrap:wrap;">
+            <button class="btn" onclick="cambiarTab('etiquetas', document.getElementById('tab-btn-etiquetas')); switchEtiquetasSubtab('coordinadora');" style="font-size:0.75rem; padding:0.4rem 0.8rem; background:#e8f1fb; color:#0058b0; border:1px solid #b8d4f4; font-weight:700;">🚚 Tarifas Coordinadora</button>
             <button class="btn btn-negro" onclick="imprimirRotulosLote()" style="font-size:0.75rem; padding:0.4rem 0.8rem">Imprimir Seleccionados</button>
 
             <select id="filtro-envios-estado" onchange="renderEnvios()">
@@ -851,12 +856,14 @@
             </select>
           </div>
         </div>
+        <div id="envios-coordinadora-kpi" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:0.75rem; margin-bottom:1.1rem;"></div>
         <div class="tabla-wrap">
           <table class="tabla-admin">
             <thead>
               <tr>
                 <th>ID Pedido</th>
                 <th>Cliente / Ciudad</th>
+                <th>Flete Coordinadora</th>
                 <th>Empresa</th>
                 <th>Número de Guía</th>
                 <th>Estado Logístico</th>
@@ -864,9 +871,273 @@
               </tr>
             </thead>
             <tbody id="tabla-envios">
-              <tr><td colspan="6" class="loading">Cargando...</td></tr>
+              <tr><td colspan="7" class="loading">Cargando...</td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB CENTRO DE IMPRESIÓN, ETIQUETAS Y TARIFAS COORDINADORA -->
+    <div id="tab-etiquetas" class="tab-content">
+      <div class="form-card hover-module">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem; border-bottom:1px solid var(--grisCl); padding-bottom:1rem;">
+          <div>
+            <div style="font-size:0.62rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#0058b0; margin-bottom:4px;">Centro de Impresión Térmica 10×15 cm &amp; Logística</div>
+            <div class="section-title" style="margin:0; font-size:1.2rem;">Etiquetas de Empaque &amp; Tarifas Coordinadora</div>
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button type="button" class="btn etq-subtab-btn" data-sub="rotulo" onclick="switchEtiquetasSubtab('rotulo')" style="background:#111; color:#fff; border:1px solid #111; font-size:0.72rem; padding:0.45rem 0.9rem;">📦 Rótulo de Envío</button>
+            <button type="button" class="btn etq-subtab-btn" data-sub="rewards" onclick="switchEtiquetasSubtab('rewards')" style="background:#fff; color:#111; border:1px solid var(--grisCl); font-size:0.72rem; padding:0.45rem 0.9rem;">✦ Etiqueta Rewards (Aparte)</button>
+            <button type="button" class="btn etq-subtab-btn" data-sub="prenda" onclick="switchEtiquetasSubtab('prenda')" style="background:#fff; color:#111; border:1px solid var(--grisCl); font-size:0.72rem; padding:0.45rem 0.9rem;">🏷️ Etiqueta Bolsa / SKU</button>
+            <button type="button" class="btn etq-subtab-btn" data-sub="coordinadora" onclick="switchEtiquetasSubtab('coordinadora')" style="background:#fff; color:#0058b0; border:1px solid #b8d4f4; font-size:0.72rem; padding:0.45rem 0.9rem; font-weight:700;">🚚 Tarifas Coordinadora</button>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 1: RÓTULO DE ENVÍO (10x15 cm — SIN REWARDS) -->
+        <div id="etq-panel-rotulo" class="etq-subpanel">
+          <div style="display:grid; grid-template-columns:minmax(290px, 370px) 1fr; gap:1.5rem; align-items:start;">
+            <div style="background:var(--grisF); border:1px solid var(--grisCl); border-radius:10px; padding:1.1rem; display:flex; flex-direction:column; gap:0.8rem;">
+              <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; color:#111;">Configurar Rótulo Térmico (10×15 cm)</div>
+              <p style="font-size:0.73rem; color:var(--grisMed); margin:0; line-height:1.45;">
+                Optimizado para la impresora térmica 10×15 cm con identidad YOSSICO + Zona Coordinadora. <strong>No incluye YOSSICO Rewards</strong> (esa etiqueta se imprime aparte).
+              </p>
+              <div>
+                <label style="display:block; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--grisMed); margin-bottom:4px;">Cargar desde un Pedido Real</label>
+                <select id="etq-rotulo-pedido" onchange="cargarPedidoEnRotuloPreview()" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl); border-radius:6px; font-family:inherit; font-size:0.78rem; background:#fff;">
+                  <option value="__demo__">— Vista de ejemplo / Manual —</option>
+                </select>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+                <div>
+                  <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Destinatario</label>
+                  <input id="etq-r-nombre" type="text" value="Nicolás Cortés" oninput="renderRotuloPreviewEnPanel()" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem;">
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Teléfono</label>
+                  <input id="etq-r-tel" type="text" value="3203562307" oninput="renderRotuloPreviewEnPanel()" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem;">
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+                <div>
+                  <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Ciudad Destino</label>
+                  <input id="etq-r-ciudad" type="text" value="Bogotá" oninput="renderRotuloPreviewEnPanel()" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem;">
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;"># Pedido / Ref</label>
+                  <input id="etq-r-ref" type="text" value="C65C9033" oninput="renderRotuloPreviewEnPanel()" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem;">
+                </div>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Dirección Completa</label>
+                <input id="etq-r-dir" type="text" value="Cra. 18 #120-04" oninput="renderRotuloPreviewEnPanel()" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem;">
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+                <div>
+                  <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Guía Coordinadora (Opcional)</label>
+                  <input id="etq-r-guia" type="text" placeholder="Ej: 70012345678" oninput="renderRotuloPreviewEnPanel()" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem;">
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Bodega Salida</label>
+                  <select id="etq-r-bodega" onchange="renderRotuloPreviewEnPanel()" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem; background:#fff;">
+                    <option value="Sede Norte · Bogotá">Sede Norte · Bogotá</option>
+                    <option value="Sede Sur · Bogotá">Sede Sur · Bogotá</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Contenido del Paquete (1 por línea)</label>
+                <textarea id="etq-r-items" rows="3" oninput="renderRotuloPreviewEnPanel()" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.75rem; font-family:inherit;">OSLO (Negro) — Talla M × 1
+MILAN (Negro) — Talla S × 1
+KYOTO (Azul) — Talla M × 1</textarea>
+              </div>
+              <div id="etq-r-flete-pill" style="background:#fff; border:1px solid #d0e2f7; border-radius:8px; padding:0.65rem 0.8rem; font-size:0.74rem; display:flex; justify-content:space-between; align-items:center;"></div>
+              <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:0.25rem;">
+                <button type="button" class="btn btn-negro" onclick="imprimirRotuloDesdeCentro()" style="width:100%; padding:0.7rem; font-size:0.76rem; font-weight:700;">🖨️ Imprimir Este Rótulo (10×15 cm)</button>
+                <button type="button" class="btn" onclick="imprimirLotePendientesDespacho()" style="width:100%; padding:0.6rem; font-size:0.73rem; background:#fff; border:1px solid #111; color:#111; font-weight:600;">📦 Imprimir Lote Todos los Pendientes de Despacho</button>
+              </div>
+            </div>
+            <div style="background:#ebe9e5; border:1px solid #d8d5cf; border-radius:12px; padding:1.5rem; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:580px;">
+              <div style="font-size:0.62rem; letter-spacing:2px; text-transform:uppercase; color:#666; margin-bottom:0.85rem; font-weight:600;">Vista Previa Real 10×15 cm (Impresora Térmica)</div>
+              <div id="etq-rotulo-preview-stage" style="box-shadow:0 16px 40px rgba(0,0,0,0.16);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: ETIQUETA YOSSICO REWARDS (APARTE) -->
+        <div id="etq-panel-rewards" class="etq-subpanel" style="display:none;">
+          <div style="display:grid; grid-template-columns:minmax(290px, 370px) 1fr; gap:1.5rem; align-items:start;">
+            <div style="background:var(--grisF); border:1px solid var(--grisCl); border-radius:10px; padding:1.1rem; display:flex; flex-direction:column; gap:0.8rem;">
+              <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; color:#111;">Etiqueta Independiente YOSSICO Rewards</div>
+              <p style="font-size:0.73rem; color:var(--grisMed); margin:0; line-height:1.45;">
+                Etiqueta aparte del rótulo de envío para pegar en el interior de la caja o bolsa del uniforme. Comunica el sello ganado y cómo canjear el 6.º uniforme sin costo.
+              </p>
+              <div>
+                <label style="display:block; font-size:0.65rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:4px;">Modo de Etiqueta</label>
+                <select id="etq-rw-modo" onchange="renderRewardsEtiquetaPreview()" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl); border-radius:6px; font-size:0.78rem; background:#fff;">
+                  <option value="generica">Genérica (Para imprimir en lote y pegar en cualquier pedido)</option>
+                  <option value="personalizada">Personalizada (Con nombre del cliente y sello actual)</option>
+                </select>
+              </div>
+              <div id="etq-rw-personal-fields" style="display:none; flex-direction:column; gap:0.65rem;">
+                <div>
+                  <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Nombre del Cliente</label>
+                  <input id="etq-rw-cliente" type="text" value="Dra. Camila Vargas" oninput="renderRewardsEtiquetaPreview()" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem;">
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Sellos Acumulados (1 a 5)</label>
+                  <select id="etq-rw-sellos" onchange="renderRewardsEtiquetaPreview()" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem; background:#fff;">
+                    <option value="1">1 / 5 Sellos — $46.000 COP acumulados</option>
+                    <option value="2">2 / 5 Sellos — $92.000 COP acumulados</option>
+                    <option value="3">3 / 5 Sellos — $138.000 COP acumulados</option>
+                    <option value="4">4 / 5 Sellos — $184.000 COP acumulados</option>
+                    <option value="5">5 / 5 Sellos — ★ $230.000 COP (Set Core Gratis)</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+                <div>
+                  <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Tamaño Térmica</label>
+                  <select id="etq-rw-size" onchange="renderRewardsEtiquetaPreview()" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem; background:#fff;">
+                    <option value="10x10">10 × 10 cm (Cuadrada)</option>
+                    <option value="10x15">10 × 15 cm (Estándar)</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Copias a Imprimir</label>
+                  <input id="etq-rw-copias" type="number" min="1" max="50" value="1" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem;">
+                </div>
+              </div>
+              <button type="button" class="btn btn-negro" onclick="imprimirEtiquetaRewards()" style="width:100%; padding:0.7rem; font-size:0.76rem; font-weight:700; margin-top:0.25rem;">🖨️ Imprimir Etiqueta YOSSICO Rewards</button>
+            </div>
+            <div style="background:#ebe9e5; border:1px solid #d8d5cf; border-radius:12px; padding:1.5rem; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:540px;">
+              <div style="font-size:0.62rem; letter-spacing:2px; text-transform:uppercase; color:#666; margin-bottom:0.85rem; font-weight:600;">Vista Previa Etiqueta YOSSICO Rewards (Aparte)</div>
+              <div id="etq-rewards-preview-stage" style="box-shadow:0 16px 40px rgba(0,0,0,0.16);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: ETIQUETA DE BOLSA / PRENDA / SKU -->
+        <div id="etq-panel-prenda" class="etq-subpanel" style="display:none;">
+          <div style="display:grid; grid-template-columns:minmax(290px, 370px) 1fr; gap:1.5rem; align-items:start;">
+            <div style="background:var(--grisF); border:1px solid var(--grisCl); border-radius:10px; padding:1.1rem; display:flex; flex-direction:column; gap:0.8rem;">
+              <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; color:#111;">Etiqueta de Prenda / Bolsa (SKU &amp; Cuidado)</div>
+              <p style="font-size:0.73rem; color:var(--grisMed); margin:0; line-height:1.45;">
+                Para marcar bolsas individuales en bodega (Norte / Sur) y garantizar control de talla, referencia e instrucciones de lavado.
+              </p>
+              <div>
+                <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Modelo &amp; Referencia</label>
+                <select id="etq-p-ref" onchange="renderPrendaEtiquetaPreview()" style="width:100%; padding:0.48rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem; background:#fff;">
+                  <option value="Oslo|Negro|42389-S27|Essentials">Oslo · Negro (42389-S27)</option>
+                  <option value="Oslo|Azul Marino|42389-S21|Essentials">Oslo · Azul Marino (42389-S21)</option>
+                  <option value="Oslo|Rojo Vino|42389-S24|Essentials">Oslo · Rojo Vino (42389-S24)</option>
+                  <option value="Bogotá|Azul Marino|42015-Z9|Core">Bogotá · Azul Marino (42015-Z9)</option>
+                  <option value="Manta|Rojo Vino|42342-Z17|Core">Manta · Rojo Vino (42342-Z17)</option>
+                  <option value="Manta|Azul Marino|42342-Z9|Core">Manta · Azul Marino (42342-Z9)</option>
+                  <option value="Manta|Negro|42342-Z21|Core">Manta · Negro (42342-Z21)</option>
+                  <option value="Kyoto|Azul Marino|42393-P3|Signature">Kyoto · Azul Marino (42393-P3)</option>
+                  <option value="Milan|Negro|42384-P6|Signature">Milan · Negro (42384-P6)</option>
+                  <option value="Lima|Negro|42020-G27|Essentials">Lima · Negro (42020-G27)</option>
+                  <option value="Lima|Azul Petróleo|42020-G20|Essentials">Lima · Azul Petróleo (42020-G20)</option>
+                  <option value="Lima|Verde Oliva|42020-G12|Essentials">Lima · Verde Oliva (42020-G12)</option>
+                </select>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+                <div>
+                  <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Talla</label>
+                  <select id="etq-p-talla" onchange="renderPrendaEtiquetaPreview()" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem; background:#fff;">
+                    <option value="S">Talla S</option>
+                    <option value="M" selected>Talla M</option>
+                    <option value="L">Talla L</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.62rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:3px;">Copias</label>
+                  <input id="etq-p-copias" type="number" min="1" max="50" value="1" style="width:100%; padding:0.45rem; border:1px solid var(--grisCl); border-radius:5px; font-size:0.78rem;">
+                </div>
+              </div>
+              <button type="button" class="btn btn-negro" onclick="imprimirEtiquetaPrenda()" style="width:100%; padding:0.7rem; font-size:0.76rem; font-weight:700; margin-top:0.25rem;">🖨️ Imprimir Etiqueta de Bolsa / SKU</button>
+            </div>
+            <div style="background:#ebe9e5; border:1px solid #d8d5cf; border-radius:12px; padding:1.5rem; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:460px;">
+              <div style="font-size:0.62rem; letter-spacing:2px; text-transform:uppercase; color:#666; margin-bottom:0.85rem; font-weight:600;">Vista Previa Etiqueta SKU / Bolsa (10×7 cm)</div>
+              <div id="etq-prenda-preview-stage" style="box-shadow:0 16px 40px rgba(0,0,0,0.16);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: TARIFAS COORDINADORA + COTIZADOR INSTANTÁNEO -->
+        <div id="etq-panel-coordinadora" class="etq-subpanel" style="display:none;">
+          <div style="display:grid; grid-template-columns:minmax(280px, 360px) 1fr; gap:1.25rem; align-items:start; margin-bottom:1.5rem;">
+            <!-- Cotizador Instantáneo -->
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:1.1rem; display:flex; flex-direction:column; gap:0.75rem;">
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:1.2px; color:#0058b0;">🚚 Cotizador Instantáneo Coordinadora</div>
+              <div>
+                <label style="display:block; font-size:0.63rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:4px;">Ciudad de Destino (desde Bogotá)</label>
+                <input id="coord-calc-ciudad" type="text" value="Medellín" placeholder="Ej: Bogotá, Cali, Medellín, Tunja, San Andrés..." oninput="actualizarCotizadorCoordinadora()" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl); border-radius:6px; font-size:0.82rem; background:#fff;">
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;">
+                <div>
+                  <label style="display:block; font-size:0.63rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:4px;">Zona (Auto o Manual)</label>
+                  <select id="coord-calc-zona" onchange="actualizarCotizadorCoordinadora()" style="width:100%; padding:0.48rem; border:1px solid var(--grisCl); border-radius:6px; font-size:0.78rem; background:#fff;">
+                    <option value="AUTO">Automática según ciudad</option>
+                    <option value="L">L — Local</option>
+                    <option value="R">R — Regional</option>
+                    <option value="N">N — Nacional</option>
+                    <option value="Z">Z — Zonal</option>
+                    <option value="O">O — Otras</option>
+                    <option value="E">E — Destinos Especiales</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.63rem; font-weight:700; text-transform:uppercase; color:var(--grisMed); margin-bottom:4px;">Peso (Kg / Unidades)</label>
+                  <select id="coord-calc-peso" onchange="actualizarCotizadorCoordinadora()" style="width:100%; padding:0.48rem; border:1px solid var(--grisCl); border-radius:6px; font-size:0.78rem; background:#fff;">
+                    <option value="1">1 kg (1 uniforme)</option>
+                    <option value="2">2 kg (2–3 uniformes)</option>
+                    <option value="3">3 kg (4–5 uniformes)</option>
+                    <option value="4">4 kg (6–7 uniformes)</option>
+                    <option value="5">5 kg (8–9 uniformes)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="coord-calc-resultado" style="background:#111; color:#fff; border-radius:8px; padding:1rem; text-align:center;"></div>
+              <div style="font-size:0.68rem; color:var(--grisMed); line-height:1.45;">
+                <strong>Referencia de zonas desde Bogotá:</strong><br>
+                • <strong>L (Local):</strong> Bogotá y Sabana (Chía, Cajicá, Soacha, Funza, Mosquera, Madrid, Cota, Zipaquirá).<br>
+                • <strong>R (Regional):</strong> Tunja, Villavicencio, Ibagué, Girardot, Fusagasugá, Sogamoso, Duitama, Neiva.<br>
+                • <strong>N (Nacional):</strong> Medellín, Cali, Barranquilla, Cartagena, Bucaramanga, Pereira, Manizales, Armenia, Cúcuta, Santa Marta, Pasto, Popayán.<br>
+                • <strong>Z (Zonal):</strong> Ciudades intermedias (Yopal, Tuluá, Buga, Barrancabermeja, Florencia, Riohacha, Ipiales, etc.).<br>
+                • <strong>O (Otras):</strong> Municipios secundarios.<br>
+                • <strong>E (Especiales):</strong> San Andrés, Leticia, Mitú, Inírida, Puerto Carreño, Guaviare.
+              </div>
+            </div>
+
+            <!-- Tabla Oficial Coordinadora -->
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:1.2px; color:#111; margin-bottom:0.6rem;">Tarifario Oficial Coordinadora (Peso Kg/unidad × Zona)</div>
+              <div class="tabla-wrap" style="border:1px solid #d4d4d4; border-radius:10px; overflow:hidden;">
+                <table id="coord-tarifas-table" style="width:100%; border-collapse:collapse; font-size:0.82rem; text-align:center; background:#fff;"></table>
+              </div>
+              <div style="margin-top:1.2rem;">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:1.2px; color:#111; margin-bottom:0.5rem;">Costo Coordinadora Calculado en Tus Pedidos Pagados</div>
+                <div class="tabla-wrap">
+                  <table class="tabla-admin">
+                    <thead>
+                      <tr>
+                        <th>Pedido</th>
+                        <th>Cliente &amp; Destino</th>
+                        <th>Uniformes / Peso</th>
+                        <th>Zona</th>
+                        <th>Costo Envío</th>
+                      </tr>
+                    </thead>
+                    <tbody id="coord-pedidos-tbody">
+                      <tr><td colspan="5" class="loading">Cargando pedidos...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -6079,6 +6350,8 @@ function cambiarTab(tab, btn) {
     else renderEmbajadorasYGc();
   } else if (tab === 'envios') {
     renderEnvios();
+  } else if (tab === 'etiquetas') {
+    if (typeof initCentroEtiquetasYCoordinadora === 'function') initCentroEtiquetasYCoordinadora();
   } else if (tab === 'drop') {
     renderDropStatus();
   } else if (tab === 'visitas') {
@@ -6699,24 +6972,57 @@ function renderEnvios() {
   const filtro = document.getElementById("filtro-envios-estado").value;
   
   // Filtrar solo los que ya están Pagados (los cancelados o pendientes no se envían)
-  // Bug Fix #4: usar esPagado() para ser case-insensitive y consistente con el resto del panel
   let base = todosPedidos.filter(p => esPagado(p.estado));
   
   if (filtro === 'pendientes') base = base.filter(p => !p.numero_guia);
   if (filtro === 'enviados') base = base.filter(p => p.numero_guia);
 
-  if (!base.length) { tbody.innerHTML = '<tr><td colspan="6" class="loading">Sin resultados logísticos</td></tr>'; return; }
+  // KPIs de Fletes Coordinadora sobre los pedidos visibles
+  const kpiWrap = document.getElementById("envios-coordinadora-kpi");
+  if (kpiWrap && typeof calcularFletePedido === 'function') {
+    const fletes = base.map(p => calcularFletePedido(p));
+    const totalFlete = fletes.reduce((s, f) => s + f.costo, 0);
+    const promFlete = base.length ? Math.round(totalFlete / base.length) : 0;
+    const pendientes = base.filter(p => !p.numero_guia).length;
+    kpiWrap.innerHTML = `
+      <div style="background:#f8fafc; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.9rem;">
+        <div style="font-size:0.6rem; text-transform:uppercase; letter-spacing:1.2px; color:#0058b0; font-weight:700;">Flete Total Estimado (Coordinadora)</div>
+        <div style="font-size:1.25rem; font-weight:800; color:#111; margin-top:2px;">${fCOP(totalFlete)}</div>
+        <div style="font-size:0.65rem; color:var(--grisMed);">${base.length} envío(s) en vista</div>
+      </div>
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.75rem 0.9rem;">
+        <div style="font-size:0.6rem; text-transform:uppercase; letter-spacing:1.2px; color:#555; font-weight:700;">Costo Promedio por Envío</div>
+        <div style="font-size:1.25rem; font-weight:800; color:#111; margin-top:2px;">${fCOP(promFlete)}</div>
+        <div style="font-size:0.65rem; color:var(--grisMed);">Tarifario oficial L / R / N / Z / O / E</div>
+      </div>
+      <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:0.75rem 0.9rem;">
+        <div style="font-size:0.6rem; text-transform:uppercase; letter-spacing:1.2px; color:#b45309; font-weight:700;">Pendientes de Despacho</div>
+        <div style="font-size:1.25rem; font-weight:800; color:#92400e; margin-top:2px;">${pendientes}</div>
+        <div style="font-size:0.65rem; color:#92400e;">Listos para imprimir rótulo 10×15 cm</div>
+      </div>`;
+  }
+
+  if (!base.length) { tbody.innerHTML = '<tr><td colspan="7" class="loading">Sin resultados logísticos</td></tr>'; return; }
   
   tbody.innerHTML = base.map(p => {
+    const fl = typeof calcularFletePedido === 'function' ? calcularFletePedido(p) : null;
+    const flHtml = fl
+      ? `<div style="display:inline-flex; align-items:center; gap:5px; font-size:0.72rem; font-weight:700;">
+           <span style="display:inline-block; padding:1px 6px; border-radius:4px; background:${fl.zonaInfo.color}; color:${fl.zonaInfo.textColor || '#fff'}; font-size:0.62rem; font-weight:800;">${fl.zona}</span>
+           <span>${fCOP(fl.costo)}</span>
+         </div>
+         <div style="font-size:0.62rem; color:var(--grisMed); margin-top:2px;">${fl.zonaInfo.nombre} · ${fl.pesoKg} kg (${fl.unidades} u.)</div>`
+      : '—';
     return `<tr>
       <td><input type="checkbox" class="chk-envio" value="${p.id}" style="margin-right:8px;"><code style="font-size:.7rem">${(p.id||"").split("-")[0]}</code></td>
       <td style="font-size:.75rem"><strong>${p.cliente_nombre||""}</strong><br>${p.cliente_ciudad||""}</td>
-      <td style="font-size:.75rem">${p.empresa_envio||'<span style="color:var(--naranja)">Por definir</span>'}</td>
+      <td>${flHtml}</td>
+      <td style="font-size:.75rem">${p.empresa_envio||'<span style="color:#0058b0;font-weight:600;">Coordinadora</span>'}</td>
       <td style="font-size:.75rem">${p.numero_guia ? `<code>${p.numero_guia}</code>` : '<span style="color:var(--naranja)">Sin guía</span>'}</td>
       <td>${p.numero_guia ? '<span class="badge badge-pag">Despachado</span>' : '<span class="badge badge-pend">Por Despachar</span>'}</td>
       <td>
-        <div style="display:flex; gap:0.3rem;">
-          <button onclick="imprimirRotulo('${p.id}')" style="background:#f4f4f4;border:1px solid #ddd;padding:0.25rem 0.5rem;font-size:0.6rem;cursor:pointer;border-radius:2px;">🖨️ Rótulo</button>
+        <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+          <button onclick="imprimirRotulo('${p.id}')" style="background:#111;color:#fff;border:1px solid #111;padding:0.25rem 0.55rem;font-size:0.62rem;cursor:pointer;border-radius:3px;font-weight:600;">🖨️ Rótulo</button>
           ${p.numero_guia ? `<button onclick="rastrearGuia('${p.empresa_envio}','${p.numero_guia}')" style="background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9;padding:0.25rem 0.5rem;font-size:0.6rem;cursor:pointer;border-radius:2px;">Rastrear</button>
                              <button onclick="enviarGuiaWA('${p.id}')" style="background:#e3f2fd;color:#1565c0;border:1px solid #bbdefb;padding:0.25rem 0.5rem;font-size:0.6rem;cursor:pointer;border-radius:2px;">WhatsApp</button>
                              ${!(p.estado||'').toLowerCase().includes('entregado') ? `<button onclick="marcarEntregado('${p.id}')" style="background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9;padding:0.25rem 0.5rem;font-size:0.6rem;cursor:pointer;border-radius:2px;margin-top:2px;">✓ Entregado</button>` : ''}` : ''}
@@ -6768,7 +7074,17 @@ function renderPedidos(pedidos) {
       <td style="font-size:.75rem">${fecha}</td>
       <td><strong>${p.cliente_nombre||""}</strong><br><span style="font-size:.7rem;color:var(--grisMed)">${p.cliente_telefono||""}</span><br>${vipBadge}${sicBadge}</td>
       <td style="font-size:.75rem;max-width:180px;word-break:break-word">${prendas}</td>
-      <td><strong>${fCOP(p.total)}</strong></td>
+      <td>
+        <strong>${fCOP(p.total)}</strong>
+        ${(() => {
+          if (typeof calcularFletePedido !== 'function') return '';
+          const fl = calcularFletePedido(p);
+          return `<div style="margin-top:4px; display:inline-flex; align-items:center; gap:4px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:4px; padding:1px 5px; font-size:0.58rem; color:#334155;" title="Tarifa Coordinadora Zona ${fl.zona} (${fl.zonaInfo.nombre}) · ${fl.pesoKg} kg">
+            <span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:${fl.zonaInfo.color};"></span>
+            <span>Envío ${fl.zona}: <strong>${fCOP(fl.costo)}</strong></span>
+          </div>`;
+        })()}
+      </td>
       <td>
         ${badgeEst(p.estado)}
         <div style="margin-top:0.8rem; display:flex; flex-direction:column; gap:0.4rem;">
@@ -6869,83 +7185,547 @@ async function cambiarEstado(id, nuevoEstado, sel) {
   cargarPedidos(); cargarStock(); cargarProduccion(); cargarCotizaciones(); cargarPauta();
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOTOR DE TARIFAS COORDINADORA (L / R / N / Z / O / E) & CENTRO DE ETIQUETAS
+   ═══════════════════════════════════════════════════════════════════════════ */
+const COORDINADORA_ZONAS = {
+  L: { codigo: 'L', nombre: 'Local',               color: '#a682b8', textColor: '#ffffff' },
+  R: { codigo: 'R', nombre: 'Regional',            color: '#8eb343', textColor: '#ffffff' },
+  N: { codigo: 'N', nombre: 'Nacional',            color: '#0058b0', textColor: '#ffffff' },
+  Z: { codigo: 'Z', nombre: 'Zonal',               color: '#5dbce6', textColor: '#ffffff' },
+  O: { codigo: 'O', nombre: 'Otras',               color: '#aba08e', textColor: '#ffffff' },
+  E: { codigo: 'E', nombre: 'Destinos Especiales', color: '#ecc806', textColor: '#111111' }
+};
+
+// Tarifario oficial Coordinadora (Peso Kg/unidad × Zona) — Valores exactos en COP
+const COORDINADORA_TARIFAS = {
+  1: { L: 7785,  R: 9410,  N: 17190, Z: 21785, O: 25650, E: 40880 },
+  2: { L: 10415, R: 12710, N: 21170, Z: 27830, O: 33600, E: 51295 },
+  3: { L: 12825, R: 16070, N: 25425, Z: 33600, O: 40880, E: 61430 },
+  4: { L: 16070, R: 19095, N: 29510, Z: 40265, O: 49730, E: 71735 },
+  5: { L: 18760, R: 22010, N: 32425, Z: 46200, O: 56950, E: 81870 }
+};
+
+const COORDINADORA_CIUDADES_MAP = {
+  L: ['bogota', 'chia', 'cajica', 'soacha', 'funza', 'mosquera', 'madrid', 'cota', 'la calera', 'calera', 'zipaquira', 'tabio', 'tenjo', 'tocancipa', 'sopo', 'facatativa', 'sibate', 'gachancipa'],
+  R: ['tunja', 'duitama', 'sogamoso', 'villavicencio', 'ibague', 'girardot', 'fusagasuga', 'melgar', 'espinal', 'neiva', 'acacias', 'chiquinquira', 'paipa', 'villeta', 'honda', 'flandes', 'ubate'],
+  N: ['medellin', 'envigado', 'sabaneta', 'itagui', 'bello', 'rionegro', 'cali', 'palmira', 'jamundi', 'yumbo', 'barranquilla', 'soledad', 'cartagena', 'bucaramanga', 'floridablanca', 'piedecuesta', 'giron', 'pereira', 'dosquebradas', 'manizales', 'armenia', 'cucuta', 'santa marta', 'monteria', 'sincelejo', 'valledupar', 'pasto', 'popayan'],
+  Z: ['barrancabermeja', 'tulua', 'buga', 'cartago', 'yopal', 'florencia', 'riohacha', 'apartado', 'turbo', 'ocana', 'magangue', 'lorica', 'pitalito', 'ipiales', 'tumaco', 'quibdo', 'buenaventura', 'aguachica', 'cerete', 'caucasia', 'maicao', 'san gil', 'socorro', 'garzon', 'la dorada', 'puerto berrio', 'arauca'],
+  E: ['san andres', 'providencia', 'leticia', 'puerto carreno', 'inirida', 'mitu', 'san jose del guaviare', 'guaviare', 'mocoa', 'puerto asis', 'amazonas', 'vaupes', 'vichada', 'guainia']
+};
+
+function normalizarTextoCoord(txt) {
+  return String(txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+}
+
+function detectarZonaCoordinadora(ciudad) {
+  const c = normalizarTextoCoord(ciudad);
+  if (!c) return 'L';
+  for (const zona of ['L', 'E', 'R', 'N', 'Z']) {
+    if (COORDINADORA_CIUDADES_MAP[zona].some(k => c.includes(k))) return zona;
+  }
+  return 'O';
+}
+
+function calcularFleteCoordinadora(ciudad, numUniformes = 1, zonaOverride = null, pesoOverride = null) {
+  const unidades = Math.max(1, parseInt(numUniformes || 1, 10));
+  const pesoKg = pesoOverride
+    ? Math.max(1, Math.min(5, parseInt(pesoOverride, 10)))
+    : Math.max(1, Math.min(5, Math.ceil(unidades * 0.55)));
+  const zona = (zonaOverride && COORDINADORA_ZONAS[zonaOverride]) ? zonaOverride : detectarZonaCoordinadora(ciudad);
+  const tarifa = (COORDINADORA_TARIFAS[pesoKg] && COORDINADORA_TARIFAS[pesoKg][zona]) || COORDINADORA_TARIFAS[1].N;
+  return {
+    zona,
+    zonaInfo: COORDINADORA_ZONAS[zona],
+    pesoKg,
+    unidades,
+    costo: tarifa
+  };
+}
+
+function calcularFletePedido(p) {
+  if (!p) return calcularFleteCoordinadora('Bogotá', 1);
+  const unidades = (p.items || []).reduce((s, i) => s + (parseInt(i.qty || 1, 10) || 1), 0) || 1;
+  return calcularFleteCoordinadora(p.cliente_ciudad || 'Bogotá', unidades);
+}
+
+/* ── RÓTULO DE ENVÍO TÉRMICO 10×15 cm (Identidad YOSSICO — SIN Rewards) ── */
+function buildRotuloEnvioCardHTML(data, opts = {}) {
+  const ref = String(data.ref || 'PEDIDO').toUpperCase();
+  const nombre = data.nombre || '—';
+  const telefono = data.telefono || '—';
+  const ciudad = data.ciudad || 'Bogotá';
+  const direccion = data.direccion || '—';
+  const bodega = data.bodega || 'Sede Norte · Bogotá';
+  const guia = data.guia || '';
+  const fecha = data.fecha || new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' });
+  const items = Array.isArray(data.items) && data.items.length ? data.items : [{ label: 'Uniforme YOSSICO × 1', qty: 1 }];
+  const totalUnidades = items.reduce((s, x) => s + (parseInt(x.qty || 1, 10) || 1), 0) || 1;
+  const flete = calcularFleteCoordinadora(ciudad, totalUnidades);
+  const pageBreak = opts.pageBreak ? 'page-break-after:always;' : '';
+
+  const itemsHtml = items.map(it =>
+    `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #e5e5e5;font-size:11.5px;color:#111;">
+       <span style="font-weight:600;">${escAdminHtml(it.label)}</span>
+       ${it.talla ? `<span style="font-family:monospace;font-size:11px;font-weight:700;padding:1px 6px;border:1px solid #111;border-radius:3px;">T ${escAdminHtml(it.talla)} · ×${it.qty || 1}</span>` : ''}
+     </div>`
+  ).join('');
+
+  return `
+    <div class="yoss-rotulo-10x15" style="${pageBreak}width:100mm;min-height:148mm;background:#ffffff;border:2px solid #111111;display:flex;flex-direction:column;font-family:'Helvetica Neue',Arial,sans-serif;color:#111111;box-sizing:border-box;overflow:hidden;">
+      <!-- Cabecera Editorial YOSSICO -->
+      <div style="background:#111111;color:#ffffff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-family:Georgia,'Times New Roman',serif;font-size:21px;letter-spacing:6px;font-weight:700;line-height:1;">YOSSICO</div>
+          <div style="font-size:7.5px;letter-spacing:2.4px;color:#d1cfc9;margin-top:4px;text-transform:uppercase;">RÓTULO DE ENVÍO · BOGOTÁ</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:7px;letter-spacing:1.8px;color:#b8b5ae;text-transform:uppercase;">PEDIDO</div>
+          <div style="font-family:monospace;font-size:15px;font-weight:700;letter-spacing:0.5px;">#${escAdminHtml(ref)}</div>
+        </div>
+      </div>
+
+      <!-- Banda Logística Coordinadora (Zona + Peso) -->
+      <div style="background:#f3f2ef;border-bottom:1.5px solid #111111;padding:7px 16px;display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="display:inline-block;background:#111111;color:#ffffff;font-weight:800;padding:2px 7px;border-radius:3px;font-size:9.5px;letter-spacing:0.8px;">ZONA ${flete.zona} · ${flete.zonaInfo.nombre}</span>
+          <span style="color:#444;font-weight:700;">COORDINADORA</span>
+        </div>
+        <div style="font-weight:800;color:#111;">${flete.pesoKg} KG · ${totalUnidades} ${totalUnidades === 1 ? 'SET' : 'SETS'}</div>
+      </div>
+
+      <!-- Cuerpo Principal -->
+      <div style="padding:14px 16px 10px;flex:1;display:flex;flex-direction:column;gap:10px;">
+        <!-- Destinatario -->
+        <div style="border-bottom:1px solid #d6d3ce;padding-bottom:9px;">
+          <div style="font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#666;margin-bottom:3px;font-weight:700;">DESTINATARIO</div>
+          <div style="font-size:18px;font-weight:800;line-height:1.15;color:#000;">${escAdminHtml(nombre)}</div>
+        </div>
+
+        <!-- Teléfono & Ciudad -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <div style="font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#666;margin-bottom:2px;font-weight:700;">TELÉFONO</div>
+            <div style="font-size:13.5px;font-weight:700;color:#000;">${escAdminHtml(telefono)}</div>
+          </div>
+          <div>
+            <div style="font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#666;margin-bottom:2px;font-weight:700;">CIUDAD DESTINO</div>
+            <div style="font-size:13.5px;font-weight:700;color:#000;">${escAdminHtml(ciudad)}</div>
+          </div>
+        </div>
+
+        <!-- Dirección -->
+        <div style="border-bottom:1px solid #d6d3ce;padding-bottom:9px;">
+          <div style="font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#666;margin-bottom:2px;font-weight:700;">DIRECCIÓN DE ENTREGA</div>
+          <div style="font-size:13px;font-weight:700;color:#000;line-height:1.3;">${escAdminHtml(direccion)}</div>
+        </div>
+
+        <!-- Contenido del paquete -->
+        <div style="flex:1;">
+          <div style="font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#666;margin-bottom:4px;font-weight:700;">CONTENIDO DEL PAQUETE</div>
+          ${itemsHtml}
+        </div>
+
+        <!-- Fecha, Guía & Manejo -->
+        <div style="border-top:1px solid #d6d3ce;padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:10px;">
+          <div>
+            <div style="font-size:7px;letter-spacing:1.8px;text-transform:uppercase;color:#666;font-weight:700;">FECHA DESPACHO</div>
+            <div style="font-weight:700;color:#111;margin-top:1px;">${escAdminHtml(fecha)}</div>
+          </div>
+          <div>
+            <div style="font-size:7px;letter-spacing:1.8px;text-transform:uppercase;color:#666;font-weight:700;">${guia ? 'GUÍA COORDINADORA' : 'ORIGEN / BODEGA'}</div>
+            <div style="font-weight:700;color:#111;margin-top:1px;font-family:${guia ? 'monospace' : 'inherit'};">${escAdminHtml(guia || bodega)}</div>
+          </div>
+        </div>
+
+        <!-- Aviso de Manejo (Sin Rewards) -->
+        <div style="background:#f6f5f2;border:1px solid #111;border-radius:4px;padding:6px 10px;text-align:center;font-size:8px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#111;">
+          ✦ PRENDA DE ALTA CONFECCIÓN · MANEJAR CON CUIDADO · NO PERFORAR ✦
+        </div>
+      </div>
+
+      <!-- Footer Remitente -->
+      <div style="border-top:2px solid #111111;padding:8px 16px;font-size:8.5px;color:#333;display:flex;justify-content:space-between;align-items:center;background:#ffffff;">
+        <span>Remitente: <strong>YOSSICO</strong> — Bogotá, Colombia</span>
+        <span style="font-weight:700;letter-spacing:0.5px;">yossico.com</span>
+      </div>
+    </div>`;
+}
+
+function escAdminHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function pedidoToRotuloData(p) {
+  const items = (p.items || []).map(i => ({
+    label: `${i.nombre || ''}${i.color ? ' (' + i.color + ')' : ''}`.trim(),
+    talla: i.talla || '?',
+    qty: i.qty || 1
+  }));
+  return {
+    ref: (p.id || '').split('-')[0].toUpperCase(),
+    nombre: p.cliente_nombre || '—',
+    telefono: p.cliente_telefono || '—',
+    ciudad: p.cliente_ciudad || 'Bogotá',
+    direccion: p.cliente_direccion || '—',
+    guia: p.numero_guia || '',
+    bodega: (p.bodega_despacho || 'Sede Norte · Bogotá'),
+    fecha: new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'long', year: 'numeric' }),
+    items
+  };
+}
+
+function abrirVentanaImpresionTermica(titulo, bodyHtml, pageW = '100mm', pageH = '150mm') {
+  const v = window.open('', '_blank', 'width=760,height=960');
+  if (!v) { mostrarToast('Permite las ventanas emergentes para imprimir', 'warn'); return; }
+  v.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escAdminHtml(titulo)}</title>
+    <style>
+      @page { size: ${pageW} ${pageH}; margin: 0; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #e8e6e2; display: flex; flex-direction: column; align-items: center; padding: 20px; gap: 16px; }
+      .controls { display: flex; gap: 8px; }
+      .btn { padding: 9px 22px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-weight: 700; border-radius: 999px; border: 1px solid #111; }
+      .btn-print { background: #111; color: #fff; }
+      .btn-close { background: #fff; color: #111; }
+      @media print {
+        body { background: #fff; padding: 0; gap: 0; }
+        .controls { display: none !important; }
+      }
+    </style></head><body>
+    <div class="controls">
+      <button class="btn btn-print" onclick="window.print()">🖨️ IMPRIMIR (${pageW} × ${pageH})</button>
+      <button class="btn btn-close" onclick="window.close()">CERRAR</button>
+    </div>
+    ${bodyHtml}
+    </body></html>`);
+  v.document.close();
+}
+
 function imprimirRotulosLote() {
   const checkboxes = document.querySelectorAll('.chk-envio:checked');
   if (checkboxes.length === 0) { mostrarToast("Selecciona al menos un pedido", "warn"); return; }
-  
-  let ids = Array.from(checkboxes).map(c => c.value);
-  let htmlRotulos = '';
-  
-  ids.forEach(id => {
+  const ids = Array.from(checkboxes).map(c => c.value);
+  const htmlRotulos = ids.map((id, idx) => {
     const p = todosPedidos.find(x => x.id === id);
-    if(!p) return;
-    const prendas = (p.items||[]).map(i => `${i.nombre} T${i.talla} x${i.qty}`).join(", ");
-    htmlRotulos += `
-      <div class="label" style="page-break-after: always; border: 2px solid #000; width: 10cm; height: 15cm; padding: 1.5rem; box-sizing: border-box; margin: 0 auto; position: relative;">
-        <div class="logo" style="font-size: 1.5rem; letter-spacing: 3px; font-weight: bold; margin-bottom: 2rem; border-bottom: 2px solid #000; padding-bottom: 1rem; text-align: center;">YOSSICO</div>
-        <div class="row" style="margin-bottom: 1rem;"><div class="lbl" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #555;">Destinatario</div><div class="val" style="font-size:1.3rem; font-weight: bold;">${p.cliente_nombre || '-'}</div></div>
-        <div class="row" style="margin-bottom: 1rem;"><div class="lbl" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #555;">Teléfono</div><div class="val" style="font-size: 1.1rem; font-weight: bold;">${p.cliente_telefono || '-'}</div></div>
-        <div class="row" style="margin-bottom: 1rem;"><div class="lbl" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #555;">Dirección</div><div class="val" style="font-size: 1.1rem; font-weight: bold;">${p.cliente_direccion || '-'}</div><div class="val" style="margin-top:0.3rem; font-size: 1.1rem; font-weight: bold;">${p.cliente_ciudad || '-'}</div></div>
-        <div class="row" style="margin-top:2rem"><div class="lbl" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #555;">Contenido</div><div class="val" style="font-size:0.9rem; font-weight:normal;">${prendas}</div></div>
-        <div class="footer" style="position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; font-size: 0.7rem; text-align: center; border-top: 1px solid #ccc; padding-top: 1rem;">Pedido #${p.id.split('-')[0]}<br>Remitente: YOSSICO - Bogotá, Colombia</div>
-      </div>
-    `;
-  });
-  
-  const v = window.open('', '_blank');
-  v.document.write(`<html><head><title>Rótulos en Lote</title><style>body { font-family: sans-serif; margin: 0; color: #000; }
-
-  </style></head><body onload="window.print(); setTimeout(()=>window.close(), 500)">${htmlRotulos}
-
-</body></html>`);
-  v.document.close();
+    if (!p) return '';
+    return buildRotuloEnvioCardHTML(pedidoToRotuloData(p), { pageBreak: idx < ids.length - 1 });
+  }).filter(Boolean).join('');
+  if (!htmlRotulos) return;
+  abrirVentanaImpresionTermica(`Rótulos YOSSICO (${ids.length})`, htmlRotulos, '100mm', '150mm');
 }
 
 function imprimirRotulo(id) {
   const p = todosPedidos.find(x => x.id === id);
-  if(!p) return;
-  const prendas = (p.items||[]).map(i => '<div style="padding:0.3rem 0;border-bottom:1px solid #eee;font-size:0.8rem;">' + (i.nombre||'') + ' &mdash; Talla ' + (i.talla||'?') + ' &times; ' + (i.qty||1) + '</div>').join('');
-  const fecha = new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'long',year:'numeric'});
-  const guiaHtml = p.numero_guia ? '<div style="margin-top:0.5rem;"><div class="lbl">Gu\u00eda</div><div class="val">' + (p.empresa_envio||'') + ' ' + p.numero_guia + '</div></div>' : '';
-  const v = window.open('','_blank','width=720,height=960');
-  const htmlContent = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Rotulo YOSSICO</title>'
-    + '<style>*{box-sizing:border-box;margin:0;padding:0;}body{font-family:Arial,sans-serif;background:#f0f0f0;display:flex;flex-direction:column;align-items:center;padding:2rem;gap:1rem;}'
-    + '.controls{display:flex;gap:.5rem;}.btn{padding:.5rem 1.5rem;font-size:.75rem;letter-spacing:1px;cursor:pointer;font-family:inherit;border:none;}'
-    + '.btn-print{background:#000;color:#fff;}.btn-close{background:#fff;color:#000;border:1px solid #000;}'
-    + '.label{background:#fff;width:10cm;border:2px solid #000;display:flex;flex-direction:column;}'
-    + '.header{background:#000;color:#fff;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;}'
-    + '.logo{font-size:1.3rem;letter-spacing:6px;font-weight:700;}.pid{font-family:monospace;font-size:1rem;font-weight:700;}'
-    + '.body{padding:1.2rem 1.5rem;flex:1;display:flex;flex-direction:column;gap:.9rem;}'
-    + '.lbl{font-size:.55rem;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:.2rem;}'
-    + '.val{font-size:.95rem;font-weight:600;color:#111;line-height:1.35;}.val-lg{font-size:1.2rem;font-weight:700;}'
-    + 'hr{border:none;border-top:1px solid #e0e0e0;}'
-    + '.footer{border-top:2px solid #000;padding:.75rem 1.5rem;font-size:.6rem;color:#555;display:flex;justify-content:space-between;}'
-    + '@media print{body{background:#fff;padding:0;}.controls{display:none;}}'
-    + '</style></head><body>'
-    + '<div class="controls"><button class="btn btn-print" onclick="window.print()">IMPRIMIR</button>'
-    + '<button class="btn btn-close" onclick="window.close()">CERRAR</button></div>'
-    + '<div class="label">'
-    + '<div class="header">'
-    + '<div><div class="logo">YOSSICO</div><div style="font-size:.55rem;color:#aaa;letter-spacing:3px;margin-top:2px;">R\u00d3TULO DE ENV\u00cdO</div></div>'
-    + '<div style="text-align:right"><div style="font-size:.55rem;color:#aaa;letter-spacing:1px;">PEDIDO</div>'
-    + '<div class="pid">#' + (p.id||'').split('-')[0].toUpperCase() + '</div></div></div>'
-    + '<div class="body">'
-    + '<div><div class="lbl">Destinatario</div><div class="val-lg">' + (p.cliente_nombre||'\u2014') + '</div></div>'
-    + '<hr>'
-    + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">'
-    + '<div><div class="lbl">Tel\u00e9fono</div><div class="val">' + (p.cliente_telefono||'\u2014') + '</div></div>'
-    + '<div><div class="lbl">Ciudad</div><div class="val">' + (p.cliente_ciudad||'\u2014') + '</div></div></div>'
-    + '<div><div class="lbl">Direcci\u00f3n</div><div class="val">' + (p.cliente_direccion||'\u2014') + '</div></div>'
-    + '<hr>'
-    + '<div><div class="lbl" style="margin-bottom:.5rem;">Contenido del Paquete</div>' + prendas + '</div>'
-    + '<hr>'
-    + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;">'
-    + '<div><div class="lbl">Fecha</div><div class="val" style="font-size:.75rem;">' + fecha + '</div></div>'
-    + guiaHtml + '</div></div>'
-    + '<div class="footer"><span>Remitente: <strong>YOSSICO</strong> \u2014 Bogot\u00e1, Colombia</span><span>yossico.com</span></div>'
-    + '</div></body></html>';
-  v.document.write(htmlContent);
-  v.document.close();
+  if (!p) return;
+  const html = buildRotuloEnvioCardHTML(pedidoToRotuloData(p));
+  abrirVentanaImpresionTermica(`Rótulo #${(p.id||'').split('-')[0].toUpperCase()}`, html, '100mm', '150mm');
+}
+
+/* ── ETIQUETA YOSSICO REWARDS (APARTE DEL RÓTULO DE ENVÍO) ── */
+function buildRewardsEtiquetaHTML(opts = {}) {
+  const modo = opts.modo || 'generica';
+  const cliente = opts.cliente || '';
+  const sellos = Math.max(1, Math.min(5, parseInt(opts.sellos || 1, 10)));
+  const size = opts.size || '10x10';
+  const heightMm = size === '10x15' ? '148mm' : '100mm';
+  const pageBreak = opts.pageBreak ? 'page-break-after:always;' : '';
+  const saldo = sellos * 46000;
+  const faltan = 5 - sellos;
+
+  const circlesHtml = [1, 2, 3, 4, 5].map(n => {
+    const filled = modo === 'personalizada' ? n <= sellos : n === 1;
+    return `<div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+      <div style="width:36px;height:36px;border-radius:50%;border:${filled ? '2px solid #111' : '1.5px dashed #888'};background:${filled ? '#111' : '#fff'};color:${filled ? '#fff' : '#777'};display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:15px;font-weight:700;">
+        ${filled ? 'Y' : '0' + n}
+      </div>
+      <span style="font-size:7px;letter-spacing:1px;font-weight:700;color:${filled ? '#111' : '#777'};">${n === 5 ? '★ GRATIS' : 'SELLO ' + n}</span>
+    </div>`;
+  }).join('');
+
+  return `
+    <div style="${pageBreak}width:100mm;min-height:${heightMm};background:#ffffff;border:2px solid #111111;display:flex;flex-direction:column;justify-content:space-between;font-family:'Helvetica Neue',Arial,sans-serif;color:#111111;box-sizing:border-box;padding:14px 16px;">
+      <div style="text-align:center;border-bottom:1.5px solid #111;padding-bottom:10px;">
+        <div style="font-size:8px;letter-spacing:3px;text-transform:uppercase;color:#555;font-weight:700;">PROGRAMA DE FIDELIDAD</div>
+        <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:5px;font-weight:700;margin-top:3px;">YOSSICO REWARDS</div>
+        ${modo === 'personalizada' && cliente ? `<div style="font-size:11px;font-weight:700;margin-top:5px;">${escAdminHtml(cliente)}</div>` : ''}
+      </div>
+
+      <div style="text-align:center;padding:10px 0;">
+        <div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:700;line-height:1.15;">
+          ${modo === 'personalizada'
+            ? (faltan === 0 ? '¡Completaste tus 5 sellos!' : `Llevas ${sellos} de 5 sellos · $${saldo.toLocaleString('es-CO')} COP`)
+            : 'Esta compra suma +$46.000 COP'}
+        </div>
+        <div style="font-size:10px;color:#444;margin-top:4px;line-height:1.45;">
+          ${modo === 'personalizada'
+            ? (faltan === 0 ? 'Tienes $230.000 COP para llevar tu Set Core sin costo.' : `Te ${faltan === 1 ? 'falta 1 uniforme' : 'faltan ' + faltan + ' uniformes'} para tu Set Core sin costo.`)
+            : 'Cada uniforme acredita 1 sello automáticamente con tu celular.<br>Al completar 5 sellos ($230.000 COP) llevas tu Set Core sin costo.'}
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:6px;margin-top:12px;padding:10px 8px;background:#f5f4f1;border:1px solid #d8d5cf;border-radius:10px;">
+          ${circlesHtml}
+        </div>
+      </div>
+
+      <div style="border-top:1.5px solid #111;padding-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:8.5px;">
+        <span>Consulta tus sellos en <strong>yossico.com/rewards</strong></span>
+        <span style="font-weight:700;">@yossico.co</span>
+      </div>
+    </div>`;
+}
+
+/* ── ETIQUETA DE BOLSA / PRENDA / SKU (10×7 cm) ── */
+function buildPrendaEtiquetaHTML(modelo, color, sku, linea, talla, opts = {}) {
+  const pageBreak = opts.pageBreak ? 'page-break-after:always;' : '';
+  return `
+    <div style="${pageBreak}width:100mm;min-height:68mm;background:#ffffff;border:2px solid #111111;display:flex;flex-direction:column;justify-content:space-between;font-family:'Helvetica Neue',Arial,sans-serif;color:#111111;box-sizing:border-box;padding:12px 15px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #111;padding-bottom:8px;">
+        <div>
+          <div style="font-family:Georgia,serif;font-size:16px;letter-spacing:4px;font-weight:700;">YOSSICO</div>
+          <div style="font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#555;">LÍNEA ${escAdminHtml(linea)}</div>
+        </div>
+        <div style="width:42px;height:42px;border:2px solid #111;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:20px;font-weight:700;">
+          ${escAdminHtml(talla)}
+        </div>
+      </div>
+      <div style="padding:8px 0;">
+        <div style="font-size:18px;font-weight:800;line-height:1.1;">SET ${escAdminHtml(modelo).toUpperCase()}</div>
+        <div style="font-size:12px;font-weight:600;color:#333;margin-top:2px;">Color: ${escAdminHtml(color)} · Talla ${escAdminHtml(talla)}</div>
+        <div style="font-family:monospace;font-size:11px;color:#555;margin-top:4px;">REF SKU: <strong>${escAdminHtml(sku)}-${escAdminHtml(talla)}</strong></div>
+      </div>
+      <div style="border-top:1px solid #ccc;padding-top:6px;font-size:7.5px;color:#444;display:flex;justify-content:space-between;">
+        <span>Lavar en agua fría · Secar a la sombra · No cloro</span>
+        <strong>yossico.com</strong>
+      </div>
+    </div>`;
+}
+
+/* ── CONTROLADORES DEL CENTRO DE ETIQUETAS Y TARIFAS COORDINADORA ── */
+function switchEtiquetasSubtab(sub) {
+  document.querySelectorAll('.etq-subpanel').forEach(p => p.style.display = 'none');
+  const target = document.getElementById('etq-panel-' + sub);
+  if (target) target.style.display = 'block';
+  document.querySelectorAll('.etq-subtab-btn').forEach(b => {
+    const active = b.dataset.sub === sub;
+    if (b.dataset.sub === 'coordinadora') {
+      b.style.background = active ? '#0058b0' : '#fff';
+      b.style.color = active ? '#fff' : '#0058b0';
+      b.style.borderColor = active ? '#0058b0' : '#b8d4f4';
+    } else {
+      b.style.background = active ? '#111' : '#fff';
+      b.style.color = active ? '#fff' : '#111';
+      b.style.borderColor = active ? '#111' : 'var(--grisCl)';
+    }
+  });
+  if (sub === 'rotulo') renderRotuloPreviewEnPanel();
+  if (sub === 'rewards') renderRewardsEtiquetaPreview();
+  if (sub === 'prenda') renderPrendaEtiquetaPreview();
+  if (sub === 'coordinadora') { renderTablaCoordinadora(); actualizarCotizadorCoordinadora(); renderPedidosCoordinadora(); }
+}
+
+function initCentroEtiquetasYCoordinadora() {
+  // Poblar selector de pedidos reales
+  const sel = document.getElementById('etq-rotulo-pedido');
+  if (sel) {
+    const currentVal = sel.value;
+    const pedidosOrdenados = (window.todosPedidos || []).slice(0, 40);
+    sel.innerHTML = '<option value="__demo__">— Vista de ejemplo / Manual —</option>' +
+      pedidosOrdenados.map(p => {
+        const ref = (p.id || '').split('-')[0].toUpperCase();
+        return `<option value="${p.id}">#${ref} · ${escAdminHtml(p.cliente_nombre || 'Cliente')} (${escAdminHtml(p.cliente_ciudad || 'Bogotá')})</option>`;
+      }).join('');
+    if (currentVal && [...sel.options].some(o => o.value === currentVal)) sel.value = currentVal;
+  }
+  renderRotuloPreviewEnPanel();
+  renderRewardsEtiquetaPreview();
+  renderPrendaEtiquetaPreview();
+  renderTablaCoordinadora();
+  actualizarCotizadorCoordinadora();
+  renderPedidosCoordinadora();
+}
+
+function cargarPedidoEnRotuloPreview() {
+  const sel = document.getElementById('etq-rotulo-pedido');
+  if (!sel || sel.value === '__demo__') { renderRotuloPreviewEnPanel(); return; }
+  const p = (window.todosPedidos || []).find(x => x.id === sel.value);
+  if (!p) return;
+  document.getElementById('etq-r-nombre').value = p.cliente_nombre || '';
+  document.getElementById('etq-r-tel').value = p.cliente_telefono || '';
+  document.getElementById('etq-r-ciudad').value = p.cliente_ciudad || 'Bogotá';
+  document.getElementById('etq-r-ref').value = (p.id || '').split('-')[0].toUpperCase();
+  document.getElementById('etq-r-dir').value = p.cliente_direccion || '';
+  document.getElementById('etq-r-guia').value = p.numero_guia || '';
+  const itemsText = (p.items || []).map(i => `${i.nombre || ''}${i.color ? ' (' + i.color + ')' : ''} — Talla ${i.talla || '?'} × ${i.qty || 1}`).join('\n');
+  document.getElementById('etq-r-items').value = itemsText || 'OSLO — Talla M × 1';
+  renderRotuloPreviewEnPanel();
+}
+
+function leerDatosRotuloCentro() {
+  const lines = (document.getElementById('etq-r-items')?.value || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const items = lines.map(line => {
+    const mQty = line.match(/[×x]\s*(\d+)\s*$/i);
+    const qty = mQty ? parseInt(mQty[1], 10) : 1;
+    return { label: line, qty };
+  });
+  return {
+    ref: document.getElementById('etq-r-ref')?.value || 'C65C9033',
+    nombre: document.getElementById('etq-r-nombre')?.value || '—',
+    telefono: document.getElementById('etq-r-tel')?.value || '—',
+    ciudad: document.getElementById('etq-r-ciudad')?.value || 'Bogotá',
+    direccion: document.getElementById('etq-r-dir')?.value || '—',
+    guia: document.getElementById('etq-r-guia')?.value || '',
+    bodega: document.getElementById('etq-r-bodega')?.value || 'Sede Norte · Bogotá',
+    items: items.length ? items : [{ label: 'Uniforme YOSSICO × 1', qty: 1 }]
+  };
+}
+
+function renderRotuloPreviewEnPanel() {
+  const stage = document.getElementById('etq-rotulo-preview-stage');
+  if (!stage) return;
+  const data = leerDatosRotuloCentro();
+  stage.innerHTML = buildRotuloEnvioCardHTML(data);
+  const totalU = data.items.reduce((s, x) => s + (x.qty || 1), 0);
+  const fl = calcularFleteCoordinadora(data.ciudad, totalU);
+  const pill = document.getElementById('etq-r-flete-pill');
+  if (pill) {
+    pill.innerHTML = `
+      <div>
+        <span style="display:inline-block;padding:2px 7px;border-radius:4px;background:${fl.zonaInfo.color};color:${fl.zonaInfo.textColor};font-weight:800;font-size:0.65rem;margin-right:6px;">ZONA ${fl.zona}</span>
+        <strong>${fl.zonaInfo.nombre}</strong> · ${fl.pesoKg} kg
+      </div>
+      <div style="font-size:0.9rem;font-weight:800;color:#0058b0;">${fCOP(fl.costo)}</div>`;
+  }
+}
+
+function imprimirRotuloDesdeCentro() {
+  const data = leerDatosRotuloCentro();
+  abrirVentanaImpresionTermica(`Rótulo #${data.ref}`, buildRotuloEnvioCardHTML(data), '100mm', '150mm');
+}
+
+function imprimirLotePendientesDespacho() {
+  const pend = (window.todosPedidos || []).filter(p => esPagado(p.estado) && !p.numero_guia);
+  if (!pend.length) { mostrarToast('No hay pedidos pagados pendientes de despacho', 'warn'); return; }
+  const html = pend.map((p, i) => buildRotuloEnvioCardHTML(pedidoToRotuloData(p), { pageBreak: i < pend.length - 1 })).join('');
+  abrirVentanaImpresionTermica(`Lote Pendientes (${pend.length})`, html, '100mm', '150mm');
+}
+
+function renderRewardsEtiquetaPreview() {
+  const modo = document.getElementById('etq-rw-modo')?.value || 'generica';
+  const personalBox = document.getElementById('etq-rw-personal-fields');
+  if (personalBox) personalBox.style.display = modo === 'personalizada' ? 'flex' : 'none';
+  const stage = document.getElementById('etq-rewards-preview-stage');
+  if (!stage) return;
+  stage.innerHTML = buildRewardsEtiquetaHTML({
+    modo,
+    cliente: document.getElementById('etq-rw-cliente')?.value || '',
+    sellos: document.getElementById('etq-rw-sellos')?.value || 1,
+    size: document.getElementById('etq-rw-size')?.value || '10x10'
+  });
+}
+
+function imprimirEtiquetaRewards() {
+  const modo = document.getElementById('etq-rw-modo')?.value || 'generica';
+  const cliente = document.getElementById('etq-rw-cliente')?.value || '';
+  const sellos = document.getElementById('etq-rw-sellos')?.value || 1;
+  const size = document.getElementById('etq-rw-size')?.value || '10x10';
+  const copias = Math.max(1, Math.min(50, parseInt(document.getElementById('etq-rw-copias')?.value || 1, 10)));
+  let html = '';
+  for (let i = 0; i < copias; i++) {
+    html += buildRewardsEtiquetaHTML({ modo, cliente, sellos, size, pageBreak: i < copias - 1 });
+  }
+  abrirVentanaImpresionTermica(`Etiqueta YOSSICO Rewards (×${copias})`, html, '100mm', size === '10x15' ? '150mm' : '100mm');
+}
+
+function renderPrendaEtiquetaPreview() {
+  const stage = document.getElementById('etq-prenda-preview-stage');
+  if (!stage) return;
+  const [modelo, color, sku, linea] = (document.getElementById('etq-p-ref')?.value || 'Oslo|Negro|42389-S27|Essentials').split('|');
+  const talla = document.getElementById('etq-p-talla')?.value || 'M';
+  stage.innerHTML = buildPrendaEtiquetaHTML(modelo, color, sku, linea, talla);
+}
+
+function imprimirEtiquetaPrenda() {
+  const [modelo, color, sku, linea] = (document.getElementById('etq-p-ref')?.value || 'Oslo|Negro|42389-S27|Essentials').split('|');
+  const talla = document.getElementById('etq-p-talla')?.value || 'M';
+  const copias = Math.max(1, Math.min(50, parseInt(document.getElementById('etq-p-copias')?.value || 1, 10)));
+  let html = '';
+  for (let i = 0; i < copias; i++) {
+    html += buildPrendaEtiquetaHTML(modelo, color, sku, linea, talla, { pageBreak: i < copias - 1 });
+  }
+  abrirVentanaImpresionTermica(`Etiqueta SKU ${sku}-${talla}`, html, '100mm', '70mm');
+}
+
+function renderTablaCoordinadora(highlightZona = null, highlightPeso = null) {
+  const tbl = document.getElementById('coord-tarifas-table');
+  if (!tbl) return;
+  const zonas = ['L', 'R', 'N', 'Z', 'O', 'E'];
+  const headZonas = zonas.map(z => {
+    const zi = COORDINADORA_ZONAS[z];
+    return `<th style="background:${zi.color};color:${zi.textColor};padding:12px 8px;font-size:1.05rem;font-weight:800;letter-spacing:1px;">${z}</th>`;
+  }).join('');
+  const subZonas = zonas.map(z => {
+    const zi = COORDINADORA_ZONAS[z];
+    return `<th style="background:#f8f8f6;color:#222;padding:7px 6px;font-size:0.62rem;text-transform:uppercase;letter-spacing:0.6px;border-bottom:1.5px solid #cbd5e1;font-weight:700;">${zi.nombre}</th>`;
+  }).join('');
+  const rows = [1, 2, 3, 4, 5].map(kg => {
+    const tds = zonas.map(z => {
+      const val = COORDINADORA_TARIFAS[kg][z];
+      const active = highlightZona === z && Number(highlightPeso) === kg;
+      return `<td style="padding:10px 8px;border:1px dashed #d8d8d8;font-weight:${active ? '800' : '500'};background:${active ? '#111111' : '#ffffff'};color:${active ? '#ffffff' : '#111111'};transition:all 0.15s;">$${val.toLocaleString('es-CO')}</td>`;
+    }).join('');
+    return `<tr><td style="padding:10px 10px;border:1px dashed #d8d8d8;font-weight:800;color:#0058b0;background:#f8fafc;">${kg} kg</td>${tds}</tr>`;
+  }).join('');
+  tbl.innerHTML = `
+    <thead>
+      <tr><th style="background:#f8fafc;color:#444;padding:8px;font-size:0.66rem;text-transform:uppercase;">Peso</th>${headZonas}</tr>
+      <tr><th style="background:#f8f8f6;color:#666;padding:6px;font-size:0.6rem;border-bottom:1.5px solid #cbd5e1;">Kg/unidad</th>${subZonas}</tr>
+    </thead>
+    <tbody>${rows}</tbody>`;
+}
+
+function actualizarCotizadorCoordinadora() {
+  const ciudad = document.getElementById('coord-calc-ciudad')?.value || 'Bogotá';
+  const zonaSel = document.getElementById('coord-calc-zona')?.value || 'AUTO';
+  const peso = parseInt(document.getElementById('coord-calc-peso')?.value || '1', 10);
+  const fl = calcularFleteCoordinadora(ciudad, peso, zonaSel === 'AUTO' ? null : zonaSel, peso);
+  const resEl = document.getElementById('coord-calc-resultado');
+  if (resEl) {
+    resEl.innerHTML = `
+      <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="padding:2px 9px;border-radius:4px;background:${fl.zonaInfo.color};color:${fl.zonaInfo.textColor};font-size:0.72rem;font-weight:800;">ZONA ${fl.zona} · ${fl.zonaInfo.nombre.toUpperCase()}</span>
+        <span style="font-size:0.72rem;color:#cbd5e1;">${fl.pesoKg} kg</span>
+      </div>
+      <div style="font-size:1.75rem;font-weight:800;letter-spacing:0.5px;">$${fl.costo.toLocaleString('es-CO')} <span style="font-size:0.8rem;font-weight:400;color:#cbd5e1;">COP</span></div>
+      <div style="font-size:0.68rem;color:#94a3b8;margin-top:4px;">Origen: Bogotá → Destino: ${escAdminHtml(ciudad || 'Colombia')}</div>`;
+  }
+  renderTablaCoordinadora(fl.zona, fl.pesoKg);
+}
+
+function renderPedidosCoordinadora() {
+  const tbody = document.getElementById('coord-pedidos-tbody');
+  if (!tbody) return;
+  const pagados = (window.todosPedidos || []).filter(p => esPagado(p.estado)).slice(0, 20);
+  if (!pagados.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="loading">Aún no hay pedidos pagados registrados</td></tr>';
+    return;
+  }
+  let sumaTotal = 0;
+  const rows = pagados.map(p => {
+    const fl = calcularFletePedido(p);
+    sumaTotal += fl.costo;
+    return `<tr>
+      <td><code style="font-size:0.72rem;">#${(p.id||'').split('-')[0].toUpperCase()}</code></td>
+      <td style="font-size:0.75rem;"><strong>${escAdminHtml(p.cliente_nombre||'')}</strong><br><span style="color:var(--grisMed);">${escAdminHtml(p.cliente_ciudad||'Bogotá')}</span></td>
+      <td style="font-size:0.75rem;">${fl.unidades} unid. · <strong>${fl.pesoKg} kg</strong></td>
+      <td><span style="display:inline-block;padding:2px 8px;border-radius:4px;background:${fl.zonaInfo.color};color:${fl.zonaInfo.textColor};font-size:0.68rem;font-weight:800;">${fl.zona} · ${fl.zonaInfo.nombre}</span></td>
+      <td style="font-weight:800;color:#0058b0;">${fCOP(fl.costo)}</td>
+    </tr>`;
+  }).join('');
+  tbody.innerHTML = rows + `
+    <tr style="background:#f8fafc;border-top:2px solid #111;">
+      <td colspan="4" style="text-align:right;font-weight:800;font-size:0.78rem;padding:0.7rem;">TOTAL FLETES COORDINADORA (${pagados.length} pedidos pagados):</td>
+      <td style="font-weight:800;font-size:0.9rem;color:#111;padding:0.7rem;">${fCOP(sumaTotal)}</td>
+    </tr>`;
 }
 
 
