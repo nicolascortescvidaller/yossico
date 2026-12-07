@@ -31,6 +31,89 @@ const YOSSICO_MONEDA = (() => {
 const CART_KEY = 'yossico_cart';
 const WA_NUMBER = '573127300661';
 
+/* ── Control de stock en tiempo real en el Carrito ── */
+const YOSSICO_CART_STOCK = (() => {
+    const FALLBACK_MAX = { S: 25, M: 20, L: 5 };
+    const map = {};
+    let loaded = false;
+
+    const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    const fam = s => {
+        const c = norm(s);
+        if (c.includes('negro') || c.includes('black')) return 'negro';
+        if (c.includes('vino') || c.includes('burgundy') || c.includes('borgona')) return 'vino';
+        if (c.includes('petroleo') || c.includes('pacifico') || c.includes('teal')) return 'petroleo';
+        if (c.includes('oliva') || c.includes('olive')) return 'oliva';
+        if (c.includes('azul') || c.includes('navy') || c.includes('marino')) return 'azul';
+        return c;
+    };
+    const parseKey = (name, size) => {
+        const raw = String(name || '');
+        const mod = norm(raw.split('(')[0]);
+        const col = fam((raw.match(/\(([^)]+)\)/) || [])[1] || '');
+        const tal = String(size || '').trim().toUpperCase();
+        return `${mod}|${col}|${tal}`;
+    };
+
+    async function refresh() {
+        try {
+            if (typeof window === 'undefined' || !window.supabase) return;
+            const sb = (window.YOSSICO_AUTH && window.YOSSICO_AUTH.getSb)
+                ? window.YOSSICO_AUTH.getSb()
+                : window.supabase.createClient('https://mgzevtcipwfpqgolmpwm.supabase.co', 'sb_publishable_1bxubqO9tCMdrCTuWj9CKA_irvrSa19');
+            const [resProd, resBod] = await Promise.all([
+                sb.from('productos').select('nombre, color, talla, stock'),
+                sb.rpc('get_config', { p_clave: 'yossico_bodegas_v1' }).catch(() => ({ data: null }))
+            ]);
+            const mP = {}, mB = {};
+            if (resProd && !resProd.error && Array.isArray(resProd.data)) {
+                resProd.data.forEach(r => {
+                    const k = `${norm(r.nombre)}|${fam(r.color)}|${String(r.talla || '').trim().toUpperCase()}`;
+                    const n = Math.max(0, Number(r.stock) || 0);
+                    mP[k] = mP[k] === undefined ? n : Math.min(mP[k], n);
+                });
+            }
+            if (resBod && !resBod.error && resBod.data) {
+                let parsed = resBod.data;
+                if (typeof parsed === 'string') { try { parsed = JSON.parse(parsed); } catch (_) { parsed = null; } }
+                const lista = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : []);
+                lista.forEach(it => {
+                    ['S', 'M', 'L'].forEach(t => {
+                        const k = `${norm(it.modelo)}|${fam(it.color)}|${t}`;
+                        mB[k] = Math.max(0, (Number(it.norte && it.norte[t]) || 0) + (Number(it.sur && it.sur[t]) || 0));
+                    });
+                });
+            }
+            new Set([...Object.keys(mP), ...Object.keys(mB)]).forEach(k => {
+                if (mP[k] !== undefined && mB[k] !== undefined) map[k] = Math.min(mP[k], mB[k]);
+                else map[k] = mB[k] !== undefined ? mB[k] : mP[k];
+            });
+            loaded = true;
+            // Ajustar carrito si algún ítem excede el stock real
+            const items = Cart.items;
+            let changed = false;
+            items.forEach(it => {
+                const mx = getMax(it.name, it.size);
+                if (mx > 0 && it.qty > mx) { it.qty = mx; changed = true; }
+            });
+            if (changed) { Cart.save(items); updateBadge(); renderCart(); }
+        } catch (_) {}
+    }
+
+    function getMax(name, size) {
+        const t = String(size || '').trim().toUpperCase();
+        const k = parseKey(name, t);
+        if (map[k] !== undefined) return Math.max(0, map[k]);
+        return FALLBACK_MAX[t] || 5;
+    }
+
+    if (typeof window !== 'undefined') {
+        setTimeout(refresh, 400);
+        setInterval(refresh, 90000);
+    }
+    return { getMax, refresh, isLoaded: () => loaded };
+})();
+
 /* ── Store ────────────────────────────────────── */
 const Cart = {
     get items() {
@@ -42,10 +125,11 @@ const Cart = {
     add(product) {
         const items = this.items;
         const key = product.name + '|' + product.size;
+        const maxStock = YOSSICO_CART_STOCK.getMax(product.name, product.size);
         const idx = items.findIndex(i => i.key === key);
         if (idx > -1) {
-            items[idx].qty += 1;
-        } else {
+            if (items[idx].qty < maxStock) items[idx].qty += 1;
+        } else if (maxStock > 0) {
             items.push({ key, ...product, qty: 1 });
         }
         this.save(items);
@@ -59,7 +143,11 @@ const Cart = {
         if (qty < 1) { this.remove(key); return; }
         const items = this.items;
         const idx = items.findIndex(i => i.key === key);
-        if (idx > -1) { items[idx].qty = qty; this.save(items); }
+        if (idx > -1) {
+            const maxStock = YOSSICO_CART_STOCK.getMax(items[idx].name, items[idx].size);
+            items[idx].qty = Math.min(qty, Math.max(1, maxStock));
+            this.save(items);
+        }
     },
 
     get total() {
@@ -119,19 +207,22 @@ function renderCart() {
 
     if (footer) footer.style.display = 'flex';
 
-    body.innerHTML = items.map(item => `
+    body.innerHTML = items.map(item => {
+        const maxStock = YOSSICO_CART_STOCK.getMax(item.name, item.size);
+        const atMax = item.qty >= maxStock;
+        return `
         <div class="cart-item" data-key="${escHtml(item.key)}">
             <div class="cart-item__img">
                 <img src="${escHtml(normalizeCartImg(item.img) || CART_IMG_PLACEHOLDER)}" alt="${escHtml(item.name)}" data-name="${escHtml(item.name)}" data-key="${escHtml(item.key)}" decoding="async" onerror="cartImgFallback(this)">
             </div>
             <div class="cart-item__info">
                 <span class="cart-item__name">${escHtml(item.name)}</span>
-                <span class="cart-item__size">${YOSSICO_MONEDA.enUSD() ? 'Size' : 'Talla'} ${escHtml(item.size)}</span>
+                <span class="cart-item__size">${YOSSICO_MONEDA.enUSD() ? 'Size' : 'Talla'} ${escHtml(item.size)}${atMax ? ` · Máx. ${maxStock}` : ''}</span>
                 <span class="cart-item__price">${YOSSICO_MONEDA.fmtCOP(item.price)}</span>
                 <div class="cart-item__controls">
                     <button class="cart-qty-btn" data-action="dec" data-key="${escHtml(item.key)}">−</button>
                     <span class="cart-qty-num">${item.qty}</span>
-                    <button class="cart-qty-btn" data-action="inc" data-key="${escHtml(item.key)}">+</button>
+                    <button class="cart-qty-btn" data-action="inc" data-key="${escHtml(item.key)}" ${atMax ? 'disabled style="opacity:0.35;cursor:not-allowed;"' : ''}>+</button>
                 </div>
             </div>
             <button class="cart-item__remove" data-key="${escHtml(item.key)}" aria-label="Eliminar">
@@ -139,7 +230,8 @@ function renderCart() {
                     <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
                 </svg>
             </button>
-        </div>`).join('');
+        </div>`;
+    }).join('');
 
     /* Total */
     const tp = document.getElementById('cart-total-price');

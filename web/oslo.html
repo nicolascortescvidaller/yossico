@@ -1302,59 +1302,114 @@
             return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         }
 
+        const STOCK_FALLBACK_MAX = { S: 25, M: 20, L: 5 };
+
+        function normalizarTextoStock(txt) {
+            return String(txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        }
+
+        function familiaColorStock(txt) {
+            const c = normalizarTextoStock(txt);
+            if (!c) return '';
+            if (c.includes('negro') || c.includes('black')) return 'negro';
+            if (c.includes('vino') || c.includes('burgundy') || c.includes('borgona')) return 'vino';
+            if (c.includes('petroleo') || c.includes('pacifico') || c.includes('teal')) return 'petroleo';
+            if (c.includes('oliva') || c.includes('olive')) return 'oliva';
+            if (c.includes('azul') || c.includes('navy') || c.includes('marino')) return 'azul';
+            return c;
+        }
+
+        function resolverColorKeyDesdeBD(dbColor) {
+            const raw = normalizarTextoStock(dbColor);
+            if (!raw) return '';
+            const exact = prod.colors.find(c =>
+                normalizarTextoStock(c.key) === raw || normalizarTextoStock(c.label) === raw
+            );
+            if (exact) return exact.key;
+            const fam = familiaColorStock(raw);
+            const byFam = prod.colors.find(c =>
+                familiaColorStock(c.label) === fam || familiaColorStock(c.key) === fam
+            );
+            return byFam ? byFam.key : raw;
+        }
+
         async function fetchOsloStock() {
             try {
-                console.log('[oslo stock] fetching from Supabase...');
-                const { data, error } = await getSb()
-                    .from('productos')
-                    .select('color, talla, stock')
-                    .eq('nombre', PRODUCT_NAME);
+                const sb = getSb();
+                const prodNorm = normalizarTextoStock(PRODUCT_NAME);
+                const [resProd, resBod] = await Promise.all([
+                    sb.from('productos').select('color, talla, stock').eq('nombre', PRODUCT_NAME),
+                    sb.rpc('get_config', { p_clave: 'yossico_bodegas_v1' }).catch(() => ({ data: null, error: null }))
+                ]);
 
-                if (error) {
-                    console.error('[oslo stock] Supabase error:', error.message);
-                    hideStockStatus();
-                    return;
+                const mapProd = {};
+                if (resProd && !resProd.error && Array.isArray(resProd.data)) {
+                    resProd.data.forEach(r => {
+                        const colorKey = resolverColorKeyDesdeBD(r.color);
+                        const talla = String(r.talla || '').trim().toUpperCase();
+                        if (!colorKey || !talla) return;
+                        const k = `${colorKey}|${talla}`;
+                        const n = Math.max(0, Number(r.stock) || 0);
+                        mapProd[k] = (mapProd[k] === undefined) ? n : Math.min(mapProd[k], n);
+                    });
                 }
-                console.log('[oslo stock] raw rows from DB:', JSON.stringify(data));
 
-                if (!data || data.length === 0) {
-                    console.warn('[oslo stock] Zero rows returned. Check nombre="MANTA" in productos table.');
-                    hideStockStatus();
-                    return;
+                const mapBod = {};
+                if (resBod && !resBod.error && resBod.data) {
+                    let parsed = resBod.data;
+                    if (typeof parsed === 'string') { try { parsed = JSON.parse(parsed); } catch (_) { parsed = null; } }
+                    const lista = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : []);
+                    lista.forEach(item => {
+                        if (normalizarTextoStock(item.modelo) !== prodNorm) return;
+                        const colorKey = resolverColorKeyDesdeBD(item.color);
+                        if (!colorKey) return;
+                        ['S', 'M', 'L'].forEach(t => {
+                            const n = Math.max(0, (Number(item.norte && item.norte[t]) || 0) + (Number(item.sur && item.sur[t]) || 0));
+                            mapBod[`${colorKey}|${t}`] = n;
+                        });
+                    });
                 }
 
-                // ── KEY FIX: DB stores color as display label (e.g. "Azul Marino")
-                //            but JS uses color key (e.g. "azul-oscuro").
-                //            Build a map from label→key using prod.colors.
-                const labelToKey = {};
-                prod.colors.forEach(c => {
-                    labelToKey[c.label.toLowerCase().trim()] = c.key;
-                });
-                console.log('[oslo stock] label→key map:', labelToKey);
+                const allKeys = new Set([...Object.keys(mapProd), ...Object.keys(mapBod)]);
+                if (allKeys.size > 0) {
+                    stockMap = {};
+                    allKeys.forEach(k => {
+                        const hasP = mapProd[k] !== undefined;
+                        const hasB = mapBod[k] !== undefined;
+                        if (hasP && hasB) stockMap[k] = Math.min(mapProd[k], mapBod[k]);
+                        else stockMap[k] = hasB ? mapBod[k] : mapProd[k];
+                    });
+                    stockLoaded = true;
+                }
 
-                stockMap = {};
-                data.forEach(r => {
-                    const dbLabel   = (r.color || '').toLowerCase().trim();
-                    const colorKey  = labelToKey[dbLabel] || dbLabel; // fallback: use label as-is
-                    const mapKey    = `${colorKey}|${r.talla}`;
-                    stockMap[mapKey] = Number(r.stock);
-                    console.log(`[oslo stock] mapped "${r.color}" → "${colorKey}" | ${r.talla} = ${r.stock}`);
-                });
+                // Ajustar cantidades ya seleccionadas si superan el stock en tiempo real
+                if (typeof selectedSets !== 'undefined' && Array.isArray(selectedSets)) {
+                    for (let i = selectedSets.length - 1; i >= 0; i--) {
+                        const mx = getMaxStock(selectedSets[i].colorKey, selectedSets[i].size);
+                        if (mx <= 0) selectedSets.splice(i, 1);
+                        else if (selectedSets[i].qty > mx) selectedSets[i].qty = mx;
+                    }
+                }
 
-                console.log('[oslo stock] final stockMap:', stockMap);
-                stockLoaded = true;
                 updateSizeButtons();
                 updateColorSwatches();
             } catch (e) {
-                console.error('[oslo stock] exception:', e);
+                console.error('[stock] exception:', e);
                 hideStockStatus();
             }
         }
 
         function getStock(colorKey, talla) {
-            const key = `${colorKey}|${talla}`;
+            const key = `${colorKey}|${String(talla || '').trim().toUpperCase()}`;
             const val = stockMap[key];
             return (val !== undefined) ? val : null;
+        }
+
+        function getMaxStock(colorKey, talla) {
+            const t = String(talla || '').trim().toUpperCase();
+            const live = getStock(colorKey, t);
+            if (live !== null) return Math.max(0, live);
+            return STOCK_FALLBACK_MAX[t] || 5;
         }
 
         function updateSizeButtons() {
@@ -1670,8 +1725,8 @@
                 if (addingAnother || selectedSets.length === 0) {
                     const existing = selectedSets.find(x => x.colorKey === c.key && x.size === selectedSize);
                     if (existing) {
-                        const st = getStock(c.key, selectedSize);
-                        if (st === null || existing.qty < st) existing.qty += 1;
+                        const mx = getMaxStock(c.key, selectedSize);
+                        if (existing.qty < mx) existing.qty += 1;
                     } else {
                         selectedSets.push({ colorKey: c.key, colorLabel: c.label, colorHex: c.hex, img, size: selectedSize, qty: 1 });
                     }
@@ -1720,13 +1775,15 @@
             if (!listEl) return;
             if (!selectedSets.length) { listEl.innerHTML = ''; return; }
             listEl.innerHTML = selectedSets.map((item, idx) => {
-                const st = getStock(item.colorKey, item.size);
-                const maxReached = st !== null && item.qty >= st;
-                const stockTxt = st === null ? ''
-                    : st <= LOW_STOCK_THRESHOLD
-                        ? (EN ? `Only ${st} left` : `Últimas ${st} unidades`)
-                        : (EN ? 'Available' : 'Disponible');
-                const stockCls = st !== null && st <= LOW_STOCK_THRESHOLD ? ' is-low' : '';
+                const maxStock = getMaxStock(item.colorKey, item.size);
+                if (maxStock > 0 && item.qty > maxStock) item.qty = maxStock;
+                const maxReached = item.qty >= maxStock;
+                const stockTxt = maxReached
+                    ? (EN ? `Max available reached (${maxStock})` : `Máximo disponible alcanzado (${maxStock})`)
+                    : (maxStock <= LOW_STOCK_THRESHOLD
+                        ? (EN ? `Only ${maxStock} left` : `Solo ${maxStock} disponibles`)
+                        : (EN ? `Available (${maxStock} in stock)` : `Disponible (${maxStock} en stock)`));
+                const stockCls = (maxReached || maxStock <= LOW_STOCK_THRESHOLD) ? ' is-low' : '';
                 const showRemove = selectedSets.length > 1;
                 return `
                     <div class="pd-wiz__set" data-idx="${idx}">
@@ -1766,8 +1823,8 @@
                     if (!item) return;
                     const act = btn.dataset.act;
                     if (act === 'inc') {
-                        const st = getStock(item.colorKey, item.size);
-                        if (st === null || item.qty < st) item.qty += 1;
+                        const mx = getMaxStock(item.colorKey, item.size);
+                        if (item.qty < mx) item.qty += 1;
                     } else if (act === 'dec') {
                         if (item.qty > 1) item.qty -= 1;
                         else if (selectedSets.length > 1) selectedSets.splice(idx, 1);
@@ -1849,10 +1906,21 @@
 
         document.getElementById('pd-add-cart').addEventListener('click', () => {
             if (!selectedSets.length) { abrirPaso(2, true); return; }
+            const cartItemsNow = (typeof Cart !== 'undefined' && Array.isArray(Cart.items)) ? Cart.items : [];
             for (const item of selectedSets) {
-                for (let i = 0; i < item.qty; i++) {
+                const maxStock = getMaxStock(item.colorKey, item.size);
+                const fullName = `${prod.name} (${item.colorLabel})`;
+                const cartKey = `${fullName}|${item.size}`;
+                const inCart = (cartItemsNow.find(ci => ci.key === cartKey)?.qty) || 0;
+                const canAdd = Math.max(0, Math.min(item.qty, maxStock - inCart));
+                if (canAdd <= 0) {
+                    alert(`Ya tienes el máximo disponible (${maxStock}) de ${prod.name} ${item.colorLabel} talla ${item.size} en tu carrito.`);
+                    if (typeof openDrawer === 'function') openDrawer();
+                    return;
+                }
+                for (let i = 0; i < canAdd; i++) {
                     const ok = addToCart({
-                        name: `${prod.name} (${item.colorLabel})`,
+                        name: fullName,
                         size: item.size,
                         price: prod.price,
                         img: item.img,
