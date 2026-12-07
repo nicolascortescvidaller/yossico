@@ -1,7 +1,7 @@
 -- ═══════════════════════════════════════════════════════════════════════════
 -- YOSSICO — Sincronización Oficial de 600 Uniformes Reales (Drop 01)
 -- Sede Norte (381) + Sede Sur (219) = 600 uniformes (12 referencias × 3 tallas)
--- Ejecutar en: Supabase → SQL Editor → New Query → Run
+-- Incluye columna NOT NULL `linea` y es compatible sin constraint UNIQUE
 -- ═══════════════════════════════════════════════════════════════════════════
 
 BEGIN;
@@ -10,60 +10,77 @@ BEGIN;
 UPDATE productos
 SET stock = 0, updated_at = NOW();
 
--- 2. Insertar / Actualizar las 36 variantes exactas (25 S / 20 M / 5 L por referencia)
-INSERT INTO productos (nombre, color, talla, stock, updated_at)
-VALUES
-  -- OSLO (3 colores × 50 = 150)
-  ('OSLO',   'Negro',          'S', 25, NOW()),
-  ('OSLO',   'Negro',          'M', 20, NOW()),
-  ('OSLO',   'Negro',          'L',  5, NOW()),
-  ('OSLO',   'Azul Marino',    'S', 25, NOW()),
-  ('OSLO',   'Azul Marino',    'M', 20, NOW()),
-  ('OSLO',   'Azul Marino',    'L',  5, NOW()),
-  ('OSLO',   'Vinotinto',      'S', 25, NOW()),
-  ('OSLO',   'Vinotinto',      'M', 20, NOW()),
-  ('OSLO',   'Vinotinto',      'L',  5, NOW()),
+-- 2. Sincronizar las 36 variantes exactas (UPDATE si existe, INSERT con `linea` si no existe)
+WITH reales(nombre, linea, color, talla, stock) AS (
+  VALUES
+    -- OSLO (Essentials · 3 colores × 50 = 150)
+    ('OSLO',   'Essentials', 'Negro',          'S', 25),
+    ('OSLO',   'Essentials', 'Negro',          'M', 20),
+    ('OSLO',   'Essentials', 'Negro',          'L',  5),
+    ('OSLO',   'Essentials', 'Azul Marino',    'S', 25),
+    ('OSLO',   'Essentials', 'Azul Marino',    'M', 20),
+    ('OSLO',   'Essentials', 'Azul Marino',    'L',  5),
+    ('OSLO',   'Essentials', 'Vinotinto',      'S', 25),
+    ('OSLO',   'Essentials', 'Vinotinto',      'M', 20),
+    ('OSLO',   'Essentials', 'Vinotinto',      'L',  5),
 
-  -- BOGOTÁ (1 color × 50 = 50)
-  ('BOGOTÁ', 'Azul Marino',    'S', 25, NOW()),
-  ('BOGOTÁ', 'Azul Marino',    'M', 20, NOW()),
-  ('BOGOTÁ', 'Azul Marino',    'L',  5, NOW()),
+    -- BOGOTÁ (Core · 1 color × 50 = 50)
+    ('BOGOTÁ', 'Core',       'Azul Marino',    'S', 25),
+    ('BOGOTÁ', 'Core',       'Azul Marino',    'M', 20),
+    ('BOGOTÁ', 'Core',       'Azul Marino',    'L',  5),
 
-  -- MANTA (3 colores × 50 = 150)
-  ('MANTA',  'Vinotinto',      'S', 25, NOW()),
-  ('MANTA',  'Vinotinto',      'M', 20, NOW()),
-  ('MANTA',  'Vinotinto',      'L',  5, NOW()),
-  ('MANTA',  'Azul Marino',    'S', 25, NOW()),
-  ('MANTA',  'Azul Marino',    'M', 20, NOW()),
-  ('MANTA',  'Azul Marino',    'L',  5, NOW()),
-  ('MANTA',  'Negro',          'S', 25, NOW()),
-  ('MANTA',  'Negro',          'M', 20, NOW()),
-  ('MANTA',  'Negro',          'L',  5, NOW()),
+    -- MANTA (Core · 3 colores × 50 = 150)
+    ('MANTA',  'Core',       'Vinotinto',      'S', 25),
+    ('MANTA',  'Core',       'Vinotinto',      'M', 20),
+    ('MANTA',  'Core',       'Vinotinto',      'L',  5),
+    ('MANTA',  'Core',       'Azul Marino',    'S', 25),
+    ('MANTA',  'Core',       'Azul Marino',    'M', 20),
+    ('MANTA',  'Core',       'Azul Marino',    'L',  5),
+    ('MANTA',  'Core',       'Negro',          'S', 25),
+    ('MANTA',  'Core',       'Negro',          'M', 20),
+    ('MANTA',  'Core',       'Negro',          'L',  5),
 
-  -- KYOTO (1 color × 50 = 50)
-  ('KYOTO',  'Azul Marino',    'S', 25, NOW()),
-  ('KYOTO',  'Azul Marino',    'M', 20, NOW()),
-  ('KYOTO',  'Azul Marino',    'L',  5, NOW()),
+    -- KYOTO (Signature · 1 color × 50 = 50)
+    ('KYOTO',  'Signature',  'Azul Marino',    'S', 25),
+    ('KYOTO',  'Signature',  'Azul Marino',    'M', 20),
+    ('KYOTO',  'Signature',  'Azul Marino',    'L',  5),
 
-  -- MILAN (1 color × 50 = 50)
-  ('MILAN',  'Negro',          'S', 25, NOW()),
-  ('MILAN',  'Negro',          'M', 20, NOW()),
-  ('MILAN',  'Negro',          'L',  5, NOW()),
+    -- MILAN (Signature · 1 color × 50 = 50)
+    ('MILAN',  'Signature',  'Negro',          'S', 25),
+    ('MILAN',  'Signature',  'Negro',          'M', 20),
+    ('MILAN',  'Signature',  'Negro',          'L',  5),
 
-  -- LIMA (3 colores × 50 = 150)
-  ('LIMA',   'Negro',          'S', 25, NOW()),
-  ('LIMA',   'Negro',          'M', 20, NOW()),
-  ('LIMA',   'Negro',          'L',  5, NOW()),
-  ('LIMA',   'Azul Pacífico',  'S', 25, NOW()),
-  ('LIMA',   'Azul Pacífico',  'M', 20, NOW()),
-  ('LIMA',   'Azul Pacífico',  'L',  5, NOW()),
-  ('LIMA',   'Verde Oliva',    'S', 25, NOW()),
-  ('LIMA',   'Verde Oliva',    'M', 20, NOW()),
-  ('LIMA',   'Verde Oliva',    'L',  5, NOW())
-ON CONFLICT (nombre, color, talla)
-DO UPDATE SET
-  stock = EXCLUDED.stock,
-  updated_at = NOW();
+    -- LIMA (Essentials · 3 colores × 50 = 150)
+    ('LIMA',   'Essentials', 'Negro',          'S', 25),
+    ('LIMA',   'Essentials', 'Negro',          'M', 20),
+    ('LIMA',   'Essentials', 'Negro',          'L',  5),
+    ('LIMA',   'Essentials', 'Azul Pacífico',  'S', 25),
+    ('LIMA',   'Essentials', 'Azul Pacífico',  'M', 20),
+    ('LIMA',   'Essentials', 'Azul Pacífico',  'L',  5),
+    ('LIMA',   'Essentials', 'Verde Oliva',    'S', 25),
+    ('LIMA',   'Essentials', 'Verde Oliva',    'M', 20),
+    ('LIMA',   'Essentials', 'Verde Oliva',    'L',  5)
+),
+actualizados AS (
+  UPDATE productos p
+  SET stock = r.stock,
+      linea = r.linea,
+      updated_at = NOW()
+  FROM reales r
+  WHERE UPPER(TRIM(p.nombre)) = UPPER(r.nombre)
+    AND LOWER(TRIM(p.color))  = LOWER(r.color)
+    AND UPPER(TRIM(p.talla))  = UPPER(r.talla)
+  RETURNING UPPER(TRIM(p.nombre)) AS nombre, LOWER(TRIM(p.color)) AS color, UPPER(TRIM(p.talla)) AS talla
+)
+INSERT INTO productos (nombre, linea, color, talla, stock, updated_at)
+SELECT r.nombre, r.linea, r.color, r.talla, r.stock, NOW()
+FROM reales r
+WHERE NOT EXISTS (
+  SELECT 1 FROM actualizados a
+  WHERE a.nombre = UPPER(r.nombre)
+    AND a.color  = LOWER(r.color)
+    AND a.talla  = UPPER(r.talla)
+);
 
 -- 3. Mejorar decrementar_stock para reconocer tanto "OSLO" + color "Azul Marino"
 --    como "OSLO (Azul Marino)" que envía el carrito web
