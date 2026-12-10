@@ -636,33 +636,44 @@
   </div>
 </div>
 
-<!-- LOGIN CON SELECCIÓN DE PERFIL (NICOLÁS MAESTRO vs. FELIPE SOCIO) -->
+<!-- LOGIN CON SELECCIÓN DE PERFIL (NICOLÁS MAESTRO, FELIPE SOCIO, GERARDO EQUIPO) -->
 <div id="login-screen" class="main">
-  <div class="login-card" style="max-width:460px; padding:2.25rem;">
+  <div class="login-card" style="max-width:520px; padding:2.25rem;">
     <div style="font-size:0.62rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#0C4E57; margin-bottom:0.35rem;">CONTROL DE ACCESO &amp; AUDITORÍA</div>
     <h2 style="margin-bottom:0.3rem;">Selecciona tu Perfil</h2>
     <p style="margin-bottom:1.25rem; font-size:0.78rem;">Cada cambio queda registrado en la bitácora con tu perfil.</p>
 
-    <!-- Selector Visual de Perfiles: Nicolás vs Felipe -->
-    <div class="keep-2col-mobile" style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1.35rem;">
-      <div id="login-card-nicolas" onclick="seleccionarPerfilLogin('nicolas')" style="border:2px solid #0C4E57; background:#f0fdfa; border-radius:10px; padding:0.8rem 0.65rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
-        <div style="margin-bottom:0.35rem;"><span style="display:inline-block; background:#0C4E57; color:#fff; font-size:0.52rem; font-weight:800; padding:2px 7px; border-radius:99px; letter-spacing:0.6px;">👑 MAESTRO</span></div>
-        <div id="login-avatar-nicolas" style="width:52px; height:52px; border-radius:50%; background:#111111; color:#ffffff; font-size:1rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.45rem; overflow:hidden; border:2px solid #0C4E57; box-shadow:0 4px 12px rgba(0,0,0,0.12);">NC</div>
-        <div style="font-size:0.85rem; font-weight:700; color:#0f172a;" id="login-name-nicolas">Nicolás</div>
-        <div style="font-size:0.63rem; color:#0C4E57; font-weight:600; margin-top:2px; line-height:1.25;">Socio Fundador · Acceso Total</div>
+    <!-- Selector Visual de Perfiles: Nicolás, Felipe y Gerardo -->
+    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.65rem; margin-bottom:1.35rem;">
+      <div id="login-card-nicolas" onclick="seleccionarPerfilLogin('nicolas')" style="border:2px solid #0C4E57; background:#f0fdfa; border-radius:10px; padding:0.75rem 0.5rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
+        <div style="margin-bottom:0.35rem;"><span style="display:inline-block; background:#0C4E57; color:#fff; font-size:0.5rem; font-weight:800; padding:2px 6px; border-radius:99px; letter-spacing:0.6px;">👑 MAESTRO</span></div>
+        <div id="login-avatar-nicolas" style="width:48px; height:48px; border-radius:50%; background:#111111; color:#ffffff; font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.4rem; overflow:hidden; border:2px solid #0C4E57; box-shadow:0 4px 12px rgba(0,0,0,0.12);">NC</div>
+        <div style="font-size:0.8rem; font-weight:700; color:#0f172a;" id="login-name-nicolas">Nicolás</div>
+        <div style="font-size:0.6rem; color:#0C4E57; font-weight:600; margin-top:2px; line-height:1.25;">Acceso Total</div>
       </div>
 
-      <div id="login-card-felipe" onclick="seleccionarPerfilLogin('felipe')" style="border:1.5px solid var(--grisCl); background:var(--blanco); border-radius:10px; padding:0.8rem 0.65rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
-        <div style="margin-bottom:0.35rem;"><span style="display:inline-block; background:#334155; color:#fff; font-size:0.52rem; font-weight:800; padding:2px 7px; border-radius:99px; letter-spacing:0.6px;">🤝 SOCIO</span></div>
-        <div id="login-avatar-felipe" style="width:52px; height:52px; border-radius:50%; background:#334155; color:#ffffff; font-size:1rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.45rem; overflow:hidden; border:2px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.08);">FE</div>
-        <div style="font-size:0.85rem; font-weight:700; color:#0f172a;" id="login-name-felipe">Felipe</div>
-        <div style="font-size:0.63rem; color:#64748b; font-weight:600; margin-top:2px; line-height:1.25;">Socio Co-Admin · 30%</div>
+      <div id="login-card-felipe" onclick="seleccionarPerfilLogin('felipe')" style="border:1.5px solid var(--grisCl); background:var(--blanco); border-radius:10px; padding:0.75rem 0.5rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
+        <div style="margin-bottom:0.35rem;"><span style="display:inline-block; background:#334155; color:#fff; font-size:0.5rem; font-weight:800; padding:2px 6px; border-radius:99px; letter-spacing:0.6px;">🤝 SOCIO</span></div>
+        <div id="login-avatar-felipe" style="width:48px; height:48px; border-radius:50%; background:#334155; color:#ffffff; font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.4rem; overflow:hidden; border:2px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.08);">FE</div>
+        <div style="font-size:0.8rem; font-weight:700; color:#0f172a;" id="login-name-felipe">Felipe</div>
+        <div style="font-size:0.6rem; color:#64748b; font-weight:600; margin-top:2px; line-height:1.25;">Co-Admin · 30%</div>
+      </div>
+
+      <div id="login-card-gerardo" onclick="seleccionarPerfilLogin('gerardo')" style="border:1.5px solid var(--grisCl); background:var(--blanco); border-radius:10px; padding:0.75rem 0.5rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
+        <div style="margin-bottom:0.35rem;"><span style="display:inline-block; background:#475569; color:#fff; font-size:0.5rem; font-weight:800; padding:2px 6px; border-radius:99px; letter-spacing:0.6px;">💼 EQUIPO</span></div>
+        <div id="login-avatar-gerardo" style="width:48px; height:48px; border-radius:50%; background:#475569; color:#ffffff; font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.4rem; overflow:hidden; border:2px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.08);">GC</div>
+        <div style="font-size:0.8rem; font-weight:700; color:#0f172a;" id="login-name-gerardo">Gerardo Cortés</div>
+        <div style="font-size:0.6rem; color:#64748b; font-weight:600; margin-top:2px; line-height:1.25;">Usuario y clave</div>
       </div>
     </div>
 
+    <div class="form-group" id="login-user-group" style="display:none; margin-bottom:0.85rem; text-align:left;">
+      <label for="input-login-user" style="font-weight:700; color:var(--negro);">Usuario</label>
+      <input type="text" id="input-login-user" placeholder="Ej: Gerardo Cortes Garbiras" autocomplete="username">
+    </div>
     <div class="form-group" style="margin-bottom:1rem; text-align:left;">
       <label id="login-pass-label" style="font-weight:700; color:var(--negro);">Contraseña de Nicolás (Perfil Maestro)</label>
-      <input type="password" id="input-pass" placeholder="Ingresa tu contraseña personal">
+      <input type="password" id="input-pass" placeholder="Ingresa tu contraseña personal" autocomplete="current-password">
     </div>
     <button class="btn btn-negro btn-full" id="btn-login-submit" onclick="login()">Entrar como Nicolás →</button>
     <div style="margin-top:1.25rem; padding-top:1.1rem; border-top:1px solid var(--grisCl);">
@@ -4633,6 +4644,22 @@ KYOTO (Azul) — Talla M × 1</textarea>
         </div>
         <button type="button" class="btn btn-gris btn-sm" onclick="filtrarPorAutorRapido('felipe')" style="white-space:nowrap;">Ver actividad</button>
       </div>
+
+      <!-- Tarjeta Perfil 3: Gerardo Cortés (Equipo) -->
+      <div style="background:var(--blanco); border:1.5px solid var(--grisCl); border-radius:10px; padding:1.15rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+        <div style="display:flex; align-items:center; gap:0.9rem; min-width:0; flex:1;">
+          <div id="eq-card-avatar-gerardo" style="width:54px; height:54px; border-radius:50%; background:#475569; color:#ffffff; font-size:1.1rem; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden; border:2.5px solid #94a3b8; flex-shrink:0;">GC</div>
+          <div style="min-width:0; flex:1;">
+            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+              <strong style="font-size:0.95rem; color:var(--negro);" id="eq-card-name-gerardo">Gerardo Cortés</strong>
+              <span style="background:#475569; color:#ffffff; font-size:0.58rem; font-weight:800; padding:2px 8px; border-radius:99px; letter-spacing:0.6px;">💼 EQUIPO ADMIN</span>
+            </div>
+            <div style="font-size:0.72rem; color:var(--grisMed); margin-top:3px;" id="eq-card-cargo-gerardo">Usuario: Gerardo Cortes Garbiras · Gestión Administrativa</div>
+            <div style="font-size:0.68rem; color:var(--negro); font-weight:700; margin-top:4px;" id="eq-card-stats-gerardo">0 cambios registrados</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-gris btn-sm" onclick="filtrarPorAutorRapido('gerardo')" style="white-space:nowrap;">Ver actividad</button>
+      </div>
     </div>
 
     <!-- 4 KPIs de Auditoría -->
@@ -4664,9 +4691,10 @@ KYOTO (Azul) — Talla M × 1</textarea>
       <div class="preop-field">
         <label for="aeq-filtro-autor">Filtrar por Perfil</label>
         <select id="aeq-filtro-autor" onchange="renderTablaAuditoriaEquipo()">
-          <option value="">Todos (Nicolás &amp; Felipe)</option>
+          <option value="">Todos (Nicolás, Felipe &amp; Gerardo)</option>
           <option value="nicolas">👑 Solo Nicolás (Maestro)</option>
           <option value="felipe">🤝 Solo Felipe (Socio)</option>
+          <option value="gerardo">💼 Solo Gerardo Cortés (Equipo)</option>
         </select>
       </div>
       <div class="preop-field">
@@ -5286,7 +5314,7 @@ async function ejecutarEscaneoRendimientoVivo() {
     { url: 'coleccion.html', label: '/coleccion.html (Catálogo)' },
     { url: 'prive.html', label: '/prive.html (Club Privé)' },
     { url: 'estudiantes.html', label: '/estudiantes.html (Campus)' },
-    { url: 'styles.v2.css?v=111', label: 'styles.v2.css (Hoja de estilos)' },
+    { url: 'styles.v2.css?v=112', label: 'styles.v2.css (Hoja de estilos)' },
     { url: 'img/hero_model_cutout.webp', label: 'img/hero_model_cutout.webp (Imagen Hero)' },
     { url: 'img/oslo_black_front.webp', label: 'img/oslo_black_front.webp (Set OSLO)' },
     { url: 'img/kyoto_original.webp', label: 'img/kyoto_original.webp (Set ÉTOILE PRIVÉ)' }
@@ -5459,7 +5487,7 @@ function renderVisitas(rows, dias) {
       { n: 'coleccion.html (6 Galerías Multi-Color DOM)', d: 390, k: 138, t: 'doc', hint: '24 slides de alta resolución en catálogo' },
       { n: ' challenges.cloudflare.com/turnstile (Script)', d: 340, k: 85, t: 'script', hint: 'Script externo de seguridad en formularios' },
       { n: 'fonts.googleapis.com (Cormorant + Montserrat)', d: 260, k: 64, t: 'font', hint: 'Carga de pesos tipográficos editoriales' },
-      { n: 'styles.v2.css?v=111 (Estilos Globales)', d: 140, k: 43, t: 'css', hint: 'Bloquea primer renderizado si no está en caché' }
+      { n: 'styles.v2.css?v=112 (Estilos Globales)', d: 140, k: 43, t: 'css', hint: 'Bloquea primer renderizado si no está en caché' }
     ];
   }
 
@@ -6901,18 +6929,38 @@ async function verificarPin(rawPin, isExplicitLogin) {
 
   ensureSb();
 
-  // Resolver perfil (Nicolás o Felipe) y el PIN RPC subyacente de Supabase ('yossico2025')
+  // Resolver perfil (Nicolás, Felipe o Gerardo) y el PIN RPC subyacente de Supabase ('yossico2025')
   const profiles = typeof getAdminProfiles === 'function' ? getAdminProfiles() : {
     nicolas: { id: 'nicolas', nombre: 'Nicolás Cortés', pass: 'Nc1018499182*' },
-    felipe: { id: 'felipe', nombre: 'Felipe', pass: 'Felipe2026*' }
+    felipe: { id: 'felipe', nombre: 'Felipe', pass: 'Felipe2026*' },
+    gerardo: { id: 'gerardo', nombre: 'Gerardo Cortés', usuario: 'Gerardo Cortes Garbiras', pass: 'Gerardo1997' }
   };
   let selectedId = window._selectedLoginProfile || localStorage.getItem('yossico_active_profile_id') || 'nicolas';
   let matchedProfileId = null;
 
-  if (inputPass === profiles.nicolas.pass || inputPass === 'Nc1018499182*') {
+  const normUser = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  const inputUser = normUser(document.getElementById('input-login-user')?.value || '');
+  const gerardoUserNorm = normUser(profiles.gerardo?.usuario || 'Gerardo Cortes Garbiras');
+
+  if (selectedId === 'gerardo' && isExplicitLogin) {
+    if (!inputUser) { mostrarToast("Ingresa tu usuario (Gerardo Cortes Garbiras)", "err"); return; }
+    if (inputUser !== gerardoUserNorm && inputUser !== 'gerardo cortes') {
+      mostrarToast("Usuario incorrecto para Gerardo Cortés", "err");
+      return;
+    }
+    if (inputPass !== (profiles.gerardo?.pass || 'Gerardo1997') && inputPass !== 'Gerardo1997') {
+      mostrarToast("Contraseña incorrecta", "err");
+      return;
+    }
+    matchedProfileId = 'gerardo';
+  } else if (inputPass === profiles.nicolas.pass || inputPass === 'Nc1018499182*') {
     matchedProfileId = 'nicolas';
   } else if (inputPass === profiles.felipe.pass || inputPass === 'Felipe2026*') {
     matchedProfileId = 'felipe';
+  } else if (inputPass === (profiles.gerardo?.pass || 'Gerardo1997') || inputPass === 'Gerardo1997') {
+    if (!isExplicitLogin || !inputUser || inputUser === gerardoUserNorm || inputUser === 'gerardo cortes') {
+      matchedProfileId = 'gerardo';
+    }
   } else if (inputPass === 'yossico2025') {
     matchedProfileId = selectedId;
   }
@@ -6949,7 +6997,7 @@ async function verificarPin(rawPin, isExplicitLogin) {
     }
     if (isExplicitLogin && typeof registrarAccionAdmin === 'function') {
       const pObj = profiles[finalProfileId] || profiles.nicolas;
-      registrarAccionAdmin('Sesión', 'Inicio de sesión en el Panel', `Ingresó al panel con el perfil de ${pObj.nombre} (${finalProfileId === 'nicolas' ? '👑 Perfil Maestro' : '🤝 Perfil Socio'})`);
+      registrarAccionAdmin('Sesión', 'Inicio de sesión en el Panel', `Ingresó al panel con el perfil de ${pObj.nombre} (${finalProfileId === 'nicolas' ? '👑 Perfil Maestro' : (finalProfileId === 'gerardo' ? '💼 Perfil Equipo' : '🤝 Perfil Socio')})`);
     }
 
     todosPedidos = _mergePedidosMeta(data || []);
@@ -13671,9 +13719,10 @@ window.addEventListener('DOMContentLoaded', () => {
         <!-- Cambiar de Perfil Rápidamente -->
         <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.65rem 0.8rem; text-align:right;">
           <div style="font-size:0.6rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.8px; margin-bottom:0.35rem;">Cambiar de Perfil</div>
-          <div style="display:flex; gap:0.35rem;">
+          <div style="display:flex; gap:0.35rem; flex-wrap:wrap; justify-content:flex-end;">
             <button type="button" id="mp-switch-nicolas" onclick="cambiarPerfilActivoConClave('nicolas')" style="padding:0.32rem 0.65rem; border-radius:5px; font-family:inherit; font-size:0.66rem; font-weight:700; cursor:pointer; border:1px solid #0C4E57; background:#0C4E57; color:#fff;">👑 Nicolás</button>
             <button type="button" id="mp-switch-felipe" onclick="cambiarPerfilActivoConClave('felipe')" style="padding:0.32rem 0.65rem; border-radius:5px; font-family:inherit; font-size:0.66rem; font-weight:700; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">🤝 Felipe</button>
+            <button type="button" id="mp-switch-gerardo" onclick="cambiarPerfilActivoConClave('gerardo')" style="padding:0.32rem 0.65rem; border-radius:5px; font-family:inherit; font-size:0.66rem; font-weight:700; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">💼 Gerardo</button>
           </div>
         </div>
       </div>
@@ -13713,7 +13762,7 @@ window.addEventListener('DOMContentLoaded', () => {
         <div style="font-size:0.72rem; color:#cbd5e1; margin-bottom:0.85rem; line-height:1.45;">
           Como Perfil Maestro puedes consultar y actualizar en cualquier momento las contraseñas de acceso al panel y de Rentabilidad:
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.65rem; font-size:0.72rem;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:0.65rem; font-size:0.72rem;">
           <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:6px; padding:0.65rem;">
             <div style="font-size:0.6rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">👑 Nicolás (Maestro + Finanzas)</div>
             <div style="font-family:monospace; font-size:0.85rem; font-weight:700; color:#5eead4; margin-top:4px;" id="mp-cred-nicolas">Nc1018499182*</div>
@@ -13721,6 +13770,11 @@ window.addEventListener('DOMContentLoaded', () => {
           <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:6px; padding:0.65rem;">
             <div style="font-size:0.6rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">🤝 Felipe (Socio 30%)</div>
             <div style="font-family:monospace; font-size:0.85rem; font-weight:700; color:#ffffff; margin-top:4px;" id="mp-cred-felipe">Felipe2026*</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:6px; padding:0.65rem;">
+            <div style="font-size:0.6rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">💼 Gerardo Cortés (Equipo)</div>
+            <div style="font-size:0.64rem; color:#cbd5e1; margin-top:2px;">Usr: Gerardo Cortes Garbiras</div>
+            <div style="font-family:monospace; font-size:0.85rem; font-weight:700; color:#ffffff; margin-top:2px;" id="mp-cred-gerardo">Gerardo1997</div>
           </div>
           <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:6px; padding:0.65rem;">
             <div style="font-size:0.6rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">🔑 PIN General RPC</div>
@@ -13763,6 +13817,19 @@ const ADMIN_PROFILES_DEFAULT = {
     pass: 'Felipe2026*',
     foto: '',
     esMaestro: false
+  },
+  gerardo: {
+    id: 'gerardo',
+    nombre: 'Gerardo Cortés',
+    usuario: 'Gerardo Cortes Garbiras',
+    iniciales: 'GC',
+    rol: '💼 Perfil Equipo · Administración',
+    rolCorto: '💼 EQUIPO',
+    subtitulo: 'Gerardo Cortés · Equipo',
+    contacto: '',
+    pass: 'Gerardo1997',
+    foto: '',
+    esMaestro: false
   }
 };
 
@@ -13777,7 +13844,8 @@ function getAdminProfiles() {
       if (parsed && parsed.nicolas && parsed.felipe) {
         return {
           nicolas: { ...ADMIN_PROFILES_DEFAULT.nicolas, ...parsed.nicolas, id: 'nicolas', esMaestro: true },
-          felipe: { ...ADMIN_PROFILES_DEFAULT.felipe, ...parsed.felipe, id: 'felipe', esMaestro: false }
+          felipe:  { ...ADMIN_PROFILES_DEFAULT.felipe,  ...parsed.felipe,  id: 'felipe',  esMaestro: false },
+          gerardo: { ...ADMIN_PROFILES_DEFAULT.gerardo, ...(parsed.gerardo || {}), id: 'gerardo', esMaestro: false }
         };
       }
     }
@@ -13811,30 +13879,29 @@ function renderAvatarElement(el, profile, fontSize) {
 }
 
 window.seleccionarPerfilLogin = function(profileId) {
-  window._selectedLoginProfile = profileId === 'felipe' ? 'felipe' : 'nicolas';
+  window._selectedLoginProfile = ['nicolas', 'felipe', 'gerardo'].includes(profileId) ? profileId : 'nicolas';
   const profiles = getAdminProfiles();
-  const p = profiles[window._selectedLoginProfile];
+  const p = profiles[window._selectedLoginProfile] || profiles.nicolas;
 
-  const cardN = document.getElementById('login-card-nicolas');
-  const cardF = document.getElementById('login-card-felipe');
-  if (cardN && cardF) {
-    if (window._selectedLoginProfile === 'nicolas') {
-      cardN.style.border = '2px solid #0C4E57';
-      cardN.style.background = '#f0fdfa';
-      cardF.style.border = '1.5px solid var(--grisCl)';
-      cardF.style.background = 'var(--blanco)';
-    } else {
-      cardF.style.border = '2px solid #0C4E57';
-      cardF.style.background = '#f0fdfa';
-      cardN.style.border = '1.5px solid var(--grisCl)';
-      cardN.style.background = 'var(--blanco)';
-    }
+  ['nicolas', 'felipe', 'gerardo'].forEach(id => {
+    const card = document.getElementById('login-card-' + id);
+    if (!card) return;
+    const active = window._selectedLoginProfile === id;
+    card.style.border = active ? '2px solid #0C4E57' : '1.5px solid var(--grisCl)';
+    card.style.background = active ? '#f0fdfa' : 'var(--blanco)';
+  });
+
+  const userGroup = document.getElementById('login-user-group');
+  if (userGroup) {
+    userGroup.style.display = window._selectedLoginProfile === 'gerardo' ? 'block' : 'none';
   }
   const lbl = document.getElementById('login-pass-label');
   if (lbl) {
     lbl.textContent = window._selectedLoginProfile === 'nicolas'
       ? `Contraseña de ${p.nombre} (👑 Perfil Maestro)`
-      : `Contraseña de ${p.nombre} (🤝 Perfil Socio)`;
+      : (window._selectedLoginProfile === 'gerardo'
+        ? `Contraseña de ${p.nombre} (💼 Equipo)`
+        : `Contraseña de ${p.nombre} (🤝 Perfil Socio)`);
   }
   const btn = document.getElementById('btn-login-submit');
   if (btn) {
@@ -13842,11 +13909,17 @@ window.seleccionarPerfilLogin = function(profileId) {
   }
   renderAvatarElement(document.getElementById('login-avatar-nicolas'), profiles.nicolas);
   renderAvatarElement(document.getElementById('login-avatar-felipe'), profiles.felipe);
+  renderAvatarElement(document.getElementById('login-avatar-gerardo'), profiles.gerardo);
   const lnN = document.getElementById('login-name-nicolas');
   if (lnN) lnN.textContent = profiles.nicolas.nombre;
   const lnF = document.getElementById('login-name-felipe');
   if (lnF) lnF.textContent = profiles.felipe.nombre;
+  const lnG = document.getElementById('login-name-gerardo');
+  if (lnG) lnG.textContent = profiles.gerardo.nombre;
 };
+document.getElementById('input-login-user')?.addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('input-pass')?.focus();
+});
 
 function actualizarUIPerfilActivo() {
   const profiles = getAdminProfiles();
@@ -13869,29 +13942,35 @@ function actualizarUIPerfilActivo() {
   renderAvatarElement(document.getElementById('sidebar-profile-avatar'), p);
   const sBadge = document.getElementById('sidebar-profile-badge');
   if (sBadge) {
-    sBadge.textContent = activeId === 'nicolas' ? '👑 PERFIL MAESTRO' : '🤝 PERFIL SOCIO';
+    sBadge.textContent = activeId === 'nicolas' ? '👑 PERFIL MAESTRO' : (activeId === 'gerardo' ? '💼 PERFIL EQUIPO' : '🤝 PERFIL SOCIO');
     sBadge.style.color = activeId === 'nicolas' ? '#0C4E57' : '#475569';
   }
   const sName = document.getElementById('sidebar-profile-name');
   if (sName) sName.textContent = p.nombre;
   const sSub = document.getElementById('sidebar-profile-sub');
-  if (sSub) sSub.textContent = p.subtitulo || (activeId === 'nicolas' ? 'Acceso Total · 70%' : 'Socio Co-Admin · 30%');
+  if (sSub) sSub.textContent = p.subtitulo || (activeId === 'nicolas' ? 'Acceso Total · 70%' : (activeId === 'gerardo' ? 'Gerardo Cortés · Equipo' : 'Socio Co-Admin · 30%'));
 
   // Login screen cards
   renderAvatarElement(document.getElementById('login-avatar-nicolas'), profiles.nicolas);
   renderAvatarElement(document.getElementById('login-avatar-felipe'), profiles.felipe);
+  renderAvatarElement(document.getElementById('login-avatar-gerardo'), profiles.gerardo);
 
   // Team Audit Tab Cards
   renderAvatarElement(document.getElementById('eq-card-avatar-nicolas'), profiles.nicolas);
   renderAvatarElement(document.getElementById('eq-card-avatar-felipe'), profiles.felipe);
+  renderAvatarElement(document.getElementById('eq-card-avatar-gerardo'), profiles.gerardo);
   const eqNameN = document.getElementById('eq-card-name-nicolas');
   if (eqNameN) eqNameN.textContent = profiles.nicolas.nombre;
   const eqNameF = document.getElementById('eq-card-name-felipe');
   if (eqNameF) eqNameF.textContent = profiles.felipe.nombre;
+  const eqNameG = document.getElementById('eq-card-name-gerardo');
+  if (eqNameG) eqNameG.textContent = profiles.gerardo.nombre;
   const eqCargoN = document.getElementById('eq-card-cargo-nicolas');
   if (eqCargoN) eqCargoN.textContent = profiles.nicolas.rol;
   const eqCargoF = document.getElementById('eq-card-cargo-felipe');
   if (eqCargoF) eqCargoF.textContent = profiles.felipe.rol;
+  const eqCargoG = document.getElementById('eq-card-cargo-gerardo');
+  if (eqCargoG) eqCargoG.textContent = profiles.gerardo.rol;
 
   const kpiAct = document.getElementById('aeq-kpi-activo');
   if (kpiAct) kpiAct.textContent = p.nombre;
@@ -13910,7 +13989,7 @@ window.abrirModalMiPerfil = function() {
 
   document.getElementById('mp-header-badge').textContent = activeId === 'nicolas'
     ? '👑 PERFIL MAESTRO EN SESIÓN (ACCESO TOTAL)'
-    : '🤝 PERFIL SOCIO EN SESIÓN';
+    : (activeId === 'gerardo' ? '💼 PERFIL EQUIPO EN SESIÓN' : '🤝 PERFIL SOCIO EN SESIÓN');
   document.getElementById('mp-header-title').textContent = 'Mi Perfil — ' + p.nombre;
   document.getElementById('mp-display-name').textContent = p.nombre;
   document.getElementById('mp-display-role').textContent = p.rol;
@@ -13922,14 +14001,12 @@ window.abrirModalMiPerfil = function() {
   document.getElementById('mp-input-pass').value = p.pass || '';
 
   // Switch buttons
-  const swN = document.getElementById('mp-switch-nicolas');
-  const swF = document.getElementById('mp-switch-felipe');
-  if (swN && swF) {
-    swN.style.background = activeId === 'nicolas' ? '#0C4E57' : '#ffffff';
-    swN.style.color = activeId === 'nicolas' ? '#ffffff' : '#334155';
-    swF.style.background = activeId === 'felipe' ? '#0C4E57' : '#ffffff';
-    swF.style.color = activeId === 'felipe' ? '#ffffff' : '#334155';
-  }
+  ['nicolas', 'felipe', 'gerardo'].forEach(id => {
+    const sw = document.getElementById('mp-switch-' + id);
+    if (!sw) return;
+    sw.style.background = activeId === id ? '#0C4E57' : '#ffffff';
+    sw.style.color = activeId === id ? '#ffffff' : '#334155';
+  });
 
   // Mostrar Panel Maestro de Credenciales solo a Nicolás
   const masterBox = document.getElementById('mp-master-box');
@@ -13937,8 +14014,10 @@ window.abrirModalMiPerfil = function() {
     masterBox.style.display = activeId === 'nicolas' ? 'block' : 'none';
     const credN = document.getElementById('mp-cred-nicolas');
     const credF = document.getElementById('mp-cred-felipe');
+    const credG = document.getElementById('mp-cred-gerardo');
     if (credN) credN.textContent = profiles.nicolas.pass;
     if (credF) credF.textContent = profiles.felipe.pass;
+    if (credG) credG.textContent = profiles.gerardo.pass;
   }
 
   modal.style.display = 'flex';
@@ -14170,12 +14249,14 @@ function renderTablaAuditoriaEquipo() {
 
   const listNico = list.filter(r => r.autorId === 'nicolas');
   const listFelipe = list.filter(r => r.autorId === 'felipe');
+  const listGerardo = list.filter(r => r.autorId === 'gerardo');
 
   setTxt('aeq-kpi-total', list.length);
   setTxt('aeq-kpi-nicolas', listNico.length);
   setTxt('aeq-kpi-felipe', listFelipe.length);
   setTxt('eq-card-stats-nicolas', `${listNico.length} acciones registradas en bitácora`);
   setTxt('eq-card-stats-felipe', `${listFelipe.length} acciones registradas en bitácora`);
+  setTxt('eq-card-stats-gerardo', `${listGerardo.length} acciones registradas en bitácora`);
 
   const fmtFecha = (iso) => {
     try {
@@ -15998,6 +16079,751 @@ window.renderInventarioBodegas = function() {
     <td></td>
   </tr>`;
 };
+</script>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     YOSSICO ADMIN — OPTIMIZACIÓN MÓVIL NATIVA (SOLO CELULAR <= 768px)
+     Cero impacto en escritorio (> 768px) ni en impresión térmica/PDF (@media print).
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<style id="yos-admin-mobile-native">
+  .m-admin-tabbar {
+    display: none;
+  }
+
+  @media screen and (max-width: 768px) {
+    /* 1. Cero auto-zoom en iOS Safari y confort táctil en todos los controles */
+    #login-screen input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    #panel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    #panel select,
+    #panel textarea,
+    .modal-overlay input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    .modal-overlay select,
+    .modal-overlay textarea {
+      font-size: 16px !important;
+    }
+
+    #panel button,
+    #login-screen button,
+    .modal-overlay button,
+    .m-admin-tabbar button {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-mobile-menu {
+      width: 40px !important;
+      height: 40px !important;
+    }
+
+    /* 2. Filtros limpios y apilados cómodamente */
+    .filtros-bar {
+      gap: 0.55rem !important;
+      margin-bottom: 1rem !important;
+    }
+    .filtros-bar input[type="text"],
+    .filtros-bar input[type="search"],
+    .filtros-bar select {
+      min-height: 42px !important;
+      padding: 0.55rem 0.75rem !important;
+      border-radius: 8px !important;
+      width: 100%;
+      flex: 1 1 100% !important;
+    }
+    .filtros-bar .btn {
+      min-height: 40px !important;
+      border-radius: 8px !important;
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+
+    /* 3. Tiras horizontales deslizables tipo App para Sub-pestañas (sin comer media pantalla) */
+    .vis-subtabs-bar,
+    .bod-filters,
+    .m-chip-strip {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 0.45rem !important;
+      padding-bottom: 4px !important;
+    }
+    .vis-subtabs-bar::-webkit-scrollbar,
+    .bod-filters::-webkit-scrollbar,
+    .m-chip-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .vis-subtab-btn {
+      min-width: max-content !important;
+      width: auto !important;
+      flex: 0 0 auto !important;
+      padding: 0.55rem 0.85rem !important;
+      font-size: 0.74rem !important;
+      white-space: nowrap !important;
+    }
+    .bod-pill,
+    .subtab-btn,
+    .etq-subtab-btn {
+      flex: 0 0 auto !important;
+      white-space: nowrap !important;
+      min-height: 38px;
+    }
+
+    /* 4. Espacio inferior para la barra rápida tipo App */
+    body:has(#panel:not(.hidden)) .main {
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    /* 5. SISTEMA UNIVERSAL DE TARJETAS MÓVILES NATIVAS (0 SCROLL HORIZONTAL) */
+    .m-card-wrap {
+      overflow-x: visible !important;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    table.m-card-table,
+    table.m-card-table > tbody,
+    table.m-card-table > tfoot {
+      display: block !important;
+      width: 100% !important;
+    }
+
+    table.m-card-table > thead {
+      display: none !important;
+    }
+
+    table.m-card-table > tbody > tr:not(.m-full-row) {
+      display: block !important;
+      width: 100% !important;
+      background: #ffffff;
+      border: 1px solid #dfddd8 !important;
+      border-radius: 12px !important;
+      padding: 0.8rem 0.9rem !important;
+      margin: 0 0 0.8rem 0 !important;
+      box-shadow: 0 2px 10px rgba(17, 17, 17, 0.045);
+      box-sizing: border-box !important;
+    }
+
+    table.m-card-table > tbody > tr.m-full-row {
+      display: block !important;
+      width: 100% !important;
+      background: #ffffff;
+      border: 1px solid #e5e3df !important;
+      border-radius: 10px !important;
+      margin: 0 0 0.75rem 0 !important;
+      overflow: hidden;
+      box-sizing: border-box !important;
+    }
+    table.m-card-table > tbody > tr.m-full-row > td {
+      display: block !important;
+      width: 100% !important;
+      max-width: none !important;
+      padding: 0.85rem 0.9rem !important;
+      text-align: center !important;
+      border: none !important;
+      box-sizing: border-box !important;
+    }
+    table.m-card-table > tbody > tr.m-full-row > td::before {
+      display: none !important;
+    }
+
+    /* Celdas estándar Campo : Valor sin romper hijos HTML (<br>, <strong>, badges) */
+    table.m-card-table > tbody > tr:not(.m-full-row) > td {
+      display: block !important;
+      position: relative;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      padding: 0.48rem 0 0.48rem 39% !important;
+      min-height: 1.95rem;
+      border: none !important;
+      border-bottom: 1px dashed #efede9 !important;
+      font-size: 0.8rem !important;
+      line-height: 1.42;
+      text-align: right !important;
+      white-space: normal !important;
+      word-break: break-word;
+      box-sizing: border-box !important;
+    }
+
+    table.m-card-table > tbody > tr:not(.m-full-row) > td:last-child {
+      border-bottom: none !important;
+      padding-bottom: 0.15rem !important;
+    }
+
+    table.m-card-table > tbody > tr:not(.m-full-row) > td.m-empty-cell {
+      display: none !important;
+    }
+
+    table.m-card-table > tbody > tr:not(.m-full-row) > td[data-label]:not([data-label=""])::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 0;
+      top: 0.52rem;
+      width: 36%;
+      text-align: left;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #6e6a64;
+      line-height: 1.3;
+    }
+
+    /* Celdas con controles interactivos o contenido amplio: etiqueta arriba + 100% ancho */
+    table.m-card-table > tbody > tr:not(.m-full-row) > td.m-stack-cell {
+      padding: 0.55rem 0 !important;
+      text-align: left !important;
+    }
+    table.m-card-table > tbody > tr:not(.m-full-row) > td.m-stack-cell[data-label]:not([data-label=""])::before {
+      position: static !important;
+      display: block !important;
+      width: 100% !important;
+      margin-bottom: 0.36rem;
+    }
+    table.m-card-table > tbody > tr:not(.m-full-row) > td.m-stack-cell .bod-chips {
+      justify-content: flex-start !important;
+      flex-wrap: wrap !important;
+    }
+    table.m-card-table > tbody > tr:not(.m-full-row) > td button {
+      min-height: 36px;
+      border-radius: 6px !important;
+    }
+
+    /* Tfoot: tarjeta ejecutiva oscura de totales (Bodegas / Finanzas) */
+    table.m-card-table > tfoot > tr {
+      display: block !important;
+      width: 100% !important;
+      background: #111111 !important;
+      color: #ffffff !important;
+      border-radius: 12px !important;
+      padding: 0.8rem 0.95rem !important;
+      margin-top: 0.35rem !important;
+      box-sizing: border-box !important;
+    }
+    table.m-card-table > tfoot > tr > td {
+      display: block !important;
+      position: relative;
+      width: 100% !important;
+      padding: 0.38rem 0 0.38rem 42% !important;
+      border: none !important;
+      border-bottom: 1px solid rgba(255,255,255,0.12) !important;
+      text-align: right !important;
+      font-size: 0.8rem !important;
+      color: #ffffff !important;
+      box-sizing: border-box !important;
+    }
+    table.m-card-table > tfoot > tr > td:first-child {
+      padding-left: 0 !important;
+      text-align: left !important;
+      font-size: 0.72rem !important;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    table.m-card-table > tfoot > tr > td:first-child::before {
+      display: none !important;
+    }
+    table.m-card-table > tfoot > tr > td:last-child,
+    table.m-card-table > tfoot > tr > td.m-empty-cell {
+      border-bottom: none !important;
+    }
+    table.m-card-table > tfoot > tr > td.m-empty-cell {
+      display: none !important;
+    }
+    table.m-card-table > tfoot > tr > td[data-label]:not([data-label=""])::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 0;
+      top: 0.44rem;
+      width: 39%;
+      text-align: left;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       6. TARJETA A MEDIDA #1: PEDIDOS (table.m-pedidos-table)
+       ═══════════════════════════════════════════════════════════════ */
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) {
+      display: grid !important;
+      grid-template-columns: 1fr auto;
+      gap: 0 0.5rem;
+      padding: 0.9rem 0.95rem !important;
+    }
+    /* Cabecera: # Pedido (izq) + Fecha (der) */
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(1) {
+      grid-column: 1;
+      grid-row: 1;
+      padding: 0 0 0.55rem 0 !important;
+      text-align: left !important;
+      border-bottom: 1px solid #eceae5 !important;
+      display: flex !important;
+      align-items: center;
+      min-height: 0;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(1) input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #111;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(1) code {
+      font-size: 0.8rem !important;
+      font-weight: 700;
+      background: #f3f2ef;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(2) {
+      grid-column: 2;
+      grid-row: 1;
+      padding: 0 0 0.55rem 0 !important;
+      text-align: right !important;
+      border-bottom: 1px solid #eceae5 !important;
+      color: #6e6a64;
+      font-size: 0.73rem !important;
+      display: flex !important;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 0;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(1)::before,
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(2)::before,
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(3)::before {
+      display: none !important;
+    }
+    /* Cliente + Teléfono + Badges VIP/SIC */
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(3) {
+      grid-column: 1 / -1;
+      padding: 0.6rem 0 0.5rem 0 !important;
+      text-align: left !important;
+      font-size: 0.9rem !important;
+    }
+    /* Prendas en caja destacada suave */
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(4) {
+      grid-column: 1 / -1;
+      background: #f7f6f3;
+      border: 1px solid #eae8e3 !important;
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem !important;
+      margin: 0.15rem 0 0.35rem;
+      text-align: left !important;
+      font-size: 0.82rem !important;
+      font-weight: 500;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(4)::before {
+      position: static !important;
+      display: block !important;
+      width: 100% !important;
+      margin-bottom: 0.22rem;
+    }
+    /* Total + Flete Coordinadora */
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(5) {
+      grid-column: 1 / -1;
+      padding: 0.45rem 0 0.55rem 0 !important;
+      text-align: left !important;
+      font-size: 1.02rem !important;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(5)::before {
+      position: static !important;
+      display: block !important;
+      width: 100% !important;
+      margin-bottom: 0.2rem;
+    }
+    /* Estado + Botones rápidos en grilla 2 columnas cómoda para el pulgar */
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(6) {
+      grid-column: 1 / -1;
+      padding: 0.55rem 0 !important;
+      text-align: left !important;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(6)::before {
+      position: static !important;
+      display: block !important;
+      width: 100% !important;
+      margin-bottom: 0.35rem;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(6) > div {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem !important;
+      margin-top: 0.55rem !important;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(6) button {
+      margin-top: 0 !important;
+      min-height: 38px !important;
+      padding: 0.45rem 0.55rem !important;
+      font-size: 0.72rem !important;
+      font-weight: 600 !important;
+      border-radius: 7px !important;
+    }
+    /* Logística: Cambiar estado + Guía */
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(7) {
+      grid-column: 1 / -1;
+      padding: 0.55rem 0 !important;
+      text-align: left !important;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(7)::before {
+      position: static !important;
+      display: block !important;
+      width: 100% !important;
+      margin-bottom: 0.35rem;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(7) select.estado-select,
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(7) input[type="text"] {
+      min-height: 42px !important;
+      border-radius: 8px !important;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(7) button {
+      min-height: 42px !important;
+      min-width: 44px;
+      border-radius: 8px !important;
+    }
+    /* Notas internas */
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(8) {
+      grid-column: 1 / -1;
+      padding: 0.55rem 0 0.1rem 0 !important;
+      text-align: left !important;
+      border-bottom: none !important;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(8)::before {
+      position: static !important;
+      display: block !important;
+      width: 100% !important;
+      margin-bottom: 0.35rem;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(8) textarea {
+      min-width: 0 !important;
+      border-radius: 8px !important;
+      height: 58px !important;
+    }
+    table.m-pedidos-table > tbody > tr:not(.m-full-row) > td:nth-child(8) button {
+      min-height: 40px !important;
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       7. TARJETA A MEDIDA #2: SUSCRIPTORAS (table.m-subs-table)
+       ═══════════════════════════════════════════════════════════════ */
+    table.m-subs-table > tbody > tr:not(.m-full-row) {
+      display: grid !important;
+      grid-template-columns: 1fr auto;
+      gap: 0 0.5rem;
+    }
+    table.m-subs-table > tbody > tr:not(.m-full-row) > td:nth-child(1) {
+      grid-column: 1;
+      grid-row: 1;
+      padding: 0 0 0.45rem 0 !important;
+      text-align: left !important;
+      font-weight: 700 !important;
+      font-size: 0.9rem !important;
+      border-bottom: 1px solid #eceae5 !important;
+      min-height: 0;
+    }
+    table.m-subs-table > tbody > tr:not(.m-full-row) > td:nth-child(5) {
+      grid-column: 2;
+      grid-row: 1;
+      padding: 0 0 0.45rem 0 !important;
+      text-align: right !important;
+      border-bottom: 1px solid #eceae5 !important;
+      min-height: 0;
+    }
+    table.m-subs-table > tbody > tr:not(.m-full-row) > td:nth-child(4) {
+      grid-column: 1;
+      grid-row: 2;
+      padding: 0.48rem 0 !important;
+      text-align: left !important;
+      min-height: 0;
+    }
+    table.m-subs-table > tbody > tr:not(.m-full-row) > td:nth-child(6) {
+      grid-column: 2;
+      grid-row: 2;
+      padding: 0.48rem 0 !important;
+      text-align: right !important;
+      min-height: 0;
+      display: flex !important;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    table.m-subs-table > tbody > tr:not(.m-full-row) > td:nth-child(1)::before,
+    table.m-subs-table > tbody > tr:not(.m-full-row) > td:nth-child(4)::before,
+    table.m-subs-table > tbody > tr:not(.m-full-row) > td:nth-child(5)::before,
+    table.m-subs-table > tbody > tr:not(.m-full-row) > td:nth-child(6)::before {
+      display: none !important;
+    }
+    table.m-subs-table > tbody > tr:not(.m-full-row) > td:nth-child(2) {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      word-break: break-all;
+    }
+    table.m-subs-table > tbody > tr:not(.m-full-row) > td:nth-child(3) {
+      grid-column: 1 / -1;
+      grid-row: 4;
+      border-bottom: none !important;
+      padding-bottom: 0.1rem !important;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       8. TARJETA A MEDIDA #3: ENVÍOS (table.m-envios-table)
+       ═══════════════════════════════════════════════════════════════ */
+    table.m-envios-table > tbody > tr:not(.m-full-row) {
+      display: grid !important;
+      grid-template-columns: 1fr auto;
+      gap: 0 0.5rem;
+    }
+    table.m-envios-table > tbody > tr:not(.m-full-row) > td:nth-child(1) {
+      grid-column: 1;
+      grid-row: 1;
+      padding: 0 0 0.5rem 0 !important;
+      text-align: left !important;
+      border-bottom: 1px solid #eceae5 !important;
+      display: flex !important;
+      align-items: center;
+      min-height: 0;
+    }
+    table.m-envios-table > tbody > tr:not(.m-full-row) > td:nth-child(6) {
+      grid-column: 2;
+      grid-row: 1;
+      padding: 0 0 0.5rem 0 !important;
+      text-align: right !important;
+      border-bottom: 1px solid #eceae5 !important;
+      min-height: 0;
+    }
+    table.m-envios-table > tbody > tr:not(.m-full-row) > td:nth-child(1)::before,
+    table.m-envios-table > tbody > tr:not(.m-full-row) > td:nth-child(6)::before {
+      display: none !important;
+    }
+    table.m-envios-table > tbody > tr:not(.m-full-row) > td:nth-child(2),
+    table.m-envios-table > tbody > tr:not(.m-full-row) > td:nth-child(3),
+    table.m-envios-table > tbody > tr:not(.m-full-row) > td:nth-child(4),
+    table.m-envios-table > tbody > tr:not(.m-full-row) > td:nth-child(5),
+    table.m-envios-table > tbody > tr:not(.m-full-row) > td:nth-child(7) {
+      grid-column: 1 / -1;
+    }
+    table.m-envios-table > tbody > tr:not(.m-full-row) > td:nth-child(7) button {
+      min-height: 38px !important;
+      padding: 0.45rem 0.75rem !important;
+      font-size: 0.72rem !important;
+      flex: 1 1 auto;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       9. BARRA INFERIOR RÁPIDA TIPO APP (SOLO CUANDO #panel ESTÁ ACTIVO)
+       ═══════════════════════════════════════════════════════════════ */
+    body:has(#panel:not(.hidden)) .m-admin-tabbar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 135;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid #dedcd7;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .m-tabbar-btn {
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      min-height: 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #6e6a64;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .m-tabbar-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 1.8;
+      flex-shrink: 0;
+    }
+    .m-tabbar-btn.active {
+      color: #111111;
+      font-weight: 700;
+    }
+    .m-tabbar-btn.active svg {
+      stroke-width: 2.2;
+    }
+    .m-tabbar-btn:active {
+      background: rgba(17, 17, 17, 0.06);
+    }
+  }
+</style>
+
+<!-- Barra inferior rápida tipo App (solo móvil <= 768px) -->
+<nav class="m-admin-tabbar" id="m-admin-tabbar" aria-label="Navegación rápida móvil">
+  <button type="button" class="m-tabbar-btn active" data-mtab="pedidos" onclick="navRapidaAdminMobile('pedidos')">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+    <span>Pedidos</span>
+  </button>
+  <button type="button" class="m-tabbar-btn" data-mtab="envios" onclick="navRapidaAdminMobile('envios')">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1"/></svg>
+    <span>Envíos</span>
+  </button>
+  <button type="button" class="m-tabbar-btn" data-mtab="stock" onclick="navRapidaAdminMobile('stock')">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+    <span>Stock</span>
+  </button>
+  <button type="button" class="m-tabbar-btn" data-mtab="suscriptoras" onclick="navRapidaAdminMobile('suscriptoras')">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+    <span>Suscriptoras</span>
+  </button>
+  <button type="button" class="m-tabbar-btn" data-mtab="__menu" onclick="toggleMobileSidebar()">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6" stroke-linecap="round"/><line x1="3" y1="12" x2="21" y2="12" stroke-linecap="round"/><line x1="3" y1="18" x2="21" y2="18" stroke-linecap="round"/></svg>
+    <span>Menú</span>
+  </button>
+</nav>
+
+<script id="yos-admin-mobile-engine">
+(function () {
+  const SKIP_TABLE_SELECTOR = '#coord-tarifas-table, #b2b-print-view table, #acta-sic-printable-card table, .no-mobile-card';
+
+  function markSubtabStrips() {
+    document.querySelectorAll('#tab-finanzas .subtab-btn, #tab-etiquetas .etq-subtab-btn').forEach(btn => {
+      if (btn.parentElement) btn.parentElement.classList.add('m-chip-strip');
+    });
+  }
+
+  function hydrateAdminMobileTables() {
+    const panel = document.getElementById('panel');
+    if (!panel) return;
+
+    panel.querySelectorAll('table').forEach(table => {
+      if (table.matches(SKIP_TABLE_SELECTOR)) return;
+      const thead = table.querySelector(':scope > thead');
+      const tbody = table.querySelector(':scope > tbody');
+      if (!thead || !tbody) return;
+
+      const headers = [];
+      thead.querySelectorAll('tr:last-child > th').forEach(th => {
+        const label = (th.textContent || '').replace(/\s+/g, ' ').trim();
+        const span = Math.max(1, parseInt(th.getAttribute('colspan') || '1', 10));
+        for (let k = 0; k < span; k++) headers.push(label);
+      });
+      if (!headers.length) return;
+
+      table.classList.add('m-card-table');
+      if (tbody.id === 'tabla-pedidos') table.classList.add('m-pedidos-table');
+      else if (tbody.id === 'tabla-suscriptoras') table.classList.add('m-subs-table');
+      else if (tbody.id === 'tabla-envios') table.classList.add('m-envios-table');
+
+      const wrap = table.closest('.tabla-wrap, .table-container, .tbl-wrap');
+      if (wrap) wrap.classList.add('m-card-wrap');
+
+      const processRow = (tr, isFoot) => {
+        const cells = Array.from(tr.children).filter(c => c.tagName === 'TD' || c.tagName === 'TH');
+        if (!cells.length) return;
+        if (!isFoot && cells.length === 1 && (parseInt(cells[0].getAttribute('colspan') || '1', 10) > 1 || cells[0].classList.contains('loading'))) {
+          tr.classList.add('m-full-row');
+          return;
+        }
+        tr.classList.remove('m-full-row');
+        let colIdx = 0;
+        cells.forEach(td => {
+          const span = Math.max(1, parseInt(td.getAttribute('colspan') || '1', 10));
+          const lbl = headers[colIdx] || '';
+          if (td.getAttribute('data-label') !== lbl) {
+            td.setAttribute('data-label', lbl);
+          }
+          const isEmpty = !td.textContent.trim() && !td.querySelector('input, select, textarea, button, img, svg');
+          td.classList.toggle('m-empty-cell', isEmpty);
+
+          if (!isFoot) {
+            const needsStack = !!td.querySelector('select, textarea, input:not([type="checkbox"]):not([type="radio"]), .bod-chips')
+              || td.querySelectorAll('button, a.btn').length >= 2
+              || (td.textContent || '').trim().length > 68;
+            td.classList.toggle('m-stack-cell', needsStack);
+          }
+          colIdx += span;
+        });
+      };
+
+      Array.from(tbody.children).forEach(tr => {
+        if (tr.tagName === 'TR') processRow(tr, false);
+      });
+      const tfoot = table.querySelector(':scope > tfoot');
+      if (tfoot) {
+        Array.from(tfoot.children).forEach(tr => {
+          if (tr.tagName === 'TR') processRow(tr, true);
+        });
+      }
+    });
+  }
+
+  window.navRapidaAdminMobile = function (tab) {
+    const sideBtn = document.querySelector(`.sidebar .tab-btn[onclick*="cambiarTab('${tab}'"]`);
+    if (typeof window.cambiarTab === 'function') {
+      window.cambiarTab(tab, sideBtn || null);
+    }
+  };
+
+  function syncMobileBottomBar(activeTab) {
+    document.querySelectorAll('#m-admin-tabbar .m-tabbar-btn').forEach(b => {
+      const t = b.getAttribute('data-mtab');
+      b.classList.toggle('active', t === activeTab);
+    });
+  }
+
+  if (typeof window.cambiarTab === 'function' && !window.cambiarTab._mobileWrapped) {
+    const origCambiarTab = window.cambiarTab;
+    const wrapped = function (tab, btn) {
+      const res = origCambiarTab.apply(this, arguments);
+      if (document.getElementById('tab-' + tab)?.classList.contains('active')) {
+        syncMobileBottomBar(tab);
+        if (typeof window.cerrarMobileSidebar === 'function') window.cerrarMobileSidebar();
+        if (window.innerWidth <= 768) window.scrollTo({ top: 0, behavior: 'instant' });
+        requestAnimationFrame(hydrateAdminMobileTables);
+      }
+      return res;
+    };
+    wrapped._mobileWrapped = true;
+    window.cambiarTab = wrapped;
+  }
+
+  let rafPending = false;
+  function scheduleHydrate() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      rafPending = false;
+      hydrateAdminMobileTables();
+    });
+  }
+
+  function initAdminMobile() {
+    markSubtabStrips();
+    hydrateAdminMobileTables();
+    const panel = document.getElementById('panel');
+    if (panel && typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(scheduleHydrate);
+      obs.observe(panel, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAdminMobile);
+  } else {
+    initAdminMobile();
+  }
+})();
 </script>
 </body>
 
