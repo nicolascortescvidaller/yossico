@@ -947,6 +947,7 @@
             <button type="button" class="btn etq-subtab-btn" data-sub="rotulo" onclick="switchEtiquetasSubtab('rotulo')" style="background:#111; color:#fff; border:1px solid #111; font-size:0.72rem; padding:0.45rem 0.9rem;">📦 Rótulo de Envío</button>
             <button type="button" class="btn etq-subtab-btn" data-sub="rewards" onclick="switchEtiquetasSubtab('rewards')" style="background:#fff; color:#111; border:1px solid var(--grisCl); font-size:0.72rem; padding:0.45rem 0.9rem;">✦ Etiqueta Rewards (Aparte)</button>
             <button type="button" class="btn etq-subtab-btn" data-sub="prenda" onclick="switchEtiquetasSubtab('prenda')" style="background:#fff; color:#111; border:1px solid var(--grisCl); font-size:0.72rem; padding:0.45rem 0.9rem;">🏷️ Etiqueta Bolsa / SKU</button>
+            <button type="button" class="btn etq-subtab-btn" data-sub="bodegas" onclick="switchEtiquetasSubtab('bodegas')" style="background:#fff; color:#111; border:1px solid var(--grisCl); font-size:0.72rem; padding:0.45rem 0.9rem; font-weight:700;">🏬 Bodega Norte &amp; Sur</button>
             <button type="button" class="btn etq-subtab-btn" data-sub="coordinadora" onclick="switchEtiquetasSubtab('coordinadora')" style="background:#fff; color:#0058b0; border:1px solid #b8d4f4; font-size:0.72rem; padding:0.45rem 0.9rem; font-weight:700;">🚚 Tarifas Coordinadora</button>
           </div>
         </div>
@@ -1120,6 +1121,32 @@ KYOTO (Azul) — Talla M × 1</textarea>
               <div id="etq-prenda-preview-stage" style="box-shadow:0 16px 40px rgba(0,0,0,0.16);"></div>
             </div>
           </div>
+        </div>
+
+        <!-- SUB-TAB 3B: ETIQUETAS DE ESTANTERÍA BODEGA NORTE & BODEGA SUR (4 POR HOJA CARTA) -->
+        <div id="etq-panel-bodegas" class="etq-subpanel" style="display:none;">
+          <div style="background:var(--grisF); border:1px solid var(--grisCl); border-radius:10px; padding:1rem 1.2rem; margin-bottom:1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.85rem;">
+            <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+              <button type="button" id="etq-bod-btn-norte" onclick="seleccionarBodegaEtiquetas('norte')" class="btn btn-negro btn-sm" style="padding:0.48rem 0.95rem; font-size:0.74rem; font-weight:700;">BODEGA NORTE (27)</button>
+              <button type="button" id="etq-bod-btn-sur" onclick="seleccionarBodegaEtiquetas('sur')" class="btn btn-gris btn-sm" style="padding:0.48rem 0.95rem; font-size:0.74rem; font-weight:700;">BODEGA SUR (17)</button>
+              <button type="button" id="etq-bod-btn-todas" onclick="seleccionarBodegaEtiquetas('todas')" class="btn btn-gris btn-sm" style="padding:0.48rem 0.95rem; font-size:0.74rem; font-weight:700;">Ambas Bodegas</button>
+              <select id="etq-bod-coleccion" onchange="renderEtiquetasBodegasPanel()" style="padding:0.45rem 0.7rem; border:1px solid var(--grisCl); border-radius:6px; font-size:0.74rem; background:#fff;">
+                <option value="TODAS">Todas las colecciones</option>
+                <option value="ESSENTIALS">Colección Essentials</option>
+                <option value="SIGNATURE">Colección Signature</option>
+                <option value="CORE">Colección Core</option>
+              </select>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.73rem; color:#333; cursor:pointer; margin-left:4px;">
+                <input type="checkbox" id="etq-bod-solo-stock" checked onchange="renderEtiquetasBodegasPanel()" style="accent-color:#111;">
+                Solo con stock en bodega
+              </label>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-negro" onclick="imprimirEtiquetasBodegaLote()" style="font-size:0.74rem; padding:0.5rem 1rem; font-weight:700;">🖨️ Imprimir / Guardar PDF (4 por hoja)</button>
+            </div>
+          </div>
+          <div id="etq-bod-resumen" style="font-size:0.76rem; color:var(--grisMed); margin-bottom:0.9rem;"></div>
+          <div id="etq-bod-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(430px, 1fr)); gap:1rem;"></div>
         </div>
 
         <!-- SUB-TAB 4: TARIFAS COORDINADORA + COTIZADOR INSTANTÁNEO -->
@@ -7728,8 +7755,220 @@ function switchEtiquetasSubtab(sub) {
   if (sub === 'rotulo') renderRotuloPreviewEnPanel();
   if (sub === 'rewards') renderRewardsEtiquetaPreview();
   if (sub === 'prenda') renderPrendaEtiquetaPreview();
+  if (sub === 'bodegas') renderEtiquetasBodegasPanel();
   if (sub === 'coordinadora') { renderTablaCoordinadora(); actualizarCotizadorCoordinadora(); renderPedidosCoordinadora(); }
 }
+
+/* ── ETIQUETAS DE ESTANTERÍA BODEGA NORTE & BODEGA SUR (Fiel al PDF 4 por hoja Carta) ── */
+const BODEGA_ETIQUETAS_COLORES = {
+  'Negro':         '#111111',
+  'Azul marino':   '#1d2d4e',
+  'Azul':          '#1d2d4e',
+  'Rojo vino':     '#6b1d2f',
+  'Vinotinto':     '#6b1d2f',
+  'Azul petróleo': '#15535e',
+  'Azul Pacífico': '#15535e',
+  'Verde oliva':   '#556b2f'
+};
+
+const BODEGA_ETIQUETAS_CATALOGO = [
+  { modelo: 'OSLO',   coleccion: 'ESSENTIALS', color: 'Negro',         ref: '42389-S27', norte: { S: 25, M: 20, L: 5 }, sur: { S: 0,  M: 0,  L: 0 } },
+  { modelo: 'OSLO',   coleccion: 'ESSENTIALS', color: 'Azul marino',   ref: '42389-S21', norte: { S: 25, M: 20, L: 0 }, sur: { S: 0,  M: 0,  L: 5 } },
+  { modelo: 'OSLO',   coleccion: 'ESSENTIALS', color: 'Rojo vino',     ref: '42389-S24', norte: { S: 0,  M: 0,  L: 0 }, sur: { S: 25, M: 20, L: 5 } },
+  { modelo: 'LIMA',   coleccion: 'ESSENTIALS', color: 'Negro',         ref: '42020-G27', norte: { S: 0,  M: 10, L: 5 }, sur: { S: 25, M: 10, L: 0 } },
+  { modelo: 'LIMA',   coleccion: 'ESSENTIALS', color: 'Azul petróleo', ref: '42020-G20', norte: { S: 23, M: 17, L: 0 }, sur: { S: 2,  M: 3,  L: 5 } },
+  { modelo: 'LIMA',   coleccion: 'ESSENTIALS', color: 'Verde oliva',   ref: '42020-G12', norte: { S: 25, M: 0,  L: 2 }, sur: { S: 0,  M: 20, L: 3 } },
+  { modelo: 'MILAN',  coleccion: 'SIGNATURE',  color: 'Negro',         ref: '42384-P6',  norte: { S: 7,  M: 6,  L: 5 }, sur: { S: 18, M: 14, L: 0 } },
+  { modelo: 'KYOTO',  coleccion: 'SIGNATURE',  color: 'Azul marino',   ref: '42393-P3',  norte: { S: 25, M: 20, L: 5 }, sur: { S: 0,  M: 0,  L: 0 } },
+  { modelo: 'BOGOTÁ', coleccion: 'CORE',       color: 'Azul marino',   ref: '42015-Z9',  norte: { S: 7,  M: 20, L: 5 }, sur: { S: 18, M: 0,  L: 0 } },
+  { modelo: 'MANTA',  coleccion: 'CORE',       color: 'Rojo vino',     ref: '42342-Z17', norte: { S: 25, M: 20, L: 5 }, sur: { S: 0,  M: 0,  L: 0 } },
+  { modelo: 'MANTA',  coleccion: 'CORE',       color: 'Azul marino',   ref: '42342-Z9',  norte: { S: 24, M: 20, L: 5 }, sur: { S: 1,  M: 0,  L: 0 } },
+  { modelo: 'MANTA',  coleccion: 'CORE',       color: 'Negro',         ref: '42342-Z21', norte: { S: 0,  M: 0,  L: 5 }, sur: { S: 25, M: 20, L: 0 } }
+];
+
+window._etqBodegaActiva = 'norte';
+
+function obtenerCatalogoBodegasVivo() {
+  // Sincroniza cantidades vivas si existen en yossico_bodegas_v1
+  let liveMap = {};
+  try {
+    const raw = localStorage.getItem('yossico_bodegas_v1');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : []);
+      arr.forEach(it => { if (it && it.ref) liveMap[String(it.ref).trim()] = it; });
+    }
+  } catch (_) {}
+  return BODEGA_ETIQUETAS_CATALOGO.map(row => {
+    const live = liveMap[row.ref];
+    if (!live) return row;
+    return {
+      ...row,
+      norte: { S: Number(live.norte?.S ?? row.norte.S), M: Number(live.norte?.M ?? row.norte.M), L: Number(live.norte?.L ?? row.norte.L) },
+      sur:   { S: Number(live.sur?.S   ?? row.sur.S),   M: Number(live.sur?.M   ?? row.sur.M),   L: Number(live.sur?.L   ?? row.sur.L) }
+    };
+  });
+}
+
+function obtenerEtiquetasBodega(bodega, coleccionFiltro, soloConStock) {
+  const cat = obtenerCatalogoBodegasVivo();
+  const sedes = bodega === 'todas' ? ['norte', 'sur'] : [bodega];
+  const res = [];
+  sedes.forEach(sede => {
+    cat.forEach(item => {
+      if (coleccionFiltro && coleccionFiltro !== 'TODAS' && item.coleccion !== coleccionFiltro) return;
+      ['S', 'M', 'L'].forEach(talla => {
+        const cant = Number(item[sede]?.[talla] || 0);
+        if (soloConStock && cant <= 0) return;
+        res.push({
+          sede,
+          sedeLabel: sede === 'norte' ? 'BODEGA NORTE' : 'BODEGA SUR',
+          coleccion: item.coleccion,
+          modelo: item.modelo,
+          color: item.color,
+          hex: BODEGA_ETIQUETAS_COLORES[item.color] || '#111111',
+          ref: item.ref,
+          talla,
+          stock: cant
+        });
+      });
+    });
+  });
+  return res;
+}
+
+function buildEtiquetaBodegaCardHTML(etq, forPrint = false) {
+  const h = forPrint ? '61mm' : '156px';
+  const railW = forPrint ? '14mm' : '38px';
+  const boxSz = forPrint ? '48mm' : '116px';
+  const modelSz = forPrint ? '30pt' : '27px';
+  const tallaSz = forPrint ? '44pt' : '46px';
+  const borderB = forPrint ? 'border-bottom:1px dashed #bdbdbd;' : 'border:1px solid #d4d1cc; border-radius:8px; background:#ffffff; box-shadow:0 4px 14px rgba(0,0,0,0.06);';
+
+  return `
+    <div style="display:flex; align-items:stretch; justify-content:space-between; width:100%; height:${h}; padding:${forPrint ? '4mm 6mm' : '12px 14px'}; box-sizing:border-box; font-family:'Helvetica Neue',Arial,sans-serif; color:#111111; background:#ffffff; ${borderB}">
+      <!-- Barra vertical negra izquierda: BODEGA NORTE / SUR + YOSSICO -->
+      <div style="width:${railW}; background:#000000; color:#ffffff; display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; position:relative;">
+        <div style="transform:rotate(-90deg); white-space:nowrap; display:flex; flex-direction:column; align-items:center; line-height:1.05;">
+          <span style="font-size:${forPrint ? '7pt' : '7.5px'}; letter-spacing:1.4px; color:#d4d4d4; font-weight:500;">${escAdminHtml(etq.sedeLabel)}</span>
+          <span style="font-size:${forPrint ? '11pt' : '11px'}; letter-spacing:2.4px; color:#ffffff; font-weight:800; margin-top:1px;">YOSSICO</span>
+        </div>
+      </div>
+
+      <!-- Zona central: Colección, Modelo, Color + Ref -->
+      <div style="flex:1; padding:${forPrint ? '2mm 6mm' : '2px 16px'}; display:flex; flex-direction:column; justify-content:space-between; min-width:0;">
+        <div>
+          <div style="font-size:${forPrint ? '8.5pt' : '9px'}; letter-spacing:1.2px; text-transform:uppercase; color:#666666; font-weight:500;">COLECCIÓN ${escAdminHtml(etq.coleccion)}</div>
+          <div style="font-size:${modelSz}; font-weight:800; letter-spacing:0.5px; color:#000000; line-height:1.08; margin-top:2px;">${escAdminHtml(etq.modelo)}</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:${forPrint ? '2.5mm' : '8px'};">
+          <span style="width:${forPrint ? '5.2mm' : '15px'}; height:${forPrint ? '5.2mm' : '15px'}; border-radius:50%; background:${etq.hex}; display:inline-block; flex-shrink:0; border:1px solid rgba(0,0,0,0.15);"></span>
+          <span style="font-size:${forPrint ? '12.5pt' : '14px'}; font-weight:700; color:#111111;">${escAdminHtml(etq.color)}</span>
+        </div>
+        <div style="font-size:${forPrint ? '8.5pt' : '10px'}; color:#555555;">Ref. ${escAdminHtml(etq.ref)} · Talla ${escAdminHtml(etq.talla)}${!forPrint ? ` · <strong style="color:#0C4E57;">${etq.stock} u.</strong>` : ''}</div>
+      </div>
+
+      <!-- Cuadro derecho: TALLA S / M / L -->
+      <div style="width:${boxSz}; height:${forPrint ? '48mm' : '116px'}; align-self:center; border:${forPrint ? '2.5px' : '2px'} solid #000000; border-radius:${forPrint ? '4mm' : '12px'}; display:flex; flex-direction:column; align-items:center; justify-content:center; flex-shrink:0; position:relative;">
+        <span style="position:absolute; top:${forPrint ? '2.2mm' : '6px'}; font-size:${forPrint ? '7.5pt' : '8px'}; letter-spacing:1.4px; color:#555555; font-weight:600; text-transform:uppercase;">TALLA</span>
+        <span style="font-size:${tallaSz}; font-weight:800; color:#000000; line-height:1; margin-top:${forPrint ? '2.5mm' : '6px'};">${escAdminHtml(etq.talla)}</span>
+      </div>
+    </div>`;
+}
+
+window.seleccionarBodegaEtiquetas = function(bodega) {
+  window._etqBodegaActiva = bodega;
+  ['norte', 'sur', 'todas'].forEach(k => {
+    const b = document.getElementById('etq-bod-btn-' + k);
+    if (!b) return;
+    b.className = 'btn btn-sm ' + (k === bodega ? 'btn-negro' : 'btn-gris');
+  });
+  renderEtiquetasBodegasPanel();
+};
+
+window.renderEtiquetasBodegasPanel = function() {
+  const grid = document.getElementById('etq-bod-grid');
+  const resEl = document.getElementById('etq-bod-resumen');
+  if (!grid) return;
+
+  const colFiltro = document.getElementById('etq-bod-coleccion')?.value || 'TODAS';
+  const soloStock = !!document.getElementById('etq-bod-solo-stock')?.checked;
+
+  // Actualizar contadores en botones
+  const nNorte = obtenerEtiquetasBodega('norte', 'TODAS', soloStock).length;
+  const nSur   = obtenerEtiquetasBodega('sur',   'TODAS', soloStock).length;
+  const btnN = document.getElementById('etq-bod-btn-norte');
+  const btnS = document.getElementById('etq-bod-btn-sur');
+  if (btnN) btnN.textContent = `BODEGA NORTE (${nNorte})`;
+  if (btnS) btnS.textContent = `BODEGA SUR (${nSur})`;
+
+  const lista = obtenerEtiquetasBodega(window._etqBodegaActiva || 'norte', colFiltro, soloStock);
+  window._etqBodegaListaActual = lista;
+  const paginas = Math.ceil(lista.length / 4);
+  if (resEl) {
+    resEl.innerHTML = `Mostrando <strong>${lista.length} etiquetas</strong> (${paginas} ${paginas === 1 ? 'hoja Carta' : 'hojas Carta'} · 4 etiquetas por hoja con línea punteada de corte).`;
+  }
+  if (!lista.length) {
+    grid.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--grisMed);grid-column:1/-1;">No hay etiquetas para este filtro.</div>';
+    return;
+  }
+  grid.innerHTML = lista.map((etq, idx) => `
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      ${buildEtiquetaBodegaCardHTML(etq, false)}
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" onclick="imprimirUnaEtiquetaBodega(${idx})" style="background:#fff; border:1px solid #d4d1cc; border-radius:4px; padding:3px 10px; font-size:0.65rem; font-weight:600; color:#333; cursor:pointer;">🖨️ Imprimir solo esta</button>
+      </div>
+    </div>`).join('');
+};
+
+function abrirImpresionHojaCartaBodega(titulo, etiquetas) {
+  if (!etiquetas || !etiquetas.length) { mostrarToast('No hay etiquetas para imprimir', 'warn'); return; }
+  const paginasHtml = [];
+  for (let i = 0; i < etiquetas.length; i += 4) {
+    const grupo = etiquetas.slice(i, i + 4);
+    paginasHtml.push(`
+      <div class="sheet" style="width:215.9mm; min-height:260mm; padding:6mm 8mm; background:#fff; box-sizing:border-box; display:flex; flex-direction:column; justify-content:flex-start; ${i + 4 < etiquetas.length ? 'page-break-after:always;' : ''}">
+        ${grupo.map(e => buildEtiquetaBodegaCardHTML(e, true)).join('')}
+      </div>`);
+  }
+  const v = window.open('', '_blank', 'width=920,height=980');
+  if (!v) { mostrarToast('Permite las ventanas emergentes para imprimir', 'warn'); return; }
+  v.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escAdminHtml(titulo)}</title>
+    <style>
+      @page { size: letter portrait; margin: 0; }
+      * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #e8e6e2; display: flex; flex-direction: column; align-items: center; padding: 18px; gap: 18px; }
+      .controls { display: flex; gap: 8px; }
+      .btn { padding: 9px 22px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-weight: 700; border-radius: 999px; border: 1px solid #111; }
+      .btn-print { background: #111; color: #fff; }
+      .btn-close { background: #fff; color: #111; }
+      .sheet { box-shadow: 0 12px 32px rgba(0,0,0,0.16); }
+      @media print {
+        body { background: #fff; padding: 0; gap: 0; }
+        .controls { display: none !important; }
+        .sheet { box-shadow: none; }
+      }
+    </style></head><body>
+    <div class="controls">
+      <button class="btn btn-print" onclick="window.print()">🖨️ IMPRIMIR / GUARDAR PDF (${etiquetas.length} ETIQUETAS · CARTA)</button>
+      <button class="btn btn-close" onclick="window.close()">CERRAR</button>
+    </div>
+    ${paginasHtml.join('')}
+    </body></html>`);
+  v.document.close();
+}
+
+window.imprimirEtiquetasBodegaLote = function() {
+  const lista = window._etqBodegaListaActual || obtenerEtiquetasBodega(window._etqBodegaActiva || 'norte', 'TODAS', true);
+  const sedeNom = window._etqBodegaActiva === 'sur' ? 'Bodega Sur' : (window._etqBodegaActiva === 'todas' ? 'Bodega Norte y Sur' : 'Bodega Norte');
+  abrirImpresionHojaCartaBodega(`Etiquetas ${sedeNom} — YOSSICO`, lista);
+};
+
+window.imprimirUnaEtiquetaBodega = function(idx) {
+  const lista = window._etqBodegaListaActual || [];
+  if (!lista[idx]) return;
+  abrirImpresionHojaCartaBodega(`Etiqueta ${lista[idx].sedeLabel} — ${lista[idx].modelo} ${lista[idx].talla}`, [lista[idx]]);
+};
 
 function initCentroEtiquetasYCoordinadora() {
   // Poblar selector de pedidos reales
