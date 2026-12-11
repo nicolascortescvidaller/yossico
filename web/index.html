@@ -30,7 +30,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.v2.css?v=115">
+  <link rel="stylesheet" href="styles.v2.css?v=116">
   <style>
     /* ── Hero ─────────────────────────────────────────────── */
     .hero {
@@ -432,9 +432,11 @@
         padding-top: 0 !important;
       }
     }
-    @media (max-width: 380px) {
+    @media (max-width: 420px) {
       .countdown__unit { padding: 0 3px; }
-      .countdown__num { font-size: 18px; }
+      .countdown__num { font-size: 17px; }
+      .countdown__label { font-size: 6px; letter-spacing: 1px; }
+      .countdown__sep { margin: 0 1px; font-size: 14px; }
     }
 
     /* ── Drops Section ───────────────────────────────────────── */
@@ -975,7 +977,7 @@
   <link rel="canonical" href="https://yossico.com/">
   <script src="/analytics.js" defer></script>
   <script src="/i18n.js" defer></script>
-  <script src="/chat-widget.js?v=2" defer></script>
+  <script src="/chat-widget.js?v=3" defer></script>
 </head>
 
 <body>
@@ -1832,15 +1834,17 @@
         gap: 10px;
       }
       .yl-tabs {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .yl-tab {
+        min-width: 0;
+        overflow: hidden;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         text-align: center;
         gap: 3px;
-        padding: 10px 6px;
+        padding: 10px 4px;
         border-right: 1px solid var(--border);
         border-bottom: none;
       }
@@ -1919,62 +1923,73 @@
         line-height: 1.45;
       }
       .yl-stamp-tray {
-        padding: 10px 8px 12px;
+        padding: 8px 8px 10px;
         border-radius: 14px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
       }
       .yl-stamp-tray__inner {
-        padding: 12px 6px 10px;
+        padding: 10px 4px 8px;
         border-radius: 12px;
       }
       .yl-stamps-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 4px;
+        gap: 3px;
       }
       .yl-stamp {
         min-width: 0;
         padding: 2px 1px;
       }
       .yl-stamp__coin {
-        width: 42px;
-        height: 42px;
-        margin-bottom: 5px;
-      }
-      .yl-stamp__num {
-        font-size: 16px;
-      }
-      .yl-stamp__lbl {
-        font-size: 6.5px;
-        letter-spacing: 0.5px;
-        margin-bottom: 2px;
-      }
-      .yl-stamp__amt {
-        font-size: 8.5px;
-        letter-spacing: 0;
-        white-space: nowrap;
+        width: 38px;
+        height: 38px;
         margin-bottom: 4px;
       }
-      .yl-stamp__pill {
+      .yl-stamp__num {
+        font-size: 15px;
+      }
+      .yl-stamp__lbl {
         font-size: 6px;
-        letter-spacing: 0.4px;
-        padding: 2px 5px;
+        letter-spacing: 0.3px;
+        margin-bottom: 1px;
+      }
+      .yl-stamp__amt {
+        font-size: 8px;
+        letter-spacing: 0;
+        white-space: nowrap;
+        margin-bottom: 3px;
+      }
+      .yl-stamp__pill {
+        font-size: 5.8px;
+        letter-spacing: 0.3px;
+        padding: 2px 4px;
       }
       .yl-stamp-summary-bar {
-        padding: 10px 10px 4px;
+        padding: 8px 8px 2px;
         gap: 8px;
       }
       .yl-stamp-summary-bar__val {
-        font-size: 20px;
+        font-size: 17px;
       }
       .yl-stamp-summary-note {
-        font-size: 13px;
-        line-height: 1.35;
+        font-size: 11.5px;
+        line-height: 1.3;
       }
       .yl-lines-grid {
-        gap: 8px;
+        gap: 6px;
       }
       .yl-line-box {
-        padding: 12px 14px;
+        padding: 9px 12px;
+      }
+      .yl-line-box__name {
+        font-size: 14px;
+      }
+      .yl-line-box__pay strong {
+        font-size: 14px;
+      }
+      .yl-line-box__meta {
+        margin-top: 4px;
+        padding-top: 4px;
+        font-size: 10.5px;
       }
       .yl-lookup-row {
         flex-direction: column;
@@ -1996,8 +2011,12 @@
       }
       .yl-arrow {
         flex: 0 0 auto;
-        padding: 8px 12px;
-        font-size: 9px;
+        min-height: 40px;
+        padding: 9px 14px;
+        font-size: 9.5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         text-align: center;
         white-space: nowrap;
       }
@@ -2495,7 +2514,7 @@
             <div class="footer__col">
                 <h4 class="footer__col-title">CONTACTO Y PQRs</h4>
                 <div class="footer__links">
-                    <span>WhatsApp: +57 312 730 0661</span>
+                    <span>WhatsApp: +57 312 730 0661 · +57 316 239 5812</span>
                     <span>Email: customerserviceyossico@gmail.com</span>
                     <span>Bogotá D.C., Colombia</span>
                     <span>Horario: Lunes a viernes, 9:00 a.m. – 5:00 p.m.</span>
@@ -2595,9 +2614,9 @@
   </script>
   <script src="productos.js"></script>
   <script src="script.js?v=2"></script>
-  <script src="cart.js?v=2"></script>
+  <script src="cart.js?v=3"></script>
   <script src="cookie-banner.js" defer></script>
-  <link rel="stylesheet" href="styles.v2.css?v=115">
+  <link rel="stylesheet" href="styles.v2.css?v=116">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="js/auth.js"></script>

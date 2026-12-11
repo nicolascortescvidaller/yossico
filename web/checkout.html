@@ -24,7 +24,7 @@
   <title>Checkout — YOSSICO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.v2.css?v=115">
+  <link rel="stylesheet" href="styles.v2.css?v=116">
   <script src="cookie-banner.js" defer></script>
   <style>
     .nav { background: rgba(255,255,255,0.97) !important; border-bottom: 1px solid #efede9; }
@@ -104,7 +104,7 @@
     .ck-pay-option--selected { border-color:#111; }
     .ck-pay-option:hover { border-color:#888; }
     .ck-pay-option__body { flex:1; }
-    .ck-pay-option__title { display:flex; align-items:center; gap:8px; font-family:var(--font-body); font-size:11px; font-weight:400; letter-spacing:1px; color:var(--black); margin-bottom:4px; }
+    .ck-pay-option__title { display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; font-family:var(--font-body); font-size:11.5px; font-weight:500; letter-spacing:0.8px; color:var(--black); margin-bottom:5px; }
     .ck-pay-option__title svg { flex-shrink:0; opacity:.6; }
     .ck-pay-option__desc { font-family:var(--font-body); font-size:9px; color:var(--gray); letter-spacing:.5px; line-height:1.6; }
     .ck-pay-badge { font-size:8px; letter-spacing:1.5px; text-transform:uppercase; padding:2px 7px; border-radius:2px; font-weight:500; }
@@ -118,19 +118,22 @@
     @media(max-width:600px){
       .ck-body { margin-top:68px; }
       .ck-summary { padding:24px 18px 32px; }
-      .ck-form-panel { padding:28px 18px 48px; }
+      .ck-form-panel { padding:28px 18px 96px; }
       .ck-summary__title, .ck-form-panel__title { font-size:26px; margin-bottom:22px; }
-      .ck-item { grid-template-columns:108px 1fr; gap:16px; padding:14px; }
-      .ck-item__img { width:108px; height:132px; }
+      .ck-item { grid-template-columns:104px minmax(0, 1fr); gap:14px; padding:14px; }
+      .ck-item__img { width:104px; height:128px; }
       .ck-item__name { font-size:14px; }
       .ck-item__price { font-size:14.5px; }
+      .ck-total-value { font-size:clamp(23px, 7vw, 30px); }
+      .ck-apply-btn { min-height:44px; padding:10px 18px; }
+      .ck-legal-boxes input[type="checkbox"] { width:18px; height:18px; flex-shrink:0; }
     }
   </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script src="/analytics.js" defer></script>
   <script src="/i18n.js" defer></script>
-  <script src="/chat-widget.js?v=2" defer></script>
+  <script src="/chat-widget.js?v=3" defer></script>
 </head>
 <body>
 <div id="barra-envio-gratis" style="background-color:#000000; color:#FFFFFF; text-align:center; padding:10px 16px; font-size:13px; letter-spacing:0.08em; width:100%; position:fixed; top:0; left:0; z-index:1002;">
@@ -204,7 +207,7 @@
   </aside>
 
   <script src="script.js?v=2"></script>
-  <script src="cart.js?v=2"></script>
+  <script src="cart.js?v=3"></script>
   <script src="js/coordinadora.js"></script>
   <script>
     /* ── Checkout page logic ─────────────────────────────── */
@@ -401,8 +404,8 @@
               <input type="radio" name="metodo-pago" value="breb" id="radio-breb" checked>
               <div class="ck-pay-option__body">
                 <div class="ck-pay-option__title">
-                  Transferencia Inmediata Bre-B
-                  <span class="ck-pay-badge ck-pay-badge--active">Inmediato · 0% recargo</span>
+                  <span>Transferencia Inmediata <span style="white-space:nowrap;">Bre-B</span></span>
+                  <span class="ck-pay-badge ck-pay-badge--active" style="white-space:nowrap;">Inmediato · 0% recargo</span>
                 </div>
                 <div class="ck-pay-option__desc">Transfiere al instante desde Daviplata, Bancolombia, Nequi, Nu, BBVA o cualquier banco en Colombia</div>
               </div>
@@ -423,14 +426,14 @@
                   <div style="font-family:monospace; font-size:17px; font-weight:700; color:#111; margin-top:3px;" id="ck-breb-llave">@davi3202562307</div>
                   <div style="font-size:11px; color:#555; margin-top:2px;">Cuenta oficial <strong>YOSSICO</strong> · Daviplata / Bre-B</div>
                 </div>
-                <button type="button" id="ck-copy-breb" onclick="copiarTextoBreB('@davi3202562307', this)" style="padding:8px 14px; background:#111; color:#fff !important; border:none; border-radius:999px; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; cursor:pointer; white-space:nowrap;">Copiar llave</button>
+                <button type="button" id="ck-copy-breb" onclick="copiarTextoBreB('@davi3202562307', this)" style="min-height:40px; padding:9px 16px; display:inline-flex; align-items:center; justify-content:center; background:#111; color:#fff !important; border:none; border-radius:999px; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; cursor:pointer; white-space:nowrap; touch-action:manipulation;">Copiar llave</button>
               </div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 0; border-bottom:1px solid #e2dfd9;">
                 <div>
                   <div style="font-size:9px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#5a5752;">Monto exacto a transferir</div>
                   <div style="font-family:var(--font-display); font-size:24px; font-weight:500; color:#111; margin-top:2px;" id="ck-breb-monto">${fmtPrice(t)}</div>
                 </div>
-                <button type="button" id="ck-copy-monto" onclick="copiarTextoBreB(String(Math.round(window.__ckGranTotal || ${t})), this)" style="padding:7px 14px; background:#fff; color:#111; border:1px solid #111; border-radius:999px; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; cursor:pointer; white-space:nowrap;">Copiar monto</button>
+                <button type="button" id="ck-copy-monto" onclick="copiarTextoBreB(String(Math.round(window.__ckGranTotal || ${t})), this)" style="min-height:40px; padding:9px 16px; display:inline-flex; align-items:center; justify-content:center; background:#fff; color:#111; border:1px solid #111; border-radius:999px; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; cursor:pointer; white-space:nowrap; touch-action:manipulation;">Copiar monto</button>
               </div>
               <div style="padding-top:12px;">
                 <label for="ck-breb-ref" style="display:block; font-size:9.5px; font-weight:600; letter-spacing:1.8px; text-transform:uppercase; color:#5a5752; margin-bottom:6px;"># de comprobante / referencia Bre-B <span style="font-weight:400; text-transform:none; letter-spacing:0;">(opcional si ya transferiste)</span></label>
@@ -465,15 +468,18 @@
 
           <!-- Wompi Widget (se inyecta aquí cuando esté activo) -->
           <!-- Garantías de Tranquilidad YOSSICO -->
-          <div class="ck-trust-box" style="margin:24px 0 16px;padding:14px 16px;background:#fbfbf9;border:1px solid #ebebea;border-radius:4px;font-size:11px;color:#444;line-height:1.7;">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-              <span style="color:#2D6A4F;font-weight:700;">✓</span> <strong>Cambios de talla sin costo:</strong> Si necesitas ajustar tu talla al recibirlo, te la cambiamos sin costo.
+          <div class="ck-trust-box" style="margin:24px 0 16px;padding:14px 16px;background:#fbfbf9;border:1px solid #ebebea;border-radius:6px;font-size:11.5px;color:#444;line-height:1.55;">
+            <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;">
+              <span style="color:#2D6A4F;font-weight:700;flex-shrink:0;">✓</span>
+              <div><strong>Cambios de talla sin costo:</strong> Si necesitas ajustar tu talla al recibirlo, te la cambiamos sin costo.</div>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-              <span style="color:#2D6A4F;font-weight:700;">✓</span> <strong>Envío asegurado:</strong> Despachos a toda Colombia con Coordinadora y Servientrega (2-5 días hábiles).
+            <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;">
+              <span style="color:#2D6A4F;font-weight:700;flex-shrink:0;">✓</span>
+              <div><strong>Envío asegurado:</strong> Despachos a toda Colombia con Coordinadora y Servientrega (2-5 días hábiles).</div>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span style="color:#2D6A4F;font-weight:700;">✓</span> <strong>Telas certificadas antifluido:</strong> Alta durabilidad, respirabilidad y 4-way stretch.
+            <div style="display:flex;align-items:flex-start;gap:8px;">
+              <span style="color:#2D6A4F;font-weight:700;flex-shrink:0;">✓</span>
+              <div><strong>Telas certificadas antifluido:</strong> Alta durabilidad, respirabilidad y 4-way stretch.</div>
             </div>
           </div>
 
@@ -847,7 +853,6 @@
             primerErrorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
             if (typeof primerErrorEl.focus === 'function') primerErrorEl.focus();
           }
-          alert(msgTxt);
           return;
         }
         if (errBanner) errBanner.style.display = 'none';

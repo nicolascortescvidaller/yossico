@@ -237,13 +237,26 @@ function renderCart() {
     const tp = document.getElementById('cart-total-price');
     if (tp) tp.textContent = YOSSICO_MONEDA.fmt(items.reduce((t, i) => t + YOSSICO_MONEDA.precio(i.price) * i.qty, 0));
 
-    /* Checkout button → redirect to checkout page */
+    /* Checkout button → redirect to checkout page (or prelaunch waitlist) */
     const co = document.getElementById('cart-checkout');
     if (co) {
         co.removeAttribute('href');
+        const tiendaAbierta = (typeof YOSSICO_TIENDA === 'undefined') || YOSSICO_TIENDA.abierta();
+        const en = (() => { try { return localStorage.getItem('yos_lang') === 'en'; } catch (_) { return false; } })();
+        if (tiendaAbierta) {
+            document.getElementById('cart-cerrada-nota')?.remove();
+            co.textContent = en ? 'Proceed to checkout →' : 'Finalizar compra →';
+        } else {
+            co.textContent = en ? 'Notify me at launch →' : 'Avísame cuando abra →';
+        }
         co.onclick = (e) => {
             e.preventDefault();
             if (!Cart.items.length) return;
+            if (!tiendaAbierta && typeof YOSSICO_TIENDA !== 'undefined') {
+                closeDrawer();
+                YOSSICO_TIENDA.avisar();
+                return;
+            }
             window.location.href = 'checkout.html';
         };
     }
@@ -321,12 +334,14 @@ function escHtml(str) {
 function openDrawer() {
     document.getElementById('cart-drawer')?.classList.add('open');
     document.getElementById('cart-overlay')?.classList.add('open');
+    document.body.classList.add('cart-open');
     document.body.style.overflow = 'hidden';
     renderCart();
 }
 function closeDrawer() {
     document.getElementById('cart-drawer')?.classList.remove('open');
     document.getElementById('cart-overlay')?.classList.remove('open');
+    document.body.classList.remove('cart-open');
     document.body.style.overflow = '';
 }
 

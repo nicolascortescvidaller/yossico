@@ -643,27 +643,21 @@
     <h2 style="margin-bottom:0.3rem;">Selecciona tu Perfil</h2>
     <p style="margin-bottom:1.25rem; font-size:0.78rem;">Cada cambio queda registrado en la bitácora con tu perfil.</p>
 
-    <!-- Selector Visual de Perfiles: Nicolás, Felipe y Gerardo -->
+    <!-- Selector Visual de Perfiles: Nicolás Cortés, Felipe y Gerardo Cortés -->
     <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.65rem; margin-bottom:1.35rem;">
-      <div id="login-card-nicolas" onclick="seleccionarPerfilLogin('nicolas')" style="border:2px solid #0C4E57; background:#f0fdfa; border-radius:10px; padding:0.75rem 0.5rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
-        <div style="margin-bottom:0.35rem;"><span style="display:inline-block; background:#0C4E57; color:#fff; font-size:0.5rem; font-weight:800; padding:2px 6px; border-radius:99px; letter-spacing:0.6px;">👑 MAESTRO</span></div>
-        <div id="login-avatar-nicolas" style="width:48px; height:48px; border-radius:50%; background:#111111; color:#ffffff; font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.4rem; overflow:hidden; border:2px solid #0C4E57; box-shadow:0 4px 12px rgba(0,0,0,0.12);">NC</div>
-        <div style="font-size:0.8rem; font-weight:700; color:#0f172a;" id="login-name-nicolas">Nicolás</div>
-        <div style="font-size:0.6rem; color:#0C4E57; font-weight:600; margin-top:2px; line-height:1.25;">Acceso Total</div>
+      <div id="login-card-nicolas" onclick="seleccionarPerfilLogin('nicolas')" style="border:2px solid #0C4E57; background:#f0fdfa; border-radius:10px; padding:0.9rem 0.5rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
+        <div id="login-avatar-nicolas" style="width:48px; height:48px; border-radius:50%; background:#111111; color:#ffffff; font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.5rem; overflow:hidden; border:2px solid #0C4E57; box-shadow:0 4px 12px rgba(0,0,0,0.12);">NC</div>
+        <div style="font-size:0.82rem; font-weight:700; color:#0f172a; line-height:1.25;" id="login-name-nicolas">Nicolás Cortés</div>
       </div>
 
-      <div id="login-card-felipe" onclick="seleccionarPerfilLogin('felipe')" style="border:1.5px solid var(--grisCl); background:var(--blanco); border-radius:10px; padding:0.75rem 0.5rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
-        <div style="margin-bottom:0.35rem;"><span style="display:inline-block; background:#334155; color:#fff; font-size:0.5rem; font-weight:800; padding:2px 6px; border-radius:99px; letter-spacing:0.6px;">🤝 SOCIO</span></div>
-        <div id="login-avatar-felipe" style="width:48px; height:48px; border-radius:50%; background:#334155; color:#ffffff; font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.4rem; overflow:hidden; border:2px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.08);">FE</div>
-        <div style="font-size:0.8rem; font-weight:700; color:#0f172a;" id="login-name-felipe">Felipe</div>
-        <div style="font-size:0.6rem; color:#64748b; font-weight:600; margin-top:2px; line-height:1.25;">Co-Admin · 30%</div>
+      <div id="login-card-felipe" onclick="seleccionarPerfilLogin('felipe')" style="border:1.5px solid var(--grisCl); background:var(--blanco); border-radius:10px; padding:0.9rem 0.5rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
+        <div id="login-avatar-felipe" style="width:48px; height:48px; border-radius:50%; background:#334155; color:#ffffff; font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.5rem; overflow:hidden; border:2px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.08);">FE</div>
+        <div style="font-size:0.82rem; font-weight:700; color:#0f172a; line-height:1.25;" id="login-name-felipe">Felipe</div>
       </div>
 
-      <div id="login-card-gerardo" onclick="seleccionarPerfilLogin('gerardo')" style="border:1.5px solid var(--grisCl); background:var(--blanco); border-radius:10px; padding:0.75rem 0.5rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
-        <div style="margin-bottom:0.35rem;"><span style="display:inline-block; background:#475569; color:#fff; font-size:0.5rem; font-weight:800; padding:2px 6px; border-radius:99px; letter-spacing:0.6px;">💼 EQUIPO</span></div>
-        <div id="login-avatar-gerardo" style="width:48px; height:48px; border-radius:50%; background:#475569; color:#ffffff; font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.4rem; overflow:hidden; border:2px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.08);">GC</div>
-        <div style="font-size:0.8rem; font-weight:700; color:#0f172a;" id="login-name-gerardo">Gerardo Cortés</div>
-        <div style="font-size:0.6rem; color:#64748b; font-weight:600; margin-top:2px; line-height:1.25;">Usuario y clave</div>
+      <div id="login-card-gerardo" onclick="seleccionarPerfilLogin('gerardo')" style="border:1.5px solid var(--grisCl); background:var(--blanco); border-radius:10px; padding:0.9rem 0.5rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
+        <div id="login-avatar-gerardo" style="width:48px; height:48px; border-radius:50%; background:#475569; color:#ffffff; font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.5rem; overflow:hidden; border:2px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.08);">GC</div>
+        <div style="font-size:0.82rem; font-weight:700; color:#0f172a; line-height:1.25;" id="login-name-gerardo">Gerardo Cortés</div>
       </div>
     </div>
 
@@ -672,7 +666,7 @@
       <input type="text" id="input-login-user" placeholder="Ej: Gerardo Cortes Garbiras" autocomplete="username">
     </div>
     <div class="form-group" style="margin-bottom:1rem; text-align:left;">
-      <label id="login-pass-label" style="font-weight:700; color:var(--negro);">Contraseña de Nicolás (Perfil Maestro)</label>
+      <label id="login-pass-label" style="font-weight:700; color:var(--negro);">Contraseña de Nicolás Cortés</label>
       <input type="password" id="input-pass" placeholder="Ingresa tu contraseña personal" autocomplete="current-password">
     </div>
     <button class="btn btn-negro btn-full" id="btn-login-submit" onclick="login()">Entrar como Nicolás →</button>
@@ -13897,11 +13891,7 @@ window.seleccionarPerfilLogin = function(profileId) {
   }
   const lbl = document.getElementById('login-pass-label');
   if (lbl) {
-    lbl.textContent = window._selectedLoginProfile === 'nicolas'
-      ? `Contraseña de ${p.nombre} (👑 Perfil Maestro)`
-      : (window._selectedLoginProfile === 'gerardo'
-        ? `Contraseña de ${p.nombre} (💼 Equipo)`
-        : `Contraseña de ${p.nombre} (🤝 Perfil Socio)`);
+    lbl.textContent = `Contraseña de ${p.nombre}`;
   }
   const btn = document.getElementById('btn-login-submit');
   if (btn) {

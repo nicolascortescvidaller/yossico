@@ -29,7 +29,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.v2.css?v=115">
+    <link rel="stylesheet" href="styles.v2.css?v=116">
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <style>
         /* ── Layout ── */
@@ -1039,9 +1039,14 @@
         }
         #linea-uniformes .color-swatch.selected { box-shadow: 0 0 0 2px var(--off-white), 0 0 0 3px var(--black); }
         @media (max-width: 900px) {
-            #linea-uniformes .product-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 36px 12px; }
+            #linea-uniformes .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 12px; }
             #linea-uniformes .product-card__name { font-size: 13px; }
             #linea-uniformes .gallery__btn { display: none; }
+        }
+        @media (max-width: 600px) {
+            #linea-uniformes .color-selector { gap: 10px; }
+            #linea-uniformes .color-swatch { width: 26px; height: 26px; flex-shrink: 0; }
+            .size-btn { width: 42px; height: 42px; font-size: 10.5px; flex-shrink: 0; }
         }
     </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -1049,7 +1054,7 @@
   <link rel="canonical" href="https://yossico.com/coleccion.html">
   <script src="/analytics.js" defer></script>
   <script src="/i18n.js" defer></script>
-  <script src="/chat-widget.js?v=2" defer></script>
+  <script src="/chat-widget.js?v=3" defer></script>
 </head>
 
 <body>
@@ -1766,7 +1771,7 @@
             <div class="footer__col">
                 <h4 class="footer__col-title">CONTACTO Y PQRs</h4>
                 <div class="footer__links">
-                    <span>WhatsApp: +57 312 730 0661</span>
+                    <span>WhatsApp: +57 312 730 0661 · +57 316 239 5812</span>
                     <span>Email: customerserviceyossico@gmail.com</span>
                     <span>Bogotá D.C., Colombia</span>
                     <span>Horario: Lunes a viernes, 9:00 a.m. – 5:00 p.m.</span>
@@ -1976,7 +1981,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/stock.js"></script>
-    <script src="cart.js?v=2"></script>
+    <script src="cart.js?v=3"></script>
     <script>
         /* ── Helper: read image URL from a color swatch for slide i ── */
         function getSwatchImg(swatch, i) {
