@@ -695,25 +695,35 @@
       <button type="button" onclick="cerrarModalRecuperarPass()" style="background:none; border:none; color:#ffffff; font-size:1.3rem; cursor:pointer; line-height:1;">×</button>
     </div>
     <div style="padding:1.25rem 1.35rem; display:flex; flex-direction:column; gap:0.85rem;">
-      <p style="font-size:0.76rem; color:#475569; margin:0; line-height:1.5;">
-        Ingresa el <strong>PIN de seguridad del panel</strong> para asignar una nueva contraseña al perfil de <strong id="rec-pass-nombre">Nicolás Cortés</strong>.
-      </p>
-      <div class="form-group" style="margin:0;">
-        <label style="font-weight:700; font-size:0.7rem;">PIN de seguridad</label>
-        <input type="password" id="rec-pin-seguridad" placeholder="Ingresa el PIN de respaldo">
+      <!-- Aviso de protección exclusiva para Perfil Maestro (Nicolás) -->
+      <div id="rec-master-lock" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:1rem; font-size:0.76rem; color:#334155; line-height:1.55;">
+        <div style="font-weight:800; color:#0f172a; margin-bottom:0.35rem;">🔒 Perfil Maestro Protegido</div>
+        Por seguridad, la contraseña de <strong>Nicolás Cortés</strong> no puede restablecerse desde la pantalla de inicio ni con el PIN general. Solo puede cambiarse desde adentro del panel en <strong>Mi Perfil</strong> estando autenticado.
       </div>
-      <div class="form-group" style="margin:0;">
-        <label style="font-weight:700; font-size:0.7rem;">Nueva contraseña (mín. 6 caracteres)</label>
-        <input type="password" id="rec-nueva-pass" placeholder="Escribe tu nueva contraseña">
+
+      <!-- Formulario exclusivo para que Nicolás (con su clave maestra) restablezca a Felipe o Gerardo -->
+      <div id="rec-team-form" style="display:flex; flex-direction:column; gap:0.85rem;">
+        <p style="font-size:0.76rem; color:#475569; margin:0; line-height:1.5;">
+          Solo el administrador principal puede restablecer la contraseña de <strong id="rec-pass-nombre">Felipe</strong> autorizando con la <strong>contraseña maestra</strong>.
+        </p>
+        <div class="form-group" style="margin:0;">
+          <label style="font-weight:700; font-size:0.7rem;">Contraseña Maestra (Autorización Nicolás)</label>
+          <input type="password" id="rec-pin-seguridad" placeholder="Solo autorización del administrador">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label style="font-weight:700; font-size:0.7rem;">Nueva contraseña (mín. 6 caracteres)</label>
+          <input type="password" id="rec-nueva-pass" placeholder="Escribe la nueva contraseña">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label style="font-weight:700; font-size:0.7rem;">Confirmar nueva contraseña</label>
+          <input type="password" id="rec-confirm-pass" placeholder="Repite la nueva contraseña">
+        </div>
+        <button type="button" class="btn btn-negro btn-full" onclick="ejecutarRecuperacionPass()" style="margin-top:0.25rem;">Autorizar y guardar nueva contraseña →</button>
       </div>
-      <div class="form-group" style="margin:0;">
-        <label style="font-weight:700; font-size:0.7rem;">Confirmar nueva contraseña</label>
-        <input type="password" id="rec-confirm-pass" placeholder="Repite tu nueva contraseña">
-      </div>
-      <button type="button" class="btn btn-negro btn-full" onclick="ejecutarRecuperacionPass()" style="margin-top:0.25rem;">Guardar nueva contraseña y entrar →</button>
-      <div style="border-top:1px solid var(--grisCl); padding-top:0.85rem; text-align:center;">
-        <div style="font-size:0.7rem; color:#64748b; margin-bottom:0.45rem;">¿No recuerdas el PIN de seguridad?</div>
-        <a id="rec-wa-soporte" href="https://wa.me/573127300661?text=Hola%2C%20necesito%20restablecer%20mi%20contrase%C3%B1a%20del%20Panel%20Administrativo%20YOSSICO" target="_blank" rel="noopener" style="display:inline-block; font-size:0.72rem; font-weight:700; color:#0C4E57; text-decoration:underline; text-underline-offset:3px;">Solicitar ayuda al administrador por WhatsApp →</a>
+
+      <div id="rec-wa-box" style="border-top:1px solid var(--grisCl); padding-top:0.85rem; text-align:center;">
+        <div style="font-size:0.7rem; color:#64748b; margin-bottom:0.45rem;">¿Necesitas que el administrador te restablezca el acceso?</div>
+        <a id="rec-wa-soporte" href="https://wa.me/573127300661?text=Hola%2C%20necesito%20restablecer%20mi%20contrase%C3%B1a%20del%20Panel%20Administrativo%20YOSSICO" target="_blank" rel="noopener" style="display:inline-block; font-size:0.72rem; font-weight:700; color:#0C4E57; text-decoration:underline; text-underline-offset:3px;">Solicitar restablecimiento por WhatsApp →</a>
       </div>
     </div>
   </div>
@@ -13964,13 +13974,23 @@ window.abrirModalRecuperarPass = function() {
   const profiles = getAdminProfiles();
   const id = window._selectedLoginProfile || 'nicolas';
   const p = profiles[id] || profiles.nicolas;
+  const esMaestro = id === 'nicolas';
+
   const nomEl = document.getElementById('rec-pass-nombre');
   if (nomEl) nomEl.textContent = p.nombre;
   const titEl = document.getElementById('rec-pass-title');
-  if (titEl) titEl.textContent = 'Restablecer — ' + p.nombre;
+  if (titEl) titEl.textContent = esMaestro ? 'Perfil Maestro Protegido' : ('Restablecer — ' + p.nombre);
+
+  const lockBox = document.getElementById('rec-master-lock');
+  const formBox = document.getElementById('rec-team-form');
+  const waBox   = document.getElementById('rec-wa-box');
+  if (lockBox) lockBox.style.display = esMaestro ? 'block' : 'none';
+  if (formBox) formBox.style.display = esMaestro ? 'none' : 'flex';
+  if (waBox)   waBox.style.display   = esMaestro ? 'none' : 'block';
+
   const waEl = document.getElementById('rec-wa-soporte');
   if (waEl) {
-    const msg = `Hola, necesito restablecer la contraseña de ${p.nombre} en el Panel Administrativo YOSSICO.`;
+    const msg = `Hola Nicolás, necesito restablecer la contraseña de ${p.nombre} en el Panel Administrativo YOSSICO.`;
     waEl.href = `https://wa.me/573127300661?text=${encodeURIComponent(msg)}`;
   }
   ['rec-pin-seguridad', 'rec-nueva-pass', 'rec-confirm-pass'].forEach(fid => {
@@ -13986,12 +14006,21 @@ window.cerrarModalRecuperarPass = function() {
 };
 
 window.ejecutarRecuperacionPass = async function() {
-  const pinSeg = (document.getElementById('rec-pin-seguridad')?.value || '').trim();
+  const id = window._selectedLoginProfile || 'nicolas';
+  // Blindaje de seguridad: nadie puede restablecer ni bloquear al Perfil Maestro desde el login
+  if (id === 'nicolas') {
+    mostrarToast('El Perfil Maestro está protegido y no se puede restablecer desde aquí', 'err');
+    return;
+  }
+
+  const profiles = getAdminProfiles();
+  const claveMaestraIngresada = (document.getElementById('rec-pin-seguridad')?.value || '').trim();
   const nueva  = (document.getElementById('rec-nueva-pass')?.value || '').trim();
   const conf   = (document.getElementById('rec-confirm-pass')?.value || '').trim();
 
-  if (pinSeg !== 'yossico2025' && pinSeg !== 'Nc1018499182*') {
-    mostrarToast('PIN de seguridad incorrecto', 'err');
+  // Solo la contraseña maestra de Nicolás autoriza restablecer perfiles del equipo (nunca el PIN general)
+  if (claveMaestraIngresada !== profiles.nicolas.pass && claveMaestraIngresada !== 'Nc1018499182*') {
+    mostrarToast('Autorización rechazada: solo la contraseña maestra de Nicolás puede restablecer cuentas', 'err');
     return;
   }
   if (nueva.length < 6) {
@@ -14003,8 +14032,6 @@ window.ejecutarRecuperacionPass = async function() {
     return;
   }
 
-  const profiles = getAdminProfiles();
-  const id = window._selectedLoginProfile || 'nicolas';
   if (!profiles[id]) return;
   profiles[id].pass = nueva;
   adminPin = 'yossico2025';
@@ -14013,13 +14040,8 @@ window.ejecutarRecuperacionPass = async function() {
 
   cerrarModalRecuperarPass();
   const passInput = document.getElementById('input-pass');
-  if (passInput) passInput.value = nueva;
-  if (id === 'gerardo') {
-    const uInp = document.getElementById('input-login-user');
-    if (uInp && !uInp.value) uInp.value = profiles.gerardo.usuario || 'Gerardo Cortes Garbiras';
-  }
-  mostrarToast(`Contraseña de ${profiles[id].nombre} actualizada ✓`, 'ok');
-  verificarPin(nueva, true);
+  if (passInput) passInput.value = '';
+  mostrarToast(`Contraseña de ${profiles[id].nombre} restablecida por el administrador ✓`, 'ok');
 };
 
 function actualizarUIPerfilActivo() {
@@ -16212,8 +16234,29 @@ window.renderInventarioBodegas = function() {
     }
 
     .btn-mobile-menu {
-      width: 40px !important;
-      height: 40px !important;
+      width: 38px !important;
+      height: 38px !important;
+      margin-right: 0.35rem !important;
+    }
+
+    /* Header superior equilibrado en 360px–390px cuando el panel está abierto */
+    body:has(#panel:not(.hidden)) #btn-header-install-app {
+      display: none !important;
+    }
+    body:has(#panel:not(.hidden)) #header-profile-btn {
+      padding: 2px !important;
+      border-radius: 50% !important;
+      gap: 0 !important;
+    }
+    body:has(#panel:not(.hidden)) #header-profile-btn > div:last-child {
+      display: none !important;
+    }
+    body:has(#panel:not(.hidden)) .header-logo {
+      font-size: 1.08rem !important;
+      letter-spacing: 1.5px !important;
+    }
+    body:has(#panel:not(.hidden)) .header-right {
+      gap: 0.28rem !important;
     }
 
     /* 2. Filtros limpios y apilados cómodamente */
@@ -16363,14 +16406,16 @@ window.renderInventarioBodegas = function() {
       position: absolute;
       left: 0;
       top: 0.52rem;
-      width: 36%;
+      width: 37%;
       text-align: left;
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       font-weight: 700;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.55px;
       text-transform: uppercase;
       color: #6e6a64;
       line-height: 1.3;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
     }
 
     /* Celdas con controles interactivos o contenido amplio: etiqueta arriba + 100% ancho */
@@ -16815,9 +16860,10 @@ window.renderInventarioBodegas = function() {
 
       const headers = [];
       thead.querySelectorAll('tr:last-child > th').forEach(th => {
-        const label = (th.textContent || '').replace(/\s+/g, ' ').trim();
+        const raw = (th.textContent || '').replace(/\s+/g, ' ').trim();
+        const shortLbl = raw.replace(/\s*\([^)]*\)/g, '').trim() || raw;
         const span = Math.max(1, parseInt(th.getAttribute('colspan') || '1', 10));
-        for (let k = 0; k < span; k++) headers.push(label);
+        for (let k = 0; k < span; k++) headers.push(shortLbl);
       });
       if (!headers.length) return;
 
@@ -16877,7 +16923,7 @@ window.renderInventarioBodegas = function() {
   };
 
   function syncMobileBottomBar(activeTab) {
-    document.querySelectorAll('#m-admin-tabbar .m-tabbar-btn').forEach(b => {
+    document.querySelectorAll('nav.m-admin-tabbar .m-tabbar-btn').forEach(b => {
       const t = b.getAttribute('data-mtab');
       b.classList.toggle('active', t === activeTab);
     });
