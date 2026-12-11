@@ -667,13 +667,54 @@
     </div>
     <div class="form-group" style="margin-bottom:1rem; text-align:left;">
       <label id="login-pass-label" style="font-weight:700; color:var(--negro);">Contraseña de Nicolás Cortés</label>
-      <input type="password" id="input-pass" placeholder="Ingresa tu contraseña personal" autocomplete="current-password">
+      <div style="position:relative;">
+        <input type="password" id="input-pass" placeholder="Ingresa tu contraseña personal" autocomplete="current-password" style="padding-right:2.4rem;">
+        <button type="button" onclick="toggleVerPassLogin()" id="btn-toggle-pass" title="Mostrar u ocultar contraseña" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:0.9rem; color:var(--grisMed); padding:4px;">👁️</button>
+      </div>
     </div>
-    <button class="btn btn-negro btn-full" id="btn-login-submit" onclick="login()">Entrar como Nicolás →</button>
-    <div style="margin-top:1.25rem; padding-top:1.1rem; border-top:1px solid var(--grisCl);">
+    <button class="btn btn-negro btn-full" id="btn-login-submit" onclick="login()">Entrar como Nicolás Cortés →</button>
+    <div style="margin-top:0.75rem; text-align:center;">
+      <button type="button" onclick="abrirModalRecuperarPass()" style="background:none; border:none; color:#0C4E57; font-family:inherit; font-size:0.72rem; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer;">¿Olvidaste tu contraseña?</button>
+    </div>
+    <div style="margin-top:1.1rem; padding-top:1rem; border-top:1px solid var(--grisCl);">
       <button type="button" onclick="abrirModalInstalarApp()" style="width:100%; background:var(--grisF); color:var(--negro); border:1px solid var(--grisCl); border-radius:6px; padding:0.6rem 0.8rem; font-family:inherit; font-size:0.7rem; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0.4rem;">
         📲 Descargar App para Mac o iPhone (Sin App Store)
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: RECUPERAR / RESTABLECER CONTRASEÑA -->
+<div id="modal-recuperar-pass" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.65); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:1rem;">
+  <div style="background:#ffffff; width:100%; max-width:420px; border-radius:12px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.28); border:1px solid var(--grisCl);">
+    <div style="background:#111111; color:#ffffff; padding:1.15rem 1.35rem; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="font-size:0.58rem; letter-spacing:2px; text-transform:uppercase; color:#94a3b8; font-weight:700;">RECUPERACIÓN DE ACCESO</div>
+        <div style="font-size:1rem; font-weight:700; margin-top:2px;" id="rec-pass-title">Restablecer contraseña</div>
+      </div>
+      <button type="button" onclick="cerrarModalRecuperarPass()" style="background:none; border:none; color:#ffffff; font-size:1.3rem; cursor:pointer; line-height:1;">×</button>
+    </div>
+    <div style="padding:1.25rem 1.35rem; display:flex; flex-direction:column; gap:0.85rem;">
+      <p style="font-size:0.76rem; color:#475569; margin:0; line-height:1.5;">
+        Ingresa el <strong>PIN de seguridad del panel</strong> para asignar una nueva contraseña al perfil de <strong id="rec-pass-nombre">Nicolás Cortés</strong>.
+      </p>
+      <div class="form-group" style="margin:0;">
+        <label style="font-weight:700; font-size:0.7rem;">PIN de seguridad</label>
+        <input type="password" id="rec-pin-seguridad" placeholder="Ingresa el PIN de respaldo">
+      </div>
+      <div class="form-group" style="margin:0;">
+        <label style="font-weight:700; font-size:0.7rem;">Nueva contraseña (mín. 6 caracteres)</label>
+        <input type="password" id="rec-nueva-pass" placeholder="Escribe tu nueva contraseña">
+      </div>
+      <div class="form-group" style="margin:0;">
+        <label style="font-weight:700; font-size:0.7rem;">Confirmar nueva contraseña</label>
+        <input type="password" id="rec-confirm-pass" placeholder="Repite tu nueva contraseña">
+      </div>
+      <button type="button" class="btn btn-negro btn-full" onclick="ejecutarRecuperacionPass()" style="margin-top:0.25rem;">Guardar nueva contraseña y entrar →</button>
+      <div style="border-top:1px solid var(--grisCl); padding-top:0.85rem; text-align:center;">
+        <div style="font-size:0.7rem; color:#64748b; margin-bottom:0.45rem;">¿No recuerdas el PIN de seguridad?</div>
+        <a id="rec-wa-soporte" href="https://wa.me/573127300661?text=Hola%2C%20necesito%20restablecer%20mi%20contrase%C3%B1a%20del%20Panel%20Administrativo%20YOSSICO" target="_blank" rel="noopener" style="display:inline-block; font-size:0.72rem; font-weight:700; color:#0C4E57; text-decoration:underline; text-underline-offset:3px;">Solicitar ayuda al administrador por WhatsApp →</a>
+      </div>
     </div>
   </div>
 </div>
@@ -13910,6 +13951,76 @@ window.seleccionarPerfilLogin = function(profileId) {
 document.getElementById('input-login-user')?.addEventListener('keydown', e => {
   if (e.key === 'Enter') document.getElementById('input-pass')?.focus();
 });
+
+window.toggleVerPassLogin = function() {
+  const inp = document.getElementById('input-pass');
+  if (!inp) return;
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+};
+
+window.abrirModalRecuperarPass = function() {
+  const modal = document.getElementById('modal-recuperar-pass');
+  if (!modal) return;
+  const profiles = getAdminProfiles();
+  const id = window._selectedLoginProfile || 'nicolas';
+  const p = profiles[id] || profiles.nicolas;
+  const nomEl = document.getElementById('rec-pass-nombre');
+  if (nomEl) nomEl.textContent = p.nombre;
+  const titEl = document.getElementById('rec-pass-title');
+  if (titEl) titEl.textContent = 'Restablecer — ' + p.nombre;
+  const waEl = document.getElementById('rec-wa-soporte');
+  if (waEl) {
+    const msg = `Hola, necesito restablecer la contraseña de ${p.nombre} en el Panel Administrativo YOSSICO.`;
+    waEl.href = `https://wa.me/573127300661?text=${encodeURIComponent(msg)}`;
+  }
+  ['rec-pin-seguridad', 'rec-nueva-pass', 'rec-confirm-pass'].forEach(fid => {
+    const el = document.getElementById(fid);
+    if (el) el.value = '';
+  });
+  modal.style.display = 'flex';
+};
+
+window.cerrarModalRecuperarPass = function() {
+  const modal = document.getElementById('modal-recuperar-pass');
+  if (modal) modal.style.display = 'none';
+};
+
+window.ejecutarRecuperacionPass = async function() {
+  const pinSeg = (document.getElementById('rec-pin-seguridad')?.value || '').trim();
+  const nueva  = (document.getElementById('rec-nueva-pass')?.value || '').trim();
+  const conf   = (document.getElementById('rec-confirm-pass')?.value || '').trim();
+
+  if (pinSeg !== 'yossico2025' && pinSeg !== 'Nc1018499182*') {
+    mostrarToast('PIN de seguridad incorrecto', 'err');
+    return;
+  }
+  if (nueva.length < 6) {
+    mostrarToast('La nueva contraseña debe tener al menos 6 caracteres', 'err');
+    return;
+  }
+  if (nueva !== conf) {
+    mostrarToast('Las contraseñas no coinciden', 'err');
+    return;
+  }
+
+  const profiles = getAdminProfiles();
+  const id = window._selectedLoginProfile || 'nicolas';
+  if (!profiles[id]) return;
+  profiles[id].pass = nueva;
+  adminPin = 'yossico2025';
+  ensureSb();
+  await saveAdminProfiles(profiles);
+
+  cerrarModalRecuperarPass();
+  const passInput = document.getElementById('input-pass');
+  if (passInput) passInput.value = nueva;
+  if (id === 'gerardo') {
+    const uInp = document.getElementById('input-login-user');
+    if (uInp && !uInp.value) uInp.value = profiles.gerardo.usuario || 'Gerardo Cortes Garbiras';
+  }
+  mostrarToast(`Contraseña de ${profiles[id].nombre} actualizada ✓`, 'ok');
+  verificarPin(nueva, true);
+};
 
 function actualizarUIPerfilActivo() {
   const profiles = getAdminProfiles();
