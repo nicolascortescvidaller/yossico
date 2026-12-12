@@ -1157,10 +1157,10 @@
       <a href="coleccion.html" class="btn-link destacados__all reveal" data-delay="3">Ver toda la colección →</a>
     </div>
     <div class="destacados__grid">
-      <article class="destacados__card reveal" data-delay="1" data-prod="oslo">
+      <article class="destacados__card reveal" data-delay="1" data-prod="oslo" data-default-color="2">
         <a href="oslo.html" class="destacados__img" aria-label="Ver set OSLO">
           <span class="destacados__tag">Essentials</span>
-          <img src="img/oslo_black_front.webp" alt="Set OSLO YOSSICO — scrub médico femenino" loading="lazy">
+          <img src="img/oslo_burgundy_front.webp" alt="Set OSLO color Vinotinto YOSSICO — scrub médico femenino" loading="lazy">
         </a>
         <div class="destacados__info">
           <h3 class="destacados__name">OSLO</h3>
@@ -1205,10 +1205,10 @@
           <a href="kyoto.html" class="btn btn--primary destacados__btn">Ver y comprar</a>
         </div>
       </article>
-      <article class="destacados__card reveal" data-delay="4" data-prod="lima">
+      <article class="destacados__card reveal" data-delay="4" data-prod="lima" data-default-color="2">
         <a href="lima.html" class="destacados__img" aria-label="Ver set LIMA">
           <span class="destacados__tag">Essentials</span>
-          <img src="img/lima_black_front.webp" alt="Set LIMA YOSSICO — scrub médico femenino" loading="lazy">
+          <img src="img/lima_olive_front.webp" alt="Set LIMA color Verde Oliva YOSSICO — scrub médico femenino" loading="lazy">
         </a>
         <div class="destacados__info">
           <h3 class="destacados__name">LIMA</h3>
@@ -1258,7 +1258,8 @@
           d.addEventListener('click', () => elegir(i));
           d.addEventListener('mouseenter', () => { if (window.matchMedia('(hover: hover)').matches) elegir(i); });
         });
-        elegir(0);
+        const defIdx = parseInt(card.dataset.defaultColor || '0', 10) || 0;
+        elegir(defIdx);
       });
     });
   </script>
