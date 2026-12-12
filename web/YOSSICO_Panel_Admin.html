@@ -8414,25 +8414,90 @@ function calcularDiasStock(nombre, color, talla, stock) {
 function renderStock() {
   const grid = document.getElementById("stock-grid");
   if (!grid) return;
+
+  const COSTOS_OFICIALES = {
+    'BOGOTÁ': 34227, 'BOGOTA': 34227,
+    'MANTA':  35467,
+    'OSLO':   50227,
+    'LIMA':   54227,
+    'MILAN':  74227,
+    'KYOTO':  78227
+  };
+
+  const normTxt = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  const famCol = s => {
+    const c = normTxt(s);
+    if (c.includes('negro')) return 'negro';
+    if (c.includes('vino')) return 'vino';
+    if (c.includes('petroleo') || c.includes('pacifico')) return 'petroleo';
+    if (c.includes('oliva')) return 'oliva';
+    if (c.includes('azul') && !c.includes('cielo') && !c.includes('profundo')) return 'azul';
+    return c;
+  };
+
+  // Referencias oficiales de las 2 bodegas (Sede Norte 381 + Sede Sur 219 = 600)
+  const bodCatalogo = typeof obtenerCatalogoBodegasVivo === 'function' ? obtenerCatalogoBodegasVivo() : [];
+  const findBodegaRow = (nombre, color) => {
+    const mn = normTxt(nombre);
+    const fc = famCol(color);
+    return bodCatalogo.find(b => normTxt(b.modelo) === mn && famCol(b.color) === fc) || null;
+  };
+
   const grupos = {};
   stockData.forEach(item => {
     const key = `${item.nombre}|${item.color}`;
-    if (!grupos[key]) grupos[key] = {
-      nombre: item.nombre,
-      color: item.color,
-      s: 0, m: 0, l: 0,
-      bajo: false,
-      costo: item.costo_produccion || 0,
-      img: item.imagen_url || ''
-    };
-    if (item.talla==="S") grupos[key].s=item.stock;
-    if (item.talla==="M") grupos[key].m=item.stock;
-    if (item.talla==="L") grupos[key].l=item.stock;
-    if (item.stock<=2&&item.stock>0) grupos[key].bajo=true;
+    if (!grupos[key]) {
+      const bod = findBodegaRow(item.nombre, item.color);
+      const nomUp = String(item.nombre || '').toUpperCase().trim();
+      grupos[key] = {
+        nombre: item.nombre,
+        color: item.color,
+        s: 0, m: 0, l: 0,
+        bajo: false,
+        costo: Number(item.costo_produccion || 0) || COSTOS_OFICIALES[nomUp] || 0,
+        img: item.imagen_url || '',
+        bod
+      };
+    }
+    if (item.talla === "S") grupos[key].s = Number(item.stock || 0);
+    if (item.talla === "M") grupos[key].m = Number(item.stock || 0);
+    if (item.talla === "L") grupos[key].l = Number(item.stock || 0);
+    if (Number(item.costo_produccion || 0) > 0) grupos[key].costo = Number(item.costo_produccion);
+    if (item.stock <= 2 && item.stock > 0) grupos[key].bajo = true;
   });
-  const badge=(n,t)=>{const c=n===0?"talla-cero":n<=2?"talla-bajo":"talla-ok";return`<div class="talla-badge ${c}">${t}<br><strong>${n}</strong></div>`;};
-  grid.innerHTML = Object.values(grupos).map(g=>`
-    <div class="stock-item${g.bajo?" agotando":""}">
+
+  // Filtrar variantes fantasma / obsoletas que quedaron en 0/0/0 (ej. Azul Profundo, Verde, Azul Cielo)
+  const listaLimpia = Object.values(grupos).filter(g => {
+    const total = g.s + g.m + g.l;
+    if (total === 0 && !g.bod) return false;
+    return true;
+  });
+
+  const badge = (n, t) => {
+    const c = n === 0 ? "talla-cero" : n <= 2 ? "talla-bajo" : "talla-ok";
+    return `<div class="talla-badge ${c}">${t}<br><strong>${n}</strong></div>`;
+  };
+
+  grid.innerHTML = listaLimpia.map(g => {
+    let bodHtml = '';
+    if (g.bod) {
+      const nTot = (g.bod.norte.S || 0) + (g.bod.norte.M || 0) + (g.bod.norte.L || 0);
+      const sTot = (g.bod.sur.S || 0) + (g.bod.sur.M || 0) + (g.bod.sur.L || 0);
+      const dotHex = (typeof BODEGA_ETIQUETAS_COLORES !== 'undefined' && BODEGA_ETIQUETAS_COLORES[g.bod.color]) || '#111';
+      bodHtml = `
+        <div style="display:flex; flex-direction:column; gap:3px; margin:0.4rem 0 0.55rem; padding:0.45rem 0.55rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; font-size:0.62rem; color:#334155;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${dotHex};margin-right:4px;vertical-align:middle;"></span><strong>Ref. ${g.bod.ref}</strong></span>
+            <span style="font-weight:700;color:#0C4E57;">Total: ${g.s + g.m + g.l} u.</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; gap:6px; color:#475569;">
+            <span>Norte: <strong>${nTot}</strong> (${g.bod.norte.S}/${g.bod.norte.M}/${g.bod.norte.L})</span>
+            <span>Sur: <strong>${sTot}</strong> (${g.bod.sur.S}/${g.bod.sur.M}/${g.bod.sur.L})</span>
+          </div>
+        </div>`;
+    }
+    return `
+    <div class="stock-item${g.bajo ? " agotando" : ""}">
       <div style="display:flex; justify-content:space-between; align-items:flex-start">
         <div>
           <div class="stock-nombre"><strong>${g.nombre}</strong></div>
@@ -8440,11 +8505,13 @@ function renderStock() {
         </div>
         ${g.img ? `<img src="${g.img}" style="width:40px;height:40px;object-fit:cover;border-radius:4px;border:1px solid var(--grisCl)">` : ''}
       </div>
-      ${g.bajo?'<div style="font-size:.65rem;color:var(--naranja);margin-bottom:.4rem">⚠️ Stock crítico</div>':""}
-      <div style="font-size:.65rem; color:var(--grisMed); margin-bottom:.5rem">Costo unitario: ${fCOP(g.costo)}</div>
-      <div class="stock-tallas">${badge(g.s,"S")}${badge(g.m,"M")}${badge(g.l,"L")}</div>
+      ${g.bajo ? '<div style="font-size:.65rem;color:var(--naranja);margin-bottom:.3rem">⚠️ Stock crítico</div>' : ""}
+      <div style="font-size:.65rem; color:var(--grisMed); margin-bottom:.25rem">Costo unitario: ${fCOP(g.costo)}</div>
+      ${bodHtml}
+      <div class="stock-tallas">${badge(g.s, "S")}${badge(g.m, "M")}${badge(g.l, "L")}</div>
       <button class="btn-editar-stock" onclick="abrirModal('${encodeURIComponent(g.nombre)}','${encodeURIComponent(g.color)}',${g.s},${g.m},${g.l},${g.costo},'${encodeURIComponent(g.img)}')">✏ Configurar producto</button>
-    </div>`).join("")||'<div class="loading">Sin productos</div>';
+    </div>`;
+  }).join("") || '<div class="loading">Sin productos</div>';
 }
 
 
