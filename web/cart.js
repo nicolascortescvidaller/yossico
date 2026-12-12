@@ -483,7 +483,7 @@ function cardCartImage(card, gallery, colorBtn) {
    Para probar compras antes de abrir: ?tienda=abierta (se recuerda en
    ese navegador; ?tienda=auto lo devuelve al modo normal). */
 const YOSSICO_TIENDA = (() => {
-    const APERTURA_POR_DEFECTO = '2026-12-27T20:00';
+    const APERTURA_POR_DEFECTO = '2027-01-15T20:00';
     const SUPA = 'https://mgzevtcipwfpqgolmpwm.supabase.co';
     const SUPA_PUB = 'sb_publishable_1bxubqO9tCMdrCTuWj9CKA_irvrSa19';
     const CFG_KEY = 'yossico_landing_config';

@@ -13292,7 +13292,7 @@ const LANDING_DEFAULT_CONFIG = {
   countdown: {
     visible: true,
     eyebrow: 'DROP 01 — APERTURA',
-    targetDate: '2026-12-27T20:00',
+    targetDate: '2027-01-15T20:00',
     ctaText: 'Avisarme al abrir'
   },
   hero: {
@@ -13514,7 +13514,7 @@ function populateLandingForm(cfg) {
   const c = cfg.countdown || {};
   setChk('le-cd-visible', c.visible);
   setVal('le-cd-eyebrow', c.eyebrow);
-  setVal('le-cd-date', (c.targetDate || '2026-12-27T20:00').slice(0, 16));
+  setVal('le-cd-date', (c.targetDate || '2027-01-15T20:00').slice(0, 16));
   setVal('le-cd-cta', c.ctaText);
 
   /* 3. Hero */
