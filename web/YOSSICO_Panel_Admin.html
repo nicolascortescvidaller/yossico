@@ -581,6 +581,7 @@
     }
 </style>
   <script src="js/coordinadora.js"></script>
+  <script src="js/printer-d450bt.js"></script>
 </head>
 <body>
 
@@ -952,6 +953,79 @@
           </div>
         </div>
 
+        <!-- BARRA DE CONEXIÓN Y CONFIGURACIÓN IMPRESORA TÉRMICA OMEZIZY D450BT -->
+        <div id="printer-d450bt-bar" style="background:#141414; color:#ffffff; border-radius:10px; padding:0.85rem 1.1rem; margin-bottom:1.15rem; display:flex; flex-direction:column; gap:0.75rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+            <div style="display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap;">
+              <span id="printer-status-dot" style="width:10px; height:10px; border-radius:50%; background:#f59e0b; display:inline-block; box-shadow:0 0 0 3px rgba(245,158,11,0.22);"></span>
+              <div>
+                <div style="font-size:0.76rem; font-weight:700; letter-spacing:0.4px; color:#fff;">
+                  Omezizy D450BT <span style="font-weight:400; color:#a3a3a3; font-size:0.7rem;">· Térmica 4×6" · 203 DPI · Solo Negro (Sin tinta)</span>
+                </div>
+                <div id="printer-status-text" style="font-size:0.68rem; color:#d4d4d4; margin-top:2px;">
+                  Modo Sistema 4×6" activo — Conecta USB o Bluetooth para impresión directa en 1 clic
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" id="btn-printer-usb" onclick="uiConectarPrinterUSB()" style="background:#262626; color:#fff; border:1px solid #404040; border-radius:6px; padding:0.42rem 0.78rem; font-size:0.7rem; font-weight:600; cursor:pointer;">🔌 Conectar USB</button>
+              <button type="button" id="btn-printer-bt" onclick="uiConectarPrinterBT()" style="background:#262626; color:#fff; border:1px solid #404040; border-radius:6px; padding:0.42rem 0.78rem; font-size:0.7rem; font-weight:600; cursor:pointer;">📶 Bluetooth</button>
+              <button type="button" id="btn-printer-disconnect" onclick="uiDesconectarPrinter()" style="display:none; background:#7f1d1d; color:#fff; border:1px solid #991b1b; border-radius:6px; padding:0.42rem 0.78rem; font-size:0.7rem; font-weight:600; cursor:pointer;">Desconectar</button>
+              <button type="button" onclick="uiProbarPrinterD450BT()" style="background:#ffffff; color:#111111; border:none; border-radius:6px; padding:0.42rem 0.78rem; font-size:0.7rem; font-weight:700; cursor:pointer;">🧪 Prueba 4×6"</button>
+              <button type="button" onclick="togglePrinterConfigPanel()" style="background:transparent; color:#e5e5e5; border:1px solid #525252; border-radius:6px; padding:0.42rem 0.72rem; font-size:0.7rem; font-weight:600; cursor:pointer;">⚙️ Configurar</button>
+            </div>
+          </div>
+
+          <!-- Panel desplegable de configuración D450BT -->
+          <div id="printer-d450bt-config" style="display:none; border-top:1px solid #2e2e2e; padding-top:0.85rem;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <label style="display:block; font-size:0.62rem; text-transform:uppercase; letter-spacing:1px; color:#a3a3a3; margin-bottom:4px;">Modo de Impresión</label>
+                <select id="printer-cfg-modo" onchange="uiGuardarCfgPrinterD450BT()" style="width:100%; padding:0.45rem; border-radius:6px; border:1px solid #404040; background:#1f1f1f; color:#fff; font-size:0.74rem;">
+                  <option value="sistema">Modo Sistema 4×6" (Mac / Windows / Safari)</option>
+                  <option value="directo">Directo TSPL (USB o Bluetooth en Chrome)</option>
+                  <option value="imagen">Descargar PNG 203 DPI (App Labelife celular)</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.62rem; text-transform:uppercase; letter-spacing:1px; color:#a3a3a3; margin-bottom:4px;">Tamaño del Rollo Térmico</label>
+                <select id="printer-cfg-tamano" onchange="uiGuardarCfgPrinterD450BT()" style="width:100%; padding:0.45rem; border-radius:6px; border:1px solid #404040; background:#1f1f1f; color:#fff; font-size:0.74rem;">
+                  <option value="100x150">100 × 150 mm (4×6" · Envío / Bodega)</option>
+                  <option value="100x100">100 × 100 mm (4×4" · Rewards Cuadrada)</option>
+                  <option value="100x70">100 × 70 mm (4×2.75" · Bolsa / SKU)</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.62rem; text-transform:uppercase; letter-spacing:1px; color:#a3a3a3; margin-bottom:4px;">Oscuridad Térmica (TSPL)</label>
+                <select id="printer-cfg-densidad" onchange="uiGuardarCfgPrinterD450BT()" style="width:100%; padding:0.45rem; border-radius:6px; border:1px solid #404040; background:#1f1f1f; color:#fff; font-size:0.74rem;">
+                  <option value="8">8 — Normal (papel sensible)</option>
+                  <option value="11" selected>11 — Oscuro Nítido (Recomendado)</option>
+                  <option value="14">14 — Máximo Contraste</option>
+                </select>
+              </div>
+              <div style="display:flex; flex-direction:column; justify-content:center;">
+                <label style="display:flex; align-items:center; gap:8px; font-size:0.73rem; color:#f5f5f5; cursor:pointer; margin-top:12px;">
+                  <input type="checkbox" id="printer-cfg-bn" checked onchange="uiGuardarCfgPrinterD450BT()" style="accent-color:#fff; width:15px; height:15px;">
+                  Alto contraste B/N (203 DPI)
+                </label>
+                <span style="font-size:0.64rem; color:#9ca3af; margin-top:3px;">Convierte grises/colores a negro sólido térmico</span>
+              </div>
+            </div>
+            <div style="background:#1f1f1f; border:1px solid #333; border-radius:8px; padding:0.7rem 0.9rem; font-size:0.7rem; color:#d4d4d4; line-height:1.5;">
+              <strong style="color:#fff;">Guía rápida de conexión Omezizy D450BT:</strong>
+              <span style="display:block; margin-top:4px;">
+                <strong>1. En Mac / Windows por USB (más estable):</strong> Conecta el cable USB, instala el driver oficial de Omezizy D450BT una sola vez y en el cuadro de impresión selecciona <em>Tamaño: 4×6" (100×150 mm) · Márgenes: Ninguno · Escala: 100%</em>.
+              </span>
+              <span style="display:block; margin-top:3px;">
+                <strong>2. Directo sin diálogo (Chrome / Edge):</strong> Haz clic en <em>🔌 Conectar USB</em> o <em>📶 Bluetooth</em> arriba para enviar etiquetas directo a la D450BT en 1 clic.
+              </span>
+              <span style="display:block; margin-top:3px;">
+                <strong>3. Desde iPhone / Android por Bluetooth:</strong> Elige <em>Descargar PNG (App Labelife)</em> o usa el botón <em>📱 Descargar PNG</em> en cualquier etiqueta y ábrela en la app <strong>Labelife</strong>.
+              </span>
+            </div>
+          </div>
+        </div>
+
         <!-- SUB-TAB 1: RÓTULO DE ENVÍO (10x15 cm — SIN REWARDS) -->
         <div id="etq-panel-rotulo" class="etq-subpanel">
           <div style="display:grid; grid-template-columns:minmax(290px, 370px) 1fr; gap:1.5rem; align-items:start;">
@@ -1142,7 +1216,8 @@ KYOTO (Azul) — Talla M × 1</textarea>
               </label>
             </div>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button type="button" class="btn btn-negro" onclick="imprimirEtiquetasBodegaLote()" style="font-size:0.74rem; padding:0.5rem 1rem; font-weight:700;">🖨️ Imprimir / Guardar PDF (4 por hoja)</button>
+              <button type="button" class="btn btn-negro" onclick="imprimirEtiquetasBodegaTermica()" style="font-size:0.74rem; padding:0.5rem 1rem; font-weight:700;">🏷️ Imprimir en D450BT (4×6" Térmica)</button>
+              <button type="button" class="btn btn-gris" onclick="imprimirEtiquetasBodegaLote()" style="font-size:0.74rem; padding:0.5rem 1rem; font-weight:700;">🖨️ Hoja Carta / PDF (4 por hoja)</button>
             </div>
           </div>
           <div id="etq-bod-resumen" style="font-size:0.76rem; color:var(--grisMed); margin-bottom:0.9rem;"></div>
@@ -7610,29 +7685,73 @@ function pedidoToRotuloData(p) {
 }
 
 function abrirVentanaImpresionTermica(titulo, bodyHtml, pageW = '100mm', pageH = '150mm') {
+  const wMm = parseFloat(String(pageW).replace(/[^\d.]/g, '')) || 100;
+  const hMm = parseFloat(String(pageH).replace(/[^\d.]/g, '')) || 150;
+  const P = window.YOSSICO_PRINTER;
+  const cfg = P ? P.getConfig() : { modo: 'sistema', altoContrasteBN: true };
+  const st  = P ? P.getConnectionState() : { connected: false };
+
+  // Guardar última etiqueta para descarga PNG desde la ventana emergente
+  window._yossicoLastThermalLabel = { titulo, bodyHtml, wMm, hMm };
+
+  // 1) Si el usuario eligió modo "imagen" (App Labelife iPhone/Android)
+  if (P && cfg.modo === 'imagen') {
+    const slug = String(titulo || 'etiqueta-yossico').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    P.descargarPNG(bodyHtml, slug, wMm, hMm)
+      .then(() => mostrarToast('PNG 203 DPI descargado — ábrelo en la app Labelife para imprimir en tu D450BT', 'ok'))
+      .catch(err => {
+        mostrarToast(err.message || 'No se pudo generar PNG; abriendo vista de impresión', 'warn');
+        _abrirVentanaImpresionTermicaDialogo(titulo, bodyHtml, pageW, pageH, cfg.altoContrasteBN);
+      });
+    return;
+  }
+
+  // 2) Si está conectada en modo directo USB/Bluetooth (TSPL 203 DPI)
+  if (P && cfg.modo === 'directo' && st.connected) {
+    mostrarToast(`Enviando etiqueta a ${st.name} (${st.type})...`, 'info');
+    P.imprimirHTMLDirecto(bodyHtml, wMm, hMm, 1)
+      .then(() => mostrarToast(`Etiqueta impresa directo en ${st.name}`, 'ok'))
+      .catch(err => {
+        mostrarToast((err && err.message ? err.message : 'Error directo') + ' — abriendo impresión del sistema', 'warn');
+        _abrirVentanaImpresionTermicaDialogo(titulo, bodyHtml, pageW, pageH, cfg.altoContrasteBN);
+      });
+    return;
+  }
+
+  // 3) Modo Sistema Universal (Mac / Windows / Safari con @page exacto 4x6")
+  _abrirVentanaImpresionTermicaDialogo(titulo, bodyHtml, pageW, pageH, cfg.altoContrasteBN);
+}
+
+function _abrirVentanaImpresionTermicaDialogo(titulo, bodyHtml, pageW, pageH, altoContrasteBN) {
   const v = window.open('', '_blank', 'width=760,height=960');
   if (!v) { mostrarToast('Permite las ventanas emergentes para imprimir', 'warn'); return; }
+  const bnCss = altoContrasteBN ? 'filter: grayscale(100%) contrast(135%);' : '';
   v.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escAdminHtml(titulo)}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
       @page { size: ${pageW} ${pageH}; margin: 0; }
-      * { box-sizing: border-box; margin: 0; padding: 0; }
+      * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; background: #e8e6e2; display: flex; flex-direction: column; align-items: center; padding: 20px; gap: 16px; }
-      .controls { display: flex; gap: 8px; }
-      .btn { padding: 9px 22px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-weight: 700; border-radius: 999px; border: 1px solid #111; }
+      .controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+      .btn { padding: 9px 18px; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; font-weight: 700; border-radius: 999px; border: 1px solid #111; }
       .btn-print { background: #111; color: #fff; }
+      .btn-png { background: #0C4E57; color: #fff; border-color: #0C4E57; }
       .btn-close { background: #fff; color: #111; }
+      .thermal-stage { ${bnCss} }
+      .hint { font-size: 11px; color: #555; text-align: center; max-width: 520px; }
       @media print {
         body { background: #fff; padding: 0; gap: 0; }
-        .controls { display: none !important; }
+        .controls, .hint { display: none !important; }
       }
     </style></head><body>
     <div class="controls">
-      <button class="btn btn-print" onclick="window.print()">🖨️ IMPRIMIR (${pageW} × ${pageH})</button>
+      <button class="btn btn-print" onclick="window.print()">🖨️ IMPRIMIR D450BT (${pageW} × ${pageH})</button>
+      <button class="btn btn-png" onclick="if(window.opener&&window.opener.YOSSICO_PRINTER&&window.opener._yossicoLastThermalLabel){var d=window.opener._yossicoLastThermalLabel;window.opener.YOSSICO_PRINTER.descargarPNG(d.bodyHtml,(d.titulo||'etiqueta-yossico').toLowerCase().replace(/[^a-z0-9]+/g,'-'),d.wMm,d.hMm);}">📱 DESCARGAR PNG (LABELIFE)</button>
       <button class="btn btn-close" onclick="window.close()">CERRAR</button>
     </div>
-    ${bodyHtml}
+    <div class="hint">Omezizy D450BT (203 DPI · Térmica B/N): selecciona la impresora D450BT, tamaño <strong>${pageW} × ${pageH}</strong>, márgenes <strong>Ninguno</strong> y escala <strong>100%</strong>.</div>
+    <div class="thermal-stage">${bodyHtml}</div>
     </body></html>`);
   v.document.close();
 }
@@ -7915,8 +8034,9 @@ window.renderEtiquetasBodegasPanel = function() {
   grid.innerHTML = lista.map((etq, idx) => `
     <div style="display:flex; flex-direction:column; gap:6px;">
       ${buildEtiquetaBodegaCardHTML(etq, false)}
-      <div style="display:flex; justify-content:flex-end;">
-        <button type="button" onclick="imprimirUnaEtiquetaBodega(${idx})" style="background:#fff; border:1px solid #d4d1cc; border-radius:4px; padding:3px 10px; font-size:0.65rem; font-weight:600; color:#333; cursor:pointer;">🖨️ Imprimir solo esta</button>
+      <div style="display:flex; justify-content:flex-end; gap:6px;">
+        <button type="button" onclick="imprimirUnaEtiquetaBodegaTermica(${idx})" style="background:#111; border:1px solid #111; border-radius:4px; padding:3px 10px; font-size:0.65rem; font-weight:600; color:#fff; cursor:pointer;">🏷️ D450BT (4×6")</button>
+        <button type="button" onclick="imprimirUnaEtiquetaBodega(${idx})" style="background:#fff; border:1px solid #d4d1cc; border-radius:4px; padding:3px 10px; font-size:0.65rem; font-weight:600; color:#333; cursor:pointer;">🖨️ Carta</button>
       </div>
     </div>`).join('');
 };
@@ -7970,7 +8090,163 @@ window.imprimirUnaEtiquetaBodega = function(idx) {
   abrirImpresionHojaCartaBodega(`Etiqueta ${lista[idx].sedeLabel} — ${lista[idx].modelo} ${lista[idx].talla}`, [lista[idx]]);
 };
 
+function buildEtiquetaBodegaTermicaHTML(etq, pageBreak = false) {
+  return `
+    <div style="width:100mm; min-height:148mm; background:#ffffff; color:#000000; border:2px solid #000000; display:flex; flex-direction:column; justify-content:space-between; font-family:'Montserrat','Helvetica Neue',Arial,sans-serif; ${pageBreak ? 'page-break-after:always;' : ''}">
+      <div style="background:#000000; color:#ffffff; padding:16px 18px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:28px; font-weight:600; letter-spacing:4px; line-height:1;">YOSSICO</div>
+          <div style="font-size:8.5px; letter-spacing:2.4px; text-transform:uppercase; color:#e5e5e5; margin-top:4px; font-weight:700;">${escAdminHtml(etq.sedeLabel)}</div>
+        </div>
+        <div style="border:1.5px solid #ffffff; border-radius:4px; padding:4px 9px; font-size:8.5px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;">ESTANTERÍA</div>
+      </div>
+      <div style="padding:18px 20px; flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+        <div>
+          <div style="font-size:9px; letter-spacing:2.2px; text-transform:uppercase; color:#444; font-weight:700;">COLECCIÓN ${escAdminHtml(etq.coleccion)}</div>
+          <div style="font-size:44px; font-weight:800; letter-spacing:1px; color:#000; line-height:1.05; margin-top:4px;">${escAdminHtml(etq.modelo)}</div>
+          <div style="margin-top:10px; font-size:18px; font-weight:700; color:#000; border-top:2px solid #000; border-bottom:2px solid #000; padding:8px 0; text-transform:uppercase; letter-spacing:1px;">
+            COLOR: ${escAdminHtml(etq.color)}
+          </div>
+        </div>
+        <div style="border:3.5px solid #000000; border-radius:14px; padding:18px 12px; text-align:center; background:#ffffff;">
+          <div style="font-size:11px; letter-spacing:3.5px; text-transform:uppercase; font-weight:700; color:#333;">TALLA</div>
+          <div style="font-size:84px; font-weight:800; line-height:0.95; color:#000; margin-top:4px;">${escAdminHtml(etq.talla)}</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:10.5px; font-weight:700; color:#000; border-top:1.5px solid #000; padding-top:10px;">
+          <span>REF: ${escAdminHtml(etq.ref)}</span>
+          <span>STOCK: ${etq.stock} UNID.</span>
+        </div>
+      </div>
+      <div style="background:#000000; color:#ffffff; padding:7px 16px; font-size:8.5px; letter-spacing:1.8px; text-transform:uppercase; display:flex; justify-content:space-between;">
+        <span>YOSSICO INVENTARIO</span>
+        <span>4×6" TÉRMICA</span>
+      </div>
+    </div>`;
+}
+
+window.imprimirEtiquetasBodegaTermica = function() {
+  const lista = window._etqBodegaListaActual || obtenerEtiquetasBodega(window._etqBodegaActiva || 'norte', 'TODAS', true);
+  if (!lista.length) { mostrarToast('No hay etiquetas para imprimir', 'warn'); return; }
+  const html = lista.map((e, i) => buildEtiquetaBodegaTermicaHTML(e, i < lista.length - 1)).join('');
+  abrirVentanaImpresionTermica(`Bodega Térmica D450BT (${lista.length})`, html, '100mm', '150mm');
+};
+
+window.imprimirUnaEtiquetaBodegaTermica = function(idx) {
+  const lista = window._etqBodegaListaActual || [];
+  if (!lista[idx]) return;
+  const e = lista[idx];
+  abrirVentanaImpresionTermica(`Bodega ${e.modelo} ${e.talla}`, buildEtiquetaBodegaTermicaHTML(e, false), '100mm', '150mm');
+};
+
+/* ══ CONTROLADOR UI IMPRESORA TÉRMICA OMEZIZY D450BT ══════════════════════ */
+function actualizarEstadoPrinterUI() {
+  const P = window.YOSSICO_PRINTER;
+  if (!P) return;
+  const st = P.getConnectionState();
+  const cfg = P.getConfig();
+  const dot = document.getElementById('printer-status-dot');
+  const txt = document.getElementById('printer-status-text');
+  const btnDisc = document.getElementById('btn-printer-disconnect');
+  const selModo = document.getElementById('printer-cfg-modo');
+  const selTam = document.getElementById('printer-cfg-tamano');
+  const selDen = document.getElementById('printer-cfg-densidad');
+  const chkBn = document.getElementById('printer-cfg-bn');
+
+  if (selModo) selModo.value = cfg.modo || 'sistema';
+  if (selTam) selTam.value = `${cfg.anchoMm || 100}x${cfg.altoMm || 150}`;
+  if (selDen) selDen.value = String(cfg.densidad || 11);
+  if (chkBn) chkBn.checked = cfg.altoContrasteBN !== false;
+
+  if (dot && txt) {
+    if (st.connected) {
+      dot.style.background = '#22c55e';
+      dot.style.boxShadow = '0 0 0 3px rgba(34,197,94,0.28)';
+      txt.innerHTML = `<strong style="color:#86efac;">Conectada por ${escAdminHtml(st.type)}:</strong> ${escAdminHtml(st.name)} · Listo para imprimir directo en 1 clic (${cfg.anchoMm}×${cfg.altoMm} mm)`;
+      if (btnDisc) btnDisc.style.display = 'inline-block';
+    } else {
+      dot.style.background = cfg.modo === 'imagen' ? '#38bdf8' : '#f59e0b';
+      dot.style.boxShadow = cfg.modo === 'imagen' ? '0 0 0 3px rgba(56,189,248,0.25)' : '0 0 0 3px rgba(245,158,11,0.22)';
+      if (cfg.modo === 'imagen') {
+        txt.textContent = 'Modo App Labelife (iPhone/Android) — Cada etiqueta descargará un PNG 203 DPI listo para Bluetooth';
+      } else {
+        txt.textContent = `Modo Sistema ${cfg.anchoMm}×${cfg.altoMm} mm activo — O conecta USB / Bluetooth en Chrome para envío directo`;
+      }
+      if (btnDisc) btnDisc.style.display = 'none';
+    }
+  }
+}
+
+function initPrinterD450BTUI() {
+  if (!window.YOSSICO_PRINTER) return;
+  if (!window._printerD450btBound) {
+    window._printerD450btBound = true;
+    window.YOSSICO_PRINTER.onStatusChange(actualizarEstadoPrinterUI);
+  }
+  actualizarEstadoPrinterUI();
+}
+
+window.togglePrinterConfigPanel = function() {
+  const el = document.getElementById('printer-d450bt-config');
+  if (!el) return;
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+};
+
+window.uiGuardarCfgPrinterD450BT = function() {
+  if (!window.YOSSICO_PRINTER) return;
+  const modo = document.getElementById('printer-cfg-modo')?.value || 'sistema';
+  const tam = (document.getElementById('printer-cfg-tamano')?.value || '100x150').split('x');
+  const densidad = parseInt(document.getElementById('printer-cfg-densidad')?.value || '11', 10);
+  const altoContrasteBN = !!document.getElementById('printer-cfg-bn')?.checked;
+  window.YOSSICO_PRINTER.saveConfig({
+    modo,
+    anchoMm: parseInt(tam[0], 10) || 100,
+    altoMm: parseInt(tam[1], 10) || 150,
+    densidad,
+    altoContrasteBN
+  });
+  mostrarToast('Configuración de impresora Omezizy D450BT guardada', 'ok');
+};
+
+window.uiConectarPrinterUSB = async function() {
+  if (!window.YOSSICO_PRINTER) return;
+  try {
+    const st = await window.YOSSICO_PRINTER.conectarUSB();
+    mostrarToast(`Omezizy D450BT conectada por USB (${st.name})`, 'ok');
+  } catch (err) {
+    mostrarToast(err.message || 'No se pudo conectar por USB', 'warn');
+  }
+};
+
+window.uiConectarPrinterBT = async function() {
+  if (!window.YOSSICO_PRINTER) return;
+  try {
+    const st = await window.YOSSICO_PRINTER.conectarBluetooth();
+    mostrarToast(`Omezizy D450BT conectada por Bluetooth (${st.name})`, 'ok');
+  } catch (err) {
+    mostrarToast(err.message || 'No se pudo conectar por Bluetooth', 'warn');
+  }
+};
+
+window.uiDesconectarPrinter = async function() {
+  if (!window.YOSSICO_PRINTER) return;
+  await window.YOSSICO_PRINTER.desconectar();
+  mostrarToast('Impresora desconectada — volvió a Modo Sistema', 'info');
+};
+
+window.uiProbarPrinterD450BT = async function() {
+  if (!window.YOSSICO_PRINTER) return;
+  try {
+    const res = await window.YOSSICO_PRINTER.imprimirPrueba();
+    mostrarToast(res.via === 'Sistema'
+      ? 'Etiqueta de prueba 4×6" lista — selecciona tu Omezizy D450BT en el diálogo'
+      : `Etiqueta de prueba 4×6" enviada directo por ${res.via}`, 'ok');
+  } catch (err) {
+    mostrarToast(err.message || 'Error al imprimir prueba', 'warn');
+  }
+};
+
 function initCentroEtiquetasYCoordinadora() {
+  initPrinterD450BTUI();
   // Poblar selector de pedidos reales
   const sel = document.getElementById('etq-rotulo-pedido');
   if (sel) {
