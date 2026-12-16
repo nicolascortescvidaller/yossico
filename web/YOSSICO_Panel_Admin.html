@@ -572,7 +572,7 @@
         margin: 1.25rem auto !important;
       }
       #login-card-nicolas,
-      #login-card-felipe {
+      #login-card-gerardo {
         padding: 1.55rem 0.55rem 0.75rem !important;
       }
       #header-profile-role {
@@ -637,28 +637,23 @@
   </div>
 </div>
 
-<!-- LOGIN CON SELECCIÓN DE PERFIL (NICOLÁS MAESTRO, FELIPE SOCIO, GERARDO EQUIPO) -->
+<!-- LOGIN CON SELECCIÓN DE PERFIL (NICOLÁS MAESTRO, GERARDO EQUIPO) -->
 <div id="login-screen" class="main">
-  <div class="login-card" style="max-width:520px; padding:2.25rem;">
+  <div class="login-card" style="max-width:480px; padding:2.25rem;">
     <div style="font-size:0.62rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#0C4E57; margin-bottom:0.35rem;">CONTROL DE ACCESO &amp; AUDITORÍA</div>
     <h2 style="margin-bottom:0.3rem;">Selecciona tu Perfil</h2>
     <p style="margin-bottom:1.25rem; font-size:0.78rem;">Cada cambio queda registrado en la bitácora con tu perfil.</p>
 
-    <!-- Selector Visual de Perfiles: Nicolás Cortés, Felipe y Gerardo Cortés -->
-    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.65rem; margin-bottom:1.35rem;">
-      <div id="login-card-nicolas" onclick="seleccionarPerfilLogin('nicolas')" style="border:2px solid #0C4E57; background:#f0fdfa; border-radius:10px; padding:0.9rem 0.5rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
+    <!-- Selector Visual de Perfiles: Nicolás Cortés y Gerardo Cortés -->
+    <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.75rem; margin-bottom:1.35rem;">
+      <div id="login-card-nicolas" onclick="seleccionarPerfilLogin('nicolas')" style="border:2px solid #0C4E57; background:#f0fdfa; border-radius:10px; padding:0.95rem 0.6rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
         <div id="login-avatar-nicolas" style="width:48px; height:48px; border-radius:50%; background:#111111; color:#ffffff; font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.5rem; overflow:hidden; border:2px solid #0C4E57; box-shadow:0 4px 12px rgba(0,0,0,0.12);">NC</div>
-        <div style="font-size:0.82rem; font-weight:700; color:#0f172a; line-height:1.25;" id="login-name-nicolas">Nicolás Cortés</div>
+        <div style="font-size:0.84rem; font-weight:700; color:#0f172a; line-height:1.25;" id="login-name-nicolas">Nicolás Cortés</div>
       </div>
 
-      <div id="login-card-felipe" onclick="seleccionarPerfilLogin('felipe')" style="border:1.5px solid var(--grisCl); background:var(--blanco); border-radius:10px; padding:0.9rem 0.5rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
-        <div id="login-avatar-felipe" style="width:48px; height:48px; border-radius:50%; background:#334155; color:#ffffff; font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.5rem; overflow:hidden; border:2px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.08);">FE</div>
-        <div style="font-size:0.82rem; font-weight:700; color:#0f172a; line-height:1.25;" id="login-name-felipe">Felipe</div>
-      </div>
-
-      <div id="login-card-gerardo" onclick="seleccionarPerfilLogin('gerardo')" style="border:1.5px solid var(--grisCl); background:var(--blanco); border-radius:10px; padding:0.9rem 0.5rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
+      <div id="login-card-gerardo" onclick="seleccionarPerfilLogin('gerardo')" style="border:1.5px solid var(--grisCl); background:var(--blanco); border-radius:10px; padding:0.95rem 0.6rem; cursor:pointer; text-align:center; transition:all 0.18s; position:relative;">
         <div id="login-avatar-gerardo" style="width:48px; height:48px; border-radius:50%; background:#475569; color:#ffffff; font-size:0.95rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.5rem; overflow:hidden; border:2px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.08);">GC</div>
-        <div style="font-size:0.82rem; font-weight:700; color:#0f172a; line-height:1.25;" id="login-name-gerardo">Gerardo Cortés</div>
+        <div style="font-size:0.84rem; font-weight:700; color:#0f172a; line-height:1.25;" id="login-name-gerardo">Gerardo Cortés</div>
       </div>
     </div>
 
@@ -702,10 +697,10 @@
         Por seguridad, la contraseña de <strong>Nicolás Cortés</strong> no puede restablecerse desde la pantalla de inicio ni con el PIN general. Solo puede cambiarse desde adentro del panel en <strong>Mi Perfil</strong> estando autenticado.
       </div>
 
-      <!-- Formulario exclusivo para que Nicolás (con su clave maestra) restablezca a Felipe o Gerardo -->
+      <!-- Formulario exclusivo para que Nicolás (con su clave maestra) restablezca a Gerardo -->
       <div id="rec-team-form" style="display:flex; flex-direction:column; gap:0.85rem;">
         <p style="font-size:0.76rem; color:#475569; margin:0; line-height:1.5;">
-          Solo el administrador principal puede restablecer la contraseña de <strong id="rec-pass-nombre">Felipe</strong> autorizando con la <strong>contraseña maestra</strong>.
+          Solo el administrador principal puede restablecer la contraseña de <strong id="rec-pass-nombre">Gerardo Cortés</strong> autorizando con la <strong>contraseña maestra</strong>.
         </p>
         <div class="form-group" style="margin:0;">
           <label style="font-weight:700; font-size:0.7rem;">Contraseña Maestra (Autorización Nicolás)</label>
@@ -4737,7 +4732,7 @@ KYOTO (Azul) — Talla M × 1</textarea>
   </div>
 </div>
 
-<!-- TAB AUDITORÍA DE EQUIPO (NICOLÁS MAESTRO & FELIPE SOCIO) -->
+<!-- TAB AUDITORÍA DE EQUIPO (NICOLÁS MAESTRO & GERARDO EQUIPO) -->
 <div id="tab-auditoria-equipo" class="tab-content">
   <div class="form-card hover-module">
     <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1.35rem;">
@@ -4746,9 +4741,9 @@ KYOTO (Azul) — Talla M × 1</textarea>
           <span style="background:#0C4E57; color:#ffffff; font-size:0.62rem; font-weight:700; padding:3px 10px; border-radius:99px; letter-spacing:1px; text-transform:uppercase;">CONTROL INTERNO &amp; TRAZABILIDAD DE CAMBIOS</span>
           <span id="audit-eq-sync-status" style="font-size:0.7rem; color:var(--grisMed); font-weight:600;">Sincronizado en tiempo real</span>
         </div>
-        <div class="section-title" style="margin:0; font-size:1.25rem; font-family:'Cormorant Garamond',serif; color:var(--negro);">Bitácora de Actividad &amp; Cambios de Equipo (Nicolás &amp; Felipe)</div>
+        <div class="section-title" style="margin:0; font-size:1.25rem; font-family:'Cormorant Garamond',serif; color:var(--negro);">Bitácora de Actividad &amp; Cambios de Equipo (Nicolás &amp; Gerardo)</div>
         <div style="font-size:0.78rem; color:var(--grisMed); margin-top:0.25rem; max-width:880px; line-height:1.5;">
-          Registro cronológico automático de inicios de sesión y cambios realizados en pedidos, inventario, guías, finanzas, códigos de descuento, cotizaciones B2B y editor web por <strong style="color:var(--negro);">Nicolás (👑 Perfil Maestro)</strong> y <strong style="color:var(--negro);">Felipe (🤝 Socio)</strong>.
+          Registro cronológico automático de inicios de sesión y cambios realizados en pedidos, inventario, guías, finanzas, códigos de descuento, cotizaciones B2B y editor web por <strong style="color:var(--negro);">Nicolás (👑 Perfil Maestro)</strong> y <strong style="color:var(--negro);">Gerardo Cortés (💼 Equipo Admin)</strong>.
         </div>
       </div>
       <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -4758,7 +4753,7 @@ KYOTO (Azul) — Talla M × 1</textarea>
       </div>
     </div>
 
-    <!-- Tarjetas de los 2 Perfiles del Equipo (Nicolás & Felipe) -->
+    <!-- Tarjetas de los 2 Perfiles del Equipo (Nicolás & Gerardo) -->
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.15rem; margin-bottom:1.5rem;">
       <!-- Tarjeta Perfil 1: Nicolás (Maestro) -->
       <div style="background:var(--blanco); border:2px solid #0C4E57; border-radius:10px; padding:1.15rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
@@ -4767,32 +4762,16 @@ KYOTO (Azul) — Talla M × 1</textarea>
           <div style="min-width:0; flex:1;">
             <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
               <strong style="font-size:0.95rem; color:var(--negro);" id="eq-card-name-nicolas">Nicolás Cortés</strong>
-              <span style="background:#0C4E57; color:#ffffff; font-size:0.58rem; font-weight:800; padding:2px 8px; border-radius:99px; letter-spacing:0.6px;">👑 PERFIL MAESTRO · 70%</span>
+              <span style="background:#0C4E57; color:#ffffff; font-size:0.58rem; font-weight:800; padding:2px 8px; border-radius:99px; letter-spacing:0.6px;">👑 PERFIL MAESTRO</span>
             </div>
-            <div style="font-size:0.72rem; color:var(--grisMed); margin-top:3px;" id="eq-card-cargo-nicolas">Socio Fundador · Acceso Total a Finanzas y Sistema</div>
+            <div style="font-size:0.72rem; color:var(--grisMed); margin-top:3px;" id="eq-card-cargo-nicolas">Fundador · Acceso Total a Finanzas y Sistema</div>
             <div style="font-size:0.68rem; color:#0C4E57; font-weight:700; margin-top:4px;" id="eq-card-stats-nicolas">0 cambios registrados</div>
           </div>
         </div>
         <button type="button" class="btn btn-gris btn-sm" onclick="filtrarPorAutorRapido('nicolas')" style="white-space:nowrap;">Ver actividad</button>
       </div>
 
-      <!-- Tarjeta Perfil 2: Felipe (Socio) -->
-      <div style="background:var(--blanco); border:1.5px solid var(--grisCl); border-radius:10px; padding:1.15rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
-        <div style="display:flex; align-items:center; gap:0.9rem; min-width:0; flex:1;">
-          <div id="eq-card-avatar-felipe" style="width:54px; height:54px; border-radius:50%; background:#334155; color:#ffffff; font-size:1.1rem; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden; border:2.5px solid #64748b; flex-shrink:0;">FE</div>
-          <div style="min-width:0; flex:1;">
-            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
-              <strong style="font-size:0.95rem; color:var(--negro);" id="eq-card-name-felipe">Felipe</strong>
-              <span style="background:#334155; color:#ffffff; font-size:0.58rem; font-weight:800; padding:2px 8px; border-radius:99px; letter-spacing:0.6px;">🤝 PERFIL SOCIO · 30%</span>
-            </div>
-            <div style="font-size:0.72rem; color:var(--grisMed); margin-top:3px;" id="eq-card-cargo-felipe">Socio Co-Administrador · Gestión Operativa y Comercial</div>
-            <div style="font-size:0.68rem; color:var(--negro); font-weight:700; margin-top:4px;" id="eq-card-stats-felipe">0 cambios registrados</div>
-          </div>
-        </div>
-        <button type="button" class="btn btn-gris btn-sm" onclick="filtrarPorAutorRapido('felipe')" style="white-space:nowrap;">Ver actividad</button>
-      </div>
-
-      <!-- Tarjeta Perfil 3: Gerardo Cortés (Equipo) -->
+      <!-- Tarjeta Perfil 2: Gerardo Cortés (Equipo) -->
       <div style="background:var(--blanco); border:1.5px solid var(--grisCl); border-radius:10px; padding:1.15rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
         <div style="display:flex; align-items:center; gap:0.9rem; min-width:0; flex:1;">
           <div id="eq-card-avatar-gerardo" style="width:54px; height:54px; border-radius:50%; background:#475569; color:#ffffff; font-size:1.1rem; font-weight:700; display:flex; align-items:center; justify-content:center; overflow:hidden; border:2.5px solid #94a3b8; flex-shrink:0;">GC</div>
@@ -4821,10 +4800,10 @@ KYOTO (Azul) — Talla M × 1</textarea>
         <div class="rvalor" id="aeq-kpi-nicolas" style="color:#0C4E57;">0</div>
         <div class="rsub" id="aeq-kpi-nicolas-last">Sin actividad reciente</div>
       </div>
-      <div class="resumen-card hover-module" style="background:var(--blanco); border-left:4px solid #334155;">
-        <div class="rlabel">Acciones de Felipe (🤝)</div>
-        <div class="rvalor" id="aeq-kpi-felipe">0</div>
-        <div class="rsub" id="aeq-kpi-felipe-last">Sin actividad reciente</div>
+      <div class="resumen-card hover-module" style="background:var(--blanco); border-left:4px solid #475569;">
+        <div class="rlabel">Acciones de Gerardo (💼)</div>
+        <div class="rvalor" id="aeq-kpi-gerardo">0</div>
+        <div class="rsub" id="aeq-kpi-gerardo-last">Sin actividad reciente</div>
       </div>
       <div class="resumen-card hover-module" style="background:var(--blanco); border-left:4px solid var(--verde);">
         <div class="rlabel">Perfil en Sesión Actual</div>
@@ -4838,9 +4817,8 @@ KYOTO (Azul) — Talla M × 1</textarea>
       <div class="preop-field">
         <label for="aeq-filtro-autor">Filtrar por Perfil</label>
         <select id="aeq-filtro-autor" onchange="renderTablaAuditoriaEquipo()">
-          <option value="">Todos (Nicolás, Felipe &amp; Gerardo)</option>
+          <option value="">Todos (Nicolás &amp; Gerardo)</option>
           <option value="nicolas">👑 Solo Nicolás (Maestro)</option>
-          <option value="felipe">🤝 Solo Felipe (Socio)</option>
           <option value="gerardo">💼 Solo Gerardo Cortés (Equipo)</option>
         </select>
       </div>
@@ -7063,7 +7041,7 @@ function _mergePedidosMeta(pedidos) {
   }
 }
 
-// ── LOGIN CON PERFILES (NICOLÁS MAESTRO & FELIPE SOCIO)
+// ── LOGIN CON PERFILES (NICOLÁS MAESTRO & GERARDO EQUIPO)
 async function login() {
   const inp = document.getElementById("input-pass");
   await verificarPin(inp ? inp.value : "", true);
@@ -7076,13 +7054,13 @@ async function verificarPin(rawPin, isExplicitLogin) {
 
   ensureSb();
 
-  // Resolver perfil (Nicolás, Felipe o Gerardo) y el PIN RPC subyacente de Supabase ('yossico2025')
+  // Resolver perfil (Nicolás o Gerardo) y el PIN RPC subyacente de Supabase ('yossico2025')
   const profiles = typeof getAdminProfiles === 'function' ? getAdminProfiles() : {
     nicolas: { id: 'nicolas', nombre: 'Nicolás Cortés', pass: 'Nc1018499182*' },
-    felipe: { id: 'felipe', nombre: 'Felipe', pass: 'Felipe2026*' },
     gerardo: { id: 'gerardo', nombre: 'Gerardo Cortés', usuario: 'Gerardo Cortes Garbiras', pass: 'Gerardo1997' }
   };
   let selectedId = window._selectedLoginProfile || localStorage.getItem('yossico_active_profile_id') || 'nicolas';
+  if (!['nicolas', 'gerardo'].includes(selectedId)) selectedId = 'nicolas';
   let matchedProfileId = null;
 
   const normUser = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
@@ -7102,8 +7080,6 @@ async function verificarPin(rawPin, isExplicitLogin) {
     matchedProfileId = 'gerardo';
   } else if (inputPass === profiles.nicolas.pass || inputPass === 'Nc1018499182*') {
     matchedProfileId = 'nicolas';
-  } else if (inputPass === profiles.felipe.pass || inputPass === 'Felipe2026*') {
-    matchedProfileId = 'felipe';
   } else if (inputPass === (profiles.gerardo?.pass || 'Gerardo1997') || inputPass === 'Gerardo1997') {
     if (!isExplicitLogin || !inputUser || inputUser === gerardoUserNorm || inputUser === 'gerardo cortes') {
       matchedProfileId = 'gerardo';
@@ -14311,7 +14287,7 @@ window.addEventListener('DOMContentLoaded', () => {
   </div>
 </div>
 
-<!-- MODAL DE MI PERFIL, FOTO Y GESTIÓN DE EQUIPO (NICOLÁS MAESTRO & FELIPE SOCIO) -->
+<!-- MODAL DE MI PERFIL, FOTO Y GESTIÓN DE EQUIPO (NICOLÁS MAESTRO & GERARDO EQUIPO) -->
 <div id="modal-mi-perfil" style="display:none; position:fixed; inset:0; background:rgba(10,12,16,0.75); backdrop-filter:blur(5px); z-index:9999; align-items:center; justify-content:center; padding:1rem; overflow-y:auto;">
   <div style="background:#ffffff; color:#111111; width:100%; max-width:680px; border-radius:14px; border:1px solid #cbd5e1; box-shadow:0 25px 70px rgba(0,0,0,0.45); overflow:hidden; font-family:'Montserrat',sans-serif;">
     <!-- Cabecera -->
@@ -14348,7 +14324,6 @@ window.addEventListener('DOMContentLoaded', () => {
           <div style="font-size:0.6rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.8px; margin-bottom:0.35rem;">Cambiar de Perfil</div>
           <div style="display:flex; gap:0.35rem; flex-wrap:wrap; justify-content:flex-end;">
             <button type="button" id="mp-switch-nicolas" onclick="cambiarPerfilActivoConClave('nicolas')" style="padding:0.32rem 0.65rem; border-radius:5px; font-family:inherit; font-size:0.66rem; font-weight:700; cursor:pointer; border:1px solid #0C4E57; background:#0C4E57; color:#fff;">👑 Nicolás</button>
-            <button type="button" id="mp-switch-felipe" onclick="cambiarPerfilActivoConClave('felipe')" style="padding:0.32rem 0.65rem; border-radius:5px; font-family:inherit; font-size:0.66rem; font-weight:700; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">🤝 Felipe</button>
             <button type="button" id="mp-switch-gerardo" onclick="cambiarPerfilActivoConClave('gerardo')" style="padding:0.32rem 0.65rem; border-radius:5px; font-family:inherit; font-size:0.66rem; font-weight:700; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155;">💼 Gerardo</button>
           </div>
         </div>
@@ -14395,10 +14370,6 @@ window.addEventListener('DOMContentLoaded', () => {
             <div style="font-family:monospace; font-size:0.85rem; font-weight:700; color:#5eead4; margin-top:4px;" id="mp-cred-nicolas">Nc1018499182*</div>
           </div>
           <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:6px; padding:0.65rem;">
-            <div style="font-size:0.6rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">🤝 Felipe (Socio 30%)</div>
-            <div style="font-family:monospace; font-size:0.85rem; font-weight:700; color:#ffffff; margin-top:4px;" id="mp-cred-felipe">Felipe2026*</div>
-          </div>
-          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:6px; padding:0.65rem;">
             <div style="font-size:0.6rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">💼 Gerardo Cortés (Equipo)</div>
             <div style="font-size:0.64rem; color:#cbd5e1; margin-top:2px;">Usr: Gerardo Cortes Garbiras</div>
             <div style="font-family:monospace; font-size:0.85rem; font-weight:700; color:#ffffff; margin-top:2px;" id="mp-cred-gerardo">Gerardo1997</div>
@@ -14419,31 +14390,19 @@ window.addEventListener('DOMContentLoaded', () => {
 </div>
 
 <script>
-// ── MOTOR DE PERFILES (NICOLÁS MAESTRO & FELIPE SOCIO), FOTO Y AUDITORÍA DE CAMBIOS ──
+// ── MOTOR DE PERFILES (NICOLÁS MAESTRO & GERARDO EQUIPO), FOTO Y AUDITORÍA DE CAMBIOS ──
 const ADMIN_PROFILES_DEFAULT = {
   nicolas: {
     id: 'nicolas',
     nombre: 'Nicolás Cortés',
     iniciales: 'NC',
-    rol: '👑 Perfil Maestro · Socio Fundador (70%)',
+    rol: '👑 Perfil Maestro · Fundador',
     rolCorto: '👑 MAESTRO',
-    subtitulo: 'Acceso Total · 70%',
+    subtitulo: 'Acceso Total',
     contacto: 'customerserviceyossico@gmail.com',
     pass: 'Nc1018499182*',
     foto: '',
     esMaestro: true
-  },
-  felipe: {
-    id: 'felipe',
-    nombre: 'Felipe',
-    iniciales: 'FE',
-    rol: '🤝 Perfil Socio · Co-Administrador (30%)',
-    rolCorto: '🤝 SOCIO',
-    subtitulo: 'Socio Co-Admin · 30%',
-    contacto: '',
-    pass: 'Felipe2026*',
-    foto: '',
-    esMaestro: false
   },
   gerardo: {
     id: 'gerardo',
@@ -14460,18 +14419,21 @@ const ADMIN_PROFILES_DEFAULT = {
   }
 };
 
-window._selectedLoginProfile = localStorage.getItem('yossico_active_profile_id') || 'nicolas';
-window._activeAdminUserId = localStorage.getItem('yossico_active_profile_id') || 'nicolas';
+const _storedActiveProfile = localStorage.getItem('yossico_active_profile_id');
+window._selectedLoginProfile = ['nicolas', 'gerardo'].includes(_storedActiveProfile) ? _storedActiveProfile : 'nicolas';
+window._activeAdminUserId = ['nicolas', 'gerardo'].includes(_storedActiveProfile) ? _storedActiveProfile : 'nicolas';
+if (_storedActiveProfile && !['nicolas', 'gerardo'].includes(_storedActiveProfile)) {
+  try { localStorage.setItem('yossico_active_profile_id', 'nicolas'); } catch (_) {}
+}
 
 function getAdminProfiles() {
   try {
     const raw = localStorage.getItem('yossico_admin_profiles_v1');
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.nicolas && parsed.felipe) {
+      if (parsed && parsed.nicolas) {
         return {
           nicolas: { ...ADMIN_PROFILES_DEFAULT.nicolas, ...parsed.nicolas, id: 'nicolas', esMaestro: true },
-          felipe:  { ...ADMIN_PROFILES_DEFAULT.felipe,  ...parsed.felipe,  id: 'felipe',  esMaestro: false },
           gerardo: { ...ADMIN_PROFILES_DEFAULT.gerardo, ...(parsed.gerardo || {}), id: 'gerardo', esMaestro: false }
         };
       }
@@ -14481,14 +14443,18 @@ function getAdminProfiles() {
 }
 
 async function saveAdminProfiles(profiles) {
+  const clean = {
+    nicolas: profiles.nicolas || ADMIN_PROFILES_DEFAULT.nicolas,
+    gerardo: profiles.gerardo || ADMIN_PROFILES_DEFAULT.gerardo
+  };
   try {
-    localStorage.setItem('yossico_admin_profiles_v1', JSON.stringify(profiles));
+    localStorage.setItem('yossico_admin_profiles_v1', JSON.stringify(clean));
   } catch (_) {}
   try {
     if (sb && adminPin) {
       await sb.rpc('set_config', {
         p_clave: 'admin_profiles_v1',
-        p_valor: profiles,
+        p_valor: clean,
         pin: adminPin
       });
     }
@@ -14500,17 +14466,17 @@ function renderAvatarElement(el, profile, fontSize) {
   if (profile.foto) {
     el.innerHTML = `<img src="${profile.foto}" alt="${profile.nombre}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
   } else {
-    el.textContent = profile.iniciales || (profile.id === 'nicolas' ? 'NC' : 'FE');
+    el.textContent = profile.iniciales || (profile.id === 'nicolas' ? 'NC' : 'GC');
     if (fontSize) el.style.fontSize = fontSize;
   }
 }
 
 window.seleccionarPerfilLogin = function(profileId) {
-  window._selectedLoginProfile = ['nicolas', 'felipe', 'gerardo'].includes(profileId) ? profileId : 'nicolas';
+  window._selectedLoginProfile = ['nicolas', 'gerardo'].includes(profileId) ? profileId : 'nicolas';
   const profiles = getAdminProfiles();
   const p = profiles[window._selectedLoginProfile] || profiles.nicolas;
 
-  ['nicolas', 'felipe', 'gerardo'].forEach(id => {
+  ['nicolas', 'gerardo'].forEach(id => {
     const card = document.getElementById('login-card-' + id);
     if (!card) return;
     const active = window._selectedLoginProfile === id;
@@ -14531,12 +14497,9 @@ window.seleccionarPerfilLogin = function(profileId) {
     btn.textContent = `Entrar como ${p.nombre} →`;
   }
   renderAvatarElement(document.getElementById('login-avatar-nicolas'), profiles.nicolas);
-  renderAvatarElement(document.getElementById('login-avatar-felipe'), profiles.felipe);
   renderAvatarElement(document.getElementById('login-avatar-gerardo'), profiles.gerardo);
   const lnN = document.getElementById('login-name-nicolas');
   if (lnN) lnN.textContent = profiles.nicolas.nombre;
-  const lnF = document.getElementById('login-name-felipe');
-  if (lnF) lnF.textContent = profiles.felipe.nombre;
   const lnG = document.getElementById('login-name-gerardo');
   if (lnG) lnG.textContent = profiles.gerardo.nombre;
 };
@@ -14647,33 +14610,27 @@ function actualizarUIPerfilActivo() {
   renderAvatarElement(document.getElementById('sidebar-profile-avatar'), p);
   const sBadge = document.getElementById('sidebar-profile-badge');
   if (sBadge) {
-    sBadge.textContent = activeId === 'nicolas' ? '👑 PERFIL MAESTRO' : (activeId === 'gerardo' ? '💼 PERFIL EQUIPO' : '🤝 PERFIL SOCIO');
+    sBadge.textContent = activeId === 'nicolas' ? '👑 PERFIL MAESTRO' : '💼 PERFIL EQUIPO';
     sBadge.style.color = activeId === 'nicolas' ? '#0C4E57' : '#475569';
   }
   const sName = document.getElementById('sidebar-profile-name');
   if (sName) sName.textContent = p.nombre;
   const sSub = document.getElementById('sidebar-profile-sub');
-  if (sSub) sSub.textContent = p.subtitulo || (activeId === 'nicolas' ? 'Acceso Total · 70%' : (activeId === 'gerardo' ? 'Gerardo Cortés · Equipo' : 'Socio Co-Admin · 30%'));
+  if (sSub) sSub.textContent = p.subtitulo || (activeId === 'nicolas' ? 'Acceso Total' : 'Gerardo Cortés · Equipo');
 
   // Login screen cards
   renderAvatarElement(document.getElementById('login-avatar-nicolas'), profiles.nicolas);
-  renderAvatarElement(document.getElementById('login-avatar-felipe'), profiles.felipe);
   renderAvatarElement(document.getElementById('login-avatar-gerardo'), profiles.gerardo);
 
   // Team Audit Tab Cards
   renderAvatarElement(document.getElementById('eq-card-avatar-nicolas'), profiles.nicolas);
-  renderAvatarElement(document.getElementById('eq-card-avatar-felipe'), profiles.felipe);
   renderAvatarElement(document.getElementById('eq-card-avatar-gerardo'), profiles.gerardo);
   const eqNameN = document.getElementById('eq-card-name-nicolas');
   if (eqNameN) eqNameN.textContent = profiles.nicolas.nombre;
-  const eqNameF = document.getElementById('eq-card-name-felipe');
-  if (eqNameF) eqNameF.textContent = profiles.felipe.nombre;
   const eqNameG = document.getElementById('eq-card-name-gerardo');
   if (eqNameG) eqNameG.textContent = profiles.gerardo.nombre;
   const eqCargoN = document.getElementById('eq-card-cargo-nicolas');
   if (eqCargoN) eqCargoN.textContent = profiles.nicolas.rol;
-  const eqCargoF = document.getElementById('eq-card-cargo-felipe');
-  if (eqCargoF) eqCargoF.textContent = profiles.felipe.rol;
   const eqCargoG = document.getElementById('eq-card-cargo-gerardo');
   if (eqCargoG) eqCargoG.textContent = profiles.gerardo.rol;
 
@@ -14694,7 +14651,7 @@ window.abrirModalMiPerfil = function() {
 
   document.getElementById('mp-header-badge').textContent = activeId === 'nicolas'
     ? '👑 PERFIL MAESTRO EN SESIÓN (ACCESO TOTAL)'
-    : (activeId === 'gerardo' ? '💼 PERFIL EQUIPO EN SESIÓN' : '🤝 PERFIL SOCIO EN SESIÓN');
+    : '💼 PERFIL EQUIPO EN SESIÓN';
   document.getElementById('mp-header-title').textContent = 'Mi Perfil — ' + p.nombre;
   document.getElementById('mp-display-name').textContent = p.nombre;
   document.getElementById('mp-display-role').textContent = p.rol;
@@ -14706,7 +14663,7 @@ window.abrirModalMiPerfil = function() {
   document.getElementById('mp-input-pass').value = p.pass || '';
 
   // Switch buttons
-  ['nicolas', 'felipe', 'gerardo'].forEach(id => {
+  ['nicolas', 'gerardo'].forEach(id => {
     const sw = document.getElementById('mp-switch-' + id);
     if (!sw) return;
     sw.style.background = activeId === id ? '#0C4E57' : '#ffffff';
@@ -14718,10 +14675,8 @@ window.abrirModalMiPerfil = function() {
   if (masterBox) {
     masterBox.style.display = activeId === 'nicolas' ? 'block' : 'none';
     const credN = document.getElementById('mp-cred-nicolas');
-    const credF = document.getElementById('mp-cred-felipe');
     const credG = document.getElementById('mp-cred-gerardo');
     if (credN) credN.textContent = profiles.nicolas.pass;
-    if (credF) credF.textContent = profiles.felipe.pass;
     if (credG) credG.textContent = profiles.gerardo.pass;
   }
 
@@ -14806,7 +14761,7 @@ window.cambiarPerfilActivoConClave = function(targetId) {
   const target = profiles[targetId];
   if (!target) return;
 
-  // Si Nicolás (Maestro) está activo, puede cambiar al perfil de Felipe directamente; para pasar a Nicolás pide contraseña maestra
+  // Si Nicolás (Maestro) está activo, puede cambiar al perfil de Gerardo directamente; para pasar a Nicolás pide contraseña maestra
   if (targetId === 'nicolas' && window._activeAdminUserId !== 'nicolas') {
     const pass = prompt(`Ingresa la contraseña maestra de ${target.nombre}:`);
     if (!pass) return;
@@ -14828,7 +14783,7 @@ window.cambiarPerfilActivoConClave = function(targetId) {
   mostrarToast(`Ahora estás en el perfil de ${target.nombre} ✓`, 'ok');
 };
 
-// ── MOTOR DE BITÁCORA Y AUDITORÍA DE CAMBIOS (NICOLÁS & FELIPE) ──
+// ── MOTOR DE BITÁCORA Y AUDITORÍA DE CAMBIOS (NICOLÁS & GERARDO) ──
 function getDispositivoActualLabel() {
   const ua = navigator.userAgent || '';
   const params = new URLSearchParams(window.location.search);
@@ -14856,7 +14811,7 @@ function getAuditoriaEquipoList() {
       autorRol: '👑 Maestro',
       modulo: 'Perfiles',
       accion: 'Activación de Perfiles & Auditoría',
-      detalle: 'Perfiles de Nicolás (👑 Maestro · 70%) y Felipe (🤝 Socio · 30%) configurados con bitácora de auditoría activa.',
+      detalle: 'Perfiles de Nicolás (👑 Maestro) y Gerardo Cortés (💼 Equipo) configurados con bitácora de auditoría activa.',
       dispositivo: '🖥️ App Mac'
     }
   ];
@@ -14873,7 +14828,7 @@ async function registrarAccionAdmin(modulo, accion, detalle) {
       ts: new Date().toISOString(),
       autorId: activeId,
       autorNombre: p.nombre,
-      autorRol: activeId === 'nicolas' ? '👑 Maestro' : '🤝 Socio',
+      autorRol: activeId === 'nicolas' ? '👑 Maestro' : '💼 Equipo',
       modulo: modulo || 'General',
       accion: accion || 'Modificación',
       detalle: detalle || '',
@@ -14923,8 +14878,12 @@ async function cargarPerfilesYAuditoriaRemota() {
   try {
     if (!sb) return;
     const { data: profData } = await sb.rpc('get_config', { p_clave: 'admin_profiles_v1' });
-    if (profData && profData.nicolas && profData.felipe) {
-      localStorage.setItem('yossico_admin_profiles_v1', JSON.stringify(profData));
+    if (profData && profData.nicolas) {
+      const cleanProf = {
+        nicolas: profData.nicolas,
+        gerardo: profData.gerardo || ADMIN_PROFILES_DEFAULT.gerardo
+      };
+      localStorage.setItem('yossico_admin_profiles_v1', JSON.stringify(cleanProf));
       actualizarUIPerfilActivo();
     }
   } catch (_) {}
@@ -14953,14 +14912,12 @@ function renderTablaAuditoriaEquipo() {
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
 
   const listNico = list.filter(r => r.autorId === 'nicolas');
-  const listFelipe = list.filter(r => r.autorId === 'felipe');
   const listGerardo = list.filter(r => r.autorId === 'gerardo');
 
   setTxt('aeq-kpi-total', list.length);
   setTxt('aeq-kpi-nicolas', listNico.length);
-  setTxt('aeq-kpi-felipe', listFelipe.length);
+  setTxt('aeq-kpi-gerardo', listGerardo.length);
   setTxt('eq-card-stats-nicolas', `${listNico.length} acciones registradas en bitácora`);
-  setTxt('eq-card-stats-felipe', `${listFelipe.length} acciones registradas en bitácora`);
   setTxt('eq-card-stats-gerardo', `${listGerardo.length} acciones registradas en bitácora`);
 
   const fmtFecha = (iso) => {
@@ -14974,7 +14931,7 @@ function renderTablaAuditoriaEquipo() {
   };
 
   setTxt('aeq-kpi-nicolas-last', listNico[0] ? 'Último: ' + fmtFecha(listNico[0].ts) : 'Sin acciones aún');
-  setTxt('aeq-kpi-felipe-last', listFelipe[0] ? 'Último: ' + fmtFecha(listFelipe[0].ts) : 'Sin acciones aún');
+  setTxt('aeq-kpi-gerardo-last', listGerardo[0] ? 'Último: ' + fmtFecha(listGerardo[0].ts) : 'Sin acciones aún');
   actualizarUIPerfilActivo();
 
   const fAutor = document.getElementById('aeq-filtro-autor')?.value || '';
@@ -14999,15 +14956,15 @@ function renderTablaAuditoriaEquipo() {
   }
 
   tbody.innerHTML = filtrados.map(r => {
-    const pObj = profiles[r.autorId] || (r.autorId === 'felipe' ? profiles.felipe : profiles.nicolas);
+    const pObj = profiles[r.autorId] || { nombre: r.autorNombre || 'Perfil anterior', iniciales: (r.autorNombre || 'US').slice(0, 2).toUpperCase(), foto: '' };
     const isNico = r.autorId === 'nicolas';
     const avatarHtml = pObj.foto
       ? `<img src="${pObj.foto}" alt="${pObj.nombre}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid ${isNico ? '#0C4E57' : '#64748b'};flex-shrink:0;">`
-      : `<span style="width:28px;height:28px;border-radius:50%;background:${isNico ? '#0C4E57' : '#334155'};color:#fff;font-size:0.65rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${pObj.iniciales}</span>`;
+      : `<span style="width:28px;height:28px;border-radius:50%;background:${isNico ? '#0C4E57' : '#475569'};color:#fff;font-size:0.65rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${pObj.iniciales}</span>`;
 
     const badgeRole = isNico
       ? '<span style="background:#f0fdfa;color:#0C4E57;border:1px solid #99f6e4;font-size:0.58rem;font-weight:700;padding:1px 6px;border-radius:99px;margin-left:4px;">👑 Maestro</span>'
-      : '<span style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-size:0.58rem;font-weight:700;padding:1px 6px;border-radius:99px;margin-left:4px;">🤝 Socio</span>';
+      : '<span style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-size:0.58rem;font-weight:700;padding:1px 6px;border-radius:99px;margin-left:4px;">💼 Equipo</span>';
 
     return `<tr>
       <td style="font-size:0.73rem; color:var(--grisMed); white-space:nowrap; font-variant-numeric:tabular-nums;">${fmtFecha(r.ts)}</td>
@@ -16257,7 +16214,7 @@ function getBodegasKardex() {
 function registrarMovimientoBodega({ tipo, bodega, ref, producto, talla, delta, motivo, pedidoId }) {
   const kardex = getBodegasKardex();
   const activeId = window._activeAdminUserId || localStorage.getItem('yossico_active_profile_id') || 'nicolas';
-  const prof = (typeof getAdminProfiles === 'function' ? getAdminProfiles()[activeId] : null) || { nombre: activeId === 'felipe' ? 'Felipe' : 'Nicolás' };
+  const prof = (typeof getAdminProfiles === 'function' ? getAdminProfiles()[activeId] : null) || { nombre: activeId === 'gerardo' ? 'Gerardo Cortés' : 'Nicolás Cortés' };
   kardex.unshift({
     id: 'mov-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
     ts: new Date().toISOString(),
