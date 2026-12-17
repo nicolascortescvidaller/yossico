@@ -833,6 +833,10 @@
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>
         Auditoría Legal & SIC
       </button>
+      <button class="tab-btn" id="tab-btn-documentos" onclick="cambiarTab('documentos',this)" style="border-left: 3px solid #0C4E57; font-weight: 600;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        📄 Documentos &amp; Pagos
+      </button>
       <button class="tab-btn" onclick="cambiarTab('estudiantes',this)">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5"></path></svg>
         Estudiantes 🎓
@@ -4162,6 +4166,261 @@ KYOTO (Azul) — Talla M × 1</textarea>
 
 </div>
 
+<!-- TAB DOCUMENTOS & PAGOS (CUENTAS DE COBRO + USO DE IMAGEN) -->
+<div id="tab-documentos" class="tab-content">
+  <div class="card" style="border-top: 3px solid #0C4E57;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+      <div>
+        <div style="font-size:0.65rem; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; color:#0C4E57;">CENTRO DOCUMENTAL YOSSICO</div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.75rem; margin:0.15rem 0 0.25rem; color:var(--negro);">Documentos Oficiales, Pagos &amp; Contratos</h2>
+        <p style="font-size:0.78rem; color:var(--grisMed); margin:0;">Cuentas de cobro por prestación de servicios (12 meses listos) y autorizaciones digitales de uso de imagen para modelos.</p>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-negro btn-sm doc-subtab-btn" id="doc-subtab-btn-cobros" onclick="cambiarSubtabDocs('cobros')">💳 Cuentas de Cobro (Pagos)</button>
+        <button type="button" class="btn btn-gris btn-sm doc-subtab-btn" id="doc-subtab-btn-imagen" onclick="cambiarSubtabDocs('imagen')">📸 Uso de Imagen (Modelos)</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- SUB-TAB 1: CUENTAS DE COBRO (PRESTACIÓN DE SERVICIOS - 12 MESES) -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <div id="doc-subtab-cobros">
+      <div class="resumen-grid" style="margin-bottom:1.25rem;">
+        <div class="resumen-card hover-module azul">
+          <div class="rlabel">Presupuesto Anual</div>
+          <div class="rvalor" id="cc-kpi-anual">$48.000.000</div>
+          <div class="rsub" id="cc-kpi-anual-sub">12 cuentas · $4.000.000/mes</div>
+        </div>
+        <div class="resumen-card hover-module verde">
+          <div class="rlabel">Pagado a la fecha</div>
+          <div class="rvalor" id="cc-kpi-pagado">$0</div>
+          <div class="rsub" id="cc-kpi-pagado-sub">0 de 12 meses pagados</div>
+        </div>
+        <div class="resumen-card hover-module naranja">
+          <div class="rlabel">Pendiente por pagar</div>
+          <div class="rvalor" id="cc-kpi-pendiente">$48.000.000</div>
+          <div class="rsub" id="cc-kpi-pendiente-sub">Saldo del año activo</div>
+        </div>
+        <div class="resumen-card hover-module">
+          <div class="rlabel">Año Fiscal Activo</div>
+          <div style="margin-top:0.35rem;">
+            <select id="cc-year-select" onchange="cambiarAnioCuentasCobro(this.value)" style="width:100%; padding:0.4rem 0.6rem; border:1px solid var(--grisCl); background:var(--blanco); color:var(--negro); font-weight:700; font-size:0.95rem;">
+              <option value="2026">2026</option>
+              <option value="2027" selected>2027 (Lanzamiento)</option>
+              <option value="2028">2028</option>
+            </select>
+          </div>
+          <div class="rsub">Plantilla 12 meses precargada</div>
+        </div>
+      </div>
+
+      <!-- Barra de acciones -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem; margin-bottom:1rem;">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-gris btn-sm" onclick="toggleConfigPlantillaCC()">⚙️ Configurar Datos (C.C., Banco, NIT &amp; Firma)</button>
+          <button type="button" class="btn btn-negro btn-sm" onclick="agregarCuentaCobroExtra()">+ Nueva Cuenta (Otro Prestador)</button>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-gris btn-sm" onclick="aplicarMontoMasivoCC()">💰 Ajustar Monto Mensual ($4M)</button>
+          <button type="button" class="btn btn-gris btn-sm" onclick="exportarCuentasCobroCSV()">⬇️ Exportar CSV Anual</button>
+        </div>
+      </div>
+
+      <!-- Panel desplegable de configuración de datos y firma -->
+      <div id="cc-config-panel" style="display:none; background:var(--grisF); border:1px solid var(--grisCl); border-left:3px solid #0C4E57; padding:1.25rem; margin-bottom:1.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <strong style="font-size:0.82rem; text-transform:uppercase; letter-spacing:1px; color:#0C4E57;">Datos de la Plantilla Oficial YOSSICO (se aplican automáticamente a los 12 meses)</strong>
+          <button type="button" class="btn btn-gris btn-sm" onclick="toggleConfigPlantillaCC()">Cerrar ✕</button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.85rem;">
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Razón Social / Pagador (Deudor)</label>
+            <input type="text" id="cc-cfg-empresa" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl);" placeholder="YOSSICO">
+          </div>
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">NIT / Identificación YOSSICO</label>
+            <input type="text" id="cc-cfg-nit" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl);" placeholder="Ej. 901.XXX.XXX-X (o Por definir)">
+          </div>
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Ciudad de Emisión</label>
+            <input type="text" id="cc-cfg-ciudad" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl);" placeholder="Bogotá D.C.">
+          </div>
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Prestador de Servicios (Acreedor)</label>
+            <input type="text" id="cc-cfg-prestador" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl);" placeholder="Nicolás Cortés Vidaller">
+          </div>
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Cédula de Ciudadanía (C.C.)</label>
+            <input type="text" id="cc-cfg-cc" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl);" placeholder="Ej. 1.018.XXX.XXX">
+          </div>
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Teléfono / Correo Prestador</label>
+            <input type="text" id="cc-cfg-contacto" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl);" placeholder="+57 312 730 0661 · customerserviceyossico@gmail.com">
+          </div>
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Banco para Transferencia</label>
+            <input type="text" id="cc-cfg-banco" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl);" placeholder="Ej. Bancolombia / Davivienda / Nequi">
+          </div>
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Tipo de Cuenta</label>
+            <select id="cc-cfg-tipo-cuenta" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl); background:#fff;">
+              <option value="Cuenta de Ahorros">Cuenta de Ahorros</option>
+              <option value="Cuenta Corriente">Cuenta Corriente</option>
+              <option value="Nequi / Billetera Digital">Nequi / Billetera Digital</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Número de Cuenta</label>
+            <input type="text" id="cc-cfg-num-cuenta" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl);" placeholder="Ej. 000-000000-00">
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--grisCl); display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:end;">
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:4px;">Firma Digital de Nicolás Cortés (se estampa automáticamente en las 12 cuentas)</label>
+            <div style="border:1px dashed #94a3b8; background:#fff; max-width:420px; position:relative;">
+              <canvas id="cc-firma-canvas" width="420" height="110" style="width:100%; max-width:420px; height:110px; display:block; cursor:crosshair; touch-action:none;"></canvas>
+            </div>
+            <div style="margin-top:0.35rem; display:flex; gap:0.5rem; align-items:center;">
+              <button type="button" class="btn btn-gris btn-sm" onclick="limpiarFirmaCC()">Limpiar firma</button>
+              <span id="cc-firma-status" style="font-size:0.68rem; color:var(--grisMed);">Sin firma guardada (aparecerá línea en blanco)</span>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn btn-negro" style="background:#0C4E57; border-color:#0C4E57;" onclick="guardarConfigPlantillaCC()">💾 Guardar Plantilla &amp; Firma</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de 12 meses -->
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Consecutivo</th>
+              <th>Periodo / Prestador</th>
+              <th>Concepto</th>
+              <th style="text-align:right;">Monto (COP)</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cc-tbody">
+            <tr><td colspan="6" class="loading">Cargando cuentas de cobro...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- SUB-TAB 2: AUTORIZACIÓN DE USO DE IMAGEN (MODELOS)                -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <div id="doc-subtab-imagen" style="display:none;">
+      <!-- Generador de enlace digital para modelos -->
+      <div style="background:var(--grisF); border:1px solid var(--grisCl); border-left:3px solid #0C4E57; padding:1.25rem; margin-bottom:1.5rem;">
+        <div style="font-size:0.7rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:#0C4E57; margin-bottom:0.35rem;">1. GENERADOR DE ENLACE DIGITAL PARA MODELOS</div>
+        <p style="font-size:0.76rem; color:var(--grisMed); margin:0 0 1rem;">Configura el alcance legal y envía el enlace a la modelo por WhatsApp. Ella lo firma desde su celular y queda archivado automáticamente abajo.</p>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.8rem;">
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Nombre de la Modelo (opcional)</label>
+            <input type="text" id="img-gen-modelo" oninput="actualizarLinkUsoImagen()" placeholder="Ej. Valentina Gómez" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl);">
+          </div>
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">WhatsApp de la Modelo (opcional)</label>
+            <input type="tel" id="img-gen-wa" oninput="actualizarLinkUsoImagen()" placeholder="Ej. 3001234567" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl);">
+          </div>
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Campaña / Sesión</label>
+            <input type="text" id="img-gen-campana" oninput="actualizarLinkUsoImagen()" value="Drop 01 · Sesión Editorial Web 2027" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl);">
+          </div>
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Alcance Legal (Mínimo → Máximo)</label>
+            <select id="img-gen-alcance" onchange="actualizarLinkUsoImagen()" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl); background:#fff;">
+              <option value="minimo">Mínimo (Solo Web + Redes Orgánicas)</option>
+              <option value="estandar" selected>Estándar Recomendado (Web + Redes + Meta/Google Ads)</option>
+              <option value="maximo">Máximo / 360° (Digital + Impreso + Exterior + Internacional)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Vigencia</label>
+            <select id="img-gen-plazo" onchange="actualizarLinkUsoImagen()" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl); background:#fff;">
+              <option value="indefinido" selected>Indefinida / Perpetua (Recomendado e-commerce)</option>
+              <option value="5_anos">5 años</option>
+              <option value="2_anos">2 años</option>
+              <option value="1_ano">1 año</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Contraprestación</label>
+            <select id="img-gen-pago" onchange="actualizarLinkUsoImagen()" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl); background:#fff;">
+              <option value="remunerada" selected>Remunerada (Pago en dinero)</option>
+              <option value="canje">Canje de Prendas YOSSICO</option>
+              <option value="gratuita">Gratuita / Colaboración Editorial</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label style="font-size:0.65rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:3px;">Detalle de contraprestación (opcional, aparece en la Cláusula Sexta)</label>
+            <input type="text" id="img-gen-detalle" oninput="actualizarLinkUsoImagen()" placeholder="Ej. $400.000 COP por sesión de 4 horas / o 2 conjuntos YOSSICO a elección" style="width:100%; padding:0.5rem; border:1px solid var(--grisCl);">
+          </div>
+        </div>
+
+        <div style="margin-top:0.9rem; display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="img-gen-url-output" readonly style="flex:1; min-width:240px; padding:0.52rem 0.7rem; border:1px solid var(--grisCl); background:#fff; font-size:0.74rem; font-family:monospace; color:#0f172a;">
+          <button type="button" class="btn btn-negro btn-sm" onclick="copiarLinkUsoImagen()">📋 Copiar Enlace</button>
+          <button type="button" class="btn btn-sm" style="background:#15803d; color:#fff; border:1px solid #15803d;" onclick="enviarLinkUsoImagenWA()">💬 Enviar por WhatsApp</button>
+          <button type="button" class="btn btn-gris btn-sm" onclick="abrirLinkUsoImagen()">🔗 Abrir / Probar</button>
+        </div>
+      </div>
+
+      <!-- Repositorio de autorizaciones firmadas -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+        <div>
+          <strong style="font-size:0.82rem; text-transform:uppercase; letter-spacing:1px; color:var(--negro);">2. Repositorio de Autorizaciones Firmadas</strong>
+          <span id="img-repo-count" style="font-size:0.72rem; color:var(--grisMed); margin-left:0.5rem;">0 documentos</span>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn btn-gris btn-sm" onclick="cargarAutorizacionesImagen()">🔄 Actualizar</button>
+          <button type="button" class="btn btn-gris btn-sm" onclick="exportarAutorizacionesImagenCSV()">⬇️ Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Acta / Fecha</th>
+              <th>Modelo / Documento</th>
+              <th>Campaña</th>
+              <th>Alcance &amp; Vigencia</th>
+              <th>Contraprestación</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="img-autorizaciones-tbody">
+            <tr><td colspan="6" class="loading">Cargando autorizaciones de imagen...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE VISTA PREVIA / IMPRESIÓN / PDF PARA DOCUMENTOS YOSSICO -->
+<div id="modal-doc-preview" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.68); z-index:9999; overflow-y:auto; padding:2rem 1rem;">
+  <div style="max-width:860px; margin:0 auto; background:#fff; border-radius:6px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.35);">
+    <div style="background:#111111; color:#ffffff; padding:0.9rem 1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+      <strong id="modal-doc-preview-title" style="font-size:0.82rem; letter-spacing:1px; text-transform:uppercase;">Vista Previa Documento YOSSICO</strong>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" style="background:#0C4E57; color:#fff; border:1px solid #0C4E57;" id="modal-doc-btn-pdf" onclick="descargarPdfModalDoc()">📄 Descargar PDF</button>
+        <button type="button" class="btn btn-sm" style="background:#fff; color:#111; border:1px solid #fff;" onclick="imprimirModalDoc()">🖨️ Imprimir</button>
+        <button type="button" class="btn btn-sm" style="background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.35);" onclick="cerrarModalDocPreview()">Cerrar ✕</button>
+      </div>
+    </div>
+    <div id="modal-doc-preview-body" style="padding:2rem; background:#ffffff; color:#111111;"></div>
+  </div>
+</div>
+
 <!-- TAB EDITOR WEB (LANDING ESTILO SHOPIFY) -->
 <div id="tab-landing" class="tab-content">
   <style>
@@ -6606,6 +6865,8 @@ function cambiarTab(tab, btn) {
       (!window.todasSubs || window.todasSubs.length === 0) ? cargarSuscriptoras() : Promise.resolve(),
       (!window.todosChatLeads || window.todosChatLeads.length === 0) ? cargarChatLeads() : Promise.resolve()
     ]).then(() => cargarAuditoriaLegal());
+  } else if (tab === 'documentos') {
+    if (typeof initDocumentosYossico === 'function') initDocumentosYossico();
   } else if (tab === 'estudiantes') {
     cargarEstudiantes();
   } else if (tab === 'puntos') {
@@ -17578,6 +17839,894 @@ window.renderInventarioBodegas = function() {
   } else {
     initAdminMobile();
   }
+})();
+</script>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<!-- MÓDULO DE DOCUMENTOS YOSSICO: CUENTAS DE COBRO (12 MESES) + USO DE IMAGEN  -->
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<script>
+(function() {
+  const CC_STORAGE_KEY = 'documentos_cuentas_cobro_v1';
+  const CC_LOCAL_KEY = 'yossico_documentos_cc_v1';
+  const MESES_ES = [
+    'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+    'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+  ];
+
+  let ccState = null;
+  let ccActiveYear = '2027';
+  let autorizacionesImagenList = [];
+  let modalDocFilename = 'Documento_YOSSICO.pdf';
+  let modalDocTitle = 'Documento YOSSICO';
+  let ccSigDrawing = false;
+  let ccSigHasInk = false;
+  let ccSigInitialized = false;
+
+  // Conversor exacto de números a letras (COP)
+  function numeroALetrasCOP(num) {
+    const n = Math.round(Number(num) || 0);
+    if (n === 0) return 'CERO PESOS M/CTE';
+    const unidades = ['', 'UN', 'DOS', 'TRES', 'CUATRO', 'CINCO', 'SEIS', 'SIETE', 'OCHO', 'NUEVE'];
+    const especiales = ['DIEZ', 'ONCE', 'DOCE', 'TRECE', 'CATORCE', 'QUINCE', 'DIECISÉIS', 'DIECISIETE', 'DIECIOCHO', 'DIECINUEVE'];
+    const decenas = ['', '', 'VEINTE', 'TREINTA', 'CUARENTA', 'CINCUENTA', 'SESENTA', 'SETENTA', 'OCHENTA', 'NOVENTA'];
+    const centenas = ['', 'CIENTO', 'DOSCIENTOS', 'TRESCIENTOS', 'CUATROCIENTOS', 'QUINIENTOS', 'SEISCIENTOS', 'SETECIENTOS', 'OCHOCIENTOS', 'NOVECIENTOS'];
+
+    function menorMil(x) {
+      if (x === 0) return '';
+      if (x === 100) return 'CIEN';
+      let res = '';
+      const c = Math.floor(x / 100);
+      const r = x % 100;
+      if (c > 0) res += centenas[c] + (r > 0 ? ' ' : '');
+      if (r >= 10 && r < 20) {
+        res += especiales[r - 10];
+      } else if (r >= 21 && r <= 29) {
+        res += 'VEINTI' + unidades[r - 20];
+      } else {
+        const d = Math.floor(r / 10);
+        const u = r % 10;
+        if (d > 0) res += decenas[d] + (u > 0 ? ' Y ' : '');
+        if (u > 0) res += unidades[u];
+      }
+      return res.trim();
+    }
+
+    const millones = Math.floor(n / 1000000);
+    const miles = Math.floor((n % 1000000) / 1000);
+    const resto = n % 1000;
+    const partes = [];
+    if (millones > 0) {
+      partes.push(millones === 1 ? 'UN MILLÓN' : menorMil(millones) + ' MILLONES');
+    }
+    if (miles > 0) {
+      partes.push(miles === 1 ? 'MIL' : menorMil(miles) + ' MIL');
+    }
+    if (resto > 0) {
+      partes.push(menorMil(resto));
+    }
+    const sufijo = (millones > 0 && miles === 0 && resto === 0) ? ' DE PESOS M/CTE' : ' PESOS M/CTE';
+    return partes.join(' ').replace(/\s+/g, ' ').trim() + sufijo;
+  }
+
+  function defaultConfigCC() {
+    return {
+      empresa: 'YOSSICO',
+      nit: 'Por definir / Persona Natural Comerciante',
+      ciudad: 'Bogotá D.C.',
+      prestador: 'Nicolás Cortés Vidaller',
+      cc: '',
+      contacto: '+57 312 730 0661 · customerserviceyossico@gmail.com',
+      banco: '',
+      tipoCuenta: 'Cuenta de Ahorros',
+      numCuenta: '',
+      firmaDataUrl: ''
+    };
+  }
+
+  function generar12Meses(year, montoBase = 4000000) {
+    return MESES_ES.map((mes, idx) => {
+      const mm = String(idx + 1).padStart(2, '0');
+      const lastDay = new Date(Number(year), idx + 1, 0).getDate();
+      return {
+        id: `cc-${year}-${mm}`,
+        consecutivo: `CC-${year}-${mm}`,
+        anio: String(year),
+        mesIndex: idx,
+        periodo: `${mes} ${year}`,
+        fechaEmision: `${year}-${mm}-${String(lastDay).padStart(2, '0')}`,
+        prestador: '', // vacío = usa prestador por defecto (Nicolás Cortés)
+        ccPrestador: '',
+        concepto: `Prestación de servicios de dirección general, gestión comercial, diseño de producto, marketing y operación integral de la marca YOSSICO correspondiente al mes de ${mes} de ${year}.`,
+        monto: montoBase,
+        estado: 'pendiente', // 'borrador' | 'pendiente' | 'pagado'
+        fechaPago: '',
+        referenciaPago: ''
+      };
+    });
+  }
+
+  function ensureCCState() {
+    if (ccState) return ccState;
+    try {
+      const saved = JSON.parse(localStorage.getItem(CC_LOCAL_KEY) || 'null');
+      if (saved && saved.config && saved.years) {
+        ccState = saved;
+      }
+    } catch (_) {}
+    if (!ccState) {
+      ccState = {
+        config: defaultConfigCC(),
+        years: {
+          '2027': generar12Meses('2027', 4000000)
+        }
+      };
+    }
+    if (!ccState.years[ccActiveYear]) {
+      ccState.years[ccActiveYear] = generar12Meses(ccActiveYear, 4000000);
+    }
+    return ccState;
+  }
+
+  async function persistirCCState() {
+    const st = ensureCCState();
+    try {
+      localStorage.setItem(CC_LOCAL_KEY, JSON.stringify(st));
+    } catch (_) {}
+    try {
+      if (typeof sb !== 'undefined' && sb && typeof adminPin !== 'undefined' && adminPin) {
+        await sb.rpc('set_config', { p_clave: CC_STORAGE_KEY, p_valor: st, pin: adminPin });
+      }
+    } catch (e) {
+      console.warn('Sync Supabase CC:', e);
+    }
+  }
+
+  async function cargarCCRemoto() {
+    ensureCCState();
+    try {
+      if (typeof sb !== 'undefined' && sb) {
+        const { data, error } = await sb.rpc('get_config', { p_clave: CC_STORAGE_KEY });
+        if (!error && data && data.config && data.years) {
+          ccState = data;
+          if (!ccState.years[ccActiveYear]) {
+            ccState.years[ccActiveYear] = generar12Meses(ccActiveYear, 4000000);
+          }
+          localStorage.setItem(CC_LOCAL_KEY, JSON.stringify(ccState));
+        }
+      }
+    } catch (_) {}
+    poblarConfigInputsCC();
+    renderTablaCuentasCobro();
+  }
+
+  function poblarConfigInputsCC() {
+    const cfg = ensureCCState().config;
+    const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+    setV('cc-cfg-empresa', cfg.empresa);
+    setV('cc-cfg-nit', cfg.nit);
+    setV('cc-cfg-ciudad', cfg.ciudad);
+    setV('cc-cfg-prestador', cfg.prestador);
+    setV('cc-cfg-cc', cfg.cc);
+    setV('cc-cfg-contacto', cfg.contacto);
+    setV('cc-cfg-banco', cfg.banco);
+    setV('cc-cfg-tipo-cuenta', cfg.tipoCuenta || 'Cuenta de Ahorros');
+    setV('cc-cfg-num-cuenta', cfg.numCuenta);
+
+    const statusEl = document.getElementById('cc-firma-status');
+    if (statusEl) {
+      statusEl.textContent = cfg.firmaDataUrl
+        ? '✓ Firma digital guardada y activa en las cuentas de cobro'
+        : 'Sin firma guardada (aparecerá línea para firmar)';
+    }
+    if (cfg.firmaDataUrl) {
+      const c = document.getElementById('cc-firma-canvas');
+      if (c) {
+        const ctx = c.getContext('2d');
+        const img = new Image();
+        img.onload = () => {
+          ctx.clearRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          ccSigHasInk = true;
+        };
+        img.src = cfg.firmaDataUrl;
+      }
+    }
+  }
+
+  function initFirmaCanvasCC() {
+    if (ccSigInitialized) return;
+    const c = document.getElementById('cc-firma-canvas');
+    if (!c) return;
+    ccSigInitialized = true;
+    const ctx = c.getContext('2d');
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#111111';
+
+    const getPos = (e) => {
+      const rect = c.getBoundingClientRect();
+      const t = e.touches && e.touches[0];
+      const cx = t ? t.clientX : e.clientX;
+      const cy = t ? t.clientY : e.clientY;
+      return {
+        x: (cx - rect.left) * (c.width / rect.width),
+        y: (cy - rect.top) * (c.height / rect.height)
+      };
+    };
+    const start = (e) => {
+      e.preventDefault();
+      ccSigDrawing = true;
+      ccSigHasInk = true;
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x + 0.1, p.y + 0.1);
+      ctx.stroke();
+    };
+    const move = (e) => {
+      if (!ccSigDrawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    };
+    const end = () => { ccSigDrawing = false; ctx.closePath(); };
+
+    c.addEventListener('mousedown', start);
+    c.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', end);
+    c.addEventListener('touchstart', start, { passive: false });
+    c.addEventListener('touchmove', move, { passive: false });
+    c.addEventListener('touchend', end);
+  }
+
+  window.limpiarFirmaCC = function() {
+    const c = document.getElementById('cc-firma-canvas');
+    if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    ccSigHasInk = false;
+    ensureCCState().config.firmaDataUrl = '';
+    const statusEl = document.getElementById('cc-firma-status');
+    if (statusEl) statusEl.textContent = 'Firma borrada (haz clic en Guardar para confirmar)';
+  };
+
+  window.toggleConfigPlantillaCC = function() {
+    const p = document.getElementById('cc-config-panel');
+    if (!p) return;
+    const show = p.style.display === 'none';
+    p.style.display = show ? 'block' : 'none';
+    if (show) {
+      initFirmaCanvasCC();
+      poblarConfigInputsCC();
+    }
+  };
+
+  window.guardarConfigPlantillaCC = async function() {
+    const st = ensureCCState();
+    const g = (id) => (document.getElementById(id)?.value || '').trim();
+    st.config.empresa = g('cc-cfg-empresa') || 'YOSSICO';
+    st.config.nit = g('cc-cfg-nit');
+    st.config.ciudad = g('cc-cfg-ciudad') || 'Bogotá D.C.';
+    st.config.prestador = g('cc-cfg-prestador') || 'Nicolás Cortés Vidaller';
+    st.config.cc = g('cc-cfg-cc');
+    st.config.contacto = g('cc-cfg-contacto');
+    st.config.banco = g('cc-cfg-banco');
+    st.config.tipoCuenta = g('cc-cfg-tipo-cuenta') || 'Cuenta de Ahorros';
+    st.config.numCuenta = g('cc-cfg-num-cuenta');
+
+    const c = document.getElementById('cc-firma-canvas');
+    if (c && ccSigHasInk) {
+      st.config.firmaDataUrl = c.toDataURL('image/png');
+    }
+    await persistirCCState();
+    poblarConfigInputsCC();
+    renderTablaCuentasCobro();
+    if (typeof mostrarToast === 'function') mostrarToast('Plantilla y firma de Cuentas de Cobro guardadas ✓', 'ok');
+  };
+
+  window.cambiarAnioCuentasCobro = function(year) {
+    ccActiveYear = String(year || '2027');
+    const st = ensureCCState();
+    if (!st.years[ccActiveYear]) {
+      st.years[ccActiveYear] = generar12Meses(ccActiveYear, 4000000);
+      persistirCCState();
+    }
+    renderTablaCuentasCobro();
+  };
+
+  window.aplicarMontoMasivoCC = async function() {
+    const val = prompt(`Ingresa el nuevo valor mensual (COP) para las cuentas pendientes de ${ccActiveYear} (sin puntos ni signos):`, '4000000');
+    if (val === null) return;
+    const monto = parseInt(String(val).replace(/[^\d]/g, ''), 10);
+    if (!monto || monto < 10000) {
+      if (typeof mostrarToast === 'function') mostrarToast('Monto inválido', 'warn');
+      return;
+    }
+    const list = ensureCCState().years[ccActiveYear] || [];
+    list.forEach(it => {
+      if (it.estado !== 'pagado' && !it.esExtra) it.monto = monto;
+    });
+    await persistirCCState();
+    renderTablaCuentasCobro();
+    if (typeof mostrarToast === 'function') mostrarToast(`Monto actualizado a ${fCOP(monto)} para los meses pendientes ✓`, 'ok');
+  };
+
+  window.agregarCuentaCobroExtra = async function() {
+    const prestador = prompt('Nombre del prestador de servicios (ej. Fotógrafo, Modelo, Diseñador):', '');
+    if (!prestador || !prestador.trim()) return;
+    const ccPrestador = prompt('Cédula / Documento del prestador:', '') || '';
+    const concepto = prompt('Concepto del servicio:', 'Prestación de servicios profesionales para producción YOSSICO') || 'Prestación de servicios profesionales';
+    const montoStr = prompt('Valor a pagar en COP (sin puntos):', '500000');
+    const monto = parseInt(String(montoStr || '0').replace(/[^\d]/g, ''), 10) || 0;
+    const list = ensureCCState().years[ccActiveYear] || [];
+    const num = String(list.length + 1).padStart(2, '0');
+    const hoy = new Date().toISOString().split('T')[0];
+    list.push({
+      id: `cc-${ccActiveYear}-ext-${Date.now()}`,
+      consecutivo: `CC-${ccActiveYear}-${num}`,
+      anio: ccActiveYear,
+      periodo: `Adicional · ${hoy}`,
+      fechaEmision: hoy,
+      prestador: prestador.trim(),
+      ccPrestador: ccPrestador.trim(),
+      concepto: concepto.trim(),
+      monto,
+      estado: 'pendiente',
+      fechaPago: '',
+      referenciaPago: '',
+      esExtra: true
+    });
+    await persistirCCState();
+    renderTablaCuentasCobro();
+    if (typeof mostrarToast === 'function') mostrarToast('Cuenta de cobro adicional creada ✓', 'ok');
+  };
+
+  window.editarItemCC = async function(id) {
+    const list = ensureCCState().years[ccActiveYear] || [];
+    const it = list.find(x => x.id === id);
+    if (!it) return;
+    const nuevoMonto = prompt(`Monto (COP) para ${it.consecutivo} (${it.periodo}):`, String(it.monto));
+    if (nuevoMonto === null) return;
+    const m = parseInt(String(nuevoMonto).replace(/[^\d]/g, ''), 10);
+    if (m > 0) it.monto = m;
+    const nuevoConcepto = prompt('Concepto de la cuenta de cobro:', it.concepto);
+    if (nuevoConcepto !== null && nuevoConcepto.trim()) it.concepto = nuevoConcepto.trim();
+    const nuevaFecha = prompt('Fecha de emisión (AAAA-MM-DD):', it.fechaEmision);
+    if (nuevaFecha && /^\d{4}-\d{2}-\d{2}$/.test(nuevaFecha.trim())) it.fechaEmision = nuevaFecha.trim();
+    await persistirCCState();
+    renderTablaCuentasCobro();
+    if (typeof mostrarToast === 'function') mostrarToast(`Cuenta ${it.consecutivo} actualizada ✓`, 'ok');
+  };
+
+  window.togglePagoCC = async function(id) {
+    const list = ensureCCState().years[ccActiveYear] || [];
+    const it = list.find(x => x.id === id);
+    if (!it) return;
+    if (it.estado === 'pagado') {
+      if (!confirm(`¿Revertir ${it.consecutivo} a estado Pendiente?`)) return;
+      it.estado = 'pendiente';
+      it.fechaPago = '';
+      it.referenciaPago = '';
+    } else {
+      const ref = prompt(`Marcar ${it.consecutivo} (${fCOP(it.monto)}) como PAGADO.\nIngresa comprobante o referencia bancaria (opcional):`, it.referenciaPago || '');
+      if (ref === null) return;
+      it.estado = 'pagado';
+      it.fechaPago = new Date().toISOString().split('T')[0];
+      it.referenciaPago = ref.trim();
+    }
+    await persistirCCState();
+    renderTablaCuentasCobro();
+    if (typeof mostrarToast === 'function') mostrarToast(`Estado de ${it.consecutivo} actualizado ✓`, 'ok');
+  };
+
+  function buildCuentaCobroHTML(it) {
+    const cfg = ensureCCState().config;
+    const prestador = it.prestador || cfg.prestador || 'Nicolás Cortés Vidaller';
+    const ccPrestador = it.ccPrestador || cfg.cc || '_______________________';
+    const empresa = cfg.empresa || 'YOSSICO';
+    const nit = cfg.nit || '_______________________';
+    const ciudad = cfg.ciudad || 'Bogotá D.C.';
+    const letras = numeroALetrasCOP(it.monto);
+    const fechaFmt = it.fechaEmision ? it.fechaEmision.split('-').reverse().join('/') : new Date().toLocaleDateString('es-CO');
+    const mostrarFirma = !it.esExtra && cfg.firmaDataUrl;
+
+    return `
+      <div style="border:1.5px solid #cbd5e1; padding:30px 32px; background:#ffffff; color:#111111; font-family:'Montserrat', Arial, sans-serif; line-height:1.58;">
+        <!-- Encabezado editorial YOSSICO -->
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #0C4E57; padding-bottom:14px; margin-bottom:22px;">
+          <div>
+            <div style="font-family:'Cormorant Garamond', Georgia, serif; font-size:30px; font-weight:700; letter-spacing:5px; color:#111111; line-height:1;">YOSSICO</div>
+            <div style="font-size:10px; font-weight:700; letter-spacing:1.8px; color:#0C4E57; text-transform:uppercase; margin-top:4px;">DOCUMENTO DE COBRO POR PRESTACIÓN DE SERVICIOS</div>
+          </div>
+          <div style="text-align:right; font-size:11px; color:#334155;">
+            <div style="font-size:13px; font-weight:700; color:#111111;">CUENTA DE COBRO No. ${escHtml(it.consecutivo)}</div>
+            <div><strong>Ciudad y Fecha:</strong> ${escHtml(ciudad)}, ${escHtml(fechaFmt)}</div>
+            <div><strong>Periodo:</strong> ${escHtml(it.periodo)}</div>
+          </div>
+        </div>
+
+        <!-- Bloque Deudor -> Acreedor -->
+        <div style="text-align:center; background:#FAF9F6; border:1px solid #E5E2DC; padding:18px 20px; margin-bottom:22px;">
+          <div style="font-size:13px; font-weight:700; letter-spacing:1px; color:#111111; text-transform:uppercase;">${escHtml(empresa)}</div>
+          <div style="font-size:11px; color:#475569; margin-bottom:10px;">NIT / Identificación: ${escHtml(nit)}</div>
+          <div style="font-size:11px; font-weight:700; letter-spacing:2.5px; color:#0C4E57; text-transform:uppercase; margin:8px 0;">DEBE A:</div>
+          <div style="font-family:'Cormorant Garamond', Georgia, serif; font-size:24px; font-weight:700; color:#111111;">${escHtml(prestador)}</div>
+          <div style="font-size:11.5px; color:#334155;">C.C. ${escHtml(ccPrestador)} · ${escHtml(ciudad)}</div>
+          ${cfg.contacto && !it.esExtra ? `<div style="font-size:10.5px; color:#64748b; margin-top:2px;">${escHtml(cfg.contacto)}</div>` : ''}
+        </div>
+
+        <!-- Valor en números y letras -->
+        <div style="border:1.5px solid #111111; padding:14px 18px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <div style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#0C4E57; text-transform:uppercase;">LA SUMA DE:</div>
+            <div style="font-size:12px; font-weight:600; color:#111111; margin-top:3px;">${escHtml(letras)}</div>
+          </div>
+          <div style="font-size:22px; font-weight:700; color:#111111; font-variant-numeric:tabular-nums;">${fCOP(it.monto)} COP</div>
+        </div>
+
+        <!-- Concepto -->
+        <div style="margin-bottom:20px;">
+          <div style="font-size:10.5px; font-weight:700; letter-spacing:1.3px; color:#0C4E57; text-transform:uppercase; border-bottom:1px solid #E5E2DC; padding-bottom:4px; margin-bottom:8px;">POR CONCEPTO DE:</div>
+          <p style="font-size:12px; color:#1f2937; margin:0; text-align:justify;">${escHtml(it.concepto)}</p>
+        </div>
+
+        <!-- Datos bancarios -->
+        <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:12px 16px; margin-bottom:18px; font-size:11.5px;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:1.2px; color:#0C4E57; text-transform:uppercase; margin-bottom:5px;">DATOS PARA TRANSFERENCIA BANCARIA</div>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+            <div><strong>Banco:</strong> ${escHtml((!it.esExtra && cfg.banco) || 'Por confirmar')}</div>
+            <div><strong>Tipo:</strong> ${escHtml((!it.esExtra && cfg.tipoCuenta) || 'Cuenta de Ahorros')}</div>
+            <div><strong>Número:</strong> ${escHtml((!it.esExtra && cfg.numCuenta) || 'Por confirmar')}</div>
+          </div>
+          <div style="margin-top:4px; color:#475569; font-size:10.5px;"><strong>Titular:</strong> ${escHtml(prestador)} · C.C. ${escHtml(ccPrestador)}</div>
+        </div>
+
+        <!-- Declaración tributaria Colombia -->
+        <div style="font-size:10px; color:#475569; border-left:3px solid #cbd5e1; padding:8px 12px; margin-bottom:24px; text-align:justify;">
+          <strong>Declaración Tributaria (Art. 437 Par. 3 y Art. 383 Estatuto Tributario de Colombia):</strong> Declaro bajo la gravedad de juramento que soy persona natural no responsable del Impuesto sobre las Ventas (IVA), no obligada a expedir factura electrónica, y que los ingresos cobrados corresponden a prestación de servicios personales sin vinculación laboral ni subcontratación de más de dos (2) trabajadores, para efectos del Documento Soporte en Adquisiciones con No Obligados a Facturar (DIAN).
+        </div>
+
+        ${it.estado === 'pagado' ? `
+        <div style="background:#F0FDF4; border:1px solid #86EFAC; color:#166534; padding:8px 12px; font-size:11px; margin-bottom:20px;">
+          <strong>✓ PAGADO</strong> · Fecha de pago: ${escHtml(it.fechaPago || fechaFmt)}${it.referenciaPago ? ' · Ref/Comprobante: ' + escHtml(it.referenciaPago) : ''}
+        </div>` : ''}
+
+        <!-- Firmas -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:36px; margin-top:26px; align-items:end;">
+          <div style="text-align:center;">
+            ${mostrarFirma
+              ? `<img src="${cfg.firmaDataUrl}" alt="Firma" style="max-height:68px; max-width:210px; display:block; margin:0 auto 4px;">`
+              : `<div style="height:56px;"></div>`}
+            <div style="border-top:1px solid #111111; padding-top:6px; font-size:11px;">
+              <strong>${escHtml(prestador)}</strong><br>
+              <span style="color:#475569;">C.C. ${escHtml(ccPrestador)} · Prestador de Servicios</span>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <div style="height:56px;"></div>
+            <div style="border-top:1px solid #111111; padding-top:6px; font-size:11px;">
+              <strong>Aprobado / Recibido — ${escHtml(empresa)}</strong><br>
+              <span style="color:#475569;">Administración &amp; Finanzas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  window.verCuentaCobroModal = function(id) {
+    const list = ensureCCState().years[ccActiveYear] || [];
+    const it = list.find(x => x.id === id);
+    if (!it) return;
+    abrirModalDocPreview(
+      `Cuenta de Cobro ${it.consecutivo} — ${it.periodo}`,
+      `Cuenta_Cobro_YOSSICO_${it.consecutivo}.pdf`,
+      buildCuentaCobroHTML(it)
+    );
+  };
+
+  window.imprimirCuentaCobroDirecto = function(id) {
+    const list = ensureCCState().years[ccActiveYear] || [];
+    const it = list.find(x => x.id === id);
+    if (!it) return;
+    yossicoPrintHtmlDocument(`Cuenta_Cobro_${it.consecutivo}`, buildCuentaCobroHTML(it));
+  };
+
+  window.descargarPdfCuentaCobro = function(id) {
+    window.verCuentaCobroModal(id);
+    setTimeout(() => window.descargarPdfModalDoc(), 250);
+  };
+
+  window.exportarCuentasCobroCSV = function() {
+    const list = ensureCCState().years[ccActiveYear] || [];
+    const cfg = ensureCCState().config;
+    const cols = ['Consecutivo', 'Periodo', 'Fecha Emision', 'Prestador', 'Cedula', 'Concepto', 'Monto COP', 'Estado', 'Fecha Pago', 'Referencia'];
+    const rows = list.map(it => [
+      it.consecutivo,
+      it.periodo,
+      it.fechaEmision,
+      it.prestador || cfg.prestador,
+      it.ccPrestador || cfg.cc,
+      `"${String(it.concepto || '').replace(/"/g, '""')}"`,
+      it.monto,
+      it.estado,
+      it.fechaPago || '',
+      it.referenciaPago || ''
+    ].join(';'));
+    const csv = '\uFEFF' + [cols.join(';'), ...rows].join('\n');
+    if (typeof descargarCSV === 'function') {
+      descargarCSV(csv, `YOSSICO_Cuentas_de_Cobro_${ccActiveYear}.csv`);
+    }
+    if (typeof mostrarToast === 'function') mostrarToast(`Cuentas de cobro ${ccActiveYear} exportadas ✓`, 'ok');
+  };
+
+  function renderTablaCuentasCobro() {
+    const st = ensureCCState();
+    const list = st.years[ccActiveYear] || [];
+    const cfg = st.config;
+
+    const totalAnual = list.reduce((a, b) => a + (Number(b.monto) || 0), 0);
+    const pagadas = list.filter(x => x.estado === 'pagado');
+    const totalPagado = pagadas.reduce((a, b) => a + (Number(b.monto) || 0), 0);
+    const totalPendiente = totalAnual - totalPagado;
+
+    const setT = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+    setT('cc-kpi-anual', fCOP(totalAnual));
+    setT('cc-kpi-anual-sub', `${list.length} cuentas en ${ccActiveYear}`);
+    setT('cc-kpi-pagado', fCOP(totalPagado));
+    setT('cc-kpi-pagado-sub', `${pagadas.length} de ${list.length} pagadas`);
+    setT('cc-kpi-pendiente', fCOP(totalPendiente));
+    setT('cc-kpi-pendiente-sub', `${list.length - pagadas.length} pendientes`);
+
+    const tbody = document.getElementById('cc-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = list.map(it => {
+      const prest = it.prestador || cfg.prestador || 'Nicolás Cortés Vidaller';
+      const badge = it.estado === 'pagado'
+        ? `<span class="badge" style="background:#dcfce7;color:#166534;">✓ Pagado${it.fechaPago ? ' · ' + escHtml(it.fechaPago) : ''}</span>`
+        : `<span class="badge" style="background:#fef3c7;color:#92400e;">⏳ Pendiente</span>`;
+      return `
+        <tr>
+          <td><strong>${escHtml(it.consecutivo)}</strong><br><span style="font-size:0.65rem;color:var(--grisMed);">${escHtml(it.fechaEmision)}</span></td>
+          <td><strong>${escHtml(it.periodo)}</strong><br><span style="font-size:0.68rem;color:var(--grisMed);">${escHtml(prest)}</span></td>
+          <td style="max-width:300px; font-size:0.74rem; color:#374151;">${escHtml(it.concepto)}</td>
+          <td style="text-align:right; font-weight:700; font-variant-numeric:tabular-nums;">${fCOP(it.monto)}</td>
+          <td>${badge}</td>
+          <td>
+            <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-gris btn-sm" onclick="verCuentaCobroModal('${it.id}')" title="Ver documento">👁️ Ver</button>
+              <button type="button" class="btn btn-gris btn-sm" onclick="descargarPdfCuentaCobro('${it.id}')" title="Descargar PDF">📄 PDF</button>
+              <button type="button" class="btn btn-gris btn-sm" onclick="editarItemCC('${it.id}')" title="Editar monto o concepto">✏️</button>
+              <button type="button" class="btn btn-sm" style="background:${it.estado === 'pagado' ? '#e5e7eb' : '#0C4E57'}; color:${it.estado === 'pagado' ? '#111' : '#fff'}; border:none;" onclick="togglePagoCC('${it.id}')">${it.estado === 'pagado' ? '↩️' : '✓ Pagar'}</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // SUB-TAB 2: AUTORIZACIONES DE USO DE IMAGEN (MODELOS)
+  // ══════════════════════════════════════════════════════════════════════════
+  const ALCANCE_LABELS = {
+    minimo: 'Mínimo (Web + Redes Orgánicas)',
+    estandar: 'Estándar (Web + Redes + Ads)',
+    maximo: 'Máximo 360° (Digital + Impreso + Exterior)'
+  };
+  const PLAZO_LABELS = {
+    '1_ano': '1 año',
+    '2_anos': '2 años',
+    '5_anos': '5 años',
+    'indefinido': 'Indefinida / Perpetua'
+  };
+  const PAGO_LABELS = {
+    remunerada: 'Remunerada',
+    canje: 'Canje de Prendas',
+    gratuita: 'Gratuita / Editorial'
+  };
+
+  window.actualizarLinkUsoImagen = function() {
+    const base = window.location.protocol.startsWith('http')
+      ? `${window.location.origin}/autorizacion-imagen.html`
+      : 'https://yossico.com/autorizacion-imagen.html';
+    const qs = new URLSearchParams();
+    const g = (id) => (document.getElementById(id)?.value || '').trim();
+    if (g('img-gen-modelo')) qs.set('modelo', g('img-gen-modelo'));
+    if (g('img-gen-campana')) qs.set('campana', g('img-gen-campana'));
+    if (g('img-gen-alcance')) qs.set('alcance', g('img-gen-alcance'));
+    if (g('img-gen-plazo')) qs.set('plazo', g('img-gen-plazo'));
+    if (g('img-gen-pago')) qs.set('pago', g('img-gen-pago'));
+    if (g('img-gen-detalle')) qs.set('detalle', g('img-gen-detalle'));
+    const fullUrl = `${base}?${qs.toString()}`;
+    const out = document.getElementById('img-gen-url-output');
+    if (out) out.value = fullUrl;
+    return fullUrl;
+  };
+
+  window.copiarLinkUsoImagen = function() {
+    const url = window.actualizarLinkUsoImagen();
+    navigator.clipboard?.writeText(url).then(() => {
+      if (typeof mostrarToast === 'function') mostrarToast('Enlace de autorización copiado al portapapeles ✓', 'ok');
+    }).catch(() => {
+      prompt('Copia este enlace:', url);
+    });
+  };
+
+  window.abrirLinkUsoImagen = function() {
+    const url = window.actualizarLinkUsoImagen();
+    window.open(url, '_blank');
+  };
+
+  window.enviarLinkUsoImagenWA = function() {
+    const url = window.actualizarLinkUsoImagen();
+    const modelo = (document.getElementById('img-gen-modelo')?.value || '').trim();
+    const rawWa = (document.getElementById('img-gen-wa')?.value || '').replace(/[^\d]/g, '');
+    const waNum = rawWa ? (rawWa.startsWith('57') ? rawWa : '57' + rawWa) : '';
+    const saludo = modelo ? `Hola ${modelo}, ` : 'Hola, ';
+    const msg = `${saludo}te compartimos el documento digital de Autorización de Uso de Imagen de *YOSSICO* para nuestra sesión fotográfica. Puedes leerlo y firmarlo directamente desde tu celular aquí:\n\n${url}\n\nAl finalizar podrás descargar tu copia en PDF. ¡Muchas gracias!`;
+    const waLink = waNum
+      ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.open(waLink, '_blank');
+  };
+
+  window.cargarAutorizacionesImagen = async function() {
+    const tbody = document.getElementById('img-autorizaciones-tbody');
+    if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="loading">Sincronizando autorizaciones firmadas...</td></tr>';
+
+    const byCode = new Map();
+    const pushRec = (r) => {
+      if (!r || !r.codigo_acta) return;
+      if (!byCode.has(r.codigo_acta)) byCode.set(r.codigo_acta, r);
+    };
+
+    // 1. Intentar tabla dedicada autorizaciones_imagen
+    try {
+      if (typeof sb !== 'undefined' && sb && typeof adminPin !== 'undefined' && adminPin) {
+        const { data, error } = await sb.rpc('admin_get_autorizaciones_imagen', { pin: adminPin });
+        if (!error && Array.isArray(data)) {
+          data.forEach(pushRec);
+        }
+      }
+    } catch (_) {}
+
+    // 2. Combinar con respaldo automático guardado en chat_leads (USO_IMAGEN|)
+    try {
+      if (typeof sb !== 'undefined' && sb && typeof adminPin !== 'undefined' && adminPin) {
+        const { data: leads, error } = await sb.rpc('admin_get_chat_leads', { pin: adminPin });
+        if (!error && Array.isArray(leads)) {
+          leads.forEach(l => {
+            if (l && String(l.origen_pagina || '').startsWith('USO_IMAGEN|') && l.consentimiento_meta && l.consentimiento_meta.record) {
+              pushRec(l.consentimiento_meta.record);
+            }
+          });
+        }
+      }
+    } catch (_) {}
+
+    // 3. Combinar con respaldo local del navegador
+    try {
+      const localList = JSON.parse(localStorage.getItem('yossico_autorizaciones_imagen_local') || '[]');
+      if (Array.isArray(localList)) localList.forEach(pushRec);
+    } catch (_) {}
+
+    autorizacionesImagenList = Array.from(byCode.values()).sort((a, b) =>
+      new Date(b.created_at || 0) - new Date(a.created_at || 0)
+    );
+
+    const cnt = document.getElementById('img-repo-count');
+    if (cnt) cnt.textContent = `${autorizacionesImagenList.length} documento(s) firmado(s)`;
+
+    if (!tbody) return;
+    if (autorizacionesImagenList.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--grisMed);">Aún no hay autorizaciones firmadas. Genera un enlace arriba y envíalo a tu modelo por WhatsApp.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = autorizacionesImagenList.map((r, idx) => {
+      const fecha = r.meta_legal?.signed_at_co || (r.created_at ? new Date(r.created_at).toLocaleString('es-CO') : '');
+      return `
+        <tr>
+          <td><strong>${escHtml(r.codigo_acta)}</strong><br><span style="font-size:0.65rem;color:var(--grisMed);">${escHtml(fecha)}</span></td>
+          <td><strong>${escHtml(r.modelo_nombre)}</strong><br><span style="font-size:0.68rem;color:var(--grisMed);">${escHtml(r.tipo_documento)} ${escHtml(r.numero_documento)} · ${escHtml(r.telefono || '')}</span></td>
+          <td style="font-size:0.74rem;">${escHtml(r.campana || 'Sesión YOSSICO')}</td>
+          <td style="font-size:0.72rem;"><strong>${escHtml(ALCANCE_LABELS[r.alcance_nivel] || r.alcance_nivel)}</strong><br><span style="color:var(--grisMed);">${escHtml(PLAZO_LABELS[r.plazo] || r.plazo)}</span></td>
+          <td style="font-size:0.72rem;">${escHtml(PAGO_LABELS[r.contraprestacion_tipo] || r.contraprestacion_tipo)}${r.contraprestacion_detalle ? '<br><span style="color:var(--grisMed);">' + escHtml(r.contraprestacion_detalle) + '</span>' : ''}</td>
+          <td>
+            <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-negro btn-sm" onclick="verAutorizacionImagenModal(${idx})">👁️ Ver Firmado</button>
+              <button type="button" class="btn btn-gris btn-sm" onclick="descargarPdfAutorizacionImagen(${idx})">📄 PDF</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  };
+
+  function buildAutorizacionFirmadaHTML(rec) {
+    const fecha = rec.meta_legal?.signed_at_co || (rec.created_at ? new Date(rec.created_at).toLocaleString('es-CO') : '');
+    const alc = ALCANCE_LABELS[rec.alcance_nivel] || rec.alcance_nivel;
+    const plazo = PLAZO_LABELS[rec.plazo] || rec.plazo;
+    const pago = (PAGO_LABELS[rec.contraprestacion_tipo] || rec.contraprestacion_tipo) + (rec.contraprestacion_detalle ? ' · ' + rec.contraprestacion_detalle : '');
+
+    return `
+      <div style="border:1.5px solid #cbd5e1; padding:26px 28px; background:#ffffff; color:#111111; font-family:'Montserrat', Arial, sans-serif; line-height:1.6;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #0C4E57; padding-bottom:14px; margin-bottom:18px;">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; letter-spacing:5px;">YOSSICO</div>
+            <div style="font-size:10px; font-weight:700; letter-spacing:1.6px; color:#0C4E57; text-transform:uppercase;">ACTA OFICIAL DE AUTORIZACIÓN DE USO DE IMAGEN</div>
+          </div>
+          <div style="text-align:right; font-size:11px; color:#475569;">
+            <div><strong>Código Acta:</strong> ${escHtml(rec.codigo_acta)}</div>
+            <div><strong>Fecha Firma:</strong> ${escHtml(fecha)}</div>
+            <div><strong>Ciudad:</strong> ${escHtml(rec.ciudad || 'Bogotá D.C.')}</div>
+          </div>
+        </div>
+
+        <table style="width:100%; border-collapse:collapse; font-size:11.5px; margin-bottom:18px;">
+          <tr>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0; background:#FAF9F6; width:24%;"><strong>Modelo / Titular</strong></td>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0;">${escHtml(rec.modelo_nombre)}</td>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0; background:#FAF9F6; width:20%;"><strong>Documento</strong></td>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0;">${escHtml(rec.tipo_documento)} ${escHtml(rec.numero_documento)}</td>
+          </tr>
+          <tr>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0; background:#FAF9F6;"><strong>Correo</strong></td>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0;">${escHtml(rec.correo)}</td>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0; background:#FAF9F6;"><strong>Teléfono</strong></td>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0;">${escHtml(rec.telefono)}</td>
+          </tr>
+          <tr>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0; background:#FAF9F6;"><strong>Campaña</strong></td>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0;">${escHtml(rec.campana)}</td>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0; background:#FAF9F6;"><strong>Instagram</strong></td>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0;">${escHtml(rec.instagram || 'No registrado')}</td>
+          </tr>
+          <tr>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0; background:#FAF9F6;"><strong>Alcance</strong></td>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0;">${escHtml(alc)}</td>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0; background:#FAF9F6;"><strong>Vigencia</strong></td>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0;">${escHtml(plazo)}</td>
+          </tr>
+          <tr>
+            <td style="padding:7px 9px; border:1px solid #e2e8f0; background:#FAF9F6;"><strong>Contraprestación</strong></td>
+            <td colspan="3" style="padding:7px 9px; border:1px solid #e2e8f0;">${escHtml(pago)}</td>
+          </tr>
+          ${rec.es_menor ? `<tr>
+            <td style="padding:7px 9px; border:1px solid #f59e0b; background:#fffbeb;"><strong>Representante Legal</strong></td>
+            <td colspan="3" style="padding:7px 9px; border:1px solid #f59e0b; background:#fffbeb;">${escHtml(rec.representante_nombre)} · C.C. ${escHtml(rec.representante_documento)}</td>
+          </tr>` : ''}
+        </table>
+
+        <div style="font-size:11px; color:#334155; background:#FAF9F6; border:1px solid #E5E2DC; padding:12px 14px; margin-bottom:18px; text-align:justify;">
+          <strong>Resumen de Consentimientos Expresos Otorgados:</strong><br>
+          ✓ <strong>Uso de Imagen (Constitución Arts. 15-16 · Ley 23/1982):</strong> Autorización previa, expresa, libre e informada otorgada a YOSSICO para captación, fijación, edición, reproducción y publicación en el alcance <em>${escHtml(alc)}</em> con vigencia <em>${escHtml(plazo)}</em>.<br>
+          ✓ <strong>Habeas Data (Ley 1581/2012 · Decreto 1377/2013):</strong> Autorización expresa para el tratamiento de datos personales e imagen.<br>
+          ✓ <strong>Equivalencia Funcional (Ley 527/1999 · Decreto 2364/2012):</strong> Aceptación de validez jurídica plena de la firma electrónica manuscrita.
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; border-top:1px solid #e2e8f0; padding-top:16px; align-items:end;">
+          <div style="text-align:center;">
+            ${rec.firma_data_url ? `<img src="${rec.firma_data_url}" alt="Firma digital" style="max-height:76px; max-width:220px; display:block; margin:0 auto 6px;">` : '<div style="height:60px;"></div>'}
+            <div style="border-top:1px solid #111; padding-top:5px; font-size:11px;">
+              <strong>${escHtml(rec.modelo_nombre)}</strong><br>
+              <span style="color:#475569;">${escHtml(rec.tipo_documento)} ${escHtml(rec.numero_documento)} · LA TITULAR</span>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:20px; font-style:italic; color:#0C4E57; margin-bottom:10px;">YOSSICO Colombia</div>
+            <div style="border-top:1px solid #111; padding-top:5px; font-size:11px;">
+              <strong>Nicolás Cortés · YOSSICO</strong><br>
+              <span style="color:#475569;">LA MARCA · Bogotá D.C., Colombia</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; background:#F8FAFC; border:1px solid #E2E8F0; padding:10px 12px; font-size:9.5px; color:#475569; word-break:break-all;">
+          <strong>SELLO PROBATORIO SHA-256 (LEY 527 DE 1999):</strong><br>
+          Hash: <code>${escHtml(rec.hash_integridad)}</code><br>
+          Timestamp: ${escHtml(rec.meta_legal?.signed_at_iso || rec.created_at || '')} · Agente: ${escHtml((rec.meta_legal?.user_agent || '').slice(0, 120))}
+        </div>
+      </div>
+    `;
+  }
+
+  window.verAutorizacionImagenModal = function(idx) {
+    const rec = autorizacionesImagenList[idx];
+    if (!rec) return;
+    const safeName = String(rec.modelo_nombre || 'Modelo').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 26);
+    abrirModalDocPreview(
+      `Autorización de Imagen — ${rec.modelo_nombre} (${rec.codigo_acta})`,
+      `Autorizacion_Imagen_YOSSICO_${safeName}_${rec.codigo_acta}.pdf`,
+      buildAutorizacionFirmadaHTML(rec)
+    );
+  };
+
+  window.descargarPdfAutorizacionImagen = function(idx) {
+    window.verAutorizacionImagenModal(idx);
+    setTimeout(() => window.descargarPdfModalDoc(), 250);
+  };
+
+  window.exportarAutorizacionesImagenCSV = function() {
+    const cols = ['Codigo Acta', 'Fecha Firma', 'Modelo', 'Tipo Doc', 'Documento', 'Correo', 'Telefono', 'Ciudad', 'Campana', 'Alcance', 'Vigencia', 'Contraprestacion', 'Detalle', 'Hash SHA256'];
+    const rows = autorizacionesImagenList.map(r => [
+      r.codigo_acta,
+      r.meta_legal?.signed_at_co || r.created_at || '',
+      `"${String(r.modelo_nombre || '').replace(/"/g, '""')}"`,
+      r.tipo_documento,
+      r.numero_documento,
+      r.correo,
+      r.telefono,
+      r.ciudad || '',
+      `"${String(r.campana || '').replace(/"/g, '""')}"`,
+      r.alcance_nivel,
+      r.plazo,
+      r.contraprestacion_tipo,
+      `"${String(r.contraprestacion_detalle || '').replace(/"/g, '""')}"`,
+      r.hash_integridad
+    ].join(';'));
+    const csv = '\uFEFF' + [cols.join(';'), ...rows].join('\n');
+    if (typeof descargarCSV === 'function') {
+      descargarCSV(csv, `YOSSICO_Autorizaciones_Imagen_${new Date().toISOString().split('T')[0]}.csv`);
+    }
+    if (typeof mostrarToast === 'function') mostrarToast('Autorizaciones de imagen exportadas ✓', 'ok');
+  };
+
+  // ── Modal compartido ──
+  function abrirModalDocPreview(title, filename, html) {
+    modalDocTitle = title;
+    modalDocFilename = filename;
+    const tEl = document.getElementById('modal-doc-preview-title');
+    const bEl = document.getElementById('modal-doc-preview-body');
+    const mEl = document.getElementById('modal-doc-preview');
+    if (tEl) tEl.textContent = title;
+    if (bEl) bEl.innerHTML = html;
+    if (mEl) mEl.style.display = 'block';
+  }
+
+  window.cerrarModalDocPreview = function() {
+    const mEl = document.getElementById('modal-doc-preview');
+    if (mEl) mEl.style.display = 'none';
+  };
+
+  window.imprimirModalDoc = function() {
+    const bEl = document.getElementById('modal-doc-preview-body');
+    if (bEl && typeof yossicoPrintHtmlDocument === 'function') {
+      yossicoPrintHtmlDocument(modalDocTitle, bEl.innerHTML);
+    }
+  };
+
+  window.descargarPdfModalDoc = function() {
+    const bEl = document.getElementById('modal-doc-preview-body');
+    const btn = document.getElementById('modal-doc-btn-pdf');
+    if (bEl && typeof yossicoDownloadElementAsPDF === 'function') {
+      yossicoDownloadElementAsPDF(bEl, modalDocFilename, btn);
+    }
+  };
+
+  window.cambiarSubtabDocs = function(sub) {
+    const isCobros = sub === 'cobros';
+    const elC = document.getElementById('doc-subtab-cobros');
+    const elI = document.getElementById('doc-subtab-imagen');
+    const bC = document.getElementById('doc-subtab-btn-cobros');
+    const bI = document.getElementById('doc-subtab-btn-imagen');
+    if (elC) elC.style.display = isCobros ? 'block' : 'none';
+    if (elI) elI.style.display = isCobros ? 'none' : 'block';
+    if (bC) { bC.className = isCobros ? 'btn btn-negro btn-sm doc-subtab-btn' : 'btn btn-gris btn-sm doc-subtab-btn'; }
+    if (bI) { bI.className = !isCobros ? 'btn btn-negro btn-sm doc-subtab-btn' : 'btn btn-gris btn-sm doc-subtab-btn'; }
+    if (!isCobros) {
+      window.actualizarLinkUsoImagen();
+      window.cargarAutorizacionesImagen();
+    }
+  };
+
+  window.initDocumentosYossico = function() {
+    ensureCCState();
+    renderTablaCuentasCobro();
+    cargarCCRemoto();
+    window.actualizarLinkUsoImagen();
+  };
 })();
 </script>
 </body>
