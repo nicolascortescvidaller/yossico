@@ -971,6 +971,163 @@
         padding-top: 0;
       }
     }
+
+    /* ── Instagram Live Feed (@yossico.co) — Oculto hasta publicación ── */
+    .ig-feed {
+      background: #fafaf8;
+      border-top: 1px solid var(--border);
+      padding: 112px 56px;
+    }
+
+    .ig-feed__head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .ig-feed__eyebrow {
+      font-family: var(--font-body);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ig-feed__title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+      color: var(--black);
+      margin: 0;
+    }
+
+    .ig-feed__title em {
+      font-style: italic;
+      color: var(--gray);
+    }
+
+    .ig-feed__follow {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+      border-bottom: 1px solid var(--black);
+      padding-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.25s ease;
+    }
+
+    .ig-feed__follow:hover {
+      opacity: 0.55;
+    }
+
+    .ig-feed__grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .ig-feed__card {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #eae8e3;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .ig-feed__card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ig-feed__card:hover img {
+      transform: scale(1.05);
+    }
+
+    .ig-feed__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17, 17, 17, 0.04) 35%, rgba(17, 17, 17, 0.72) 100%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+    }
+
+    .ig-feed__card:hover .ig-feed__overlay {
+      opacity: 1;
+    }
+
+    .ig-feed__badge {
+      align-self: flex-end;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .ig-feed__caption {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 300;
+      line-height: 1.5;
+      letter-spacing: 0.2px;
+      color: rgba(255, 255, 255, 0.92);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (max-width: 1100px) {
+      .ig-feed {
+        padding: 88px 32px;
+      }
+      .ig-feed__grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ig-feed {
+        padding: 72px 20px;
+      }
+      .ig-feed__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .ig-feed__head {
+        margin-bottom: 32px;
+      }
+    }
   </style>
   <style>
     .hero__right-inner::before { display: none !important; }
@@ -2453,6 +2610,25 @@
     </div>
   </section>
 
+  <!-- ── Instagram Feed (@yossico.co) · Oculto hasta publicación ── -->
+  <section class="ig-feed" id="ig-feed" style="display: none;" aria-hidden="true" data-ig-ready="false">
+    <div class="ig-feed__head">
+      <div>
+        <div class="ig-feed__eyebrow">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>Instagram · @yossico.co</span>
+        </div>
+        <h2 class="ig-feed__title">Desde nuestro <em>Instagram.</em></h2>
+      </div>
+      <a href="https://www.instagram.com/yossico.co/" class="ig-feed__follow" target="_blank" rel="noopener">
+        Seguir a @yossico.co →
+      </a>
+    </div>
+    <div class="ig-feed__grid" id="ig-feed-grid"></div>
+  </section>
+
   <!-- ── Contacto CTA ────────────────────────────────────────── -->
   <section class="contacto-cta section--dark">
     <div class="label reveal" style="color: rgba(255,255,255,0.3); margin-bottom: 24px; display: block;">Habla con
@@ -3483,6 +3659,103 @@
         }, true);
       });
     });
+  }
+})();
+</script>
+<!-- ── YOSSICO Instagram Feed Engine (Oculto hasta publicación · Listo para live feed) ── -->
+<script>
+(function () {
+  'use strict';
+
+  /* Configuración del feed de Instagram (@yossico.co)
+     - enabled: false → permanece oculto para el público hasta subir las primeras publicaciones.
+     - feedUrl: URL JSON en vivo (Behold.so o Supabase Edge Function con Instagram Graph API).
+     - Para previsualizar el diseño en cualquier momento sin publicarlo: https://yossico.com/?preview_ig=1 */
+  const IG_CONFIG = {
+    enabled: false,
+    handle: 'yossico.co',
+    profileUrl: 'https://www.instagram.com/yossico.co/',
+    feedUrl: '', // Pegar aquí el endpoint JSON en vivo cuando haya publicaciones
+    limit: 6
+  };
+
+  const FALLBACK_POSTS = [
+    { img: 'img/oslo_black_front.webp',   caption: 'Set OSLO · Línea Essentials. Lujo silencioso en cada turno.',    url: IG_CONFIG.profileUrl },
+    { img: 'img/milan_front.webp',        caption: 'Set MILAN · Línea Signature. Cuello mao y corte estructurado.',  url: IG_CONFIG.profileUrl },
+    { img: 'img/kyoto_front.webp',        caption: 'Set KYOTO · Línea Signature. Caída palazzo impecable.',          url: IG_CONFIG.profileUrl },
+    { img: 'img/lima_teal_front.webp',    caption: 'Set LIMA · Azul Pacífico. Comodidad fluida todo el día.',        url: IG_CONFIG.profileUrl },
+    { img: 'img/bogota_navy_front.webp',  caption: 'Set BOGOTÁ · Línea Core. Tela técnica antifluido 4-way stretch.',url: IG_CONFIG.profileUrl },
+    { img: 'img/manta_vino_1.webp',       caption: 'Set MANTA · Vinotinto. Diseño depurado para la mujer en salud.', url: IG_CONFIG.profileUrl }
+  ];
+
+  const IG_ICON_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>';
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function normalizeLivePosts(raw) {
+    const arr = Array.isArray(raw) ? raw : (Array.isArray(raw && raw.posts) ? raw.posts : (Array.isArray(raw && raw.data) ? raw.data : []));
+    return arr.slice(0, IG_CONFIG.limit).map(function (item) {
+      const img = item.thumbnailUrl || item.thumbnail_url || item.mediaUrl || item.media_url || item.sizes?.medium?.mediaUrl || '';
+      const url = item.permalink || item.url || IG_CONFIG.profileUrl;
+      const caption = item.prunedCaption || item.caption || 'Ver publicación en @' + IG_CONFIG.handle;
+      return { img: img, url: url, caption: caption };
+    }).filter(function (p) { return !!p.img; });
+  }
+
+  function renderGrid(posts) {
+    const sec = document.getElementById('ig-feed');
+    const grid = document.getElementById('ig-feed-grid');
+    if (!sec || !grid || !posts || !posts.length) return;
+
+    grid.innerHTML = posts.slice(0, IG_CONFIG.limit).map(function (p) {
+      return (
+        '<a class="ig-feed__card" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="' + esc(p.caption) + '">' +
+          '<img src="' + esc(p.img) + '" alt="' + esc(p.caption) + '" loading="lazy" decoding="async">' +
+          '<div class="ig-feed__overlay">' +
+            '<span class="ig-feed__badge">' + IG_ICON_SVG + '</span>' +
+            '<span class="ig-feed__caption">' + esc(p.caption) + '</span>' +
+          '</div>' +
+        '</a>'
+      );
+    }).join('');
+
+    sec.style.display = '';
+    sec.setAttribute('aria-hidden', 'false');
+    sec.setAttribute('data-ig-ready', 'true');
+  }
+
+  async function initInstagramFeed() {
+    const previewMode = new URLSearchParams(window.location.search).get('preview_ig') === '1';
+    if (!IG_CONFIG.enabled && !previewMode) return;
+
+    if (IG_CONFIG.feedUrl) {
+      try {
+        const res = await fetch(IG_CONFIG.feedUrl, { mode: 'cors' });
+        if (res.ok) {
+          const data = await res.json();
+          const livePosts = normalizeLivePosts(data);
+          if (livePosts.length > 0) {
+            renderGrid(livePosts);
+            return;
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (previewMode) {
+      renderGrid(FALLBACK_POSTS);
+    }
+  }
+
+  window.YOSSICO_IG_FEED = { config: IG_CONFIG, render: renderGrid, init: initInstagramFeed };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initInstagramFeed);
+  } else {
+    initInstagramFeed();
   }
 })();
 </script>

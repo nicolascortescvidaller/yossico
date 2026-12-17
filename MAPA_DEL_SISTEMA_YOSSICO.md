@@ -38,6 +38,7 @@
   * Video / Slider de presentación con estética editorial de lujo silencioso.
   * Selector de colecciones y prendas destacadas.
   * Modal VIP de bienvenida (10% OFF en primera compra) con validación explícita mediante Cloudflare Turnstile.
+  * Sección editorial **Feed de Instagram (`#ig-feed`, `@yossico.co`)**: diseñada en grilla de 6 tarjetas 4:5 (lujo silencioso) y oculta por defecto (`enabled: false`) hasta publicar contenido en `@yossico.co`; previsualizable en `https://yossico.com/?preview_ig=1` y lista para conectarse en vivo vía `IG_CONFIG.feedUrl` (Instagram Graph API / Behold JSON).
   * Widget flotante de asesoría virtual (*Concierge*).
 
 * **Colección Completa ([`coleccion.html`](file:///Users/nicolascortesvidaller/yossico/web/coleccion.html)):**
