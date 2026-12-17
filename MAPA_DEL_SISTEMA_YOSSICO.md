@@ -20,8 +20,9 @@
 | **Teléfono WhatsApp Oficial** | Línea comercial y soporte | `+57 312 730 0661` |
 | **Email Administrador** | Recepción de alertas de ventas y leads | `customerserviceyossico@gmail.com` |
 | **Meta Business Portfolio** | Portafolio Comercial aislado (`Yossico`) | Business ID: `29272529245699449` |
-| **Página de Facebook Oficial** | Fanpage oficial (`Yossico`) | Page ID: `61597146534812` |
-| **Instagram Profesional** | Cuenta de Negocio (`@yossico.co`, Compras y ventas minoristas) | `@yossico.co` |
+| **Página de Facebook Oficial** | Fanpage oficial (`Yossico`, logo 1080×1080) | Page ID: `61597146534812` (`1510715392115727`) |
+| **WhatsApp Business Meta** | `+57 312 730 0661` (`Yossico`, Aprobada en portafolio oficial) | WABA ID: `1105024129185896` |
+| **Instagram Profesional** | `@yossico.co` (Negocio · conectada a Página `Yossico` y `Yossico Ads`) | IG ID: `17841477620298623` |
 | **Cuenta Publicitaria Meta** | `Yossico Ads` (COP · America/Bogota) | Ad Account ID: `1493175199337486` (conectada a Pixel) |
 | **Meta Pixel / Dataset** | `YOSSICO Pixel` (e-commerce + CAPI) | Pixel ID: `1786758519049499` |
 | **Dominio Verificado Meta** | `yossico.com` (meta-tag en `web/index.html`) | Domain ID: `4685743798324437` |
