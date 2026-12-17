@@ -740,7 +740,7 @@
           <div style="min-width:0; flex:1;">
             <div style="font-size:0.56rem; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; color:#0C4E57;" id="sidebar-profile-badge">👑 PERFIL MAESTRO</div>
             <div style="font-size:0.84rem; font-weight:700; color:var(--negro); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sidebar-profile-name">Nicolás Cortés</div>
-            <div style="font-size:0.63rem; color:var(--grisMed); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sidebar-profile-sub">Acceso Total · 70%</div>
+            <div style="font-size:0.63rem; color:var(--grisMed); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sidebar-profile-sub">Propietario 100% · Acceso Total</div>
           </div>
         </div>
         <div class="keep-2col-mobile" style="display:grid; grid-template-columns:1fr 1fr; gap:0.35rem; margin-top:0.65rem; padding-top:0.55rem; border-top:1px solid var(--grisCl);">
@@ -1810,7 +1810,7 @@ KYOTO (Azul) — Talla M × 1</textarea>
         <div style="display:flex; gap:0.5rem; border-bottom:1px solid var(--grisCl); margin-bottom:1.75rem; overflow-x:auto; padding-bottom:1px;">
           <button class="subtab-btn active" onclick="cambiarSubTabFinanzas('sub-resumen', this)">Resumen & KPIs</button>
           <button class="subtab-btn" id="btn-subtab-balance" onclick="cambiarSubTabFinanzas('sub-balance', this)" style="font-weight:700;">⚖️ Balance General</button>
-          <button class="subtab-btn" id="btn-subtab-preop" onclick="cambiarSubTabFinanzas('sub-preop', this)" style="font-weight:700; color:#0C4E57;">🏛️ Pre-Operacionales & Retorno Socio (30%)</button>
+          <button class="subtab-btn" id="btn-subtab-preop" onclick="cambiarSubTabFinanzas('sub-preop', this)" style="font-weight:700; color:#0C4E57;">🏛️ Retornos de Inversión ($40M) &amp; Pre-Op</button>
           <button class="subtab-btn" onclick="cambiarSubTabFinanzas('sub-unit', this)">Unit Economics</button>
           <button class="subtab-btn" onclick="cambiarSubTabFinanzas('sub-opex', this)">Gastos Operativos (OPEX)</button>
           <button class="subtab-btn" onclick="cambiarSubTabFinanzas('sub-simulador', this)">Simulador & Reparto</button>
@@ -1857,20 +1857,20 @@ KYOTO (Azul) — Talla M × 1</textarea>
           </div>
         </div>
 
-        <!-- ESTRUCTURA DE CAPITAL: INVERSIÓN BASE ($40M) VS. PRE-OPERACIONALES ($20.15M) Y RETORNO DEL SOCIO (30%) -->
+        <!-- ESTRUCTURA DE CAPITAL: PROPIEDAD 100% NICOLÁS + PLAN DE RETORNOS ($20M FELIPE P1 + $20M GERARDO P2) -->
         <div style="background:linear-gradient(135deg, #0d1f22 0%, #132f35 100%); color:#fff; border-radius:10px; padding:1.35rem 1.5rem; margin-bottom:1.75rem; border:1px solid #1f4e58; box-shadow:0 10px 28px rgba(12,78,87,0.16);">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.8rem; margin-bottom:1.1rem; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:0.9rem;">
             <div>
               <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                <span style="background:#14b8a6; color:#042f2e; font-size:0.6rem; font-weight:800; padding:2px 8px; border-radius:99px; letter-spacing:1px; text-transform:uppercase;">ESTRUCTURA SOCIETARIA 70% / 30%</span>
-                <span style="font-size:0.68rem; color:#99f6e4; letter-spacing:1.2px; text-transform:uppercase; font-weight:600;">Separación de Bolsas de Inversión · Actualizado 27/04/2026</span>
+                <span style="background:#14b8a6; color:#042f2e; font-size:0.6rem; font-weight:800; padding:2px 8px; border-radius:99px; letter-spacing:1px; text-transform:uppercase;">PROPIEDAD 100% NICOLÁS CORTÉS</span>
+                <span style="font-size:0.68rem; color:#99f6e4; letter-spacing:1.2px; text-transform:uppercase; font-weight:600;">Plan de Retorno de Inversión ($40.000.000 COP)</span>
               </div>
-              <div style="font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:600; margin-top:0.25rem;">Gastos Pre-Operacionales Aportados 100% por Nicolás & Retorno del Socio (30%)</div>
-              <div style="font-size:0.74rem; color:#cbd5e1; margin-top:0.15rem;">Independientes de los <strong>$40.000.000 COP</strong> de inversión operativa/inventario. El socio adquiere el <strong>30%</strong> de la compañía y debe retornar el <strong>30%</strong> de estos gastos pre-operacionales a Nicolás.</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:600; margin-top:0.25rem;">Propietario Único (100%) &amp; Retorno Priorizado de Capital</div>
+              <div style="font-size:0.74rem; color:#cbd5e1; margin-top:0.15rem;">Nicolás Cortés es propietario del <strong>100% de YOSSICO</strong>. El fondo de <strong>$40.000.000 COP</strong> se retorna en orden de prioridad: <strong>1° Felipe ($20M)</strong> y <strong>2° Gerardo ($20M)</strong>.</div>
             </div>
             <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.45rem;">
               <button type="button" onclick="cambiarSubTabFinanzas('sub-preop', document.getElementById('btn-subtab-preop'))" style="background:#ffffff; color:#0f172a; border:none; padding:0.48rem 0.95rem; border-radius:6px; font-size:0.72rem; font-weight:700; cursor:pointer; font-family:inherit; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
-                🏛️ Ver Desglose & Liquidación Socio →
+                🏛️ Gestionar Retornos &amp; Abonos →
               </button>
               <label style="display:flex; align-items:center; gap:0.4rem; font-size:0.68rem; color:#cbd5e1; cursor:pointer;">
                 <input type="checkbox" id="chk-incluir-preop-finanzas" onchange="toggleIncluirPreopEnRentabilidad(this.checked)" style="accent-color:#14b8a6;">
@@ -1880,26 +1880,26 @@ KYOTO (Azul) — Talla M × 1</textarea>
           </div>
 
           <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:0.85rem;">
-            <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:0.9rem 1rem;">
-              <div style="font-size:0.62rem; color:#cbd5e1; text-transform:uppercase; letter-spacing:1px; font-weight:600;">1. Inversión Asociada (Fondo Base)</div>
-              <div style="font-size:1.35rem; font-weight:700; font-family:'Cormorant Garamond',serif; color:#ffffff; margin-top:0.2rem; font-variant-numeric:tabular-nums;" id="res-preop-fondo40">$40.000.000</div>
-              <div style="font-size:0.66rem; color:#cbd5e1; margin-top:0.2rem;">Bolsa independiente de lote / operación</div>
+            <div style="background:#ffffff; color:#0f172a; border:2px solid #f59e0b; border-radius:8px; padding:0.9rem 1rem; box-shadow:0 4px 14px rgba(0,0,0,0.18);">
+              <div style="font-size:0.62rem; color:#b45309; text-transform:uppercase; letter-spacing:1px; font-weight:800;">1. Prioridad 1 · Retorno Felipe</div>
+              <div style="font-size:1.4rem; font-weight:700; font-family:'Cormorant Garamond',serif; color:#0f172a; margin-top:0.2rem; font-variant-numeric:tabular-nums;" id="res-ret-felipe-saldo">$20.000.000</div>
+              <div style="font-size:0.66rem; color:#475569; margin-top:0.2rem;" id="res-ret-felipe-sub">Abonado: $0 de $20.000.000 (0%)</div>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.22); border-radius:8px; padding:0.9rem 1rem;">
+              <div style="font-size:0.62rem; color:#99f6e4; text-transform:uppercase; letter-spacing:1px; font-weight:700;">2. Prioridad 2 · Retorno Gerardo</div>
+              <div style="font-size:1.4rem; font-weight:700; font-family:'Cormorant Garamond',serif; color:#ffffff; margin-top:0.2rem; font-variant-numeric:tabular-nums;" id="res-ret-gerardo-saldo">$20.000.000</div>
+              <div style="font-size:0.66rem; color:#cbd5e1; margin-top:0.2rem;" id="res-ret-gerardo-sub">Abonado: $0 de $20.000.000 (0%)</div>
             </div>
 
             <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:0.9rem 1rem;">
-              <div style="font-size:0.62rem; color:#99f6e4; text-transform:uppercase; letter-spacing:1px; font-weight:600;">2. Total Pre-Operacional (100% Nico)</div>
+              <div style="font-size:0.62rem; color:#cbd5e1; text-transform:uppercase; letter-spacing:1px; font-weight:600;">3. Pre-Operacionales (100% Nico)</div>
               <div style="font-size:1.35rem; font-weight:700; font-family:'Cormorant Garamond',serif; color:#ffffff; margin-top:0.2rem; font-variant-numeric:tabular-nums;" id="res-preop-total">$20.156.100</div>
-              <div style="font-size:0.66rem; color:#e2e8f0; margin-top:0.2rem;">70% cuota Nico: <strong id="res-preop-cuota-nico" style="color:#fff;">$14.109.270</strong></div>
-            </div>
-
-            <div style="background:#ffffff; color:#0f172a; border:2px solid #14b8a6; border-radius:8px; padding:0.9rem 1rem; box-shadow:0 4px 14px rgba(0,0,0,0.18);">
-              <div style="font-size:0.62rem; color:#0C4E57; text-transform:uppercase; letter-spacing:1px; font-weight:800;">3. Retorno del Socio (30% → Nicolás)</div>
-              <div style="font-size:1.45rem; font-weight:700; font-family:'Cormorant Garamond',serif; color:#0f172a; margin-top:0.2rem; font-variant-numeric:tabular-nums;" id="res-preop-retorno-socio">$6.046.830</div>
-              <div style="font-size:0.66rem; color:#334155; margin-top:0.2rem;">Pendiente por retornar: <strong id="res-preop-saldo-socio" style="color:#0C4E57;">$6.046.830</strong></div>
+              <div style="font-size:0.66rem; color:#e2e8f0; margin-top:0.2rem;">Inversión directa 100% propietario</div>
             </div>
 
             <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:0.9rem 1rem;">
-              <div style="font-size:0.62rem; color:#cbd5e1; text-transform:uppercase; letter-spacing:1px; font-weight:600;">4. Capital Total Consolidado + SaaS</div>
+              <div style="font-size:0.62rem; color:#cbd5e1; text-transform:uppercase; letter-spacing:1px; font-weight:600;">4. Capital Total + OPEX Tech</div>
               <div style="font-size:1.35rem; font-weight:700; font-family:'Cormorant Garamond',serif; color:#5eead4; margin-top:0.2rem; font-variant-numeric:tabular-nums;" id="res-preop-consolidado">$60.156.100</div>
               <div style="font-size:0.66rem; color:#e2e8f0; margin-top:0.2rem;">OPEX Fijo Tech: <strong id="res-preop-usd-mes" style="color:#fff;">$99 USD/mes</strong> ($1.188/año)</div>
             </div>
@@ -2264,108 +2264,143 @@ KYOTO (Azul) — Talla M × 1</textarea>
     }
   </style>
 
-  <!-- MÓDULO DE GASTOS PRE-OPERACIONALES ($20.156.100) Y RETORNO SOCIETARIO DEL 30% ($6.046.830) -->
+  <!-- MÓDULO DE RETORNOS DE INVERSIÓN ($40M: FELIPE P1 + GERARDO P2) & GASTOS PRE-OPERACIONALES (100% NICOLÁS) -->
   <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
     <div>
       <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.25rem;">
-        <span style="background:#0C4E57; color:#ffffff; font-size:0.62rem; font-weight:700; padding:3px 10px; border-radius:99px; letter-spacing:1px; text-transform:uppercase;">APORTADOS 100% POR NICOLÁS · INDEPENDIENTES DE LOS $40.000.000</span>
-        <span style="font-size:0.7rem; color:var(--grisMed); font-weight:600;">Actualizado: 27/04/2026</span>
+        <span style="background:#0C4E57; color:#ffffff; font-size:0.62rem; font-weight:700; padding:3px 10px; border-radius:99px; letter-spacing:1px; text-transform:uppercase;">PROPIEDAD 100% NICOLÁS CORTÉS · PLAN DE RETORNOS ($40.000.000)</span>
       </div>
-      <div class="section-title" style="margin:0; font-size:1.2rem; font-family:'Cormorant Garamond',serif; color:var(--negro);">Gastos Pre-Operacionales (Una sola vez) & Liquidación Retorno del Socio (30%)</div>
+      <div class="section-title" style="margin:0; font-size:1.25rem; font-family:'Cormorant Garamond',serif; color:var(--negro);">Retornos de Inversión ($20M Felipe · $20M Gerardo) &amp; Pre-Operacionales</div>
       <div style="font-size:0.78rem; color:var(--grisMed); margin-top:0.25rem; max-width:920px; line-height:1.5;">
-        Estos gastos de constitución, activos fijos, marca, plataforma web y muestras (<strong style="color:var(--negro);">$20.156.100 COP</strong>) son totalmente independientes del presupuesto de <strong style="color:var(--negro);">$40.000.000 COP</strong> y fueron asumidos en un <strong style="color:var(--negro);">100% por Nicolás</strong>. Dado que el socio adquiere el <strong style="color:var(--negro);">30% de la compañía</strong>, debe realizar un retorno directo a Nicolás equivalente al <strong style="color:var(--negro);">30% ($6.046.830 COP)</strong>.
+        <strong style="color:var(--negro);">Nicolás Cortés</strong> es propietario único del <strong style="color:var(--negro);">100% de YOSSICO</strong>. Se organizan los dos retornos de capital aportado al fondo inicial (<strong style="color:var(--negro);">$40.000.000 COP</strong>) en estricto orden de prioridad: <strong style="color:#b45309;">1° Felipe ($20.000.000)</strong> y <strong style="color:#0C4E57;">2° Gerardo ($20.000.000)</strong>. Los gastos pre-operacionales (<strong style="color:var(--negro);">$20.156.100</strong>) y OPEX mensual son <strong style="color:var(--negro);">100% YOSSICO / Nicolás</strong>.
       </div>
     </div>
     <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-      <button type="button" class="btn btn-negro btn-sm" onclick="imprimirEstadoCuentaPreopSocio()" style="background:#0C4E57; border-color:#0C4E57; color:#ffffff;">📄 Imprimir / PDF Estado de Cuenta Socio</button>
+      <button type="button" class="btn btn-negro btn-sm" onclick="imprimirEstadoCuentaPreopSocio()" style="background:#0C4E57; border-color:#0C4E57; color:#ffffff;">📄 Imprimir / PDF Plan de Retornos</button>
       <button type="button" class="btn btn-gris btn-sm" onclick="exportarPreoperacionalesCSV()">⬇ Exportar Excel / CSV</button>
-      <button type="button" class="btn btn-gris btn-sm" onclick="restaurarPreoperacionalesOficiales()" title="Restaurar los valores oficiales de la tabla del 27/04/2026">↺ Restaurar Tabla Base</button>
+      <button type="button" class="btn btn-gris btn-sm" onclick="restaurarPreoperacionalesOficiales()" title="Restaurar los valores base de Gastos Pre-Operacionales">↺ Restaurar Tabla Base</button>
     </div>
   </div>
 
-  <!-- 4 KPIs de Liquidación Societaria Pre-Operacional (Alto Contraste Editorial) -->
+  <!-- 4 KPIs Consolidados: Propiedad 100% Nicolás & Retornos de Capital -->
   <div class="resumen-grid" style="grid-template-columns:repeat(4, 1fr); margin-bottom:1.5rem;">
     <div class="resumen-card hover-module" style="background:var(--blanco); border-left:4px solid var(--negro);">
-      <div class="rlabel">1. Total Gastos Pre-Operacionales</div>
-      <div class="rvalor" id="preop-kpi-total" style="font-variant-numeric:tabular-nums;">$20.156.100</div>
-      <div class="rsub">Pagados 100% por Nicolás (Fuera de los $40M)</div>
+      <div class="rlabel">1. Capital Total a Retornar</div>
+      <div class="rvalor" id="ret-kpi-total-pend" style="font-variant-numeric:tabular-nums;">$40.000.000</div>
+      <div class="rsub" id="ret-kpi-total-sub">Abonado: $0 de $40.000.000 (0%)</div>
     </div>
-    <div class="resumen-card hover-module" style="background:var(--blanco); border-left:4px solid #334155;">
-      <div class="rlabel">2. Cuota Patrimonial Nicolás (70%)</div>
-      <div class="rvalor" id="preop-kpi-nico70" style="font-variant-numeric:tabular-nums;">$14.109.270</div>
-      <div class="rsub">70% correspondiente a su participación</div>
+    <div class="resumen-card hover-module" style="background:#fffbeb; border:1px solid #fde68a; border-left:5px solid #d97706;">
+      <div class="rlabel" style="color:#b45309; font-weight:700;">2. Prioridad 1 · Saldo Felipe</div>
+      <div class="rvalor" id="ret-kpi-felipe-saldo" style="color:#b45309; font-variant-numeric:tabular-nums;">$20.000.000</div>
+      <div class="rsub" id="ret-kpi-felipe-sub" style="color:#92400e;">Abonado: $0 de $20.000.000 (0%)</div>
     </div>
     <div class="resumen-card hover-module" style="background:#0C4E57 !important; color:#ffffff !important; border:1px solid #0C4E57 !important; border-left:5px solid #14b8a6 !important;">
-      <div class="rlabel" style="color:#ccfbf1 !important; font-weight:700;">3. Retorno Socio → Nicolás (30%)</div>
-      <div class="rvalor" id="preop-kpi-socio30" style="color:#ffffff !important; font-weight:600; font-variant-numeric:tabular-nums;">$6.046.830</div>
-      <div class="rsub" style="color:#e2e8f0 !important; font-weight:500;">30% por adquisición de la compañía</div>
+      <div class="rlabel" style="color:#ccfbf1 !important; font-weight:700;">3. Prioridad 2 · Saldo Gerardo</div>
+      <div class="rvalor" id="ret-kpi-gerardo-saldo" style="color:#ffffff !important; font-weight:600; font-variant-numeric:tabular-nums;">$20.000.000</div>
+      <div class="rsub" id="ret-kpi-gerardo-sub" style="color:#e2e8f0 !important; font-weight:500;">Abonado: $0 de $20.000.000 (0%)</div>
     </div>
-    <div class="resumen-card hover-module" style="background:var(--blanco); border-left:4px solid var(--rojo);">
-      <div class="rlabel" id="preop-kpi-saldo-lbl">4. Saldo Pendiente del Socio</div>
-      <div class="rvalor" id="preop-kpi-saldo" style="color:var(--rojo); font-variant-numeric:tabular-nums;">$6.046.830</div>
-      <div class="rsub" id="preop-kpi-abonado-sub">Abonado a hoy: $0 (0%)</div>
+    <div class="resumen-card hover-module" style="background:var(--blanco); border-left:4px solid #334155;">
+      <div class="rlabel">4. Pre-Operacionales (100% Nico)</div>
+      <div class="rvalor" id="preop-kpi-total" style="font-variant-numeric:tabular-nums;">$20.156.100</div>
+      <div class="rsub">Asumidos 100% por Nicolás (Dueño único)</div>
     </div>
   </div>
 
-  <!-- Bloque Comparativo de Bolsas de Inversión + Control de Abonos del Socio -->
-  <div style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:1.25rem; margin-bottom:1.75rem;">
-    <!-- Tarjeta Izquierda: Separación Financiera de Bolsas ($40M vs $20.15M) -->
-    <div style="background:var(--blanco); border:1px solid var(--grisCl); border-radius:8px; padding:1.25rem;">
-      <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; color:var(--negro); margin-bottom:0.85rem;">🏛️ Separación Contable de Bolsas de Capital en YOSSICO</div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.85rem; margin-bottom:0.9rem;">
-        <div style="background:var(--grisF); border:1px solid var(--grisCl); border-radius:6px; padding:0.9rem;">
-          <div style="font-size:0.63rem; color:var(--grisMed); text-transform:uppercase; font-weight:700; letter-spacing:0.8px;">Bolsa 1 · Inversión Asociada / Operación</div>
-          <div style="font-size:1.35rem; font-weight:700; color:var(--negro); margin-top:0.25rem; font-variant-numeric:tabular-nums;">$40.000.000</div>
-          <div style="font-size:0.7rem; color:var(--grisMed); margin-top:0.25rem; line-height:1.45;">Capital destinado a producción de inventario, lote e inversión operativa asociada.</div>
-        </div>
-        <div style="background:var(--grisF); border:1.5px solid #0C4E57; border-radius:6px; padding:0.9rem;">
-          <div style="font-size:0.63rem; color:#0C4E57; text-transform:uppercase; font-weight:700; letter-spacing:0.8px;">Bolsa 2 · Pre-Operacionales (100% Nico)</div>
-          <div style="font-size:1.35rem; font-weight:700; color:var(--negro); margin-top:0.25rem; font-variant-numeric:tabular-nums;" id="preop-box2-total">$20.156.100</div>
-          <div style="font-size:0.7rem; color:var(--grisMed); margin-top:0.25rem; line-height:1.45;">Activos fijos, marca, web, muestras y cámara de comercio pagados 100% por Nicolás.</div>
-        </div>
-      </div>
-      <div style="background:#111111; color:#ffffff; border-radius:6px; padding:0.75rem 1rem; font-size:0.75rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-        <span><strong>Inversión Total Consolidada (Bolsa 1 + Bolsa 2):</strong></span>
-        <strong style="font-size:1.05rem; color:#5eead4; font-variant-numeric:tabular-nums;" id="preop-consolidado-total">$60.156.100 COP</strong>
-      </div>
-    </div>
-
-    <!-- Tarjeta Derecha: Control de Pago / Retorno del 30% del Socio a Nicolás (Alto Contraste) -->
-    <div style="background:var(--blanco); border:1.5px solid #0C4E57; border-radius:8px; padding:1.25rem; display:flex; flex-direction:column; justify-content:space-between;">
+  <!-- DOS TARJETAS INTERACTIVAS DE CONTROL DE RETORNOS: PRIORIDAD 1 (FELIPE $20M) Y PRIORIDAD 2 (GERARDO $20M) -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-bottom:1.75rem;">
+    <!-- PRIORIDAD 1: RETORNO FELIPE ($20.000.000) -->
+    <div style="background:var(--blanco); border:2px solid #d97706; border-radius:10px; padding:1.25rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem;">
       <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.65rem;">
-          <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--negro);">🤝 Control de Retorno del Socio (30% → Nicolás)</span>
-          <span id="preop-badge-estado-socio" style="background:#0C4E57; color:#ffffff; font-size:0.62rem; font-weight:700; padding:3px 9px; border-radius:99px; letter-spacing:0.5px;">PENDIENTE DE RETORNO</span>
-        </div>
-        <div style="font-size:0.74rem; color:var(--grisMed); line-height:1.5; margin-bottom:0.9rem;">
-          Registra aquí los abonos que realice el socio a Nicolás para cubrir su <strong style="color:var(--negro);">30% (<span id="preop-txt-deuda-socio">$6.046.830</span>)</strong>, o descuéntalo automáticamente de su 30% de utilidades en el Simulador de Reparto.
-        </div>
-        <div style="display:grid; grid-template-columns:1fr auto; gap:0.65rem; align-items:end; margin-bottom:0.85rem;">
-          <div class="preop-field">
-            <label for="preop-abono-socio-input">Monto Abonado por el Socio (COP)</label>
-            <input type="number" id="preop-abono-socio-input" value="0" min="0" step="100000" oninput="guardarAbonoPreopSocio(this.value)">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.55rem;">
+          <div style="display:flex; align-items:center; gap:0.45rem;">
+            <span style="background:#d97706; color:#ffffff; font-size:0.62rem; font-weight:800; padding:3px 9px; border-radius:99px; letter-spacing:0.8px;">PRIORIDAD 1</span>
+            <strong style="font-size:0.9rem; color:var(--negro);">Retorno de Inversión — Felipe</strong>
           </div>
-          <button type="button" class="btn btn-negro preop-submit-btn" onclick="marcarRetornoSocioPagadoTotal()" style="background:#0C4E57;">✓ Marcar 100% Pagado</button>
+          <span id="ret-badge-felipe" style="background:#fef3c7; color:#92400e; font-size:0.62rem; font-weight:700; padding:3px 9px; border-radius:99px;">PENDIENTE $20.000.000</span>
         </div>
+        <div style="font-size:0.74rem; color:var(--grisMed); line-height:1.45; margin-bottom:0.85rem;">
+          Meta de retorno prioritario: <strong style="color:var(--negro);">$20.000.000 COP</strong>. Registra cada abono realizado (se descuenta automáticamente del pasivo en el Balance General).
+        </div>
+
+        <div style="width:100%; height:10px; background:#fef3c7; border-radius:99px; overflow:hidden; margin-bottom:0.4rem;">
+          <div id="ret-bar-felipe" style="width:0%; height:100%; background:#d97706; transition:width 0.3s;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--negro); font-weight:700; margin-bottom:0.9rem; font-variant-numeric:tabular-nums;">
+          <span id="ret-prog-felipe">0% devuelto ($0)</span>
+          <span>Saldo: <strong id="ret-saldo-txt-felipe" style="color:#b45309;">$20.000.000</strong></span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:0.5rem; align-items:end; background:var(--grisF); padding:0.75rem; border-radius:8px; border:1px solid var(--grisCl);">
+          <div class="preop-field">
+            <label for="ret-abono-monto-felipe">Monto Abono (COP)</label>
+            <input type="number" id="ret-abono-monto-felipe" placeholder="Ej: 2000000" min="0" step="100000">
+          </div>
+          <div class="preop-field">
+            <label for="ret-abono-nota-felipe">Nota / Comprobante</label>
+            <input type="text" id="ret-abono-nota-felipe" placeholder="Ej: Transferencia Bancolombia">
+          </div>
+          <button type="button" class="btn btn-negro preop-submit-btn" onclick="registrarAbonoRetorno('felipe')" style="background:#d97706; border-color:#d97706;">+ Abonar</button>
+        </div>
+
+        <div id="ret-hist-felipe" style="margin-top:0.75rem; max-height:150px; overflow-y:auto;"></div>
       </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--grisCl); padding-top:0.65rem;">
+        <span style="font-size:0.68rem; color:var(--grisMed);">Meta total: <strong>$20.000.000 COP</strong></span>
+        <button type="button" class="btn btn-gris btn-sm" onclick="marcarRetornoInversionSaldado('felipe')" style="font-size:0.66rem;">✓ Marcar 100% Saldado</button>
+      </div>
+    </div>
+
+    <!-- PRIORIDAD 2: RETORNO GERARDO ($20.000.000) -->
+    <div style="background:var(--blanco); border:2px solid #0C4E57; border-radius:10px; padding:1.25rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem;">
       <div>
-        <div style="width:100%; height:8px; background:var(--grisCl); border-radius:99px; overflow:hidden; margin-bottom:0.4rem;">
-          <div id="preop-barra-abono-socio" style="width:0%; height:100%; background:#0C4E57; transition:width 0.3s;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.55rem;">
+          <div style="display:flex; align-items:center; gap:0.45rem;">
+            <span style="background:#0C4E57; color:#ffffff; font-size:0.62rem; font-weight:800; padding:3px 9px; border-radius:99px; letter-spacing:0.8px;">PRIORIDAD 2</span>
+            <strong style="font-size:0.9rem; color:var(--negro);">Retorno de Inversión — Gerardo</strong>
+          </div>
+          <span id="ret-badge-gerardo" style="background:#ccfbf1; color:#0C4E57; font-size:0.62rem; font-weight:700; padding:3px 9px; border-radius:99px;">PENDIENTE $20.000.000</span>
         </div>
-        <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--negro); font-weight:600; font-variant-numeric:tabular-nums;">
-          <span id="preop-progreso-abono-txt">0% retornado a Nicolás</span>
-          <span>Meta 30%: <strong id="preop-meta-abono-txt">$6.046.830</strong></span>
+        <div style="font-size:0.74rem; color:var(--grisMed); line-height:1.45; margin-bottom:0.85rem;">
+          Meta de retorno secundario (después de cubrir Prioridad 1): <strong style="color:var(--negro);">$20.000.000 COP</strong>. Registra cada abono y consulta el saldo restante en tiempo real.
         </div>
+
+        <div style="width:100%; height:10px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin-bottom:0.4rem;">
+          <div id="ret-bar-gerardo" style="width:0%; height:100%; background:#0C4E57; transition:width 0.3s;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--negro); font-weight:700; margin-bottom:0.9rem; font-variant-numeric:tabular-nums;">
+          <span id="ret-prog-gerardo">0% devuelto ($0)</span>
+          <span>Saldo: <strong id="ret-saldo-txt-gerardo" style="color:#0C4E57;">$20.000.000</strong></span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:0.5rem; align-items:end; background:var(--grisF); padding:0.75rem; border-radius:8px; border:1px solid var(--grisCl);">
+          <div class="preop-field">
+            <label for="ret-abono-monto-gerardo">Monto Abono (COP)</label>
+            <input type="number" id="ret-abono-monto-gerardo" placeholder="Ej: 2000000" min="0" step="100000">
+          </div>
+          <div class="preop-field">
+            <label for="ret-abono-nota-gerardo">Nota / Comprobante</label>
+            <input type="text" id="ret-abono-nota-gerardo" placeholder="Ej: Transferencia / Abono #1">
+          </div>
+          <button type="button" class="btn btn-negro preop-submit-btn" onclick="registrarAbonoRetorno('gerardo')" style="background:#0C4E57; border-color:#0C4E57;">+ Abonar</button>
+        </div>
+
+        <div id="ret-hist-gerardo" style="margin-top:0.75rem; max-height:150px; overflow-y:auto;"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--grisCl); padding-top:0.65rem;">
+        <span style="font-size:0.68rem; color:var(--grisMed);">Meta total: <strong>$20.000.000 COP</strong></span>
+        <button type="button" class="btn btn-gris btn-sm" onclick="marcarRetornoInversionSaldado('gerardo')" style="font-size:0.66rem;">✓ Marcar 100% Saldado</button>
       </div>
     </div>
   </div>
 
-  <!-- TABLA 1: GASTOS PRE-OPERACIONALES (UNA SOLA VEZ) -->
+  <!-- TABLA 1: GASTOS PRE-OPERACIONALES (UNA SOLA VEZ · 100% NICOLÁS) -->
   <div style="background:var(--blanco); border:1px solid var(--grisCl); border-radius:8px; padding:1.25rem; margin-bottom:1.75rem;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
       <div>
-        <div class="section-title" style="margin:0; font-size:1rem; color:var(--negro);">1. Detalle de Gastos Pre-Operacionales (Una sola vez)</div>
-        <div style="font-size:0.74rem; color:var(--grisMed); margin-top:0.2rem;">Agrega nuevos ítems abajo, registra directamente en la columna <strong>«Aporte Socio (COP)»</strong> lo que Felipe haya aportado por ítem (se suma automáticamente al total retornado arriba), o pulsa <strong>«✏️ Editar»</strong> para modificar cualquier fila.</div>
+        <div class="section-title" style="margin:0; font-size:1rem; color:var(--negro);">1. Detalle de Gastos Pre-Operacionales (100% Nicolás Cortés)</div>
+        <div style="font-size:0.74rem; color:var(--grisMed); margin-top:0.2rem;">Gastos de constitución, activos fijos, marca, plataforma web y muestras asumidos <strong>100% por Nicolás</strong> (independientes de los $40.000.000 de capital a retornar). Pulsa <strong>«✏️ Editar»</strong> para modificar cualquier fila.</div>
       </div>
     </div>
 
@@ -2406,15 +2441,12 @@ KYOTO (Azul) — Talla M × 1</textarea>
       <table class="preop-table">
         <thead>
           <tr>
-            <th style="width:13%;">Categoría</th>
-            <th style="width:17%;">Descripción</th>
-            <th style="width:11%;">Aportante</th>
-            <th class="col-money" style="width:11%;">Monto (COP)</th>
-            <th class="col-money" style="width:11%;">70% Nicolás</th>
-            <th class="col-money th-socio30" style="width:12%;">30% Socio → Nico</th>
-            <th class="col-money" style="width:13%; background:#e5e3e0; color:#111111;">Aporte Socio (COP)</th>
-            <th style="text-align:center; width:9%;">Estado</th>
-            <th style="text-align:right; width:95px;">Acciones</th>
+            <th style="width:17%;">Categoría</th>
+            <th style="width:28%;">Descripción</th>
+            <th style="width:15%;">Propietario</th>
+            <th class="col-money" style="width:16%;">Monto (COP)</th>
+            <th style="text-align:center; width:13%;">Estado</th>
+            <th style="text-align:right; width:110px;">Acciones</th>
           </tr>
         </thead>
         <tbody id="tabla-gastos-preoperacionales"></tbody>
@@ -2423,15 +2455,15 @@ KYOTO (Azul) — Talla M × 1</textarea>
     </div>
   </div>
 
-  <!-- TABLA 2: GASTOS OPERACIONALES MENSUALES EN USD (TECH STACK & LÍNEA · DIVISIÓN 70% / 30% · PAGO DÍA 5) -->
+  <!-- TABLA 2: GASTOS OPERACIONALES MENSUALES EN USD (100% YOSSICO / NICOLÁS) -->
   <div style="background:var(--blanco); border:1px solid var(--grisCl); border-radius:8px; padding:1.25rem;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
       <div>
         <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.25rem;">
-          <div class="section-title" style="margin:0; font-size:1rem; color:var(--negro);">2. Gastos Operacionales Mensuales Fijos (Tech Stack &amp; Línea — 70% / 30%)</div>
-          <span style="background:#111111; color:#ffffff; font-size:0.62rem; font-weight:700; padding:3px 10px; border-radius:99px; letter-spacing:0.8px; text-transform:uppercase;">📅 CONSIGNACIÓN SOCIO: LOS 5 DE CADA MES</span>
+          <div class="section-title" style="margin:0; font-size:1rem; color:var(--negro);">2. Gastos Operacionales Mensuales Fijos (Tech Stack &amp; Línea — 100% YOSSICO)</div>
+          <span style="background:#111111; color:#ffffff; font-size:0.62rem; font-weight:700; padding:3px 10px; border-radius:99px; letter-spacing:0.8px; text-transform:uppercase;">100% NICOLÁS / YOSSICO</span>
         </div>
-        <div style="font-size:0.74rem; color:var(--grisMed); margin-top:0.2rem;">Costos mensuales recurrentes divididos <strong>70% Nicolás / 30% Socio</strong>. El socio debe consignar su <strong>30% el día 5 de cada mes</strong>.</div>
+        <div style="font-size:0.74rem; color:var(--grisMed); margin-top:0.2rem;">Costos mensuales recurrentes de infraestructura tecnológica y línea comercial asumidos al <strong>100% por la compañía</strong>.</div>
       </div>
       <div style="display:flex; align-items:center; gap:0.5rem; background:var(--grisF); padding:0.4rem 0.75rem; border-radius:6px; border:1px solid var(--grisCl);">
         <span style="font-size:0.68rem; font-weight:700; color:var(--negro); text-transform:uppercase; letter-spacing:0.8px;">TRM (COP/USD):</span>
@@ -2439,25 +2471,22 @@ KYOTO (Azul) — Talla M × 1</textarea>
       </div>
     </div>
 
-    <!-- Resumen Ejecutivo 70 / 30 Mensual (Consignación Día 5 de cada mes) -->
+    <!-- Resumen Ejecutivo OPEX Mensual 100% YOSSICO -->
     <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.85rem; margin-bottom:1.15rem;" class="adm-rew-lines">
       <div style="background:var(--grisF); border:1px solid var(--grisCl); border-radius:8px; padding:0.9rem 1.05rem;">
-        <div style="font-size:0.62rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--grisMed);">Total OPEX Fijo (100%)</div>
+        <div style="font-size:0.62rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--grisMed);">Total OPEX Fijo (USD / Mes)</div>
         <div id="opex-usd-kpi-total" style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:var(--negro); margin-top:0.2rem; font-variant-numeric:tabular-nums;">$99 USD / mes</div>
-        <div id="opex-usd-kpi-total-cop" style="font-size:0.7rem; color:var(--grisMed); margin-top:0.15rem;">$415.800 COP / mes</div>
+        <div style="font-size:0.7rem; color:var(--grisMed); margin-top:0.15rem;">100% a cargo de YOSSICO</div>
       </div>
       <div style="background:var(--grisF); border:1px solid var(--grisCl); border-radius:8px; padding:0.9rem 1.05rem;">
-        <div style="font-size:0.62rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--grisMed);">Cuota 70% Nicolás (Mensual)</div>
-        <div id="opex-usd-kpi-nico70" style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:var(--negro); margin-top:0.2rem; font-variant-numeric:tabular-nums;">$69,30 USD / mes</div>
-        <div id="opex-usd-kpi-nico70-cop" style="font-size:0.7rem; color:var(--grisMed); margin-top:0.15rem;">$291.060 COP / mes</div>
+        <div style="font-size:0.62rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--grisMed);">Total Mensual en Pesos (COP)</div>
+        <div id="opex-usd-kpi-cop-mes" style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:var(--negro); margin-top:0.2rem; font-variant-numeric:tabular-nums;">$415.800 COP / mes</div>
+        <div style="font-size:0.7rem; color:var(--grisMed); margin-top:0.15rem;">Calculado con la TRM configurada</div>
       </div>
       <div style="background:#0C4E57; border:1px solid #093b42; border-radius:8px; padding:0.9rem 1.05rem; color:#ffffff;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
-          <span style="font-size:0.62rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:#ccfbf1;">30% Cuota Socio · Día 5</span>
-          <span style="background:#ffffff; color:#0C4E57; font-size:0.58rem; font-weight:800; padding:2px 7px; border-radius:99px;">📅 LOS 5 DE CADA MES</span>
-        </div>
-        <div id="opex-usd-kpi-socio30" style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; color:#ffffff; margin-top:0.2rem; font-variant-numeric:tabular-nums;">$29,70 USD / mes</div>
-        <div id="opex-usd-kpi-socio30-cop" style="font-size:0.74rem; color:#99f6e4; font-weight:600; margin-top:0.15rem;">Consignar $124.740 COP cada 5 de mes</div>
+        <div style="font-size:0.62rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:#ccfbf1;">Proyección Anual (12 Meses)</div>
+        <div id="opex-usd-kpi-anual" style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:#ffffff; margin-top:0.2rem; font-variant-numeric:tabular-nums;">$1.188 USD / año</div>
+        <div id="opex-usd-kpi-anual-cop" style="font-size:0.72rem; color:#99f6e4; font-weight:600; margin-top:0.15rem;">$4.989.600 COP / año</div>
       </div>
     </div>
 
@@ -2482,14 +2511,12 @@ KYOTO (Azul) — Talla M × 1</textarea>
       <table class="preop-table" style="margin-bottom:0;">
         <thead>
           <tr>
-            <th style="width:17%;">Concepto</th>
-            <th style="width:20%;">Observaciones</th>
-            <th class="col-money" style="width:11%;">Mensual (USD)</th>
-            <th class="col-money" style="width:11%;">Mensual (COP)</th>
-            <th class="col-money" style="width:12%;">70% Nicolás (Mes)</th>
-            <th class="col-money th-socio30" style="width:13%;">30% Socio · Día 5</th>
-            <th class="col-money" style="width:11%;">Anual (12m)</th>
-            <th style="text-align:right; width:78px;">Acciones</th>
+            <th style="width:22%;">Concepto</th>
+            <th style="width:30%;">Observaciones</th>
+            <th class="col-money" style="width:14%;">Mensual (USD)</th>
+            <th class="col-money" style="width:14%;">Mensual (COP)</th>
+            <th class="col-money" style="width:14%;">Anual (12m)</th>
+            <th style="text-align:right; width:82px;">Acciones</th>
           </tr>
         </thead>
         <tbody id="tabla-gastos-mensuales-usd"></tbody>
@@ -2718,46 +2745,34 @@ KYOTO (Azul) — Talla M × 1</textarea>
                   <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1rem; border-bottom:1px solid #c8e6c9; padding-bottom:1rem;">
                     <div>
                       <div style="font-family:'Cormorant Garamond', serif; font-size:2.5rem; font-weight:bold; color:var(--verde); line-height:1.2; margin-bottom:0.3rem;">70%</div>
-                      <div style="font-weight:700; font-size:0.8rem; letter-spacing:1px; color:var(--verde); margin-top:0.3rem;">Utilidad Repartible</div>
+                      <div style="font-weight:700; font-size:0.8rem; letter-spacing:1px; color:var(--verde); margin-top:0.3rem;">Utilidad Disponible (100% Nicolás)</div>
                     </div>
                     <div id="dist-rep-total" style="font-size:1.4rem; font-weight:bold; color:var(--verde)">$0</div>
                   </div>
                   
                   <div style="display:flex; flex-direction:column; gap:0.5rem;">
-                    <div style="display:flex; justify-content:space-between; font-size:0.75rem;">
-                      <span style="color:var(--verde)">70% → Nico (Base societaria)</span>
-                      <span id="dist-rep-nico" style="font-weight:bold; color:var(--verde); font-variant-numeric:tabular-nums;">$0</span>
-                    </div>
-                    <div style="width:100%; height:4px; background:#e8f5e9; border-radius:2px; overflow:hidden;"><div style="width:70%; height:100%; background:var(--verde);"></div></div>
-                    
-                    <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-top:0.5rem;">
-                      <span style="color:var(--verde)">30% → Socio (Base societaria)</span>
-                      <span id="dist-rep-socio" style="font-weight:bold; color:var(--verde); font-variant-numeric:tabular-nums;">$0</span>
-                    </div>
-                    <div style="width:100%; height:4px; background:#e8f5e9; border-radius:2px; overflow:hidden;"><div style="width:30%; height:100%; background:var(--verde);"></div></div>
-
-                    <!-- Cruce del Retorno del 30% Pre-Operacional del Socio ($6.046.830) con Alto Contraste -->
-                    <div style="margin-top:0.85rem; padding:0.85rem 0.95rem; background:#ffffff; border:1.5px solid #0C4E57; border-radius:6px; font-size:0.73rem; color:#0f172a;">
-                      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">
+                    <!-- Cascada Automática de Retorno de Inversión ($20M Felipe P1 -> $20M Gerardo P2 -> 100% Nicolás) -->
+                    <div style="padding:0.85rem 0.95rem; background:#ffffff; border:1.5px solid #0C4E57; border-radius:6px; font-size:0.73rem; color:#0f172a;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
                         <label style="display:flex; align-items:center; gap:0.4rem; font-weight:700; color:#0C4E57; cursor:pointer; margin:0;">
                           <input type="checkbox" id="chk-cruce-preop-sim" checked onchange="actualizarSimulador(document.getElementById('sim-slider')?.value || 100)" style="accent-color:#0C4E57;">
-                          Descontar al Socio Retorno Pre-Operacional (30%)
+                          Aplicar Cascada de Retornos ($20M Felipe → $20M Gerardo)
                         </label>
-                        <span id="dist-preop-deuda-badge" style="font-weight:700; color:#ffffff; background:#0C4E57; padding:2px 8px; border-radius:99px; font-size:0.66rem; font-variant-numeric:tabular-nums;">$6.046.830</span>
+                        <span id="dist-preop-deuda-badge" style="font-weight:700; color:#ffffff; background:#0C4E57; padding:2px 8px; border-radius:99px; font-size:0.66rem; font-variant-numeric:tabular-nums;">$40.000.000</span>
                       </div>
-                      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.35rem; color:#334155; padding:3px 0; font-variant-numeric:tabular-nums;">
-                        <span>(+) Transferencia del Socio → Nico (Retorno Pre-Op):</span>
-                        <strong id="dist-preop-cruce-val" style="color:#0C4E57;">$0</strong>
+                      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.35rem; color:#92400e; padding:3px 0; font-variant-numeric:tabular-nums;">
+                        <span>1° Prioridad 1 → Abono Retorno Felipe ($20M):</span>
+                        <strong id="dist-ret-felipe-abono" style="color:#b45309;">$0</strong>
                       </div>
-                      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.35rem; color:#0f172a; padding:5px 0 3px; margin-top:4px; border-top:1px dashed #cbd5e1; font-weight:700; font-variant-numeric:tabular-nums;">
-                        <span>= Total Efectivo a Recibir por Nicolás:</span>
-                        <span id="dist-rep-nico-final" style="color:#15803d;">$0</span>
+                      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.35rem; color:#0C4E57; padding:3px 0; font-variant-numeric:tabular-nums;">
+                        <span>2° Prioridad 2 → Abono Retorno Gerardo ($20M):</span>
+                        <strong id="dist-ret-gerardo-abono" style="color:#0C4E57;">$0</strong>
                       </div>
-                      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.35rem; color:#334155; padding:2px 0; font-weight:700; font-variant-numeric:tabular-nums;">
-                        <span>= Neto Libre para el Socio (Post-Retorno a Nico):</span>
-                        <span id="dist-rep-socio-final">$0</span>
+                      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.35rem; color:#0f172a; padding:6px 0 3px; margin-top:5px; border-top:1px dashed #cbd5e1; font-weight:700; font-variant-numeric:tabular-nums;">
+                        <span>= Utilidad Neta Libre para Nicolás Cortés (100% Dueño):</span>
+                        <span id="dist-rep-nico-final" style="color:#15803d; font-size:0.86rem;">$0</span>
                       </div>
-                      <div id="dist-preop-restante-note" style="font-size:0.66rem; color:#0C4E57; font-weight:600; margin-top:4px;"></div>
+                      <div id="dist-preop-restante-note" style="font-size:0.66rem; color:#0C4E57; font-weight:600; margin-top:5px;"></div>
                     </div>
                   </div>
                 </div>
@@ -12288,36 +12303,38 @@ function actualizarSimulador(pctStr) {
     document.getElementById('dist-reinv-ped').textContent = fCOP(reinversion * 0.80);
     document.getElementById('dist-reinv-op').textContent = fCOP(reinversion * 0.20);
     
-    const baseNico70 = repartible * 0.70;
-    const baseSocio30 = repartible * 0.30;
     document.getElementById('dist-rep-total').textContent = fCOP(repartible);
-    document.getElementById('dist-rep-nico').textContent = fCOP(baseNico70);
-    document.getElementById('dist-rep-socio').textContent = fCOP(baseSocio30);
 
-    // Cruce con el Retorno del 30% de Gastos Pre-Operacionales a cargo del Socio ($6.046.830)
-    const preopRes = typeof getResumenPreoperacional === 'function'
-      ? getResumenPreoperacional()
-      : { retornoSocio30: 6046830, saldoSocio: 6046830 };
-    const aplicarCruce = document.getElementById('chk-cruce-preop-sim')?.checked !== false;
-    const deudaPendiente = preopRes.saldoSocio;
-    const descuentoAplicado = aplicarCruce ? Math.min(baseSocio30, deudaPendiente) : 0;
-    const nicoFinal = baseNico70 + descuentoAplicado;
-    const socioFinal = Math.max(0, baseSocio30 - descuentoAplicado);
-    const deudaRestantePostDrop = Math.max(0, deudaPendiente - descuentoAplicado);
+    // Cascada de Retorno de Inversión (1° Felipe $20M -> 2° Gerardo $20M -> 100% Nicolás Propietario)
+    const retState = typeof getRetornosInversionSummary === 'function'
+      ? getRetornosInversionSummary()
+      : { saldoFelipe: 20000000, saldoGerardo: 20000000, saldoTotal: 40000000 };
+    const aplicarCascada = document.getElementById('chk-cruce-preop-sim')?.checked !== false;
+    let disponible = repartible;
+    const abonoFelipe = aplicarCascada ? Math.min(disponible, retState.saldoFelipe) : 0;
+    disponible = Math.max(0, disponible - abonoFelipe);
+    const abonoGerardo = aplicarCascada ? Math.min(disponible, retState.saldoGerardo) : 0;
+    disponible = Math.max(0, disponible - abonoGerardo);
+    const nicoFinal = disponible;
 
+    const restFelipe = Math.max(0, retState.saldoFelipe - abonoFelipe);
+    const restGerardo = Math.max(0, retState.saldoGerardo - abonoGerardo);
     const setSimTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-    setSimTxt('dist-preop-deuda-badge', fCOP(deudaPendiente));
-    setSimTxt('dist-preop-cruce-val', '+' + fCOP(descuentoAplicado));
+    setSimTxt('dist-preop-deuda-badge', fCOP(retState.saldoTotal));
+    setSimTxt('dist-ret-felipe-abono', fCOP(abonoFelipe));
+    setSimTxt('dist-ret-gerardo-abono', fCOP(abonoGerardo));
     setSimTxt('dist-rep-nico-final', fCOP(nicoFinal));
-    setSimTxt('dist-rep-socio-final', fCOP(socioFinal));
+
     const noteEl = document.getElementById('dist-preop-restante-note');
     if (noteEl) {
-      if (!aplicarCruce) {
-        noteEl.textContent = `Cruce desactivado. El socio mantiene pendiente retornar ${fCOP(deudaPendiente)} a Nicolás por fuera.`;
-      } else if (deudaRestantePostDrop > 0) {
-        noteEl.textContent = `Tras este drop, al socio aún le faltaría retornar ${fCOP(deudaRestantePostDrop)} a Nicolás para completar los ${fCOP(preopRes.retornoSocio30)}.`;
+      if (!aplicarCascada) {
+        noteEl.textContent = `Cascada desactivada. Quedan pendientes ${fCOP(retState.saldoFelipe)} a Felipe y ${fCOP(retState.saldoGerardo)} a Gerardo.`;
+      } else if (restFelipe > 0) {
+        noteEl.textContent = `Prioridad 1 (Felipe): con este drop le quedaría saldo de ${fCOP(restFelipe)}. Prioridad 2 (Gerardo): ${fCOP(restGerardo)} pendientes.`;
+      } else if (restGerardo > 0) {
+        noteEl.textContent = `✓ Felipe queda 100% saldado. Prioridad 2 (Gerardo): le quedaría un saldo pendiente de ${fCOP(restGerardo)}.`;
       } else {
-        noteEl.textContent = `✓ Con este reparto queda 100% saldado el retorno pre-operacional de ${fCOP(preopRes.retornoSocio30)} a favor de Nicolás.`;
+        noteEl.textContent = `✓ ¡100% de los $40.000.000 retornados (Felipe + Gerardo)! Todo el excedente es 100% libre para Nicolás Cortés.`;
       }
     }
   }
@@ -12676,6 +12693,172 @@ window.restaurarPreoperacionalesOficiales = function() {
   mostrarToast('Tablas oficiales ($20.156.100 COP y $99 USD/mes) restauradas ✓', 'ok');
 };
 
+/* ══ MOTOR DE RETORNOS DE INVERSIÓN ($20M FELIPE P1 + $20M GERARDO P2 · NICOLÁS 100% PROPIETARIO) ══ */
+const RETORNOS_INV_KEY = 'yossico_retornos_inversion_v1';
+const RETORNOS_INV_DEFAULT = {
+  felipe:  { nombre: 'Felipe',  prioridad: 1, meta: 20000000, abonos: [] },
+  gerardo: { nombre: 'Gerardo', prioridad: 2, meta: 20000000, abonos: [] }
+};
+
+function getRetornosInversionState() {
+  try {
+    const raw = localStorage.getItem(RETORNOS_INV_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        felipe:  { ...RETORNOS_INV_DEFAULT.felipe,  ...(p.felipe  || {}), abonos: Array.isArray(p.felipe?.abonos)  ? p.felipe.abonos  : [] },
+        gerardo: { ...RETORNOS_INV_DEFAULT.gerardo, ...(p.gerardo || {}), abonos: Array.isArray(p.gerardo?.abonos) ? p.gerardo.abonos : [] }
+      };
+    }
+  } catch (_) {}
+  return JSON.parse(JSON.stringify(RETORNOS_INV_DEFAULT));
+}
+
+function saveRetornosInversionState(st) {
+  try { localStorage.setItem(RETORNOS_INV_KEY, JSON.stringify(st)); } catch (_) {}
+  try {
+    if (typeof sb !== 'undefined' && sb && typeof adminPin !== 'undefined' && adminPin) {
+      sb.rpc('set_config', { p_clave: RETORNOS_INV_KEY, p_valor: st, pin: adminPin }).catch(() => {});
+    }
+  } catch (_) {}
+}
+
+function getRetornosInversionSummary() {
+  const st = getRetornosInversionState();
+  const sumArr = arr => arr.reduce((s, a) => s + Math.max(0, Number(a.monto) || 0), 0);
+  const metaFelipe = Number(st.felipe.meta) || 20000000;
+  const metaGerardo = Number(st.gerardo.meta) || 20000000;
+  const abonadoFelipe = sumArr(st.felipe.abonos);
+  const abonadoGerardo = sumArr(st.gerardo.abonos);
+  const saldoFelipe = Math.max(0, metaFelipe - abonadoFelipe);
+  const saldoGerardo = Math.max(0, metaGerardo - abonadoGerardo);
+  const metaTotal = metaFelipe + metaGerardo;
+  const abonadoTotal = abonadoFelipe + abonadoGerardo;
+  const saldoTotal = saldoFelipe + saldoGerardo;
+  return {
+    state: st,
+    metaFelipe, abonadoFelipe, saldoFelipe,
+    pctFelipe: metaFelipe > 0 ? Math.min(100, (abonadoFelipe / metaFelipe) * 100) : 0,
+    metaGerardo, abonadoGerardo, saldoGerardo,
+    pctGerardo: metaGerardo > 0 ? Math.min(100, (abonadoGerardo / metaGerardo) * 100) : 0,
+    metaTotal, abonadoTotal, saldoTotal,
+    pctTotal: metaTotal > 0 ? Math.min(100, (abonadoTotal / metaTotal) * 100) : 0
+  };
+}
+
+window.registrarAbonoRetorno = function(key) {
+  if (key !== 'felipe' && key !== 'gerardo') return;
+  const montoInp = document.getElementById('ret-abono-monto-' + key);
+  const notaInp  = document.getElementById('ret-abono-nota-' + key);
+  const monto = Math.max(0, parseFloat(montoInp?.value || '0') || 0);
+  if (monto <= 0) { mostrarToast('Ingresa un monto de abono válido mayor a $0', 'warn'); montoInp?.focus(); return; }
+  const nota = (notaInp?.value || '').trim() || 'Abono de retorno de capital';
+  const st = getRetornosInversionState();
+  st[key].abonos.unshift({
+    id: 'ab-' + Date.now(),
+    fecha: new Date().toLocaleDateString('es-CO', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+    monto,
+    nota
+  });
+  saveRetornosInversionState(st);
+  if (montoInp) montoInp.value = '';
+  if (notaInp) notaInp.value = '';
+  if (typeof registrarAccionAdmin === 'function') {
+    registrarAccionAdmin('Retornos de Inversión', `Registró abono a ${st[key].nombre} (Prioridad ${st[key].prioridad})`, `${fCOP(monto)} · ${nota}`);
+  }
+  renderGastosPreoperacionales();
+  if (typeof renderBalanceGeneral === 'function') renderBalanceGeneral();
+  if (typeof actualizarSimulador === 'function') actualizarSimulador(document.getElementById('sim-slider')?.value || 100);
+  mostrarToast(`Abono de ${fCOP(monto)} registrado para ${st[key].nombre} ✓`, 'ok');
+};
+
+window.eliminarAbonoRetorno = function(key, abonoId) {
+  const st = getRetornosInversionState();
+  if (!st[key]) return;
+  if (!confirm('¿Eliminar este registro de abono?')) return;
+  st[key].abonos = st[key].abonos.filter(a => a.id !== abonoId);
+  saveRetornosInversionState(st);
+  renderGastosPreoperacionales();
+  if (typeof renderBalanceGeneral === 'function') renderBalanceGeneral();
+  if (typeof actualizarSimulador === 'function') actualizarSimulador(document.getElementById('sim-slider')?.value || 100);
+  mostrarToast('Abono eliminado ✓', 'ok');
+};
+
+window.marcarRetornoInversionSaldado = function(key) {
+  const sum = getRetornosInversionSummary();
+  const saldo = key === 'felipe' ? sum.saldoFelipe : sum.saldoGerardo;
+  if (saldo <= 0) { mostrarToast('Este retorno ya está 100% saldado ✓', 'info'); return; }
+  const nombre = key === 'felipe' ? 'Felipe' : 'Gerardo';
+  if (!confirm(`¿Registrar abono final por ${fCOP(saldo)} para dejar 100% saldado el retorno de ${nombre}?`)) return;
+  const st = getRetornosInversionState();
+  st[key].abonos.unshift({
+    id: 'ab-' + Date.now(),
+    fecha: new Date().toLocaleDateString('es-CO', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+    monto: saldo,
+    nota: 'Liquidación final — 100% saldado'
+  });
+  saveRetornosInversionState(st);
+  renderGastosPreoperacionales();
+  if (typeof renderBalanceGeneral === 'function') renderBalanceGeneral();
+  if (typeof actualizarSimulador === 'function') actualizarSimulador(document.getElementById('sim-slider')?.value || 100);
+  mostrarToast(`Retorno de ${nombre} marcado 100% saldado ✓`, 'ok');
+};
+
+function renderRetornosInversionUI() {
+  const r = getRetornosInversionSummary();
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+  // Resumen en #sub-resumen
+  setTxt('res-ret-felipe-saldo', fCOP(r.saldoFelipe));
+  setTxt('res-ret-felipe-sub', `Abonado: ${fCOP(r.abonadoFelipe)} de ${fCOP(r.metaFelipe)} (${r.pctFelipe.toFixed(1)}%)`);
+  setTxt('res-ret-gerardo-saldo', fCOP(r.saldoGerardo));
+  setTxt('res-ret-gerardo-sub', `Abonado: ${fCOP(r.abonadoGerardo)} de ${fCOP(r.metaGerardo)} (${r.pctGerardo.toFixed(1)}%)`);
+
+  // KPIs en #sub-preop
+  setTxt('ret-kpi-total-pend', fCOP(r.saldoTotal));
+  setTxt('ret-kpi-total-sub', `Abonado: ${fCOP(r.abonadoTotal)} de ${fCOP(r.metaTotal)} (${r.pctTotal.toFixed(1)}%)`);
+  setTxt('ret-kpi-felipe-saldo', fCOP(r.saldoFelipe));
+  setTxt('ret-kpi-felipe-sub', `Abonado: ${fCOP(r.abonadoFelipe)} de ${fCOP(r.metaFelipe)} (${r.pctFelipe.toFixed(1)}%)`);
+  setTxt('ret-kpi-gerardo-saldo', fCOP(r.saldoGerardo));
+  setTxt('ret-kpi-gerardo-sub', `Abonado: ${fCOP(r.abonadoGerardo)} de ${fCOP(r.metaGerardo)} (${r.pctGerardo.toFixed(1)}%)`);
+
+  // Tarjetas individuales Felipe y Gerardo
+  [
+    { key: 'felipe',  saldo: r.saldoFelipe,  abonado: r.abonadoFelipe,  pct: r.pctFelipe,  abonos: r.state.felipe.abonos },
+    { key: 'gerardo', saldo: r.saldoGerardo, abonado: r.abonadoGerardo, pct: r.pctGerardo, abonos: r.state.gerardo.abonos }
+  ].forEach(c => {
+    const bar = document.getElementById('ret-bar-' + c.key);
+    if (bar) bar.style.width = c.pct + '%';
+    setTxt('ret-prog-' + c.key, `${c.pct.toFixed(1)}% devuelto (${fCOP(c.abonado)})`);
+    setTxt('ret-saldo-txt-' + c.key, fCOP(c.saldo));
+    const badge = document.getElementById('ret-badge-' + c.key);
+    if (badge) {
+      if (c.saldo <= 0) {
+        badge.textContent = '✓ 100% SALDADO';
+        badge.style.background = '#dcfce7';
+        badge.style.color = '#14532d';
+      } else {
+        badge.textContent = 'PENDIENTE ' + fCOP(c.saldo);
+      }
+    }
+    const hist = document.getElementById('ret-hist-' + c.key);
+    if (hist) {
+      if (!c.abonos.length) {
+        hist.innerHTML = '<div style="font-size:0.7rem; color:var(--grisMed); padding:0.4rem 0;">Sin abonos registrados aún.</div>';
+      } else {
+        hist.innerHTML = c.abonos.map(a => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding:0.42rem 0.55rem; border-bottom:1px solid var(--grisCl); font-size:0.72rem;">
+            <div>
+              <strong style="color:var(--negro); font-variant-numeric:tabular-nums;">${fCOP(a.monto)}</strong>
+              <span style="color:var(--grisMed); margin-left:6px;">${a.fecha} · ${escHtml(a.nota || '')}</span>
+            </div>
+            <button type="button" onclick="eliminarAbonoRetorno('${c.key}','${a.id}')" style="background:none; border:none; color:var(--rojo); font-weight:700; cursor:pointer; font-size:0.72rem;" title="Eliminar abono">✕</button>
+          </div>`).join('');
+      }
+    }
+  });
+}
+
 function renderGastosPreoperacionales() {
   const res = getResumenPreoperacional();
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
@@ -12684,66 +12867,16 @@ function renderGastosPreoperacionales() {
   const chkInc = document.getElementById('chk-incluir-preop-finanzas');
   if (chkInc) chkInc.checked = res.incluirEnCostos;
 
-  // 1. Actualizar tarjetas ejecutivas en Resumen & KPIs (#sub-resumen)
-  setTxt('res-preop-fondo40', fCOP(res.fondoBase40));
+  // 1. Renderizar Plan de Retornos de Inversión ($20M Felipe P1 + $20M Gerardo P2)
+  renderRetornosInversionUI();
+
+  // 2. Actualizar tarjetas ejecutivas en Resumen & KPIs (#sub-resumen) y KPI Pre-Op
   setTxt('res-preop-total', fCOP(res.totalPreop));
-  setTxt('res-preop-cuota-nico', fCOP(res.cuotaNico70));
-  setTxt('res-preop-retorno-socio', fCOP(res.retornoSocio30));
-  setTxt('res-preop-saldo-socio', fCOP(res.saldoSocio));
   setTxt('res-preop-consolidado', fCOP(res.consolidadoTotal));
   setTxt('res-preop-usd-mes', `$${res.totalUsdMes} USD/mes`);
-
-  // 2. Actualizar KPIs de la sub-pestaña Pre-Operacionales (#sub-preop)
   setTxt('preop-kpi-total', fCOP(res.totalPreop));
-  setTxt('preop-kpi-nico70', fCOP(res.cuotaNico70));
-  setTxt('preop-kpi-socio30', fCOP(res.retornoSocio30));
-  setTxt('preop-kpi-saldo', fCOP(res.saldoSocio));
-  setTxt('preop-box2-total', fCOP(res.totalPreop));
-  setTxt('preop-consolidado-total', fCOP(res.consolidadoTotal) + ' COP');
-  setTxt('preop-txt-deuda-socio', fCOP(res.retornoSocio30));
-  setTxt('preop-meta-abono-txt', fCOP(res.retornoSocio30));
 
-  const pctAbonado = res.retornoSocio30 > 0 ? Math.min(100, (res.abonoSocio / res.retornoSocio30) * 100) : 0;
-  setTxt('preop-kpi-abonado-sub', `Abonado a hoy: ${fCOP(res.abonoSocio)} (${pctAbonado.toFixed(1)}%)`);
-  setTxt('preop-progreso-abono-txt', `${pctAbonado.toFixed(1)}% retornado a Nicolás (${fCOP(res.abonoSocio)})`);
-
-  const abonoInp = document.getElementById('preop-abono-socio-input');
-  if (abonoInp && document.activeElement !== abonoInp) {
-    abonoInp.value = res.abonoGeneralSocio;
-  }
-  setTxt(
-    'preop-progreso-abono-txt',
-    `${pctAbonado.toFixed(1)}% retornado (${fCOP(res.abonoSocio)}: ${fCOP(res.abonoItemsSocio)} por ítem + ${fCOP(res.abonoGeneralSocio)} abono general)`
-  );
-  const barraAbono = document.getElementById('preop-barra-abono-socio');
-  if (barraAbono) barraAbono.style.width = pctAbonado + '%';
-
-  const saldoEl = document.getElementById('preop-kpi-saldo');
-  const badgeSocio = document.getElementById('preop-badge-estado-socio');
-  if (res.saldoSocio <= 0) {
-    if (saldoEl) saldoEl.style.color = 'var(--verde)';
-    if (badgeSocio) {
-      badgeSocio.textContent = '✓ 100% RETORNADO A NICOLÁS';
-      badgeSocio.style.background = '#15803d';
-      badgeSocio.style.color = '#ffffff';
-    }
-  } else if (res.abonoSocio > 0) {
-    if (saldoEl) saldoEl.style.color = 'var(--naranja)';
-    if (badgeSocio) {
-      badgeSocio.textContent = 'ABONO PARCIAL · PENDIENTE ' + fCOP(res.saldoSocio);
-      badgeSocio.style.background = '#0C4E57';
-      badgeSocio.style.color = '#ffffff';
-    }
-  } else {
-    if (saldoEl) saldoEl.style.color = 'var(--rojo)';
-    if (badgeSocio) {
-      badgeSocio.textContent = 'PENDIENTE DE RETORNO (' + fCOP(res.retornoSocio30) + ')';
-      badgeSocio.style.background = '#0C4E57';
-      badgeSocio.style.color = '#ffffff';
-    }
-  }
-
-  // 3. Renderizar Tabla 1: Gastos Pre-Operacionales (Una sola vez) con edición inline y montos tabular-nums
+  // 3. Renderizar Tabla 1: Gastos Pre-Operacionales (100% Nicolás Cortés)
   const tbody = document.getElementById('tabla-gastos-preoperacionales');
   const tfoot = document.getElementById('tfoot-gastos-preoperacionales');
   const categoriasOpts = ['Activos Fijos', 'Propiedad Intelectual', 'Infraestructura', 'Producto', 'Registro Mercantil', 'Impresoras', 'Otros Pre-Operacionales'];
@@ -12752,10 +12885,6 @@ function renderGastosPreoperacionales() {
   if (tbody) {
     tbody.innerHTML = res.items.map((it, idx) => {
       const m = parseFloat(it.monto) || 0;
-      const nico70 = Math.round(m * 0.70);
-      const socio30 = Math.round(m * 0.30);
-      const aporteSocio = Math.max(0, parseFloat(it.aporteSocio) || 0);
-      const faltaItem = Math.max(0, socio30 - aporteSocio);
       const isPorVer = m === 0 || /por ver/i.test(it.estado);
 
       if (window._preopEditIndex === idx) {
@@ -12765,10 +12894,7 @@ function renderGastosPreoperacionales() {
           <td><select id="preop-edit-cat-${idx}" class="preop-inline-input">${catOptionsHtml}</select></td>
           <td><input type="text" id="preop-edit-desc-${idx}" class="preop-inline-input" value="${String(it.descripcion || '').replace(/"/g, '&quot;')}" onkeydown="if(event.key==='Enter')guardarEdicionInlinePreop(${idx});if(event.key==='Escape')cancelarEdicionInlinePreop();"></td>
           <td><span style="font-size:0.68rem; font-weight:700; color:#ffffff; background:#0C4E57; padding:3px 8px; border-radius:4px; white-space:nowrap;">👤 100% Nicolás</span></td>
-          <td class="col-money"><input type="number" id="preop-edit-monto-${idx}" class="preop-inline-input" style="text-align:right; font-weight:700;" value="${m}" min="0" step="10000" oninput="actualizarPreviewInlinePreop(${idx}, this.value)" onkeydown="if(event.key==='Enter')guardarEdicionInlinePreop(${idx});if(event.key==='Escape')cancelarEdicionInlinePreop();"></td>
-          <td class="col-money" id="preop-edit-n70-${idx}" style="font-weight:600;">${fCOP(nico70)}</td>
-          <td class="col-money td-socio30" id="preop-edit-s30-${idx}">${fCOP(socio30)}</td>
-          <td class="col-money"><input type="number" id="preop-edit-aporte-${idx}" class="preop-inline-input" style="text-align:right; font-weight:700;" value="${aporteSocio}" min="0" step="10000" onkeydown="if(event.key==='Enter')guardarEdicionInlinePreop(${idx});if(event.key==='Escape')cancelarEdicionInlinePreop();"></td>
+          <td class="col-money"><input type="number" id="preop-edit-monto-${idx}" class="preop-inline-input" style="text-align:right; font-weight:700;" value="${m}" min="0" step="10000" onkeydown="if(event.key==='Enter')guardarEdicionInlinePreop(${idx});if(event.key==='Escape')cancelarEdicionInlinePreop();"></td>
           <td style="text-align:center;"><select id="preop-edit-est-${idx}" class="preop-inline-input">${estOptionsHtml}</select></td>
           <td style="text-align:right; white-space:nowrap;">
             <button type="button" onclick="guardarEdicionInlinePreop(${idx})" style="background:#0C4E57; color:#fff; border:none; border-radius:4px; padding:4px 9px; font-size:0.66rem; font-weight:700; cursor:pointer; margin-right:3px;">✓</button>
@@ -12783,25 +12909,11 @@ function renderGastosPreoperacionales() {
           ? 'background:#dbeafe;color:#1e3a8a;'
           : 'background:#dcfce7;color:#14532d;');
 
-      const aporteSubHtml = isPorVer && m === 0
-        ? ''
-        : (faltaItem === 0 && socio30 > 0
-          ? `<div style="font-size:0.6rem; color:#15803d; font-weight:700; margin-top:2px;">✓ 30% cubierto</div>`
-          : (aporteSocio > 0
-            ? `<div style="font-size:0.6rem; color:#0C4E57; font-weight:600; margin-top:2px;">Falta: ${fCOP(faltaItem)}</div>`
-            : `<div style="font-size:0.58rem; color:var(--grisMed); margin-top:2px;">Sin aporte aún</div>`));
-
       return `<tr>
         <td><strong>${it.categoria}</strong></td>
         <td>${it.descripcion}</td>
-        <td><span style="font-size:0.68rem; font-weight:600; color:var(--negro); background:var(--grisF); padding:3px 8px; border-radius:4px; border:1px solid var(--grisCl); white-space:nowrap;">👤 ${it.aportante || '100% Nicolás'}</span></td>
+        <td><span style="font-size:0.68rem; font-weight:600; color:var(--negro); background:var(--grisF); padding:3px 8px; border-radius:4px; border:1px solid var(--grisCl); white-space:nowrap;">👤 100% Nicolás</span></td>
         <td class="col-money" style="font-weight:700;">${isPorVer && m === 0 ? '<span style="color:var(--grisMed);font-weight:500;">Por ver ($0)</span>' : fCOP(m)}</td>
-        <td class="col-money" style="color:var(--grisMed); font-weight:600;">${isPorVer && m === 0 ? '—' : fCOP(nico70)}</td>
-        <td class="col-money td-socio30">${isPorVer && m === 0 ? '<span style="font-weight:500;opacity:0.75;">Por ver</span>' : fCOP(socio30)}</td>
-        <td class="col-money" style="background:rgba(229,227,224,0.35);">
-          <input type="number" value="${aporteSocio}" min="0" step="10000" onchange="guardarAporteSocioItemPreop(${idx}, this.value)" style="width:105px; padding:4px 6px; border:1px solid var(--grisCl); border-radius:4px; text-align:right; font-weight:700; font-size:0.76rem; background:var(--blanco); color:var(--negro); font-variant-numeric:tabular-nums;" title="Ingresa cuánto ha aportado el socio para este ítem">
-          ${aporteSubHtml}
-        </td>
         <td style="text-align:center;"><span style="display:inline-block; font-size:0.65rem; font-weight:700; padding:3px 10px; border-radius:99px; white-space:nowrap; ${badgeColor}">${it.estado}</span></td>
         <td style="text-align:right; white-space:nowrap;">
           <button type="button" onclick="editarMontoRubroPreop(${idx})" style="background:var(--blanco); color:var(--negro); border:1px solid var(--grisCl); border-radius:4px; padding:3px 8px; font-size:0.65rem; font-weight:600; cursor:pointer; margin-right:3px;" title="Editar fila en línea">✏️ Editar</button>
@@ -12814,59 +12926,37 @@ function renderGastosPreoperacionales() {
   if (tfoot) {
     tfoot.innerHTML = `<tr style="background:#111111; color:#ffffff; border-top:2px solid #0C4E57;">
       <td colspan="3" style="font-weight:700; font-size:0.78rem; letter-spacing:0.5px; color:#ffffff;">
-        TOTAL PRE-OPERACIONAL
-        <div style="font-size:0.64rem; font-weight:400; color:#cbd5e1; margin-top:2px;">Aportado 100% por Nicolás · Independiente de los $40.000.000</div>
+        TOTAL GASTOS PRE-OPERACIONALES (100% NICOLÁS CORTÉS)
+        <div style="font-size:0.64rem; font-weight:400; color:#cbd5e1; margin-top:2px;">Independiente de los $40.000.000 de capital a retornar (Felipe $20M + Gerardo $20M)</div>
       </td>
-      <td class="col-money" style="font-size:0.95rem; font-weight:700; color:#ffffff;">
+      <td class="col-money" style="font-size:0.98rem; font-weight:700; color:#5eead4;">
         ${fCOP(res.totalPreop)}
-        <div style="font-size:0.62rem; font-weight:500; color:#cbd5e1; margin-top:2px;">100% Base</div>
       </td>
-      <td class="col-money" style="font-size:0.92rem; font-weight:700; color:#e2e8f0;">
-        ${fCOP(res.cuotaNico70)}
-        <div style="font-size:0.62rem; font-weight:500; color:#94a3b8; margin-top:2px;">70% Nicolás</div>
-      </td>
-      <td class="col-money" style="font-size:0.95rem; font-weight:700; background:#0C4E57; color:#ffffff; border-left:2px solid #14b8a6;">
-        ${fCOP(res.retornoSocio30)}
-        <div style="font-size:0.62rem; font-weight:600; color:#99f6e4; margin-top:2px;">30% Meta Socio</div>
-      </td>
-      <td class="col-money" style="font-size:0.95rem; font-weight:700; background:#1f2937; color:#ffffff; border-left:1px solid rgba(255,255,255,0.15);">
-        ${fCOP(res.abonoItemsSocio)}
-        <div style="font-size:0.6rem; font-weight:500; color:#99f6e4; margin-top:2px;">Suma aportes ítems</div>
-      </td>
-      <td colspan="2" style="text-align:center; font-size:0.66rem; font-weight:600; color:#99f6e4;">
-        Pendiente: ${fCOP(res.saldoSocio)}
+      <td colspan="2" style="text-align:center; font-size:0.68rem; font-weight:600; color:#99f6e4;">
+        100% Propietario Único
       </td>
     </tr>`;
   }
 
-  // 4. Renderizar Tabla 2: Gastos Operacionales Mensuales en USD (70% Nicolás / 30% Socio · Consignación los 5 de cada mes)
+  // 4. Renderizar Tabla 2: Gastos Operacionales Mensuales en USD (100% YOSSICO / Nicolás)
   const trm = Math.max(1000, parseFloat(document.getElementById('preop-trm-input')?.value || '4200') || 4200);
   const tbodyUsd = document.getElementById('tabla-gastos-mensuales-usd');
   const tfootUsd = document.getElementById('tfoot-gastos-mensuales-usd');
   const totalUsdMes = res.totalUsdMes;
   const totalUsdAnual = res.totalUsdAnual;
   const totalCopMes = Math.round(totalUsdMes * trm);
-  const nico70UsdMes = totalUsdMes * 0.70;
-  const socio30UsdMes = totalUsdMes * 0.30;
-  const nico70CopMes = Math.round(totalCopMes * 0.70);
-  const socio30CopMes = Math.round(totalCopMes * 0.30);
+  const totalCopAnual = Math.round(totalUsdAnual * trm);
   const fmtUsd = (v) => '$' + Number(v).toLocaleString('es-CO', { minimumFractionDigits: v % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }) + ' USD';
 
   setTxt('opex-usd-kpi-total', `${fmtUsd(totalUsdMes)} / mes`);
-  setTxt('opex-usd-kpi-total-cop', `${fCOP(totalCopMes)} / mes · Anual: ${fmtUsd(totalUsdAnual)}`);
-  setTxt('opex-usd-kpi-nico70', `${fmtUsd(nico70UsdMes)} / mes`);
-  setTxt('opex-usd-kpi-nico70-cop', `${fCOP(nico70CopMes)} / mes (70%)`);
-  setTxt('opex-usd-kpi-socio30', `${fmtUsd(socio30UsdMes)} / mes`);
-  setTxt('opex-usd-kpi-socio30-cop', `Consignar ${fCOP(socio30CopMes)} cada 5 de mes`);
+  setTxt('opex-usd-kpi-cop-mes', `${fCOP(totalCopMes)} / mes`);
+  setTxt('opex-usd-kpi-anual', `${fmtUsd(totalUsdAnual)} / año`);
+  setTxt('opex-usd-kpi-anual-cop', `${fCOP(totalCopAnual)} / año`);
 
   if (tbodyUsd) {
     tbodyUsd.innerHTML = res.usdItems.map((r, idx) => {
       const usdVal = parseFloat(r.usdMes) || 0;
       const copMes = Math.round(usdVal * trm);
-      const nicoUsd = usdVal * 0.70;
-      const socioUsd = usdVal * 0.30;
-      const nicoCop = Math.round(copMes * 0.70);
-      const socioCop = Math.round(copMes * 0.30);
       const usdAnual = usdVal * 12;
       const copAnual = Math.round(usdAnual * trm);
 
@@ -12876,8 +12966,6 @@ function renderGastosPreoperacionales() {
           <td><input type="text" id="usd-edit-obs-${idx}" class="preop-inline-input" value="${String(r.obs || '').replace(/"/g, '&quot;')}" onkeydown="if(event.key==='Enter')guardarEdicionInlineUsd(${idx});if(event.key==='Escape')cancelarEdicionInlineUsd();"></td>
           <td class="col-money"><input type="number" id="usd-edit-val-${idx}" class="preop-inline-input" style="text-align:right; font-weight:700;" value="${usdVal}" min="0" step="1" onkeydown="if(event.key==='Enter')guardarEdicionInlineUsd(${idx});if(event.key==='Escape')cancelarEdicionInlineUsd();"></td>
           <td class="col-money" style="color:var(--grisMed);">${fCOP(copMes)}</td>
-          <td class="col-money" style="color:var(--grisMed);">${fCOP(nicoCop)}</td>
-          <td class="col-money td-socio30">${fCOP(socioCop)}</td>
           <td class="col-money">${fmtUsd(usdAnual)}</td>
           <td style="text-align:right; white-space:nowrap;">
             <button type="button" onclick="guardarEdicionInlineUsd(${idx})" style="background:#0C4E57; color:#fff; border:none; border-radius:4px; padding:4px 8px; font-size:0.65rem; font-weight:700; cursor:pointer; margin-right:3px;">✓</button>
@@ -12890,15 +12978,7 @@ function renderGastosPreoperacionales() {
         <td><strong>${r.concepto}</strong></td>
         <td style="color:var(--grisMed); font-size:0.75rem;">${r.obs || ''}</td>
         <td class="col-money" style="font-weight:700;">${fmtUsd(usdVal)}</td>
-        <td class="col-money" style="color:var(--grisMed);">${fCOP(copMes)}</td>
-        <td class="col-money">
-          <div style="font-weight:600; color:var(--negro);">${fCOP(nicoCop)}</div>
-          <div style="font-size:0.62rem; color:var(--grisMed);">${fmtUsd(nicoUsd)}</div>
-        </td>
-        <td class="col-money td-socio30">
-          <div style="font-weight:700;">${fCOP(socioCop)}</div>
-          <div style="font-size:0.62rem; opacity:0.85;">${fmtUsd(socioUsd)}</div>
-        </td>
+        <td class="col-money" style="font-weight:600; color:var(--negro);">${fCOP(copMes)}</td>
         <td class="col-money">
           <div style="font-weight:600;">${fmtUsd(usdAnual)}</div>
           <div style="font-size:0.62rem; color:var(--grisMed);">${fCOP(copAnual)}</div>
@@ -12914,28 +12994,13 @@ function renderGastosPreoperacionales() {
     tfootUsd.innerHTML = `
       <tr style="background:#111111; color:#ffffff; border-top:2px solid #0C4E57; font-weight:700;">
         <td colspan="2" style="color:#ffffff; font-size:0.78rem;">
-          TOTAL MENSUAL OPEX FIJO (70% / 30%)
-          <div style="font-size:0.64rem; font-weight:500; color:#99f6e4; margin-top:2px;">📅 Consignación obligatoria del 30% del socio: día 5 de cada mes</div>
+          TOTAL MENSUAL OPEX FIJO (100% YOSSICO / NICOLÁS)
         </td>
-        <td class="col-money" style="font-size:0.9rem; color:#5eead4;">
-          ${fmtUsd(totalUsdMes)}
-          <div style="font-size:0.6rem; font-weight:500; color:#cbd5e1; margin-top:2px;">100% / mes</div>
-        </td>
-        <td class="col-money" style="font-size:0.86rem; color:#ffffff;">
-          ${fCOP(totalCopMes)}
-          <div style="font-size:0.6rem; font-weight:500; color:#94a3b8; margin-top:2px;">COP / mes</div>
-        </td>
-        <td class="col-money" style="font-size:0.86rem; color:#e2e8f0;">
-          ${fCOP(nico70CopMes)}
-          <div style="font-size:0.6rem; font-weight:500; color:#94a3b8; margin-top:2px;">70% (${fmtUsd(nico70UsdMes)})</div>
-        </td>
-        <td class="col-money" style="font-size:0.94rem; color:#ffffff; background:#0C4E57; border-left:2px solid #14b8a6;">
-          ${fCOP(socio30CopMes)}
-          <div style="font-size:0.6rem; font-weight:600; color:#99f6e4; margin-top:2px;">30% (${fmtUsd(socio30UsdMes)}) · Día 5</div>
-        </td>
+        <td class="col-money" style="font-size:0.9rem; color:#5eead4;">${fmtUsd(totalUsdMes)} / mes</td>
+        <td class="col-money" style="font-size:0.88rem; color:#ffffff;">${fCOP(totalCopMes)} / mes</td>
         <td class="col-money" style="font-size:0.84rem; color:#5eead4;">
           ${fmtUsd(totalUsdAnual)}
-          <div style="font-size:0.58rem; font-weight:500; color:#cbd5e1; margin-top:2px;">${fCOP(Math.round(totalUsdAnual * trm))}</div>
+          <div style="font-size:0.58rem; font-weight:500; color:#cbd5e1; margin-top:2px;">${fCOP(totalCopAnual)}</div>
         </td>
         <td></td>
       </tr>
@@ -12945,38 +13010,28 @@ function renderGastosPreoperacionales() {
 
 window.exportarPreoperacionalesCSV = function() {
   const res = getResumenPreoperacional();
-  const cols = ['Categoria', 'Descripcion', 'Aportado_Por', 'Monto_Total_COP', 'Cuota_70_Nicolas_COP', 'Retorno_30_Socio_COP', 'Estado'];
-  const rows = res.items.map(it => {
-    const m = parseFloat(it.monto) || 0;
-    return [
-      it.categoria,
-      it.descripcion,
-      it.aportante || '100% Nicolás',
-      m,
-      Math.round(m * 0.70),
-      Math.round(m * 0.30),
-      it.estado
-    ].map(v => `"${String(v).replace(/"/g, '""')}"`);
-  });
-  rows.push(['"TOTAL PRE-OPERACIONAL"', '""', '"100% Nicolás"', res.totalPreop, res.cuotaNico70, res.retornoSocio30, '"Liquidación 70/30"']);
-  const csv = '\uFEFF' + [cols.join(';'), ...rows.map(r => r.join(';'))].join('\n');
-  descargarCSV(csv, `YOSSICO_Gastos_Preoperacionales_Retorno_Socio_30pct_${dHoy()}.csv`);
-  mostrarToast('Liquidación de gastos pre-operacionales exportada ✓', 'ok');
+  const ret = getRetornosInversionSummary();
+  const cols = ['Seccion', 'Concepto', 'Prioridad_Propietario', 'Meta_o_Monto_COP', 'Abonado_COP', 'Saldo_Pendiente_COP', 'Estado'];
+  const rows = [
+    ['Retorno Inversión', 'Retorno Capital Felipe', 'Prioridad 1', ret.metaFelipe, ret.abonadoFelipe, ret.saldoFelipe, ret.saldoFelipe <= 0 ? 'Saldado' : 'Pendiente'],
+    ['Retorno Inversión', 'Retorno Capital Gerardo', 'Prioridad 2', ret.metaGerardo, ret.abonadoGerardo, ret.saldoGerardo, ret.saldoGerardo <= 0 ? 'Saldado' : 'Pendiente'],
+    ...res.items.map(it => ['Pre-Operacional', `${it.categoria} - ${it.descripcion}`, '100% Nicolás', parseFloat(it.monto) || 0, parseFloat(it.monto) || 0, 0, it.estado])
+  ].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';'));
+  const csv = '\uFEFF' + [cols.join(';'), ...rows].join('\n');
+  descargarCSV(csv, `YOSSICO_Plan_Retornos_y_Preoperacionales_${dHoy()}.csv`);
+  mostrarToast('Plan de retornos y pre-operacionales exportado ✓', 'ok');
 };
 
 window.imprimirEstadoCuentaPreopSocio = function() {
   const res = getResumenPreoperacional();
+  const ret = getRetornosInversionSummary();
   const trm = Math.max(1000, parseFloat(document.getElementById('preop-trm-input')?.value || '4200') || 4200);
   const filasHtml = res.items.map(it => {
     const m = parseFloat(it.monto) || 0;
-    const n70 = Math.round(m * 0.70);
-    const s30 = Math.round(m * 0.30);
     return `<tr>
       <td style="padding:7px 10px; border-bottom:1px solid #e2e8f0; font-weight:600;">${it.categoria}</td>
       <td style="padding:7px 10px; border-bottom:1px solid #e2e8f0;">${it.descripcion}</td>
       <td style="padding:7px 10px; border-bottom:1px solid #e2e8f0; text-align:right; font-weight:700; font-variant-numeric:tabular-nums;">${m > 0 ? fCOP(m) : 'Por ver'}</td>
-      <td style="padding:7px 10px; border-bottom:1px solid #e2e8f0; text-align:right; color:#334155; font-variant-numeric:tabular-nums;">${m > 0 ? fCOP(n70) : '—'}</td>
-      <td style="padding:7px 10px; border-bottom:1px solid #e2e8f0; text-align:right; font-weight:700; color:#0C4E57; background:#f0fdfa; font-variant-numeric:tabular-nums;">${m > 0 ? fCOP(s30) : 'Por ver'}</td>
       <td style="padding:7px 10px; border-bottom:1px solid #e2e8f0; text-align:center; font-size:11px;">${it.estado}</td>
     </tr>`;
   }).join('');
@@ -12992,64 +13047,60 @@ window.imprimirEstadoCuentaPreopSocio = function() {
     <div style="border:1.5px solid #cbd5e1; border-radius:8px; padding:24px; background:#fff;">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #0C4E57; padding-bottom:14px; margin-bottom:18px;">
         <div>
-          <div style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:#0C4E57; text-transform:uppercase;">ACTA DE LIQUIDACIÓN FINANCIERA & PARTICIPACIÓN SOCIETARIA (70% / 30%)</div>
+          <div style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:#0C4E57; text-transform:uppercase;">ESTRUCTURA DE PROPIEDAD (100% NICOLÁS CORTÉS) & PLAN DE RETORNOS</div>
           <div style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; letter-spacing:3px; color:#111; margin-top:2px;">YOSSICO</div>
-          <div style="font-size:12px; color:#475569;">Relación Oficial de Gastos Pre-Operacionales Aportados 100% por Nicolás & Retorno del Socio (30%)</div>
+          <div style="font-size:12px; color:#475569;">Control de Retorno de Inversión Priorizado ($20M Felipe · $20M Gerardo) & Gastos Pre-Operacionales</div>
         </div>
         <div style="text-align:right; font-size:11px; color:#475569;">
-          <div><strong>Fecha de Corte:</strong> 27/04/2026</div>
-          <div><strong>Bolsa Pre-Operacional:</strong> Independiente de los $40.000.000</div>
+          <div><strong>Fecha de Corte:</strong> ${new Date().toLocaleDateString('es-CO')}</div>
+          <div><strong>Propietario Único:</strong> Nicolás Cortés (100%)</div>
         </div>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-bottom:18px;">
-        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:12px;">
-          <div style="font-size:10px; font-weight:700; color:#475569; text-transform:uppercase;">Total Pre-Operacional (100% Nicolás)</div>
-          <div style="font-size:20px; font-weight:700; color:#0f172a; margin-top:4px; font-variant-numeric:tabular-nums;">${fCOP(res.totalPreop)}</div>
-          <div style="font-size:10px; color:#64748b; margin-top:2px;">Adicional a los $40.000.000 asociados</div>
-        </div>
-        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:12px;">
-          <div style="font-size:10px; font-weight:700; color:#334155; text-transform:uppercase;">Cuota Patrimonial Nicolás (70%)</div>
-          <div style="font-size:20px; font-weight:700; color:#0f172a; margin-top:4px; font-variant-numeric:tabular-nums;">${fCOP(res.cuotaNico70)}</div>
-          <div style="font-size:10px; color:#64748b; margin-top:2px;">70% de participación en YOSSICO</div>
+        <div style="background:#fffbeb; border:1.5px solid #d97706; border-radius:6px; padding:12px;">
+          <div style="font-size:10px; font-weight:700; color:#b45309; text-transform:uppercase;">Prioridad 1 · Retorno Felipe</div>
+          <div style="font-size:20px; font-weight:700; color:#0f172a; margin-top:4px;">${fCOP(ret.saldoFelipe)}</div>
+          <div style="font-size:10px; color:#92400e; margin-top:2px;">Abonado: ${fCOP(ret.abonadoFelipe)} de ${fCOP(ret.metaFelipe)}</div>
         </div>
         <div style="background:#0C4E57; color:#ffffff; border-radius:6px; padding:12px;">
-          <div style="font-size:10px; font-weight:700; color:#ccfbf1; text-transform:uppercase;">Retorno Obligatorio Socio (30% → Nico)</div>
-          <div style="font-size:20px; font-weight:700; color:#ffffff; margin-top:4px; font-variant-numeric:tabular-nums;">${fCOP(res.retornoSocio30)}</div>
-          <div style="font-size:10px; color:#e2e8f0; margin-top:2px;">Por adquisición del 30% de la compañía</div>
+          <div style="font-size:10px; font-weight:700; color:#ccfbf1; text-transform:uppercase;">Prioridad 2 · Retorno Gerardo</div>
+          <div style="font-size:20px; font-weight:700; color:#ffffff; margin-top:4px;">${fCOP(ret.saldoGerardo)}</div>
+          <div style="font-size:10px; color:#e2e8f0; margin-top:2px;">Abonado: ${fCOP(ret.abonadoGerardo)} de ${fCOP(ret.metaGerardo)}</div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:12px;">
+          <div style="font-size:10px; font-weight:700; color:#334155; text-transform:uppercase;">Pre-Operacionales (100% Nicolás)</div>
+          <div style="font-size:20px; font-weight:700; color:#0f172a; margin-top:4px;">${fCOP(res.totalPreop)}</div>
+          <div style="font-size:10px; color:#64748b; margin-top:2px;">Inversión directa del propietario</div>
         </div>
       </div>
 
-      <div style="font-size:12px; font-weight:700; color:#0C4E57; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">1. Gastos Pre-Operacionales (Una sola vez)</div>
+      <div style="font-size:12px; font-weight:700; color:#0C4E57; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">1. Gastos Pre-Operacionales (100% Nicolás Cortés)</div>
       <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:20px;">
         <thead>
           <tr style="background:#111111; color:#fff;">
             <th style="padding:8px 10px; text-align:left;">Categoría</th>
             <th style="padding:8px 10px; text-align:left;">Descripción</th>
-            <th style="padding:8px 10px; text-align:right;">Monto (100% Nico)</th>
-            <th style="padding:8px 10px; text-align:right;">70% Nicolás</th>
-            <th style="padding:8px 10px; text-align:right; background:#0C4E57;">30% Retorno Socio → Nico</th>
+            <th style="padding:8px 10px; text-align:right;">Monto (COP)</th>
             <th style="padding:8px 10px; text-align:center;">Estado</th>
           </tr>
         </thead>
         <tbody>${filasHtml}</tbody>
         <tfoot>
           <tr style="background:#111111; color:#ffffff; font-weight:700;">
-            <td colspan="2" style="padding:9px 10px;">TOTAL PRE-OPERACIONAL</td>
-            <td style="padding:9px 10px; text-align:right; font-variant-numeric:tabular-nums;">${fCOP(res.totalPreop)}</td>
-            <td style="padding:9px 10px; text-align:right; font-variant-numeric:tabular-nums;">${fCOP(res.cuotaNico70)}</td>
-            <td style="padding:9px 10px; text-align:right; background:#0C4E57; color:#ffffff; font-variant-numeric:tabular-nums;">${fCOP(res.retornoSocio30)}</td>
-            <td style="padding:9px 10px; text-align:center;">30% Socio</td>
+            <td colspan="2" style="padding:9px 10px;">TOTAL PRE-OPERACIONAL (100% NICOLÁS)</td>
+            <td style="padding:9px 10px; text-align:right;">${fCOP(res.totalPreop)}</td>
+            <td style="padding:9px 10px; text-align:center;">Propietario 100%</td>
           </tr>
         </tfoot>
       </table>
 
-      <div style="font-size:12px; font-weight:700; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">2. Gastos Operacionales Mensuales ($${res.totalUsdMes} USD/mes · Proyección Anual: $${res.totalUsdAnual.toLocaleString('es-CO')} USD)</div>
+      <div style="font-size:12px; font-weight:700; color:#0f172a; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">2. Gastos Operacionales Mensuales ($${res.totalUsdMes} USD/mes · 100% YOSSICO)</div>
       <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:16px;">
         <thead>
           <tr style="background:#111111; color:#fff;">
             <th style="padding:7px 10px; text-align:left;">Concepto</th>
-            <th style="padding:7px 10px; text-align:right;">Monto Mensual (USD)</th>
+            <th style="padding:7px 10px; text-align:right;">Mensual (USD)</th>
             <th style="padding:7px 10px; text-align:right;">Equivalente COP (TRM $${trm})</th>
             <th style="padding:7px 10px; text-align:left;">Observaciones</th>
           </tr>
@@ -13058,15 +13109,15 @@ window.imprimirEstadoCuentaPreopSocio = function() {
         <tfoot>
           <tr style="background:#f1f5f9; font-weight:700;">
             <td style="padding:8px 10px;">TOTAL MENSUAL ($${res.totalUsdMes} USD) / ANUAL ($${res.totalUsdAnual.toLocaleString('es-CO')} USD)</td>
-            <td style="padding:8px 10px; text-align:right; font-variant-numeric:tabular-nums;">$${res.totalUsdMes} USD / mes</td>
-            <td style="padding:8px 10px; text-align:right; font-variant-numeric:tabular-nums;">${fCOP(Math.round(res.totalUsdMes * trm))} / mes</td>
+            <td style="padding:8px 10px; text-align:right;">$${res.totalUsdMes} USD / mes</td>
+            <td style="padding:8px 10px; text-align:right;">${fCOP(Math.round(res.totalUsdMes * trm))} / mes</td>
             <td style="padding:8px 10px;">Proyección Anual: $${res.totalUsdAnual.toLocaleString('es-CO')} USD (${fCOP(Math.round(res.totalUsdAnual * trm))})</td>
           </tr>
         </tfoot>
       </table>
 
       <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:12px; font-size:11px; color:#334155; line-height:1.5;">
-        <strong>Nota de Liquidación Societaria:</strong> Los gastos pre-operacionales por valor de <strong>${fCOP(res.totalPreop)}</strong> son independientes del fondo operativo de <strong>$40.000.000 COP</strong> y fueron sufragados al 100% por Nicolás. En virtud de la adquisición del <strong>30% de la compañía</strong> por parte del socio, este reconoce un retorno a favor de Nicolás por valor de <strong>${fCOP(res.retornoSocio30)}</strong> (Saldo pendiente actual: <strong>${fCOP(res.saldoSocio)}</strong>).
+        <strong>Nota de Estructura:</strong> Nicolás Cortés es propietario del <strong>100% de YOSSICO</strong>. El capital inicial de <strong>$40.000.000 COP</strong> se retorna en orden de prioridad: <strong>1° Felipe ($20.000.000 · Saldo: ${fCOP(ret.saldoFelipe)})</strong> y <strong>2° Gerardo ($20.000.000 · Saldo: ${fCOP(ret.saldoGerardo)})</strong>.
       </div>
     </div>
   `;
@@ -14308,7 +14359,7 @@ window.addEventListener('DOMContentLoaded', () => {
           </div>
           <div>
             <div style="font-size:0.88rem; font-weight:700; color:#0f172a;" id="mp-display-name">Nicolás Cortés</div>
-            <div style="font-size:0.72rem; color:#0C4E57; font-weight:600; margin-top:2px;" id="mp-display-role">👑 Perfil Maestro · Socio Fundador (70%)</div>
+            <div style="font-size:0.72rem; color:#0C4E57; font-weight:600; margin-top:2px;" id="mp-display-role">👑 Perfil Maestro · Propietario 100%</div>
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.55rem;">
               <label style="background:#0C4E57; color:#ffffff; padding:0.35rem 0.75rem; border-radius:6px; font-size:0.66rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.3rem;">
                 📷 Subir / Cambiar Foto
@@ -15959,7 +16010,25 @@ function calcularEstructuraBalanceGeneral() {
     }
   ];
 
+  const retInv = typeof getRetornosInversionSummary === 'function'
+    ? getRetornosInversionSummary()
+    : { metaFelipe: 20000000, abonadoFelipe: 0, saldoFelipe: 20000000, metaGerardo: 20000000, abonadoGerardo: 0, saldoGerardo: 20000000 };
+
   const pasivosCorrientes = [
+    {
+      clave: 'retorno_inversion_felipe',
+      nombre: 'Retorno de Inversión — Felipe (Prioridad 1)',
+      valor: retInv.saldoFelipe,
+      auto: true,
+      nota: `Capital inicial $20.000.000 COP · Abonado: ${fCOP(retInv.abonadoFelipe)} · Prioridad 1 de pago.`
+    },
+    {
+      clave: 'retorno_inversion_gerardo',
+      nombre: 'Retorno de Inversión — Gerardo (Prioridad 2)',
+      valor: retInv.saldoGerardo,
+      auto: true,
+      nota: `Capital inicial $20.000.000 COP · Abonado: ${fCOP(retInv.abonadoGerardo)} · Prioridad 2 de pago.`
+    },
     {
       clave: 'pasivo_rewards',
       nombre: 'Pasivo por Puntos YOSSICO Rewards',
@@ -16008,30 +16077,30 @@ function calcularEstructuraBalanceGeneral() {
     }
   ];
 
-  const capitalBaseVal = valManual('capital_base_confirmado') !== null ? valManual('capital_base_confirmado') : 40000000;
+  const capitalBaseVal = valManual('capital_base_confirmado') !== null ? valManual('capital_base_confirmado') : 0;
   const capitalBaseConfirmado = valManual('capital_base_confirmado') !== null;
 
   const patrimonio = [
     {
+      clave: 'aportes_preop_nico',
+      nombre: 'Aportes Pre-Operacionales — Nicolás Cortés (100% Propietario)',
+      valor: preopRes.totalPreop,
+      auto: true,
+      nota: 'Inversión pre-operacional asumida 100% por Nicolás Cortés como propietario único de YOSSICO.'
+    },
+    {
       clave: 'capital_base_confirmado',
-      nombre: 'Capital / Fondo Operativo Base',
+      nombre: 'Aportes de Capital Adicionales — Nicolás Cortés (100%)',
       valor: capitalBaseVal,
       editable: true,
       auto: !capitalBaseConfirmado,
       nota: capitalBaseConfirmado
-        ? 'Capital base confirmado manualmente.'
-        : 'Presupuesto base declarado ($40.000.000). Por confirmar cuánto ya ingresó efectivamente en efectivo/inventario (Nicolás 70% vs Felipe 30%).'
-    },
-    {
-      clave: 'aportes_preop_nico',
-      nombre: 'Aportes Pre-Operacionales (100% Nicolás)',
-      valor: preopRes.totalPreop,
-      auto: true,
-      nota: `Cuota Nico 70%: ${fCOP(preopRes.cuotaNico70)} · Retorno pendiente socio (30%): ${fCOP(preopRes.saldoSocio)} (abonado: ${fCOP(preopRes.abonoSocio || 0)}).`
+        ? 'Capital adicional confirmado manualmente.'
+        : 'Los $40.000.000 iniciales (Felipe $20M + Gerardo $20M) figuran en Pasivos como Retornos de Inversión. Aquí puedes registrar aportes propios adicionales de Nicolás.'
     },
     {
       clave: 'resultado_ejercicio',
-      nombre: 'Resultado del Ejercicio (Utilidad / Pérdida Neta)',
+      nombre: 'Resultado del Ejercicio (100% Nicolás Cortés)',
       valor: resultadoEjercicio,
       auto: true,
       nota: `Ingresos cobrados (${fCOP(ingresosBrutos)}) − Costo ventas (${fCOP(cogs)}) − OPEX (${fCOP(sumOpex)}) − Pauta (${fCOP(sumPauta)}).`
