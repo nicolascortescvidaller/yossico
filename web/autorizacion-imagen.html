@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
@@ -18,7 +18,6 @@
       --marfil: #FAF9F6;
       --arena: #F2EFE9;
       --petroleo: #0C4E57;
-      --petroleo-oscuro: #08383F;
       --gris: #5A5A5A;
       --gris-claro: #E5E2DC;
       --borde: #D8D3C9;
@@ -33,7 +32,7 @@
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--marfil);
       color: var(--negro);
-      line-height: 1.65;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -41,9 +40,9 @@
       background: var(--negro);
       color: var(--blanco);
       text-align: center;
-      padding: 0.55rem 1rem;
-      font-size: 0.65rem;
-      letter-spacing: 2.2px;
+      padding: 0.45rem 1rem;
+      font-size: 0.62rem;
+      letter-spacing: 2px;
       text-transform: uppercase;
       font-weight: 500;
     }
@@ -51,13 +50,13 @@
     .header {
       background: var(--blanco);
       border-bottom: 1px solid var(--gris-claro);
-      padding: 1.75rem 1.5rem;
+      padding: 1.25rem 1.5rem;
       text-align: center;
     }
 
     .brand-logo {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2.15rem;
+      font-size: 2rem;
       font-weight: 600;
       letter-spacing: 6px;
       color: var(--negro);
@@ -66,65 +65,81 @@
     }
 
     .brand-sub {
-      font-size: 0.64rem;
-      letter-spacing: 2.8px;
+      font-size: 0.62rem;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
       color: var(--petroleo);
-      margin-top: 0.35rem;
+      margin-top: 0.25rem;
       font-weight: 600;
     }
 
     .container {
-      max-width: 820px;
-      margin: 2rem auto 4rem;
-      padding: 0 1.15rem;
+      max-width: 800px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
     }
 
     .doc-card {
       background: var(--blanco);
       border: 1px solid var(--gris-claro);
-      box-shadow: 0 12px 36px rgba(17, 17, 17, 0.04);
-      padding: 2.5rem 2.25rem;
+      box-shadow: 0 10px 30px rgba(17, 17, 17, 0.04);
+      padding: 2rem 2rem;
     }
 
     @media (max-width: 640px) {
-      .doc-card { padding: 1.5rem 1.15rem; }
-      .brand-logo { font-size: 1.8rem; letter-spacing: 5px; }
+      .doc-card { padding: 1.35rem 1rem; }
+      .brand-logo { font-size: 1.7rem; letter-spacing: 4px; }
+    }
+
+    .doc-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
     }
 
     .doc-kicker {
-      font-size: 0.66rem;
-      letter-spacing: 2.2px;
+      font-size: 0.64rem;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--petroleo);
       font-weight: 700;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.25rem;
     }
 
     .doc-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2rem;
+      font-size: 1.8rem;
       font-weight: 600;
-      line-height: 1.18;
+      line-height: 1.15;
       color: var(--negro);
-      margin-bottom: 0.55rem;
     }
 
-    .doc-subtitle {
-      font-size: 0.82rem;
-      color: var(--gris);
-      margin-bottom: 1.75rem;
+    .btn-print-mini {
+      background: var(--blanco);
+      color: var(--negro);
+      border: 1px solid var(--borde);
+      padding: 0.5rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
     }
+    .btn-print-mini:hover { border-color: var(--petroleo); color: var(--petroleo); }
 
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
+      gap: 0.65rem;
       background: var(--marfil);
       border: 1px solid var(--gris-claro);
       border-left: 3px solid var(--petroleo);
-      padding: 1rem 1.15rem;
-      margin-bottom: 2rem;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.25rem;
     }
 
     @media (max-width: 720px) {
@@ -133,16 +148,16 @@
 
     .sum-item label {
       display: block;
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       text-transform: uppercase;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.1px;
       color: var(--gris);
       font-weight: 600;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.15rem;
     }
 
     .sum-item .val {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--negro);
     }
@@ -150,48 +165,40 @@
     .legal-box {
       border: 1px solid var(--gris-claro);
       background: #FCFCFB;
-      padding: 1.5rem 1.6rem;
-      margin-bottom: 2rem;
-      font-size: 0.8rem;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.76rem;
       color: #2B2B2B;
-      line-height: 1.72;
+      line-height: 1.56;
     }
 
-    @media (max-width: 640px) {
-      .legal-box { padding: 1.15rem 1rem; font-size: 0.77rem; }
+    .legal-box p {
+      margin-bottom: 0.55rem;
+      text-align: justify;
     }
-
-    .legal-box h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.18rem;
-      font-weight: 700;
+    .legal-box p:last-child { margin-bottom: 0; }
+    .legal-box strong.cl {
       color: var(--negro);
-      margin: 1.25rem 0 0.45rem;
-      letter-spacing: 0.3px;
-      border-bottom: 1px solid var(--gris-claro);
-      padding-bottom: 0.25rem;
+      text-transform: uppercase;
+      font-size: 0.71rem;
+      letter-spacing: 0.4px;
     }
-
-    .legal-box h3:first-child { margin-top: 0; }
-    .legal-box p { margin-bottom: 0.7rem; text-align: justify; }
-    .legal-box ul { margin: 0.4rem 0 0.85rem 1.25rem; }
-    .legal-box li { margin-bottom: 0.35rem; }
 
     .section-heading {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--petroleo);
       border-bottom: 1px solid var(--gris-claro);
-      padding-bottom: 0.5rem;
-      margin: 2rem 0 1.2rem;
+      padding-bottom: 0.4rem;
+      margin: 1.4rem 0 0.9rem;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+      gap: 0.85rem;
     }
 
     @media (max-width: 640px) {
@@ -201,30 +208,29 @@
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.28rem;
     }
 
     .form-group.full { grid-column: 1 / -1; }
 
     .form-group label {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.8px;
       color: #333;
     }
 
     .form-group input,
     .form-group select {
       width: 100%;
-      padding: 0.72rem 0.85rem;
+      padding: 0.65rem 0.8rem;
       border: 1px solid var(--borde);
       background: var(--blanco);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--negro);
       outline: none;
-      transition: border-color 0.2s;
     }
 
     .form-group input:focus,
@@ -237,30 +243,24 @@
       grid-column: 1 / -1;
       background: #FFFBEB;
       border: 1px solid #F59E0B;
-      padding: 1rem 1.15rem;
-      margin-top: 0.35rem;
+      padding: 0.85rem 1rem;
     }
-
     .minor-box.visible { display: block; }
-
     .minor-title {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: #92400E;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
     }
 
-    /* Pad de firma digital */
     .sig-wrapper {
       border: 1.5px dashed var(--borde);
       background: #FFFFFF;
       position: relative;
-      margin-top: 0.4rem;
+      margin-top: 0.35rem;
       touch-action: none;
     }
-
     .sig-wrapper.has-ink {
       border-style: solid;
       border-color: var(--petroleo);
@@ -268,7 +268,7 @@
 
     #sig-canvas {
       width: 100%;
-      height: 190px;
+      height: 155px;
       display: block;
       cursor: crosshair;
       touch-action: none;
@@ -281,19 +281,17 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #A09A90;
-      letter-spacing: 0.5px;
     }
-
     .sig-wrapper.has-ink .sig-placeholder { display: none; }
 
     .sig-actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 0.5rem;
-      font-size: 0.7rem;
+      margin-top: 0.45rem;
+      font-size: 0.68rem;
       color: var(--gris);
     }
 
@@ -301,24 +299,20 @@
       background: transparent;
       border: 1px solid var(--borde);
       color: var(--negro);
-      padding: 0.32rem 0.75rem;
+      padding: 0.28rem 0.7rem;
       font-family: inherit;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
       cursor: pointer;
     }
 
-    .btn-clear-sig:hover { background: var(--arena); }
-
-    /* Checkboxes legales */
     .consent-list {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      margin: 1.65rem 0;
-      padding: 1.15rem 1.25rem;
+      gap: 0.65rem;
+      margin: 1.25rem 0;
+      padding: 0.95rem 1.05rem;
       background: var(--marfil);
       border: 1px solid var(--gris-claro);
     }
@@ -326,19 +320,18 @@
     .consent-item {
       display: flex;
       align-items: flex-start;
-      gap: 0.7rem;
-      font-size: 0.76rem;
+      gap: 0.6rem;
+      font-size: 0.73rem;
       color: #2B2B2B;
       cursor: pointer;
     }
 
     .consent-item input[type="checkbox"] {
-      margin-top: 0.22rem;
-      width: 16px;
-      height: 16px;
+      margin-top: 0.18rem;
+      width: 15px;
+      height: 15px;
       accent-color: var(--petroleo);
       flex-shrink: 0;
-      cursor: pointer;
     }
 
     .btn-submit {
@@ -346,16 +339,14 @@
       background: var(--negro);
       color: var(--blanco);
       border: none;
-      padding: 1.05rem 1.5rem;
+      padding: 0.95rem 1.5rem;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 2.2px;
+      letter-spacing: 2px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.2s;
     }
-
     .btn-submit:hover { background: var(--petroleo); }
     .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
 
@@ -364,50 +355,44 @@
       background: #FEF2F2;
       border: 1px solid #FECACA;
       color: var(--error);
-      padding: 0.8rem 1rem;
-      font-size: 0.78rem;
-      margin-bottom: 1rem;
+      padding: 0.7rem 0.95rem;
+      font-size: 0.76rem;
+      margin-bottom: 0.9rem;
     }
 
-    /* Vista de éxito y certificado descargable */
     #success-view { display: none; }
 
     .success-banner {
       background: var(--exito-bg);
       border: 1px solid #BBF7D0;
       border-left: 4px solid var(--exito);
-      padding: 1.25rem 1.4rem;
-      margin-bottom: 1.75rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
     }
-
     .success-banner h2 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       color: var(--exito);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.2rem;
     }
-
-    .success-banner p {
-      font-size: 0.8rem;
-      color: #14532D;
-    }
+    .success-banner p { font-size: 0.78rem; color: #14532D; }
 
     .action-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.75rem;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
     }
 
     .btn-primary {
       background: var(--petroleo);
       color: var(--blanco);
       border: none;
-      padding: 0.8rem 1.35rem;
+      padding: 0.72rem 1.25rem;
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       cursor: pointer;
     }
@@ -416,27 +401,26 @@
       background: var(--blanco);
       color: var(--negro);
       border: 1px solid var(--negro);
-      padding: 0.8rem 1.35rem;
+      padding: 0.72rem 1.25rem;
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       cursor: pointer;
     }
 
     .signed-preview {
       border: 1px solid var(--gris-claro);
-      padding: 2rem;
+      padding: 1.35rem 1.5rem;
       background: var(--blanco);
     }
 
     .footer-note {
       text-align: center;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--gris);
-      margin-top: 2rem;
-      letter-spacing: 0.4px;
+      margin-top: 1.5rem;
     }
   </style>
 </head>
@@ -445,17 +429,19 @@
 
   <header class="header">
     <a href="index.html" class="brand-logo">YOSSICO</a>
-    <div class="brand-sub">Autorización Expresa de Uso de Imagen &amp; Derechos Patrimoniales</div>
+    <div class="brand-sub">Autorización de Uso de Imagen · Formato Ejecutivo (1 Hoja)</div>
   </header>
 
   <main class="container">
     <!-- VISTA FORMULARIO DE FIRMA -->
     <div id="sign-view" class="doc-card">
-      <div class="doc-kicker">Documento de Consentimiento Informado · Colombia</div>
-      <h1 class="doc-title">Autorización de Uso de Imagen y Fotografía</h1>
-      <p class="doc-subtitle">
-        Por favor lee detenidamente los términos de autorización para el uso de tu imagen en las producciones de <strong>YOSSICO</strong>. Una vez completados tus datos y firma digital, podrás descargar tu copia oficial en PDF y quedará archivada automáticamente.
-      </p>
+      <div class="doc-head-row">
+        <div>
+          <div class="doc-kicker">Consentimiento Informado · Colombia</div>
+          <h1 class="doc-title">Autorización de Uso de Imagen</h1>
+        </div>
+        <button type="button" class="btn-print-mini" id="btn-print-blank">🖨️ Imprimir en 1 Hoja</button>
+      </div>
 
       <div class="summary-grid">
         <div class="sum-item">
@@ -463,7 +449,7 @@
           <div class="val" id="sum-campana">Sesión Editorial YOSSICO</div>
         </div>
         <div class="sum-item">
-          <label>Nivel de Alcance</label>
+          <label>Alcance</label>
           <div class="val" id="sum-alcance">Estándar Comercial</div>
         </div>
         <div class="sum-item">
@@ -476,15 +462,13 @@
         </div>
       </div>
 
-      <div id="legal-clauses-container" class="legal-box">
-        <!-- Generado dinámicamente según alcance, plazo y contraprestación -->
-      </div>
+      <div id="legal-clauses-container" class="legal-box"></div>
 
       <form id="imagen-form" novalidate>
-        <div class="section-heading">1. Datos de la Modelo / Titular de la Imagen</div>
+        <div class="section-heading">1. Datos de la Modelo / Titular</div>
         <div class="form-grid">
           <div class="form-group full">
-            <label for="f-nombre">Nombre Completo (tal como aparece en tu documento) *</label>
+            <label for="f-nombre">Nombre Completo *</label>
             <input type="text" id="f-nombre" required placeholder="Ej. Valentina Gómez Restrepo">
           </div>
 
@@ -494,7 +478,7 @@
               <option value="C.C.">Cédula de Ciudadanía (C.C.)</option>
               <option value="C.E.">Cédula de Extranjería (C.E.)</option>
               <option value="Pasaporte">Pasaporte</option>
-              <option value="T.I.">Tarjeta de Identidad (T.I. - Menor de edad)</option>
+              <option value="T.I.">Tarjeta de Identidad (T.I. - Menor)</option>
             </select>
           </div>
 
@@ -509,7 +493,7 @@
           </div>
 
           <div class="form-group">
-            <label for="f-ciudad">Ciudad de Residencia *</label>
+            <label for="f-ciudad">Ciudad *</label>
             <input type="text" id="f-ciudad" required value="Bogotá D.C." placeholder="Ej. Bogotá D.C.">
           </div>
 
@@ -524,20 +508,19 @@
           </div>
 
           <div class="form-group full">
-            <label for="f-instagram">Usuario de Instagram / Red Social (opcional, para etiquetado)</label>
+            <label for="f-instagram">Instagram / Red Social (opcional)</label>
             <input type="text" id="f-instagram" placeholder="@usuario">
           </div>
 
-          <!-- Bloque automático si es menor de 18 años -->
           <div id="minor-box" class="minor-box">
-            <div class="minor-title">⚠️ Titular menor de 18 años — Datos del Representante Legal obligatorios</div>
+            <div class="minor-title">⚠️ Titular menor de 18 años — Datos del Representante Legal</div>
             <div class="form-grid">
               <div class="form-group">
-                <label for="f-rep-nombre">Nombre Completo del Padre / Madre / Tutor Legal *</label>
-                <input type="text" id="f-rep-nombre" placeholder="Nombre del representante legal">
+                <label for="f-rep-nombre">Nombre del Padre / Madre / Tutor *</label>
+                <input type="text" id="f-rep-nombre" placeholder="Nombre completo">
               </div>
               <div class="form-group">
-                <label for="f-rep-doc">Cédula del Representante Legal *</label>
+                <label for="f-rep-doc">Cédula del Representante *</label>
                 <input type="text" id="f-rep-doc" placeholder="Número de cédula">
               </div>
             </div>
@@ -545,31 +528,27 @@
         </div>
 
         <div class="section-heading">2. Firma Digital Manuscrita</div>
-        <p style="font-size:0.76rem; color:var(--gris); margin-bottom:0.55rem;">
-          Dibuja tu firma con el dedo (en celular/tablet) o con el mouse dentro del recuadro inferior.
-        </p>
-
         <div id="sig-wrapper" class="sig-wrapper">
           <canvas id="sig-canvas"></canvas>
           <div class="sig-placeholder">Firma aquí con tu dedo o mouse</div>
         </div>
         <div class="sig-actions">
-          <span>Sello electrónico con registro de fecha, hora y hash criptográfico SHA-256.</span>
+          <span>Registro electrónico con sello temporal y hash SHA-256 (Ley 527/1999).</span>
           <button type="button" class="btn-clear-sig" id="btn-clear-sig">Limpiar firma</button>
         </div>
 
         <div class="consent-list">
           <label class="consent-item">
             <input type="checkbox" id="chk-imagen" required>
-            <span><strong>Autorización de Uso de Imagen:</strong> Declaro haber leído íntegramente este documento y otorgo mi autorización previa, expresa, libre e informada a <strong>YOSSICO</strong> para la captación, fijación, edición, reproducción y publicación de mi imagen fotográfica y/o audiovisual en los términos aquí pactados.</span>
+            <span><strong>Uso de Imagen:</strong> Acepto las cláusulas y autorizo previa, expresa e informadamente a <strong>YOSSICO</strong> el uso de mi imagen en los términos indicados.</span>
           </label>
           <label class="consent-item">
             <input type="checkbox" id="chk-datos" required>
-            <span><strong>Tratamiento de Datos Personales (Ley 1581 de 2012):</strong> Autorizo de manera previa, expresa e informada el tratamiento de mis datos personales e imagen por parte de YOSSICO conforme a la <a href="privacidad.html" target="_blank" style="color:var(--petroleo); font-weight:600;">Política de Privacidad</a>.</span>
+            <span><strong>Habeas Data (Ley 1581/2012):</strong> Autorizo el tratamiento de mis datos personales e imagen conforme a la <a href="privacidad.html" target="_blank" style="color:var(--petroleo); font-weight:600;">Política de Privacidad</a>.</span>
           </label>
           <label class="consent-item">
             <input type="checkbox" id="chk-equivalencia" required>
-            <span><strong>Validez de Firma Electrónica (Ley 527 de 1999 y Decreto 2364 de 2012):</strong> Reconozco que mi firma digital trazada y la aceptación de estas casillas tienen plena validez jurídica y equivalencia funcional a una firma manuscrita en papel.</span>
+            <span><strong>Firma Electrónica (Ley 527/1999):</strong> Reconozco plena validez jurídica y equivalencia funcional a mi firma digital.</span>
           </label>
         </div>
 
@@ -582,20 +561,20 @@
     <!-- VISTA DE CONFIRMACIÓN POST-FIRMA -->
     <div id="success-view" class="doc-card">
       <div class="success-banner">
-        <h2>✓ Autorización Firmada y Registrada</h2>
-        <p>Tu documento quedó almacenado de forma segura en el sistema de <strong>YOSSICO</strong> bajo el código <strong id="res-codigo"></strong>. Puedes descargar tu copia oficial en PDF ahora mismo.</p>
+        <h2>✓ Autorización Firmada y Archivada</h2>
+        <p>Registrada en <strong>YOSSICO</strong> bajo el código <strong id="res-codigo"></strong>. Descarga o imprime tu copia oficial en 1 sola hoja.</p>
       </div>
 
       <div class="action-row">
-        <button type="button" class="btn-primary" id="btn-descargar-pdf">📄 Descargar mi Copia en PDF</button>
-        <button type="button" class="btn-secondary" id="btn-imprimir">🖨️ Imprimir</button>
+        <button type="button" class="btn-primary" id="btn-descargar-pdf">📄 Descargar PDF (1 Hoja)</button>
+        <button type="button" class="btn-secondary" id="btn-imprimir">🖨️ Imprimir (1 Hoja)</button>
       </div>
 
       <div id="signed-certificate" class="signed-preview"></div>
     </div>
 
     <p class="footer-note">
-      YOSSICO · Bogotá D.C., Colombia · <a href="mailto:customerserviceyossico@gmail.com" style="color:inherit;">customerserviceyossico@gmail.com</a> · <a href="privacidad.html" style="color:inherit;">Política de Privacidad</a>
+      YOSSICO · Bogotá D.C., Colombia · <a href="mailto:customerserviceyossico@gmail.com" style="color:inherit;">customerserviceyossico@gmail.com</a>
     </p>
   </main>
 
@@ -604,7 +583,6 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_1bxubqO9tCMdrCTuWj9CKA_irvrSa19';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // 1. Leer parámetros de la URL (enviados desde el Panel Admin)
     const params = new URLSearchParams(window.location.search);
     const CFG = {
       modelo: (params.get('modelo') || '').trim(),
@@ -624,95 +602,69 @@
 
     const ALCANCE_META = {
       minimo: {
-        label: 'Mínimo (Web & Catálogo Orgánico)',
-        medios: 'el sitio web oficial (yossico.com), catálogo digital de productos, fichas de prenda y publicaciones orgánicas en las redes sociales oficiales de YOSSICO (@yossico.co en Instagram, Facebook y TikTok)',
-        extra: 'Se excluye expresamente el uso en pauta publicitaria paga, vallas exteriores o material impreso masivo sin autorización adicional por escrito.',
-        territorio: 'República de Colombia y plataformas digitales accesibles en línea',
-        edicion: 'ajustes técnicos de color, iluminación, recorte y formato necesarios para la correcta visualización en la tienda web, sin alterar de manera ofensiva ni distorsionar la identidad de la Titular'
+        label: 'Mínimo (Web + Redes Orgánicas)',
+        medios: 'sitio web oficial (yossico.com), catálogo digital y publicaciones orgánicas en redes oficiales de YOSSICO (@yossico.co). Se excluye pauta paga e impresos masivos.',
+        territorio: 'Colombia y canales digitales en línea'
       },
       estandar: {
-        label: 'Estándar Comercial (Web + Redes + Pauta)',
-        medios: 'el sitio web oficial (yossico.com), tienda en línea, catálogo digital e impreso, redes sociales oficiales (Instagram, Facebook, TikTok, Pinterest, YouTube), correo electrónico (email marketing), WhatsApp comercial, y campañas de publicidad digital paga (Meta Ads, Google Ads, TikTok Ads y retargeting)',
-        extra: 'El uso se circunscribe exclusivamente a la promoción, comercialización y posicionamiento de la marca YOSSICO y sus prendas.',
-        territorio: 'República de Colombia y a nivel mundial en medios digitales e impresos de YOSSICO',
-        edicion: 'retoque fotográfico editorial, corrección de color, encuadre, adaptación de formatos (vertical, horizontal, cuadrado) y edición audiovisual propia de campañas de moda, respetando en todo momento la dignidad, honra y buen nombre de la Titular'
+        label: 'Estándar (Web + Redes + Ads)',
+        medios: 'sitio web (yossico.com), tienda online, catálogo digital/impreso, redes sociales oficiales, email/WhatsApp comercial y pauta digital paga (Meta Ads, Google Ads, TikTok Ads).',
+        territorio: 'Colombia y a nivel mundial en medios de YOSSICO'
       },
       maximo: {
-        label: 'Amplio / Integral (360° Comercial + Editorial)',
-        medios: 'todos los canales presentes o futuros de YOSSICO, incluyendo sitio web (yossico.com), e-commerce, marketplaces, redes sociales orgánicas y pauta digital (Meta Ads, Google Ads, TikTok Ads), material impreso (catálogos, lookbooks, empaques, etiquetas, punto de venta, vitrinas y ferias), medios de comunicación, prensa, relaciones públicas, presentaciones corporativas B2B y exhibición en exteriores',
-        extra: 'Incluye la facultad de crear piezas derivadas, recortes, collages, composiciones editoriales y adaptaciones de formato para campañas comerciales e institucionales de la marca, sin que ello implique menoscabo al honor o buen nombre de la Titular. Se prohíbe expresamente cualquier uso difamatorio, ilícito o ajeno a la marca YOSSICO.',
-        territorio: 'territorio nacional (Colombia) e internacional sin limitación geográfica',
-        edicion: 'edición fotográfica y audiovisual profesional, retoque estético, colorización, adaptación multiformato y optimización digital para distintos soportes publicitarios, salvaguardando siempre la integridad moral y buen nombre de la Titular'
+        label: 'Máximo 360° (Digital + Impreso + Exterior)',
+        medios: 'todos los canales comerciales presentes o futuros de YOSSICO: web, e-commerce, redes orgánicas y pauta digital, material impreso (empaques, catálogos, vitrinas, ferias), prensa, B2B y piezas derivadas.',
+        territorio: 'territorio nacional e internacional sin límite geográfico'
       }
     };
 
     const PLAZO_LABEL = {
-      '1_ano': '1 año contado desde la firma',
-      '2_anos': '2 años contados desde la firma',
-      '5_anos': '5 años contados desde la firma',
-      'indefinido': 'Indefinida / Perpetua (para el material de esta sesión)'
+      '1_ano': '1 año desde la firma',
+      '2_anos': '2 años desde la firma',
+      '5_anos': '5 años desde la firma',
+      'indefinido': 'Indefinida / Perpetua'
     };
 
     const PAGO_LABEL = {
-      remunerada: 'Remunerada (Honorarios pactados)',
+      remunerada: 'Remunerada',
       canje: 'Canje de Prendas YOSSICO',
-      gratuita: 'Gratuita / Colaboración Editorial'
+      gratuita: 'Gratuita / Colaboración'
     };
 
     function esc(str) {
       return String(str || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     }
 
-    function buildLegalClausesHTML() {
+    function buildCompactClausesHTML() {
       const alc = ALCANCE_META[CFG.alcance];
       const plazoTxt = PLAZO_LABEL[CFG.plazo];
-      let pagoClausula = '';
+      let pagoTxt = '';
       if (CFG.pagoTipo === 'remunerada') {
-        pagoClausula = `La presente autorización se otorga a título <strong>oneroso (remunerado)</strong>${CFG.pagoDetalle ? ', conforme a la contraprestación acordada de: <strong>' + esc(CFG.pagoDetalle) + '</strong>' : ', conforme a los honorarios de modelaje previamente acordados entre las partes'}. Una vez cumplido dicho pago, la Titular declara que no habrá lugar a regalías, comisiones ni pagos adicionales por las publicaciones realizadas dentro del alcance autorizado.`;
+        pagoTxt = `acuerdo <strong>remunerado</strong>${CFG.pagoDetalle ? ' (' + esc(CFG.pagoDetalle) + ')' : ''}; cumplido el pago, no habrá lugar a regalías ni cobros adicionales`;
       } else if (CFG.pagoTipo === 'canje') {
-        pagoClausula = `La presente autorización se otorga mediante <strong>contraprestación en especie (canje de prendas YOSSICO)</strong>${CFG.pagoDetalle ? ': <strong>' + esc(CFG.pagoDetalle) + '</strong>' : ', según lo acordado previamente entre las partes'}. Cumplida la entrega de las prendas pactadas, la Titular declara paz y salvo integral sin lugar a pagos adicionales en dinero.`;
+        pagoTxt = `<strong>canje de prendas YOSSICO</strong>${CFG.pagoDetalle ? ' (' + esc(CFG.pagoDetalle) + ')' : ''}; entregadas las prendas, existe paz y salvo total`;
       } else {
-        pagoClausula = `La presente autorización se otorga de manera <strong>voluntaria y gratuita</strong> en el marco de una colaboración editorial/creativa${CFG.pagoDetalle ? ' (' + esc(CFG.pagoDetalle) + ')' : ''}, recibiendo la Titular crédito/etiquetado cuando el formato lo permita y copia del material fotográfico seleccionado para su portafolio personal.`;
+        pagoTxt = `colaboración <strong>voluntaria y gratuita</strong>${CFG.pagoDetalle ? ' (' + esc(CFG.pagoDetalle) + ')' : ''}, con crédito en redes y copia de fotos para portafolio`;
       }
 
       return `
-        <h3>PRIMERA. OBJETO Y CONSENTIMIENTO PREVIO, EXPRESO E INFORMADO</h3>
-        <p>En desarrollo de los artículos 15 y 16 de la Constitución Política de Colombia, la jurisprudencia de la Corte Constitucional (Sentencias T-634 de 2013 y T-405 de 2007), la Ley 23 de 1982 (Derechos de Autor) y la Ley Estatutaria 1581 de 2012, la persona identificada en la sección de datos (en adelante, <strong>"LA TITULAR"</strong>) autoriza de manera previa, expresa, libre e informada a <strong>YOSSICO</strong> (representada por Nicolás Cortés, domiciliada en Bogotá D.C., Colombia, en adelante <strong>"LA MARCA"</strong>) para captar, fijar, reproducir, editar, comunicar públicamente y difundir su imagen fotográfica, video y/o voz obtenida en el marco de la sesión/campaña <strong>"${esc(CFG.campana)}"</strong>.</p>
-
-        <h3>SEGUNDA. ALCANCE, MEDIOS Y CANALES AUTORIZADOS</h3>
-        <p>La autorización cubre la publicación y uso de la imagen en: ${alc.medios}. ${alc.extra}</p>
-
-        <h3>TERCERA. TERRITORIO Y VIGENCIA</h3>
-        <p>La presente autorización rige en el <strong>${alc.territorio}</strong> y tendrá una vigencia: <strong>${plazoTxt}</strong>. En caso de vigencia a término definido, vencido el plazo LA MARCA cesará la creación de nuevas campañas pagas con el material, sin obligación de eliminar archivos históricos o publicaciones orgánicas previas en redes sociales.</p>
-
-        <h3>CUARTA. EDICIÓN, RETOQUE Y RESPETO A LA DIGNIDAD</h3>
-        <p>LA TITULAR autoriza a LA MARCA a realizar ${alc.edicion}. LA MARCA garantiza que la imagen jamás será utilizada en contextos difamatorios, discriminatorios, contrarios a la moral o que afecten el buen nombre y la dignidad profesional de LA TITULAR.</p>
-
-        <h3>QUINTA. PROPIEDAD INTELECTUAL SOBRE LAS OBRAS FOTOGRÁFICAS</h3>
-        <p>De conformidad con la Ley 23 de 1982 y la Decisión Andina 351 de 1993, los derechos patrimoniales de autor sobre las fotografías, videos y piezas gráficas resultantes pertenecen exclusivamente a <strong>YOSSICO</strong>. LA TITULAR podrá compartir las piezas finales publicadas en sus redes sociales personales para fines de portafolio, dando crédito a <strong>@yossico.co</strong>.</p>
-
-        <h3>SEXTA. CONTRAPRESTACIÓN Y AUSENCIA DE VÍNCULO LABORAL</h3>
-        <p>${pagoClausula} Las partes dejan expresa constancia de que este acuerdo es de naturaleza estrictamente civil/comercial y <strong>no genera relación laboral, subordinación ni prestaciones sociales</strong> entre LA TITULAR y YOSSICO.</p>
-
-        <h3>SÉPTIMA. TRATAMIENTO DE DATOS PERSONALES (HABEAS DATA — LEY 1581 DE 2012)</h3>
-        <p>LA TITULAR reconoce que su imagen y datos de identificación constituyen datos personales protegidos por la Ley 1581 de 2012 y el Decreto 1377 de 2013, y autoriza a YOSSICO su recolección, almacenamiento, uso y archivo probatorio para los fines comerciales y contractuales descritos. LA TITULAR podrá ejercer en cualquier momento sus derechos de conocer, actualizar y rectificar sus datos escribiendo a <strong>customerserviceyossico@gmail.com</strong>.</p>
-
-        <h3>OCTAVA. VALIDEZ DE LA FIRMA ELECTRÓNICA (LEY 527 DE 1999)</h3>
-        <p>El presente documento se suscribe de forma digital mediante trazado manuscrito electrónico, aceptación expresa de casillas y registro de sello temporal y hash criptográfico SHA-256, gozando de plena validez jurídica, autenticidad e integridad conforme a la Ley 527 de 1999 y el Decreto 2364 de 2012.</p>
+        <p><strong class="cl">1. Objeto y Alcance (Arts. 15–16 C.P. · Sent. T-634/2013):</strong> LA TITULAR autoriza de manera previa, expresa, libre e informada a <strong>YOSSICO</strong> (Bogotá D.C., Colombia) para captar, fijar, editar y publicar su imagen fotográfica y audiovisual de la sesión <strong>"${esc(CFG.campana)}"</strong> en: ${alc.medios}</p>
+        <p><strong class="cl">2. Territorio, Vigencia y Edición:</strong> Rige en <strong>${alc.territorio}</strong> con vigencia <strong>${plazoTxt}</strong>. Se autoriza retoque editorial, color y adaptación de formato, garantizando siempre respeto a la dignidad y buen nombre de LA TITULAR (prohibido todo uso difamatorio o ilícito).</p>
+        <p><strong class="cl">3. Propiedad Intelectual (Ley 23/1982 · Dec. Andina 351/1993):</strong> Los derechos patrimoniales sobre las fotografías y videos pertenecen a <strong>YOSSICO</strong>. LA TITULAR podrá compartir las piezas finales en sus redes personales para portafolio dando crédito a <strong>@yossico.co</strong>.</p>
+        <p><strong class="cl">4. Contraprestación y Naturaleza Civil:</strong> Esta autorización se otorga bajo ${pagoTxt}. Las partes declaran que es un acuerdo civil/comercial y <strong>no genera vínculo laboral ni prestaciones sociales</strong>.</p>
+        <p><strong class="cl">5. Habeas Data y Firma Electrónica (Ley 1581/2012 · Ley 527/1999):</strong> LA TITULAR autoriza el tratamiento y archivo probatorio de sus datos e imagen (derechos ARCO en <em>customerserviceyossico@gmail.com</em>) y reconoce plena validez jurídica y equivalencia funcional a la firma electrónica o manuscrita aquí consignada.</p>
       `;
     }
 
-    // Poblar vista inicial
     document.getElementById('sum-campana').textContent = CFG.campana;
     document.getElementById('sum-alcance').textContent = ALCANCE_META[CFG.alcance].label;
     document.getElementById('sum-plazo').textContent = PLAZO_LABEL[CFG.plazo];
     document.getElementById('sum-pago').textContent = PAGO_LABEL[CFG.pagoTipo] + (CFG.pagoDetalle ? ' · ' + CFG.pagoDetalle : '');
-    document.getElementById('legal-clauses-container').innerHTML = buildLegalClausesHTML();
+    document.getElementById('legal-clauses-container').innerHTML = buildCompactClausesHTML();
 
     if (CFG.modelo) document.getElementById('f-nombre').value = CFG.modelo;
     if (CFG.ciudad) document.getElementById('f-ciudad').value = CFG.ciudad;
 
-    // Detectar mayoría de edad automáticamente
     function checkMinorStatus() {
       const dobVal = document.getElementById('f-nacimiento').value;
       const tipoDoc = document.getElementById('f-tipo-doc').value;
@@ -732,7 +684,7 @@
     document.getElementById('f-nacimiento').addEventListener('change', checkMinorStatus);
     document.getElementById('f-tipo-doc').addEventListener('change', checkMinorStatus);
 
-    // 2. Signature Pad (High-DPI Touch + Mouse)
+    // Pad de Firma Digital
     const canvas = document.getElementById('sig-canvas');
     const sigWrapper = document.getElementById('sig-wrapper');
     const ctx = canvas.getContext('2d');
@@ -744,7 +696,7 @@
       const rect = canvas.getBoundingClientRect();
       const prevData = hasInk ? canvas.toDataURL('image/png') : null;
       canvas.width = Math.max(300, Math.floor(rect.width * ratio));
-      canvas.height = Math.floor(190 * ratio);
+      canvas.height = Math.floor(155 * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.lineWidth = 2.2;
       ctx.lineCap = 'round';
@@ -752,7 +704,7 @@
       ctx.strokeStyle = '#111111';
       if (prevData) {
         const img = new Image();
-        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, 190);
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, 155);
         img.src = prevData;
       }
     }
@@ -807,7 +759,6 @@
       sigWrapper.classList.remove('has-ink');
     });
 
-    // Hash SHA-256 probatorio
     async function sha256Hex(str) {
       try {
         const buf = new TextEncoder().encode(str);
@@ -827,7 +778,115 @@
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // 3. Envío y guardado en Supabase
+    // Plantilla de 1 SOLA HOJA (sirve tanto para copia firmada como para imprimir en blanco)
+    function buildOnePageHTML(rec) {
+      const isBlank = !rec;
+      const alc = ALCANCE_META[isBlank ? CFG.alcance : (rec.alcance_nivel || CFG.alcance)] || ALCANCE_META.estandar;
+      const plazoTxt = PLAZO_LABEL[isBlank ? CFG.plazo : (rec.plazo || CFG.plazo)] || 'Indefinida';
+      const pagoT = isBlank ? CFG.pagoTipo : rec.contraprestacion_tipo;
+      const pagoDet = isBlank ? CFG.pagoDetalle : rec.contraprestacion_detalle;
+      const pagoTxt = (PAGO_LABEL[pagoT] || pagoT) + (pagoDet ? ' · ' + pagoDet : '');
+      const fecha = isBlank ? new Date().toLocaleDateString('es-CO') : (rec.meta_legal?.signed_at_co || new Date().toLocaleString('es-CO'));
+      const acta = isBlank ? 'FORMATO IMPRESO' : rec.codigo_acta;
+      const blankLine = '<span style="color:#94a3b8;">_____________________________</span>';
+
+      return `
+        <div style="font-family:'Montserrat', Arial, sans-serif; color:#111111; background:#ffffff; padding:14px 16px; border:1px solid #d8d3c9; line-height:1.42;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #0C4E57; padding-bottom:8px; margin-bottom:10px;">
+            <div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700; letter-spacing:5px; line-height:1;">YOSSICO</div>
+              <div style="font-size:8.5px; font-weight:700; letter-spacing:1.4px; color:#0C4E57; text-transform:uppercase; margin-top:2px;">AUTORIZACIÓN DE USO DE IMAGEN Y DERECHOS DE FOTOGRAFÍA</div>
+            </div>
+            <div style="text-align:right; font-size:9.5px; color:#475569; line-height:1.35;">
+              <div><strong>Acta:</strong> ${esc(acta)}</div>
+              <div><strong>Fecha:</strong> ${esc(fecha)} · <strong>Ciudad:</strong> ${esc(isBlank ? CFG.ciudad : rec.ciudad)}</div>
+            </div>
+          </div>
+
+          <table style="width:100%; border-collapse:collapse; font-size:9.8px; margin-bottom:10px;">
+            <tr>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0; background:#FAF9F6; width:19%;"><strong>Modelo / Titular</strong></td>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0; width:34%;">${isBlank ? (CFG.modelo ? esc(CFG.modelo) : blankLine) : esc(rec.modelo_nombre)}</td>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0; background:#FAF9F6; width:17%;"><strong>Documento</strong></td>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0;">${isBlank ? blankLine : esc(rec.tipo_documento + ' ' + rec.numero_documento)}</td>
+            </tr>
+            <tr>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0; background:#FAF9F6;"><strong>Correo</strong></td>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0;">${isBlank ? blankLine : esc(rec.correo)}</td>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0; background:#FAF9F6;"><strong>Teléfono</strong></td>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0;">${isBlank ? blankLine : esc(rec.telefono)}</td>
+            </tr>
+            <tr>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0; background:#FAF9F6;"><strong>Campaña</strong></td>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0;">${esc(isBlank ? CFG.campana : rec.campana)}</td>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0; background:#FAF9F6;"><strong>Alcance</strong></td>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0;">${esc(alc.label)}</td>
+            </tr>
+            <tr>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0; background:#FAF9F6;"><strong>Vigencia</strong></td>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0;">${esc(plazoTxt)}</td>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0; background:#FAF9F6;"><strong>Contraprestación</strong></td>
+              <td style="padding:4px 7px; border:1px solid #e2e8f0;">${esc(pagoTxt)}</td>
+            </tr>
+            ${(!isBlank && rec.es_menor) ? `<tr>
+              <td style="padding:4px 7px; border:1px solid #f59e0b; background:#fffbeb;"><strong>Rep. Legal</strong></td>
+              <td colspan="3" style="padding:4px 7px; border:1px solid #f59e0b; background:#fffbeb;">${esc(rec.representante_nombre)} · C.C. ${esc(rec.representante_documento)}</td>
+            </tr>` : ''}
+          </table>
+
+          <div style="font-size:9.3px; line-height:1.45; color:#222; background:#FCFCFB; border:1px solid #E5E2DC; padding:9px 11px; margin-bottom:12px;">
+            ${buildCompactClausesHTML()}
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px; padding-top:8px; align-items:end;">
+            <div style="text-align:center;">
+              ${(!isBlank && rec.firma_data_url)
+                ? `<img src="${rec.firma_data_url}" alt="Firma digital" style="max-height:54px; max-width:190px; display:block; margin:0 auto 4px;">`
+                : `<div style="height:48px;"></div>`}
+              <div style="border-top:1px solid #111; padding-top:4px; font-size:9.5px;">
+                <strong>${isBlank ? (CFG.modelo ? esc(CFG.modelo) : 'Firma de la Modelo / Titular') : esc(rec.modelo_nombre)}</strong><br>
+                <span style="color:#555;">${isBlank ? 'C.C. / Documento: ___________________' : esc(rec.tipo_documento + ' ' + rec.numero_documento + ' · LA TITULAR')}</span>
+              </div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-family:'Cormorant Garamond',serif; font-size:17px; font-style:italic; color:#0C4E57; margin-bottom:8px;">YOSSICO Colombia</div>
+              <div style="border-top:1px solid #111; padding-top:4px; font-size:9.5px;">
+                <strong>Nicolás Cortés · YOSSICO</strong><br>
+                <span style="color:#555;">LA MARCA · Bogotá D.C., Colombia</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:10px; background:#F8FAFC; border:1px solid #E2E8F0; padding:6px 9px; font-size:8.2px; color:#475569; word-break:break-all;">
+            ${isBlank
+              ? '<strong>AUTORIZACIÓN FÍSICA / DIGITAL YOSSICO:</strong> Al firmar, LA TITULAR declara haber leído las 5 cláusulas anteriores y aceptar expresamente el uso de imagen y tratamiento de datos personales (Ley 1581 de 2012).'
+              : `<strong>SELLO PROBATORIO LEY 527/1999:</strong> Acta ${esc(rec.codigo_acta)} · ${esc(fecha)} · SHA-256: <code>${esc(rec.hash_integridad)}</code>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function openOnePagePrintWindow(html, title) {
+      const w = window.open('', '_blank', 'width=840,height=920');
+      w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${esc(title)}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+        <style>
+          * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+          @page { size: letter portrait; margin: 10mm; }
+          body { margin: 0; padding: 0; background: #fff; font-family: 'Montserrat', sans-serif; }
+          p { margin: 0 0 5px; text-align: justify; }
+          p:last-child { margin-bottom: 0; }
+        </style>
+      </head><body>${html}</body></html>`);
+      w.document.close();
+      setTimeout(() => { w.focus(); w.print(); }, 350);
+    }
+
+    document.getElementById('btn-print-blank').addEventListener('click', () => {
+      openOnePagePrintWindow(buildOnePageHTML(null), 'Autorizacion_Imagen_YOSSICO');
+    });
+
+    // Envío y guardado en Supabase
     let lastSignedRecord = null;
 
     document.getElementById('imagen-form').addEventListener('submit', async (e) => {
@@ -860,15 +919,14 @@
         return showError('Por favor traza tu firma digital en el recuadro antes de enviar.');
       }
       if (!chkImagen || !chkDatos || !chkEquiv) {
-        return showError('Debes marcar las tres casillas de consentimiento informado para continuar.');
+        return showError('Debes marcar las tres casillas de consentimiento informado.');
       }
 
       const btn = document.getElementById('btn-submit');
       btn.disabled = true;
-      btn.textContent = 'REGISTRANDO FIRMA Y GENERANDO ACTA...';
+      btn.textContent = 'REGISTRANDO FIRMA...';
 
       try {
-        // Exportar firma compacta
         const firmaDataUrl = canvas.toDataURL('image/png');
         const nowIso = new Date().toISOString();
         const year = new Date().getFullYear();
@@ -886,11 +944,9 @@
           signed_at_co: new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' }),
           user_agent: navigator.userAgent,
           url: window.location.href,
-          version: '1.0',
-          leyes: ['Constitución Art. 15 y 16', 'Ley 23 de 1982', 'Ley 1581 de 2012', 'Ley 527 de 1999', 'Decreto 2364 de 2012']
+          version: '1.1-1page'
         };
 
-        // Intentar RPC dedicado autorizaciones_imagen
         let savedOk = false;
         const { data: rpcData, error: rpcErr } = await sb.rpc('guardar_autorizacion_imagen', {
           p_codigo_acta: codigoActa,
@@ -921,30 +977,17 @@
         if (!rpcErr && rpcData && rpcData.ok) {
           savedOk = true;
         } else {
-          // Respaldo automático en Supabase vía guardar_chat_lead (100% operativo de inmediato)
           const fallbackPayload = {
-            codigo_acta: codigoActa,
-            modelo_nombre: nombre,
-            tipo_documento: tipoDoc,
-            numero_documento: numDoc,
-            fecha_nacimiento: nacimiento,
-            es_menor: esMenor,
+            codigo_acta: codigoActa, modelo_nombre: nombre, tipo_documento: tipoDoc,
+            numero_documento: numDoc, fecha_nacimiento: nacimiento, es_menor: esMenor,
             representante_nombre: esMenor ? repNombre : null,
             representante_documento: esMenor ? repDoc : null,
-            correo, telefono, ciudad, instagram,
-            campana: CFG.campana,
-            alcance_nivel: CFG.alcance,
-            plazo: CFG.plazo,
-            contraprestacion_tipo: CFG.pagoTipo,
-            contraprestacion_detalle: CFG.pagoDetalle,
-            firma_data_url: firmaDataUrl,
-            hash_integridad: hashIntegridad,
-            acepto_uso_imagen: chkImagen,
-            acepto_datos: chkDatos,
-            acepto_equivalencia: chkEquiv,
-            meta_legal: metaLegal,
-            estado: 'firmado',
-            created_at: nowIso
+            correo, telefono, ciudad, instagram, campana: CFG.campana,
+            alcance_nivel: CFG.alcance, plazo: CFG.plazo,
+            contraprestacion_tipo: CFG.pagoTipo, contraprestacion_detalle: CFG.pagoDetalle,
+            firma_data_url: firmaDataUrl, hash_integridad: hashIntegridad,
+            acepto_uso_imagen: chkImagen, acepto_datos: chkDatos, acepto_equivalencia: chkEquiv,
+            meta_legal: metaLegal, estado: 'firmado', created_at: nowIso
           };
           const { error: fbErr } = await sb.rpc('guardar_chat_lead', {
             p_nombre: nombre,
@@ -958,28 +1001,17 @@
 
         const record = {
           id: (rpcData && rpcData.id) || ('local-' + Date.now()),
-          codigo_acta: codigoActa,
-          modelo_nombre: nombre,
-          tipo_documento: tipoDoc,
-          numero_documento: numDoc,
-          fecha_nacimiento: nacimiento,
-          es_menor: esMenor,
+          codigo_acta: codigoActa, modelo_nombre: nombre, tipo_documento: tipoDoc,
+          numero_documento: numDoc, fecha_nacimiento: nacimiento, es_menor: esMenor,
           representante_nombre: esMenor ? repNombre : null,
           representante_documento: esMenor ? repDoc : null,
-          correo, telefono, ciudad, instagram,
-          campana: CFG.campana,
-          alcance_nivel: CFG.alcance,
-          plazo: CFG.plazo,
-          contraprestacion_tipo: CFG.pagoTipo,
-          contraprestacion_detalle: CFG.pagoDetalle,
-          firma_data_url: firmaDataUrl,
-          hash_integridad: hashIntegridad,
-          meta_legal: metaLegal,
-          created_at: nowIso,
-          synced: savedOk
+          correo, telefono, ciudad, instagram, campana: CFG.campana,
+          alcance_nivel: CFG.alcance, plazo: CFG.plazo,
+          contraprestacion_tipo: CFG.pagoTipo, contraprestacion_detalle: CFG.pagoDetalle,
+          firma_data_url: firmaDataUrl, hash_integridad: hashIntegridad,
+          meta_legal: metaLegal, created_at: nowIso, synced: savedOk
         };
 
-        // Guardar también respaldo local
         try {
           const list = JSON.parse(localStorage.getItem('yossico_autorizaciones_imagen_local') || '[]');
           list.unshift(record);
@@ -987,114 +1019,36 @@
         } catch (_) {}
 
         lastSignedRecord = record;
-        renderSignedCertificate(record);
+        document.getElementById('res-codigo').textContent = record.codigo_acta;
+        document.getElementById('signed-certificate').innerHTML = buildOnePageHTML(record);
         document.getElementById('sign-view').style.display = 'none';
         document.getElementById('success-view').style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
         console.error(err);
-        showError('Ocurrió un error al registrar la firma. Verifica tu conexión e intenta nuevamente.');
+        showError('Ocurrió un error al registrar la firma. Intenta nuevamente.');
         btn.disabled = false;
         btn.textContent = 'Firmar y Enviar Autorización →';
       }
     });
 
-    function renderSignedCertificate(rec) {
-      document.getElementById('res-codigo').textContent = rec.codigo_acta;
-      const alc = ALCANCE_META[rec.alcance_nivel] || ALCANCE_META.estandar;
-      const html = `
-        <div style="border-bottom:2px solid #0C4E57; padding-bottom:14px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
-          <div>
-            <div style="font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; letter-spacing:4px; color:#111;">YOSSICO</div>
-            <div style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:#0C4E57; text-transform:uppercase;">AUTORIZACIÓN DE USO DE IMAGEN — COPIA FIRMADA</div>
-          </div>
-          <div style="text-align:right; font-size:11px; color:#475569;">
-            <div><strong>Acta No.:</strong> ${esc(rec.codigo_acta)}</div>
-            <div><strong>Fecha:</strong> ${esc(rec.meta_legal.signed_at_co)}</div>
-            <div><strong>Ciudad:</strong> ${esc(rec.ciudad)}</div>
-          </div>
-        </div>
-
-        <table style="width:100%; border-collapse:collapse; font-size:11.5px; margin-bottom:16px;">
-          <tr>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC; background:#FAF9F6; width:26%;"><strong>Titular / Modelo</strong></td>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC;">${esc(rec.modelo_nombre)}</td>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC; background:#FAF9F6; width:20%;"><strong>Documento</strong></td>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC;">${esc(rec.tipo_documento)} ${esc(rec.numero_documento)}</td>
-          </tr>
-          <tr>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC; background:#FAF9F6;"><strong>Correo</strong></td>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC;">${esc(rec.correo)}</td>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC; background:#FAF9F6;"><strong>Teléfono</strong></td>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC;">${esc(rec.telefono)}</td>
-          </tr>
-          <tr>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC; background:#FAF9F6;"><strong>Campaña / Sesión</strong></td>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC;">${esc(rec.campana)}</td>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC; background:#FAF9F6;"><strong>Alcance</strong></td>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC;">${esc(alc.label)}</td>
-          </tr>
-          <tr>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC; background:#FAF9F6;"><strong>Vigencia</strong></td>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC;">${esc(PLAZO_LABEL[rec.plazo] || rec.plazo)}</td>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC; background:#FAF9F6;"><strong>Contraprestación</strong></td>
-            <td style="padding:6px 8px; border:1px solid #E5E2DC;">${esc(PAGO_LABEL[rec.contraprestacion_tipo] || rec.contraprestacion_tipo)}${rec.contraprestacion_detalle ? ' · ' + esc(rec.contraprestacion_detalle) : ''}</td>
-          </tr>
-          ${rec.es_menor ? `<tr>
-            <td style="padding:6px 8px; border:1px solid #F59E0B; background:#FFFBEB;"><strong>Representante Legal</strong></td>
-            <td colspan="3" style="padding:6px 8px; border:1px solid #F59E0B; background:#FFFBEB;">${esc(rec.representante_nombre)} · C.C. ${esc(rec.representante_documento)}</td>
-          </tr>` : ''}
-        </table>
-
-        <div style="font-size:10.5px; line-height:1.58; color:#2B2B2B; margin-bottom:18px;">
-          ${buildLegalClausesHTML()}
-        </div>
-
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; border-top:1px solid #E5E2DC; padding-top:16px; align-items:end;">
-          <div style="text-align:center;">
-            <img src="${rec.firma_data_url}" alt="Firma digital de la titular" style="max-height:76px; max-width:220px; display:block; margin:0 auto 6px;">
-            <div style="border-top:1px solid #111; padding-top:5px; font-size:11px;">
-              <strong>${esc(rec.modelo_nombre)}</strong><br>
-              <span style="color:#555;">${esc(rec.tipo_documento)} ${esc(rec.numero_documento)} · LA TITULAR</span>
-            </div>
-          </div>
-          <div style="text-align:center;">
-            <div style="font-family:'Cormorant Garamond',serif; font-size:20px; font-style:italic; color:#0C4E57; margin-bottom:10px;">YOSSICO Colombia</div>
-            <div style="border-top:1px solid #111; padding-top:5px; font-size:11px;">
-              <strong>Nicolás Cortés · YOSSICO</strong><br>
-              <span style="color:#555;">LA MARCA · Bogotá D.C., Colombia</span>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top:16px; background:#F8FAFC; border:1px solid #E2E8F0; padding:10px 12px; font-size:9.5px; color:#475569; word-break:break-all;">
-          <strong>SELLO DE INTEGRIDAD Y FIRMA ELECTRÓNICA (LEY 527 DE 1999):</strong><br>
-          Acta: ${esc(rec.codigo_acta)} · Fecha Colombia: ${esc(rec.meta_legal.signed_at_co)} · SHA-256: <code>${esc(rec.hash_integridad)}</code>
-        </div>
-      `;
-      document.getElementById('signed-certificate').innerHTML = html;
-    }
-
     document.getElementById('btn-descargar-pdf').addEventListener('click', async () => {
       if (!lastSignedRecord) return;
       const el = document.getElementById('signed-certificate');
-      const safeName = lastSignedRecord.modelo_nombre.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 28);
+      const safeName = lastSignedRecord.modelo_nombre.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 26);
       const opt = {
-        margin: [10, 10, 10, 10],
+        margin: [8, 8, 8, 8],
         filename: `Autorizacion_Imagen_YOSSICO_${safeName}_${lastSignedRecord.codigo_acta}.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        jsPDF: { unit: 'mm', format: 'letter', orientation: 'portrait' }
       };
       await window.html2pdf().set(opt).from(el).save();
     });
 
     document.getElementById('btn-imprimir').addEventListener('click', () => {
-      const content = document.getElementById('signed-certificate').innerHTML;
-      const w = window.open('', '_blank', 'width=850,height=900');
-      w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Autorización de Imagen YOSSICO</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"><style>body{font-family:Montserrat,sans-serif;padding:24px;color:#111;}</style></head><body>${content}</body></html>`);
-      w.document.close();
-      setTimeout(() => { w.focus(); w.print(); }, 350);
+      if (!lastSignedRecord) return;
+      openOnePagePrintWindow(buildOnePageHTML(lastSignedRecord), `Autorizacion_Imagen_${lastSignedRecord.codigo_acta}`);
     });
   </script>
 </body>
