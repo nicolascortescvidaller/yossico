@@ -87,6 +87,39 @@
             object-fit: contain;
         }
 
+        .pd__slide--video {
+            background: linear-gradient(180deg, #868686 0%, #8c8c8c 55%, #9b9b9b 100%);
+        }
+
+        .pd__slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center center;
+            display: block;
+        }
+
+        .pd__thumb--video {
+            position: relative;
+        }
+
+        .pd__thumb-play {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(17, 17, 17, 0.24);
+            pointer-events: none;
+        }
+
+        .pd__thumb-play svg {
+            width: 20px;
+            height: 20px;
+            fill: #fff;
+            filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+        }
+
         /* Gallery nav arrows */
         .pd__gall-btn {
             position: absolute;
@@ -1503,38 +1536,69 @@
         /* Fotos ampliadas a 2048 px (img/hd/) para pantallas de alta resolución;
            las tarjetas y miniaturas siguen usando las de 1024 px. */
         const HD_FOTOS = new Set(/*HD*/["oslo_black_front", "oslo_black_half", "oslo_black_back", "oslo_black_labels", "oslo_navy_front", "oslo_navy_half", "oslo_navy_back", "oslo_navy_labels", "oslo_burgundy_front", "oslo_burgundy_half", "oslo_burgundy_back", "oslo_burgundy_labels"]);
+        const COLOR_VIDEOS = {
+            negro: { src: 'video/oslo_black_loop.mp4', poster: 'img/oslo_black_front.webp' }
+        };
         const hdSrc = src => { const m = /^img\/([\w-]+)\.webp$/.exec(src || ''); return m && HD_FOTOS.has(m[1]) ? `img/hd/${m[1]}.webp` : null; };
-        function buildGallery(imgs) {
+        function buildGallery(imgs, colorKey = activeColorKey) {
             const main   = document.getElementById('pd-gallery-main');
             const thumbs = document.getElementById('pd-thumbs');
             const prevBtn = main.querySelector('#pd-prev');
             main.querySelectorAll('.pd__slide').forEach(s => s.remove());
             thumbs.innerHTML = '';
             currentSlide = 0;
+
+            const vid = COLOR_VIDEOS[familiaColorStock(colorKey)];
+            let slideIdx = 0;
+
+            if (vid) {
+                const vSlide = document.createElement('div');
+                vSlide.className = 'pd__slide pd__slide--video active';
+                vSlide.innerHTML = `<video autoplay muted loop playsinline preload="auto" poster="${vid.poster}" aria-label="${prod.name} video en movimiento"><source src="${vid.src}" type="video/mp4"></video>`;
+                main.insertBefore(vSlide, prevBtn);
+                const vThumb = document.createElement('div');
+                vThumb.className = 'pd__thumb pd__thumb--video active';
+                vThumb.innerHTML = `<img loading="eager" src="${vid.poster}" alt="Video ${prod.name}"><span class="pd__thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg></span>`;
+                const targetIdx = slideIdx;
+                vThumb.addEventListener('click', () => goToSlide(targetIdx));
+                thumbs.appendChild(vThumb);
+                slideIdx++;
+            }
+
             imgs.forEach((src, i) => {
+                const idx = slideIdx++;
+                const isFirst = idx === 0;
                 const slide = document.createElement('div');
-                slide.className = `pd__slide${i === 0 ? ' active' : ''}`;
+                slide.className = `pd__slide${isFirst ? ' active' : ''}`;
                 const hd = hdSrc(src);
                 const srcset = hd ? ` srcset="${src} 1024w, ${hd} 2048w" sizes="(max-width: 900px) 100vw, 52vw"` : '';
-                slide.innerHTML = `<img loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" src="${src}"${srcset} alt="${prod.name} vista ${i+1}">`;
+                slide.innerHTML = `<img loading="${isFirst ? 'eager' : 'lazy'}" decoding="async" src="${src}"${srcset} alt="${prod.name} vista ${i+1}">`;
                 main.insertBefore(slide, prevBtn);
                 const thumb = document.createElement('div');
-                thumb.className = `pd__thumb${i === 0 ? ' active' : ''}`;
+                thumb.className = `pd__thumb${isFirst ? ' active' : ''}`;
                 thumb.innerHTML = `<img loading="lazy" src="${src}" alt="Miniatura ${i+1}">`;
-                thumb.addEventListener('click', () => goToSlide(i));
+                thumb.addEventListener('click', () => goToSlide(idx));
                 thumbs.appendChild(thumb);
             });
         }
 
         function goToSlide(idx) {
-            document.querySelectorAll('.pd__slide').forEach((s, i) => s.classList.toggle('active', i === idx));
+            document.querySelectorAll('.pd__slide').forEach((s, i) => {
+                const isAct = i === idx;
+                s.classList.toggle('active', isAct);
+                const v = s.querySelector('video');
+                if (v) {
+                    if (isAct) { v.play().catch(() => {}); }
+                    else { v.pause(); }
+                }
+            });
             document.querySelectorAll('.pd__thumb').forEach((t, i) => t.classList.toggle('active', i === idx));
             currentSlide = idx;
         }
 
         document.getElementById('pd-prev').addEventListener('click', () => { const t = document.querySelectorAll('.pd__slide').length; goToSlide((currentSlide - 1 + t) % t); });
         document.getElementById('pd-next').addEventListener('click', () => { const t = document.querySelectorAll('.pd__slide').length; goToSlide((currentSlide + 1) % t); });
-        buildGallery(currentImgs);
+        buildGallery(currentImgs, initialColorObj.key);
 
         /* ═══ Pedido paso a paso: 1 color → 2 talla → 3 tu pedido (multi-color y multi-talla) ═══ */
         const wiz = {
@@ -1652,7 +1716,7 @@
 
         /* Paso 1 · Color: al pasar el mouse se ve el set en ese color; al hacer clic se elige */
         function mostrarColor(c) {
-            if (currentImgs !== c.imgs) { currentImgs = c.imgs; buildGallery(c.imgs); }
+            if (currentImgs !== c.imgs) { currentImgs = c.imgs; buildGallery(c.imgs, c.key); }
         }
         function elegirColor(c) {
             colorsContainer.querySelectorAll('.pd__color-swatch').forEach(b => b.classList.toggle('selected', b.dataset.color === c.key));
